@@ -1,0 +1,41 @@
+id: product-except-self
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Product of Array Except Self"
+difficulty: medium
+level: D2
+topics: ["arrays", "prefix-sums"]
+tier: 1
+patterns: ["prefix-suffix"]
+statement: |
+  Given a list of integers, build a new list where each position holds the product of every OTHER element.
+  Do it in O(n) time without using division.
+constraints: ["2 <= n <= 10^5", "products fit in a 32-bit integer"]
+examples:
+  - { input: "nums = [2,3,4,5]", output: "[60,40,30,24]" }
+signature:
+  name: productExceptSelf
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int[]"
+compareMode: exact
+tests:
+  - {"input": {"nums": [2, 3, 4, 5]}, "expected": [60, 40, 30, 24]}
+  - {"input": {"nums": [1, 2]}, "expected": [2, 1]}
+  - {"input": {"nums": [0, 4, 5]}, "expected": [20, 0, 0]}
+  - {"input": {"nums": [0, 0, 3]}, "expected": [0, 0, 0]}
+  - {"input": {"nums": [-1, 2, -3]}, "expected": [-6, 3, -2]}
+  - {"input": {"nums": [1, 1, 1, 1]}, "expected": [1, 1, 1, 1]}
+hints:
+  - "Each answer = (product of everything to the left) \u00d7 (product of everything to the right)."
+  - "Compute left products in one pass and right products in another."
+  - "out[i] = prefix; then walk right-to-left multiplying a running suffix in."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Division", "time": "O(n)", "space": "O(1)", "explanation": "Breaks on zeros and is disallowed."}
+  - {"name": "Prefix \u00d7 suffix", "time": "O(n)", "space": "O(1) extra", "explanation": "Two passes over the output array."}
+realWorld:
+  - "Computing \"share of total excluding this region\" in reports"
+  - "Leave-one-out scores in ML feature engineering"
+  - "Spreadsheet columns that combine every other row"
+followUps: ["How would you handle overflow?"]

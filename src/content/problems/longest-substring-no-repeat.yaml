@@ -1,0 +1,41 @@
+id: longest-substring-no-repeat
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Substring Without Repeating Characters"
+difficulty: medium
+level: D2
+topics: ["strings", "sliding-window", "hash-table"]
+tier: 1
+patterns: ["sliding-window"]
+statement: |
+  Given a string, return the length of the longest contiguous stretch in which no character appears twice.
+constraints: ["0 <= s.length <= 5 * 10^4"]
+examples:
+  - { input: "s = \"abcabcbb\"", output: "3", note: "\"abc\"" }
+  - { input: "s = \"pwwkew\"", output: "3", note: "\"wke\"" }
+signature:
+  name: lengthOfLongestSubstring
+  params: [{"name": "s", "type": "string"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"s": "abcabcbb"}, "expected": 3}
+  - {"input": {"s": "bbbbb"}, "expected": 1}
+  - {"input": {"s": "pwwkew"}, "expected": 3}
+  - {"input": {"s": ""}, "expected": 0}
+  - {"input": {"s": " "}, "expected": 1}
+  - {"input": {"s": "abba"}, "expected": 2}
+hints:
+  - "Grow a window to the right; what forces you to shrink it?"
+  - "When a repeat enters, jump the left edge past the previous copy."
+  - "Track last index of each char; left = max(left, last[c] + 1); best = max(best, right \u2212 left + 1)."
+  - "See the Solution tab."
+approaches:
+  - {"name": "All substrings", "time": "O(n\u00b3)", "space": "O(k)", "explanation": "Check each substring."}
+  - {"name": "Sliding window", "time": "O(n)", "space": "O(k)", "explanation": "Each index enters and leaves once."}
+realWorld:
+  - "Longest stretch of unique songs in a shuffle"
+  - "Detecting the longest unique-token run in a password strength meter"
+  - "Finding the longest window without repeated sensor IDs"
+followUps: ["What if each character may appear at most twice?"]

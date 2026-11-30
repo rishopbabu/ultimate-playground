@@ -1,0 +1,41 @@
+id: container-most-water
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Container With Most Water"
+difficulty: medium
+level: D2
+topics: ["arrays", "two-pointers"]
+tier: 1
+patterns: ["two-pointers-greedy"]
+statement: |
+  Vertical walls stand at positions 0..n−1 with the given heights. Pick two walls; the water they hold is the distance between them times the shorter wall.
+  Return the maximum water any pair can hold.
+constraints: ["2 <= n <= 10^5", "0 <= height[i] <= 10^4"]
+examples:
+  - { input: "height = [2,7,3,9,4,8]", output: "28", note: "walls 1 and 5: width 4 \u00d7 height 7" }
+signature:
+  name: maxArea
+  params: [{"name": "height", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"height": [2, 7, 3, 9, 4, 8]}, "expected": 28}
+  - {"input": {"height": [1, 1]}, "expected": 1}
+  - {"input": {"height": [4, 3, 2, 1, 4]}, "expected": 16}
+  - {"input": {"height": [1, 2, 1]}, "expected": 2}
+  - {"input": {"height": [1, 8, 6, 2, 5, 4, 8, 3, 7]}, "expected": 49}
+  - {"input": {"height": [0, 0]}, "expected": 0}
+hints:
+  - "Start with the widest pair. Which wall can never be part of a better answer?"
+  - "The shorter wall limits the height; moving the taller one can only shrink width without raising the limit."
+  - "Two pointers at both ends; record the area; move the pointer at the shorter wall."
+  - "See the Solution tab."
+approaches:
+  - {"name": "All pairs", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Check every pair."}
+  - {"name": "Two pointers", "time": "O(n)", "space": "O(1)", "explanation": "Always move the shorter side inward."}
+realWorld:
+  - "Choosing two support posts to span the largest banner"
+  - "Picking two time points that maximise (gap \u00d7 minimum resource level)"
+  - "Sizing a rain-collection trough between two fence posts"
+followUps: ["Prove why moving the shorter side is safe."]

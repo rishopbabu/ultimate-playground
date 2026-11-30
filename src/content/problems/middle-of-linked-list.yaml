@@ -1,0 +1,42 @@
+id: middle-of-linked-list
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Middle of the Linked List"
+difficulty: easy
+level: D2
+topics: ["linked-list", "two-pointers"]
+tier: 1
+patterns: ["fast-slow-pointers"]
+statement: |
+  Return the middle node of a non-empty singly linked list (the list from that node onwards).
+  If there are two middles, return the second one.
+constraints: ["1 <= length <= 100"]
+examples:
+  - { input: "head = [1,2,3,4,5]", output: "[3,4,5]" }
+  - { input: "head = [1,2,3,4]", output: "[3,4]", note: "second middle" }
+signature:
+  name: middleNode
+  params: [{"name": "head", "type": "ListNode"}]
+  returns: "ListNode"
+compareMode: exact
+tests:
+  - {"input": {"head": [1, 2, 3, 4, 5]}, "expected": [3, 4, 5]}
+  - {"input": {"head": [1, 2, 3, 4]}, "expected": [3, 4]}
+  - {"input": {"head": [9]}, "expected": [9]}
+  - {"input": {"head": [1, 2]}, "expected": [2]}
+  - {"input": {"head": [1, 2, 3]}, "expected": [2, 3]}
+  - {"input": {"head": [4, 5, 6, 7, 8, 9]}, "expected": [7, 8, 9]}
+hints:
+  - "Counting then walking takes two passes. Can you do it in one?"
+  - "Move one pointer twice as fast as another."
+  - "slow = fast = head; while fast and fast.next: slow = slow.next; fast = fast.next.next; return slow."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Count then walk", "time": "O(n)", "space": "O(1)", "explanation": "Two passes."}
+  - {"name": "Fast & slow pointers", "time": "O(n)", "space": "O(1)", "explanation": "One pass."}
+realWorld:
+  - "Splitting a playlist into two halves"
+  - "The split step of merge sort on linked lists"
+  - "Finding the midpoint of a route stored as segments"
+followUps: ["Detect a cycle with the same technique."]

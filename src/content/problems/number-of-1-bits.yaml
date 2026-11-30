@@ -1,0 +1,40 @@
+id: number-of-1-bits
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Number of 1 Bits"
+difficulty: easy
+level: D1
+topics: ["bit-manipulation"]
+tier: 1
+patterns: ["clear-lowest-bit"]
+statement: |
+  Given a non-negative integer, return how many 1s appear in its binary representation.
+constraints: ["0 <= n <= 2^31 \u2212 1"]
+examples:
+  - { input: "n = 11", output: "3", note: "binary 1011" }
+signature:
+  name: hammingWeight
+  params: [{"name": "n", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"n": 11}, "expected": 3}
+  - {"input": {"n": 0}, "expected": 0}
+  - {"input": {"n": 1}, "expected": 1}
+  - {"input": {"n": 128}, "expected": 1}
+  - {"input": {"n": 255}, "expected": 8}
+  - {"input": {"n": 2147483647}, "expected": 31}
+hints:
+  - "You could check each of the bits one by one."
+  - "n & (n \u2212 1) clears the lowest set bit."
+  - "count = 0; while n: n &= n \u2212 1; count += 1."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Check each bit", "time": "O(32)", "space": "O(1)", "explanation": "Shift and test."}
+  - {"name": "Clear lowest bit", "time": "O(set bits)", "space": "O(1)", "explanation": "Loop once per 1-bit."}
+realWorld:
+  - "Counting enabled feature flags stored in a bitmask"
+  - "Hamming weight in error-detecting codes"
+  - "Counting permissions in a Unix-style mode"
+followUps: ["Do it for every number 0..n (Counting Bits)."]

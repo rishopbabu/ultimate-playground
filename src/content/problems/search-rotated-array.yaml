@@ -1,0 +1,41 @@
+id: search-rotated-array
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Search in Rotated Sorted Array"
+difficulty: medium
+level: D2
+topics: ["arrays", "binary-search"]
+tier: 1
+patterns: ["modified-binary-search"]
+statement: |
+  A sorted list of distinct numbers was rotated at an unknown point (e.g. [4,5,6,7,0,1,2]).
+  Return the position of target, or -1, in O(log n).
+constraints: ["1 <= n <= 5000", "values are distinct"]
+examples:
+  - { input: "nums = [4,5,6,7,0,1,2], target = 0", output: "4" }
+signature:
+  name: search
+  params: [{"name": "nums", "type": "int[]"}, {"name": "target", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [4, 5, 6, 7, 0, 1, 2], "target": 0}, "expected": 4}
+  - {"input": {"nums": [4, 5, 6, 7, 0, 1, 2], "target": 3}, "expected": -1}
+  - {"input": {"nums": [1], "target": 0}, "expected": -1}
+  - {"input": {"nums": [1], "target": 1}, "expected": 0}
+  - {"input": {"nums": [3, 1], "target": 1}, "expected": 1}
+  - {"input": {"nums": [5, 1, 3], "target": 5}, "expected": 0}
+hints:
+  - "At any midpoint, at least one half is still properly sorted."
+  - "Check which half is sorted, then whether target lies inside it."
+  - "If nums[lo] <= nums[mid]: left half sorted; search it if nums[lo] <= target < nums[mid], else go right (and mirror)."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Linear scan", "time": "O(n)", "space": "O(1)", "explanation": "Ignores the structure."}
+  - {"name": "Modified binary search", "time": "O(log n)", "space": "O(1)", "explanation": "Use the sorted half to decide."}
+realWorld:
+  - "Searching a circular log buffer by timestamp"
+  - "Finding a slot in a rotated on-call schedule"
+  - "Lookups in a ring of sorted shard boundaries"
+followUps: ["What if values can repeat?"]

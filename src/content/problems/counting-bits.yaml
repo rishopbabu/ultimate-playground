@@ -1,0 +1,40 @@
+id: counting-bits
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Counting Bits"
+difficulty: easy
+level: D2
+topics: ["bit-manipulation", "dynamic-programming"]
+tier: 1
+patterns: ["dp-on-bits"]
+statement: |
+  For every integer i from 0 to n, count the 1-bits in i. Return all counts as a list of length n + 1, in O(n).
+constraints: ["0 <= n <= 10^5"]
+examples:
+  - { input: "n = 5", output: "[0,1,1,2,1,2]" }
+signature:
+  name: countBits
+  params: [{"name": "n", "type": "int"}]
+  returns: "int[]"
+compareMode: exact
+tests:
+  - {"input": {"n": 5}, "expected": [0, 1, 1, 2, 1, 2]}
+  - {"input": {"n": 0}, "expected": [0]}
+  - {"input": {"n": 1}, "expected": [0, 1]}
+  - {"input": {"n": 2}, "expected": [0, 1, 1]}
+  - {"input": {"n": 8}, "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1]}
+  - {"input": {"n": 16}, "expected": [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, 1]}
+hints:
+  - "Can a smaller answer you already computed help?"
+  - "i >> 1 drops the last bit; you already know its count."
+  - "bits[i] = bits[i >> 1] + (i & 1)."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Count each number", "time": "O(n log n)", "space": "O(n)", "explanation": "Popcount per value."}
+  - {"name": "DP", "time": "O(n)", "space": "O(n)", "explanation": "Reuse the answer for i >> 1."}
+realWorld:
+  - "Pre-computing popcount lookup tables for fast graphics code"
+  - "Bitmask DP tables in game AI"
+  - "Feature-flag statistics across all user segments"
+followUps: ["Without using i & 1?"]

@@ -1,0 +1,41 @@
+id: longest-consecutive
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Consecutive Sequence"
+difficulty: medium
+level: D2
+topics: ["arrays", "hash-table"]
+tier: 1
+patterns: ["hash-set-lookup"]
+statement: |
+  Given an unsorted list of integers, return the length of the longest run of consecutive values (like 4,5,6,7) that can be formed from them.
+  Aim for O(n).
+constraints: ["0 <= n <= 10^5"]
+examples:
+  - { input: "nums = [10,4,20,1,3,2]", output: "4", note: "1,2,3,4" }
+signature:
+  name: longestConsecutive
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [10, 4, 20, 1, 3, 2]}, "expected": 4}
+  - {"input": {"nums": []}, "expected": 0}
+  - {"input": {"nums": [7]}, "expected": 1}
+  - {"input": {"nums": [1, 2, 0, 1]}, "expected": 3}
+  - {"input": {"nums": [9, 1, 4, 7, 3, -1, 0, 5, 8, -1, 6]}, "expected": 7}
+  - {"input": {"nums": [5, 100, 6, 200, 7]}, "expected": 3}
+hints:
+  - "Sorting gives O(n log n). What would let you check \"is x+1 present?\" instantly?"
+  - "Only start counting at numbers that begin a run."
+  - "Put all in a set; for each x with x\u22121 not in the set, count x, x+1, \u2026 while present."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Sort", "time": "O(n log n)", "space": "O(1)", "explanation": "Scan sorted values."}
+  - {"name": "Hash set", "time": "O(n)", "space": "O(n)", "explanation": "Start runs only at their first value."}
+realWorld:
+  - "Finding the longest daily-login streak from scattered dates"
+  - "Detecting the longest run of consecutive seat numbers available"
+  - "Finding gaps in invoice numbering"
+followUps: ["Return the run itself, not just its length."]

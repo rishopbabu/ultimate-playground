@@ -1,0 +1,41 @@
+id: group-anagrams
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Group Anagrams"
+difficulty: medium
+level: D2
+topics: ["strings", "hash-table"]
+tier: 1
+patterns: ["canonical-key"]
+statement: |
+  Given a list of lowercase words, put words that are anagrams of each other into the same group.
+  Return the groups in any order; words inside a group may be in any order.
+constraints: ["1 <= n <= 10^4", "0 <= word length <= 100"]
+examples:
+  - { input: "words = [\"tap\",\"pat\",\"top\",\"pot\",\"opt\",\"cat\"]", output: "[[\"tap\",\"pat\"],[\"top\",\"pot\",\"opt\"],[\"cat\"]]" }
+signature:
+  name: groupAnagrams
+  params: [{"name": "words", "type": "string[]"}]
+  returns: "string[][]"
+compareMode: unordered-deep
+tests:
+  - {"input": {"words": ["tap", "pat", "top", "pot", "opt", "cat"]}, "expected": [["tap", "pat"], ["top", "pot", "opt"], ["cat"]]}
+  - {"input": {"words": [""]}, "expected": [[""]]}
+  - {"input": {"words": ["a"]}, "expected": [["a"]]}
+  - {"input": {"words": ["ab", "ba", "abc"]}, "expected": [["ab", "ba"], ["abc"]]}
+  - {"input": {"words": ["x", "y", "x"]}, "expected": [["x", "x"], ["y"]]}
+  - {"input": {"words": ["listen", "silent", "enlist", "google"]}, "expected": [["listen", "silent", "enlist"], ["google"]]}
+hints:
+  - "Two words are anagrams exactly when what about them is equal?"
+  - "Give each word a key that all its anagrams share."
+  - "Key = sorted letters (or a 26-count tuple); map key \u2192 list of words."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Sorted-letters key", "time": "O(n\u00b7k log k)", "space": "O(n\u00b7k)", "explanation": "Sort each word to make a dictionary key."}
+  - {"name": "Letter-count key", "time": "O(n\u00b7k)", "space": "O(n\u00b7k)", "explanation": "26 counts as the key avoids sorting."}
+realWorld:
+  - "Grouping product reviews that use the same words in a different order"
+  - "Word-game hint systems listing all words from the same tiles"
+  - "Deduplicating search queries that are reorderings of each other"
+followUps: ["What if the words contain Unicode?"]

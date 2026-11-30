@@ -1,0 +1,39 @@
+id: merge-intervals
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Merge Intervals"
+difficulty: medium
+level: D2
+topics: ["arrays", "intervals", "sorting"]
+tier: 1
+patterns: ["sort-then-sweep"]
+statement: |
+  Given a list of [start, end] intervals, merge every group that overlaps (touching counts as overlapping) and return the result sorted by start.
+constraints: ["1 <= n <= 10^4"]
+examples:
+  - { input: "intervals = [[1,3],[2,6],[8,10],[15,18]]", output: "[[1,6],[8,10],[15,18]]" }
+signature:
+  name: merge
+  params: [{"name": "intervals", "type": "int[][]"}]
+  returns: "int[][]"
+compareMode: exact
+tests:
+  - {"input": {"intervals": [[1, 3], [2, 6], [8, 10], [15, 18]]}, "expected": [[1, 6], [8, 10], [15, 18]]}
+  - {"input": {"intervals": [[1, 4], [4, 5]]}, "expected": [[1, 5]]}
+  - {"input": {"intervals": [[5, 7]]}, "expected": [[5, 7]]}
+  - {"input": {"intervals": [[4, 7], [1, 4]]}, "expected": [[1, 7]]}
+  - {"input": {"intervals": [[1, 10], [2, 3], [4, 5]]}, "expected": [[1, 10]]}
+  - {"input": {"intervals": [[1, 2], [3, 4]]}, "expected": [[1, 2], [3, 4]]}
+hints:
+  - "Overlaps are hard to see in random order."
+  - "After sorting by start, an interval can only overlap the last merged one."
+  - "Sort; for each: if start <= last.end then last.end = max(last.end, end) else append."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Sort and sweep", "time": "O(n log n)", "space": "O(n)", "explanation": "One pass after sorting."}
+realWorld:
+  - "Combining overlapping meetings into busy blocks on a calendar"
+  - "Merging IP ranges in a firewall rule set"
+  - "Collapsing overlapping video-watch segments for analytics"
+followUps: ["Insert one interval into an already-merged list."]

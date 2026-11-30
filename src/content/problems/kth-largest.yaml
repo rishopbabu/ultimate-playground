@@ -1,0 +1,41 @@
+id: kth-largest
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Kth Largest Element in an Array"
+difficulty: medium
+level: D2
+topics: ["arrays", "heap", "sorting"]
+tier: 1
+patterns: ["min-heap-of-size-k"]
+statement: |
+  Return the k-th largest value in a list (by sorted position, so duplicates count separately).
+constraints: ["1 <= k <= n <= 10^5"]
+examples:
+  - { input: "nums = [3,2,1,5,6,4], k = 2", output: "5" }
+signature:
+  name: findKthLargest
+  params: [{"name": "nums", "type": "int[]"}, {"name": "k", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [3, 2, 1, 5, 6, 4], "k": 2}, "expected": 5}
+  - {"input": {"nums": [3, 2, 3, 1, 2, 4, 5, 5, 6], "k": 4}, "expected": 4}
+  - {"input": {"nums": [1], "k": 1}, "expected": 1}
+  - {"input": {"nums": [2, 1], "k": 2}, "expected": 1}
+  - {"input": {"nums": [7, 7, 7], "k": 2}, "expected": 7}
+  - {"input": {"nums": [-1, -5, 0], "k": 1}, "expected": 0}
+hints:
+  - "Sorting works in O(n log n). Do you need everything sorted?"
+  - "Keep only the k largest seen so far."
+  - "A min-heap of size k: push each value, pop when size > k; the top is the answer. (Quickselect averages O(n).)"
+  - "See the Solution tab."
+approaches:
+  - {"name": "Sort", "time": "O(n log n)", "space": "O(1)", "explanation": "Index n\u2212k."}
+  - {"name": "Min-heap of size k", "time": "O(n log k)", "space": "O(k)", "explanation": "Top of heap is the answer."}
+  - {"name": "Quickselect", "time": "O(n) avg", "space": "O(1)", "explanation": "Partition like quicksort."}
+realWorld:
+  - "Finding the 95th-percentile response time"
+  - "Showing the 3rd-best score on a leaderboard"
+  - "Picking the k-th highest bid in an auction"
+followUps: ["What if the data is a stream?"]

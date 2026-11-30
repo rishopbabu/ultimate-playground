@@ -1,0 +1,40 @@
+id: merge-two-lists
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Merge Two Sorted Lists"
+difficulty: easy
+level: D2
+topics: ["linked-list"]
+tier: 1
+patterns: ["two-pointers"]
+statement: |
+  Given the heads of two sorted linked lists, splice them together into one sorted list and return its head.
+constraints: ["0 <= length <= 50 each"]
+examples:
+  - { input: "a = [1,3,5], b = [2,3,6]", output: "[1,2,3,3,5,6]" }
+signature:
+  name: mergeTwoLists
+  params: [{"name": "a", "type": "ListNode"}, {"name": "b", "type": "ListNode"}]
+  returns: "ListNode"
+compareMode: exact
+tests:
+  - {"input": {"a": [1, 3, 5], "b": [2, 3, 6]}, "expected": [1, 2, 3, 3, 5, 6]}
+  - {"input": {"a": [], "b": []}, "expected": []}
+  - {"input": {"a": [], "b": [0]}, "expected": [0]}
+  - {"input": {"a": [1, 2, 4], "b": [1, 3, 4]}, "expected": [1, 1, 2, 3, 4, 4]}
+  - {"input": {"a": [5], "b": [1, 2, 3]}, "expected": [1, 2, 3, 5]}
+  - {"input": {"a": [-3, -1], "b": [-2]}, "expected": [-3, -2, -1]}
+hints:
+  - "Which node should come first overall?"
+  - "Repeatedly take the smaller head; a dummy start node avoids special cases."
+  - "dummy \u2192 tail; while a and b: attach smaller, advance; attach whichever remains."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Iterative with dummy", "time": "O(n + m)", "space": "O(1)", "explanation": "Splice nodes in place."}
+  - {"name": "Recursive", "time": "O(n + m)", "space": "O(n + m)", "explanation": "Smaller head + merge(rest)."}
+realWorld:
+  - "Merging two sorted activity feeds into one timeline"
+  - "Combining sorted results from two database shards"
+  - "Merge step of merge sort"
+followUps: ["Merge k sorted lists."]

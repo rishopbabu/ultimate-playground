@@ -1,0 +1,41 @@
+id: validate-bst
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Validate Binary Search Tree"
+difficulty: medium
+level: D2
+topics: ["trees", "bst", "recursion"]
+tier: 1
+patterns: ["bounds-dfs"]
+statement: |
+  Decide whether a binary tree is a valid binary search tree: every node's left subtree holds only smaller values, its right subtree only larger values, recursively.
+constraints: ["1 <= nodes <= 10^4"]
+examples:
+  - { input: "root = [5,1,7,null,null,6,8]", output: "true" }
+  - { input: "root = [5,1,7,null,null,4,8]", output: "false", note: "4 is in the right subtree of 5" }
+signature:
+  name: isValidBST
+  params: [{"name": "root", "type": "TreeNode"}]
+  returns: "bool"
+compareMode: exact
+tests:
+  - {"input": {"root": [5, 1, 7, null, null, 6, 8]}, "expected": true}
+  - {"input": {"root": [5, 1, 7, null, null, 4, 8]}, "expected": false}
+  - {"input": {"root": [2, 1, 3]}, "expected": true}
+  - {"input": {"root": [1, 1]}, "expected": false}
+  - {"input": {"root": [3]}, "expected": true}
+  - {"input": {"root": [10, 5, 15, null, null, 6, 20]}, "expected": false}
+hints:
+  - "Checking only parent vs child misses deeper violations."
+  - "Each node must lie within a (low, high) range inherited from its ancestors."
+  - "dfs(node, lo, hi): lo < val < hi, then left gets (lo, val), right gets (val, hi)."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Range DFS", "time": "O(n)", "space": "O(h)", "explanation": "Pass bounds down."}
+  - {"name": "In-order traversal", "time": "O(n)", "space": "O(h)", "explanation": "Values must strictly increase."}
+realWorld:
+  - "Validating a database index structure after a crash"
+  - "Checking a sorted-tree cache wasn't corrupted"
+  - "Asserting invariants in a custom ordered map"
+followUps: ["Find and fix two swapped nodes."]

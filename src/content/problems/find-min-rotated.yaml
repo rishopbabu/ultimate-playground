@@ -1,0 +1,40 @@
+id: find-min-rotated
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Find Minimum in Rotated Sorted Array"
+difficulty: medium
+level: D2
+topics: ["arrays", "binary-search"]
+tier: 1
+patterns: ["modified-binary-search"]
+statement: |
+  A sorted list of distinct numbers was rotated at an unknown point. Return its smallest value in O(log n).
+constraints: ["1 <= n <= 5000", "values are distinct"]
+examples:
+  - { input: "nums = [3,4,5,1,2]", output: "1" }
+signature:
+  name: findMin
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [3, 4, 5, 1, 2]}, "expected": 1}
+  - {"input": {"nums": [4, 5, 6, 7, 0, 1, 2]}, "expected": 0}
+  - {"input": {"nums": [11, 13, 15, 17]}, "expected": 11}
+  - {"input": {"nums": [2, 1]}, "expected": 1}
+  - {"input": {"nums": [1]}, "expected": 1}
+  - {"input": {"nums": [5, 6, 7, 8, 9, 1, 2, 3, 4]}, "expected": 1}
+hints:
+  - "Compare the middle with the right end."
+  - "If nums[mid] > nums[hi], the drop (and the minimum) is to the right of mid."
+  - "lo/hi binary search: if nums[mid] > nums[hi] lo = mid+1 else hi = mid; answer nums[lo]."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Linear scan", "time": "O(n)", "space": "O(1)", "explanation": "Take the min."}
+  - {"name": "Binary search", "time": "O(log n)", "space": "O(1)", "explanation": "Locate the rotation point."}
+realWorld:
+  - "Finding where a circular log wrapped around"
+  - "Locating the earliest entry in a ring buffer"
+  - "Finding the reset point in a rotated price list"
+followUps: ["What if duplicates are allowed?"]

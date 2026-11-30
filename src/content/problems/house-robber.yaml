@@ -1,0 +1,41 @@
+id: house-robber
+schemaVersion: 2
+revision: 1
+status: preview
+title: "House Robber"
+difficulty: medium
+level: D2
+topics: ["dynamic-programming"]
+tier: 1
+patterns: ["take-or-skip-dp"]
+statement: |
+  Houses along a street hold the given amounts. You may collect from any houses except two neighbours.
+  Return the largest total you can collect.
+constraints: ["1 <= n <= 100", "0 <= amount <= 400"]
+examples:
+  - { input: "nums = [2,7,9,3,1]", output: "12", note: "2 + 9 + 1" }
+signature:
+  name: rob
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [2, 7, 9, 3, 1]}, "expected": 12}
+  - {"input": {"nums": [1, 2, 3, 1]}, "expected": 4}
+  - {"input": {"nums": [5]}, "expected": 5}
+  - {"input": {"nums": [2, 1]}, "expected": 2}
+  - {"input": {"nums": [0, 0, 0]}, "expected": 0}
+  - {"input": {"nums": [2, 1, 1, 2]}, "expected": 4}
+hints:
+  - "At each house you either take it or skip it."
+  - "best(i) = max(best(i\u22121), best(i\u22122) + nums[i])."
+  - "Keep two running values: prev2 and prev1."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Recursion", "time": "O(2\u207f)", "space": "O(n)", "explanation": "Try both choices everywhere."}
+  - {"name": "DP with two variables", "time": "O(n)", "space": "O(1)", "explanation": "Take-or-skip recurrence."}
+realWorld:
+  - "Scheduling non-adjacent shifts for maximum pay"
+  - "Selecting non-conflicting ad slots for revenue"
+  - "Picking non-adjacent seats to maximise spacing value"
+followUps: ["Houses in a circle (House Robber II)."]

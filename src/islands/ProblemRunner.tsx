@@ -7,10 +7,10 @@ import { useProgress } from '../core/useProgress';
 
 interface Props {
   id: string; revision: number; lang: 'python' | 'javascript'; starter: string;
-  entry: string; params: string[]; tests: TestCase[]; compareMode: CompareMode; hints: string[];
+  entry: string; params: string[]; paramTypes: string[]; returnType: string; tests: TestCase[]; compareMode: CompareMode; hints: string[];
 }
 
-export default function ProblemRunner({ id, revision, lang, starter, entry, params, tests, compareMode, hints }: Props) {
+export default function ProblemRunner({ id, revision, lang, starter, entry, params, paramTypes, returnType, tests, compareMode, hints }: Props) {
   const key = `devladder.code.${id}.${lang}`;
   const [code, setCode] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem(key)) || starter);
   const [resetKey, setResetKey] = useState(0);
@@ -20,7 +20,7 @@ export default function ProblemRunner({ id, revision, lang, starter, entry, para
 
   const run = async () => {
     setStatus('running'); setRes(null);
-    const r = await runners[lang].run({ code, entry, params, tests, compareMode }, (s) => setStatus(s === 'loading' ? 'Downloading Python (~10 MB, first run only)…' : ''));
+    const r = await runners[lang].run({ code, entry, params, paramTypes, returnType, tests, compareMode }, (s) => setStatus(s === 'loading' ? 'Downloading Python (~10 MB, first run only)…' : ''));
     setRes(r); setStatus('');
     setProgress(r.ok ? { status: 'done', revision, hintsUsed: progress.hintsUsed ?? 0 } : {});
   };

@@ -1,0 +1,41 @@
+id: three-sum
+schemaVersion: 2
+revision: 1
+status: preview
+title: "3Sum"
+difficulty: medium
+level: D2
+topics: ["arrays", "two-pointers", "sorting"]
+tier: 1
+patterns: ["sort-then-two-pointers"]
+statement: |
+  Given a list of integers, find every distinct triplet of values that adds up to zero.
+  Return the triplets in any order; each triplet's values may be in any order; no duplicate triplets.
+constraints: ["3 <= n <= 3000"]
+examples:
+  - { input: "nums = [-2,0,1,1,2]", output: "[[-2,0,2],[-2,1,1]]" }
+signature:
+  name: threeSum
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int[][]"
+compareMode: unordered-deep
+tests:
+  - {"input": {"nums": [-2, 0, 1, 1, 2]}, "expected": [[-2, 0, 2], [-2, 1, 1]]}
+  - {"input": {"nums": [0, 0, 0]}, "expected": [[0, 0, 0]]}
+  - {"input": {"nums": [1, 2, 3]}, "expected": []}
+  - {"input": {"nums": [0, 0, 0, 0]}, "expected": [[0, 0, 0]]}
+  - {"input": {"nums": [-1, 0, 1, 2, -1, -4]}, "expected": [[-1, -1, 2], [-1, 0, 1]]}
+  - {"input": {"nums": [3, -2, 1, 0]}, "expected": []}
+hints:
+  - "Fix one number; what problem remains for the other two?"
+  - "After sorting, Two Sum on a sorted array is two pointers."
+  - "Sort; for each i (skipping repeats) move lo/hi inward; skip duplicates after a hit."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Brute force", "time": "O(n\u00b3)", "space": "O(1)", "explanation": "All triples, dedupe with a set."}
+  - {"name": "Sort + two pointers", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "One pass of two pointers per fixed value."}
+realWorld:
+  - "Finding three transactions that net to zero in an audit"
+  - "Balancing three ingredients to hit a target nutrient value"
+  - "Detecting offsetting trades across three accounts"
+followUps: ["What about 4Sum or kSum?"]

@@ -40,7 +40,8 @@ Capstones: portfolio page ⬜ · habit tracker ⬜
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
 Foundations: Big-O ✅ · How computers store data ⬜ · Recursion ⬜ · DS toolbox ⬜
 Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, best-time-to-buy-sell-stock, valid-parentheses, binary-search, missing-number, majority-element (D1) · maximum-subarray, climbing-stairs (D2)
-D1/D2 todo ⬜: group-anagrams, top-k-frequent, product-except-self, longest-consecutive, 3sum, container-most-water, longest-substring-no-repeat, min-stack, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, linked-list-cycle, invert-tree, max-depth, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
+Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
+Deferred ⬜: min-stack and linked-list-cycle (need class-design / cycle-building test support)
 
 ## System Design S0–S1 (target 8 lessons)
 1 How the web & apps work ⬜ · 2 What is system design + 5-step framework ⬜ · 3 Core vocabulary (latency, throughput, nines) ⬜ · 4 Back-of-envelope estimation ✅ · 5 Networking basics ⬜ · 6 Client-server & APIs ⬜ · 7 Scaling: vertical vs horizontal ⬜ · 8 Caching intro ⬜

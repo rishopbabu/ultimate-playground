@@ -1,20 +1,21 @@
 import { same } from './compare';
+import { ListNode, TreeNode, convertIn, convertOut } from './structures';
 import type { RunInput, RunResult, TestResult } from './types';
 
 self.onmessage = (e: MessageEvent<RunInput>) => {
-  const { code, entry, params, tests, compareMode } = e.data;
+  const { code, entry, params, tests, compareMode, paramTypes = [], returnType } = e.data;
   const logs: string[] = [];
   const fmt = (a: unknown[]) => a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ');
   console.log = (...a) => logs.push(fmt(a));
   console.error = (...a) => logs.push('error: ' + fmt(a));
   let out: RunResult;
   try {
-    const fn = new Function(`${code}\nreturn typeof ${entry} === 'function' ? ${entry} : undefined;`)();
+    const fn = new Function('ListNode', 'TreeNode', `${code}\nreturn typeof ${entry} === 'function' ? ${entry} : undefined;`)(ListNode, TreeNode);
     if (!fn) throw new Error(`Define a function named ${entry}`);
     const results: TestResult[] = tests.map((t) => {
       const start = performance.now();
       try {
-        const actual = fn(...params.map((p) => structuredClone(t.input[p])));
+        const actual = convertOut(fn(...params.map((p, i) => convertIn(structuredClone(t.input[p]), paramTypes[i]))), returnType);
         return { pass: same(actual, t.expected, compareMode), input: t.input, expected: t.expected, actual, ms: performance.now() - start };
       } catch (err) {
         return { pass: false, input: t.input, expected: t.expected, error: String(err), ms: performance.now() - start };

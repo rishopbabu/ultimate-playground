@@ -1,0 +1,40 @@
+id: level-order
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Binary Tree Level Order Traversal"
+difficulty: medium
+level: D2
+topics: ["trees", "bfs"]
+tier: 1
+patterns: ["tree-bfs"]
+statement: |
+  Return the values of a binary tree level by level, left to right, as a list of lists.
+constraints: ["0 <= nodes <= 2000"]
+examples:
+  - { input: "root = [3,9,20,null,null,15,7]", output: "[[3],[9,20],[15,7]]" }
+signature:
+  name: levelOrder
+  params: [{"name": "root", "type": "TreeNode"}]
+  returns: "int[][]"
+compareMode: exact
+tests:
+  - {"input": {"root": [3, 9, 20, null, null, 15, 7]}, "expected": [[3], [9, 20], [15, 7]]}
+  - {"input": {"root": [1]}, "expected": [[1]]}
+  - {"input": {"root": []}, "expected": []}
+  - {"input": {"root": [1, 2, 3, 4, 5, 6, 7]}, "expected": [[1], [2, 3], [4, 5, 6, 7]]}
+  - {"input": {"root": [1, null, 2, null, 3]}, "expected": [[1], [2], [3]]}
+  - {"input": {"root": [5, 4, null, 3]}, "expected": [[5], [4], [3]]}
+hints:
+  - "Which data structure visits nodes in order of distance from the root?"
+  - "A queue; process exactly one level per round."
+  - "queue = [root]; while queue: take len(queue) nodes as one level, enqueue their children."
+  - "See the Solution tab."
+approaches:
+  - {"name": "BFS with queue", "time": "O(n)", "space": "O(w)", "explanation": "One level per loop."}
+  - {"name": "DFS with depth", "time": "O(n)", "space": "O(h)", "explanation": "Append to result[depth]."}
+realWorld:
+  - "Rendering an org chart row by row"
+  - "\"Friends of friends\" degrees in a social graph"
+  - "Laying out a tree diagram by depth"
+followUps: ["Zig-zag order?"]

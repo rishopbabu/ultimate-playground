@@ -42,7 +42,7 @@ const problems = defineCollection({
     constraints: z.array(z.string()).default([]),
     examples: z.array(z.object({ input: z.string(), output: z.string(), note: z.string().optional() })).min(1),
     signature: z.object({ name: z.string(), params: z.array(z.object({ name: z.string(), type: z.string() })), returns: z.string() }),
-    compareMode: z.enum(['exact', 'unordered']).default('exact'),
+    compareMode: z.enum(['exact', 'unordered', 'unordered-deep']).default('exact'),
     tests: z.array(z.object({ input: z.record(z.string(), z.unknown()), expected: z.unknown() })).min(6),
     hints: z.array(z.string()).length(4),
     approaches: z.array(z.object({ name: z.string(), time: z.string(), space: z.string(), explanation: z.string() })).min(1),

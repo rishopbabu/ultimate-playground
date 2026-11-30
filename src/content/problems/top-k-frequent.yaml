@@ -1,0 +1,42 @@
+id: top-k-frequent
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Top K Frequent Elements"
+difficulty: medium
+level: D2
+topics: ["arrays", "hash-table", "heap"]
+tier: 1
+patterns: ["bucket-sort"]
+statement: |
+  Given a list of integers and a number k, return the k values that appear most often, in any order.
+  The answer is guaranteed to be unique.
+constraints: ["1 <= n <= 10^5", "1 <= k <= number of distinct values"]
+examples:
+  - { input: "nums = [4,4,4,6,6,9], k = 2", output: "[4,6]" }
+signature:
+  name: topKFrequent
+  params: [{"name": "nums", "type": "int[]"}, {"name": "k", "type": "int"}]
+  returns: "int[]"
+compareMode: unordered
+tests:
+  - {"input": {"nums": [4, 4, 4, 6, 6, 9], "k": 2}, "expected": [4, 6]}
+  - {"input": {"nums": [1], "k": 1}, "expected": [1]}
+  - {"input": {"nums": [5, 5, 7], "k": 1}, "expected": [5]}
+  - {"input": {"nums": [-1, -1, 2, 2, 2, 3], "k": 2}, "expected": [2, -1]}
+  - {"input": {"nums": [1, 2, 3], "k": 3}, "expected": [1, 2, 3]}
+  - {"input": {"nums": [8, 8, 8, 8, 1, 1, 1, 2, 2, 3], "k": 3}, "expected": [8, 1, 2]}
+hints:
+  - "First count how often each value appears."
+  - "You then need the k largest counts \u2014 sorting works, can you beat it?"
+  - "Bucket by count: bucket[c] = values seen c times; walk buckets from high to low."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Count + sort", "time": "O(n log n)", "space": "O(n)", "explanation": "Sort values by frequency."}
+  - {"name": "Count + heap of size k", "time": "O(n log k)", "space": "O(n)", "explanation": "Keep only the k best."}
+  - {"name": "Bucket sort", "time": "O(n)", "space": "O(n)", "explanation": "Counts are at most n."}
+realWorld:
+  - "\"Trending hashtags\" on a social feed"
+  - "Most-purchased products for a homepage carousel"
+  - "Top error codes in a log dashboard"
+followUps: ["What if data arrives as a stream?"]

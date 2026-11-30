@@ -15,9 +15,12 @@ export async function getStaticPaths() {
 }
 const { p, lang } = Astro.props as { p: any; lang: Lang };
 const names = p.signature.params.map((x: { name: string }) => x.name);
+const types: string[] = p.signature.params.map((x: { type: string }) => x.type);
+const nodes = [...types, p.signature.returns].filter((t) => t === 'ListNode' || t === 'TreeNode');
+const note = nodes.length ? [...new Set(nodes)].map((t) => (t === 'ListNode' ? 'ListNode(val, next)' : 'TreeNode(val, left, right)')).join(' and ') + ' are predefined.' : '';
 const starter = lang === 'python'
-  ? `def ${p.signature.name}(${names.join(', ')}):\n    # your code here\n    pass\n`
-  : `function ${p.signature.name}(${names.join(', ')}) {\n  // your code here\n}\n`;
+  ? `${note && `# ${note}\n`}def ${p.signature.name}(${names.join(', ')}):\n    # your code here\n    pass\n`
+  : `${note && `// ${note}\n`}function ${p.signature.name}(${names.join(', ')}) {\n  // your code here\n}\n`;
 const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[lang]}`];
 ---
 <Base title={`${p.title} (${lang})`}>
@@ -43,7 +46,7 @@ const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[l
       </details>
     </section>
     <Card interactive track="dsa">
-      <ProblemRunner client:load id={p.id} revision={p.revision} lang={lang} starter={starter} entry={p.signature.name} params={names} tests={p.tests} compareMode={p.compareMode} hints={p.hints} />
+      <ProblemRunner client:load id={p.id} revision={p.revision} lang={lang} starter={starter} entry={p.signature.name} params={names} paramTypes={types} returnType={p.signature.returns} tests={p.tests} compareMode={p.compareMode} hints={p.hints} />
     </Card>
   </div>
 </Base>
