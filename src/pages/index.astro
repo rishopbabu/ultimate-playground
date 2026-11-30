@@ -16,7 +16,7 @@ const idsFor = (t: string) => [...lessons.filter((l) => l.data.track === t).map(
 <Base title="Learn to code, visually">
   <section class="grid items-center gap-8 lg:grid-cols-2">
     <div>
-      <h1 class="text-5xl">Climb from zero to hero — by seeing, playing and running.</h1>
+      <h1 class="text-3xl sm:text-5xl">Climb from zero to hero — by seeing, playing and running.</h1>
       <p class="max-w-[60ch] text-lg text-muted">Free, visual lessons for web, DSA and system design. Every page has something to see, something to play with, and real code to run. No installs, no account.</p>
       <div class="mt-4 rounded-md border border-line bg-surface p-4"><ContinueCard client:idle urls={urls} titles={titles} /></div>
     </div>

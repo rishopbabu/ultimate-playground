@@ -8,6 +8,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: pnpm }
+      - uses: actions/setup-python@v5   # validates the Python reference solutions
+        with: { python-version: '3.12' }
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build

@@ -1,24 +1,31 @@
 ---
 import '../styles/global.css';
-interface Props { title: string }
-const { title } = Astro.props;
+interface Props { title: string; description?: string }
+const { title, description = 'Free, visual, zero-install lessons for web development, DSA and system design: see it, play with it, run it.' } = Astro.props;
 ---
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · DevLadder</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} · DevLadder`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       { // Apply saved theme/density before paint (no flash). Block-scoped: inline scripts share the global scope.
-        const s = JSON.parse(localStorage.getItem('devladder.settings') || '{}');
+        let s = {};
+        try { s = JSON.parse(localStorage.getItem('devladder.settings') || '{}'); } catch {} // storage can be blocked (privacy modes)
         const d = document.documentElement;
         d.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         d.dataset.density = s.density || 'comfortable';
       }
     </script>
   </head>
-  <body class="min-h-screen">
-    <header class="flex items-center justify-between border-b border-line bg-surface px-6 py-3">
-      <nav class="flex items-center gap-4"><a href="/" class="font-display text-xl font-bold text-ink no-underline">DevLadder</a><a href="/learn/frontend-web" class="text-sm text-brand">Web</a><a href="/learn/dsa" class="text-sm text-brand">DSA</a><a href="/learn/system-design" class="text-sm text-brand">System Design</a><a href="/search" class="text-sm text-brand">Search</a></nav>
+  <body class="flex min-h-screen flex-col">
+    <a href="#content" class="sr-only rounded-md bg-play px-3 py-2 font-bold text-on-play focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50">Skip to content</a>
+    <header class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-6 py-3">
+      <nav aria-label="Main" class="flex flex-wrap items-center gap-4"><a href="/" class="font-display text-xl font-bold text-ink no-underline">DevLadder</a><a href="/learn/frontend-web" class="text-sm text-brand">Web</a><a href="/learn/dsa" class="text-sm text-brand">DSA</a><a href="/learn/system-design" class="text-sm text-brand">System Design</a><a href="/search" class="text-sm text-brand">Search</a></nav>
       <div class="flex gap-2 text-sm">
         <label>Theme <select id="theme" class="rounded-sm border border-line-strong bg-surface px-1">
           <option value="light">Light</option><option value="dark">Dark</option><option value="high-contrast">High contrast</option>
@@ -28,7 +35,14 @@ const { title } = Astro.props;
         </select></label>
       </div>
     </header>
-    <main class="mx-auto max-w-[1440px] px-6 py-8"><slot /></main>
+    <main id="content" class="mx-auto w-full max-w-[1440px] flex-1 px-6 py-8"><slot /></main>
+    <footer class="border-t border-line bg-surface px-6 py-6 text-sm text-muted">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-4">
+        <p class="m-0">DevLadder: free, visual, no account. Your progress stays in this browser.</p>
+        <nav aria-label="Footer" class="flex flex-wrap gap-4"><a class="text-brand" href="/labs">Visual labs</a><a class="text-brand" href="/design-system">Design system</a><a class="text-brand" href="/search">Search</a></nav>
+        <p class="m-0 w-full text-xs">Code MIT · content CC BY-SA 4.0. Swift, Kotlin, Flutter, React, Python and other names are trademarks of their owners; DevLadder is not affiliated with them.</p>
+      </div>
+    </footer>
     <script>
       const d = document.documentElement;
       for (const key of ['theme', 'density'] as const) {
@@ -36,7 +50,8 @@ const { title } = Astro.props;
         el.value = d.dataset[key]!;
         el.addEventListener('change', () => {
           d.dataset[key] = el.value;
-          const s = JSON.parse(localStorage.getItem('devladder.settings') || '{}');
+          let s = {};
+        try { s = JSON.parse(localStorage.getItem('devladder.settings') || '{}'); } catch {} // storage can be blocked (privacy modes)
           localStorage.setItem('devladder.settings', JSON.stringify({ ...s, [key]: el.value }));
         });
       }

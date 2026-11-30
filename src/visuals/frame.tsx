@@ -24,7 +24,7 @@ export function usePermalink<T extends object>(id: string, initial: T) {
 export function VisualFrame({ title, caption, onReset, children }: { title: string; caption?: string; onReset?: () => void; children: ReactNode }) {
   const [copied, setCopied] = useState(false);
   return (
-    <figure className="relative my-6 rounded-lg border border-line bg-surface p-4">
+    <figure className="relative my-6 min-w-0 rounded-lg border border-line bg-surface p-3 sm:p-4">
       <span aria-hidden="true" className="absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-brand" />
       <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-brand" />
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -37,7 +37,7 @@ export function VisualFrame({ title, caption, onReset, children }: { title: stri
           </button>
         </span>
       </div>
-      <div className="blueprint rounded-md border border-line p-4">{children}</div>
+      <div className="blueprint overflow-x-auto rounded-md border border-line p-2 sm:p-4">{children}</div>
       {caption && <figcaption aria-live="polite" className="mt-2 text-sm text-muted">{caption}</figcaption>}
     </figure>
   );

@@ -48,4 +48,5 @@ All 8 ✅: how the web works · client-server & APIs · what is system design ·
 Tools ✅: capacity calculator · request journey · availability · scaling · cache simulator
 
 ## Platform
-Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ⬜ · README/CONTRIBUTING ⬜
+Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ✅ · README/CONTRIBUTING/licences ✅ · 404 + footer + meta ✅ · Netlify headers ✅ · Mobile (375px) overflow check ✅
+Before public launch ⬜: human review → `status: stable`, connect Netlify, capstones

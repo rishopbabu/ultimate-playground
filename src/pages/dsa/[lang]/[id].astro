@@ -24,9 +24,9 @@ const starter = lang === 'python'
   : `${note && `// ${note}\n`}function ${p.signature.name}(${names.join(', ')}) {\n  // your code here\n}\n`;
 const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[lang]}`];
 ---
-<Base title={`${p.title} (${lang})`}>
+<Base title={`${p.title} (${lang})`} description={`${p.title} (${p.difficulty}): ${p.statement.split(".")[0].trim()}. Solve it in Python or JavaScript in your browser.`}>
   <div class="grid gap-8 lg:grid-cols-2">
-    <section data-pagefind-body={lang === "python" ? "" : undefined} class="prose max-w-[68ch]">
+    <section data-pagefind-body={lang === "python" ? "" : undefined} class="prose min-w-0 max-w-[68ch]">
       <div class="flex flex-wrap items-center gap-2"><TrackChip track="dsa" label={`DSA · ${p.level}`} /><span class="text-sm text-muted">{p.difficulty} · {p.topics.join(', ')}</span></div>
       <h1 class="text-4xl">{p.title}</h1>
       <nav class="text-sm" aria-label="Language">
@@ -46,7 +46,7 @@ const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[l
         {p.followUps.length > 0 && <><h3>Follow-ups</h3><ul>{p.followUps.map((f: string) => <li>{f}</li>)}</ul></>}
       </details>
     </section>
-    <Card interactive track="dsa">
+    <Card interactive track="dsa" class="min-w-0">
       <ProblemRunner client:load id={p.id} revision={p.revision} lang={lang} starter={starter} entry={p.signature.name} params={names} paramTypes={types} returnType={p.signature.returns} tests={p.tests} compareMode={p.compareMode} hints={p.hints} />
     </Card>
   </div>

@@ -39,7 +39,7 @@ export default function EventLoop({ preset = 'timeout-vs-promise' }: { preset?: 
             <div key={i} className={i + 1 === cur.line ? 'rounded-sm bg-play text-on-play' : ''}><span className="mr-2 inline-block w-4 text-right text-muted">{i + 1}</span>{l}</div>
           ))}
         </pre>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid gap-2 sm:grid-cols-2">
           <Box title="Call stack" items={[...cur.stack].reverse()} tone="bg-brand text-on-brand" empty="(empty)" />
           <Box title="Web APIs (timers, fetch…)" items={cur.webApis} tone="bg-canvas border border-line-strong" empty="—" />
           <Box title="Microtask queue (promises, await)" items={cur.micro} tone="bg-success text-on-success" empty="(empty)" />
