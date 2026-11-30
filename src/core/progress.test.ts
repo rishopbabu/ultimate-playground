@@ -14,3 +14,11 @@ test('v1 is passed through and old data is backed up before migrating', () => {
   expect(load(storage).items.a.status).toBe('done');
   expect(mem.has('devladder.progress.backup.v0')).toBe(true);
 });
+
+test('items saved before the optional checks field still load', () => {
+  const mem = new Map<string, string>([['devladder.progress', JSON.stringify({ v: 1, items: { 'two-sum': { status: 'done' } }, settings: {} })]]);
+  const storage = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
+  const s = load(storage);
+  expect(s.items['two-sum']).toEqual({ status: 'done' });
+  expect(s.items['two-sum'].checks).toBeUndefined();
+});

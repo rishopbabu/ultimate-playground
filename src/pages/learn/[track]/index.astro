@@ -8,14 +8,15 @@ import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
   const lessons = (await getCollection('lessons')).filter((l) => l.data.status !== 'draft');
   const problems = (await getCollection('problems')).filter((p) => p.data.status !== 'draft');
+  const projects = (await getCollection('projects')).filter((p) => p.data.status !== 'draft');
   return Object.keys(TRACK_INFO).map((track) => ({
     params: { track },
-    props: { track, lessons: lessons.filter((l) => l.data.track === track).sort((a, b) => a.data.order - b.data.order), problems: track === 'dsa' ? problems : [] },
+    props: { track, lessons: lessons.filter((l) => l.data.track === track).sort((a, b) => a.data.order - b.data.order), problems: track === 'dsa' ? problems : [], projects: projects.filter((p) => p.data.track === track).sort((a, b) => a.data.level.localeCompare(b.data.level) || a.data.estHours - b.data.estHours) },
   }));
 }
-const { track, lessons, problems } = Astro.props;
+const { track, lessons, problems, projects } = Astro.props;
 const info = TRACK_INFO[track];
-const ids = [...lessons.map((l) => l.data.id), ...problems.map((p) => p.data.id)];
+const ids = [...lessons.map((l) => l.data.id), ...problems.map((p) => p.data.id), ...projects.map((p) => `project:${p.data.id}`)];
 ---
 <Base title={info.title}>
   <div data-track={track} class="border-l-4 border-l-track pl-6">
@@ -39,4 +40,19 @@ const ids = [...lessons.map((l) => l.data.id), ...problems.map((p) => p.data.id)
       </section>
     );
   })}
+  {projects.length > 0 && (
+    <section class="mt-10">
+      <h2 class="text-2xl">Capstone projects</h2>
+      <p class="text-muted">Put the levels together and build something real you can show.</p>
+      <ul class="mt-2 grid gap-3 p-0 md:grid-cols-2">
+        {projects.map((p) => (
+          <li class="list-none rounded-md border-2 border-line bg-surface p-4">
+            <a class="text-lg font-bold text-brand" href={`/projects/${p.data.id}`}>{p.data.title}</a>
+            <span class="block text-xs text-muted">{p.data.difficulty} · {p.data.level} · ~{p.data.estHours} h</span>
+            <p class="m-0 mt-1 text-sm">{p.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>

@@ -74,5 +74,7 @@
   "js-storage": "/learn/frontend-web/js-storage",
   "dsa-memory": "/learn/dsa/dsa-memory",
   "dsa-recursion": "/learn/dsa/dsa-recursion",
-  "dsa-toolbox": "/learn/dsa/dsa-toolbox"
+  "dsa-toolbox": "/learn/dsa/dsa-toolbox",
+  "portfolio-page": "/projects/portfolio-page",
+  "habit-tracker": "/projects/habit-tracker"
 }

@@ -30,5 +30,11 @@ for (const { f, fm, body } of lessons) {
   const colourLine = body.split('\n').find((l) => /#[0-9a-f]{3,8}\b(?![\w-])|\brgba?\(/i.test(l) && !/design-ok/.test(l));
   if (colourLine) err(`hard-coded colour; use tokens (or mark a teaching example with design-ok): ${colourLine.trim().slice(0, 60)}`);
 }
+// Capstone projects: prerequisites must be real lessons.
+for (const f of readdirSync('src/content/projects').filter((x) => x.endsWith('.mdx'))) {
+  const fm = parse(readFileSync(join('src/content/projects', f), 'utf8').split(/^---$/m)[1]);
+  for (const p of fm.prerequisites ?? []) if (!ids.has(p)) errors.push(`src/content/projects/${f}: unknown prerequisite "${p}"`);
+  if ((fm.requirements?.length ?? 0) < 5) errors.push(`src/content/projects/${f}: needs ≥5 requirements`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`content ok (${lessons.filter((l) => l.fm.status !== 'draft').length} lessons linted)`);

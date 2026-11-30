@@ -1,0 +1,118 @@
+---
+id: habit-tracker
+title: "Habit Tracker"
+track: frontend-web
+level: L2
+difficulty: intermediate
+estHours: 6
+status: preview
+summary: "Build a small app to add habits, tick them off each day, see streaks, and keep everything after a reload, using plain JavaScript, the DOM and localStorage."
+prerequisites: [html-forms, js-arrays-objects, js-higher-order, js-dom, js-events, js-storage]
+requirements:
+  - "An accessible form (a real <label>, required input) to add a habit; empty names are rejected"
+  - "The list renders from a single array of habit objects (state → render), not by hand-editing the DOM"
+  - "Each habit has a 'Done today' toggle and a Delete button, handled by ONE delegated listener on the list"
+  - "Shows each habit's current streak (consecutive days up to today)"
+  - "Data persists in localStorage as JSON and survives a reload (test the downloaded file)"
+  - "User-typed names are inserted with textContent (never innerHTML)"
+  - "An empty state message appears when there are no habits"
+  - "Works with keyboard only, and status changes are announced (e.g. aria-live or the button text)"
+stretch:
+  - "A 7-day mini history row per habit"
+  - "Edit a habit's name inline"
+  - "Export and import your data as a JSON file"
+  - "Sort habits by streak with a select menu"
+rubric:
+  - "Reloading the downloaded page keeps all habits and today's ticks"
+  - "Adding a habit named <img src=x onerror=alert(1)> shows that text literally (no XSS)"
+  - "Streak logic is in a small pure function you can test in the console"
+  - "Only one click listener is attached to the list (check in DevTools → Elements → Event Listeners)"
+  - "No errors in the console during normal use"
+  - "Works at 375px wide and with the keyboard alone"
+  - "Code is split into small functions: load, save, render, addHabit, toggle, remove"
+starter:
+  html: |
+    <main>
+      <h1>Habits</h1>
+      <form id="add-form">
+        <label for="habit-name">New habit</label>
+        <input id="habit-name" name="name" required maxlength="40" placeholder="e.g. Read 10 pages">
+        <button>Add</button>
+      </form>
+      <p id="empty" hidden>No habits yet. Add your first one above.</p>
+      <ul id="habits" aria-live="polite"></ul>
+    </main>
+  css: |
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; }
+    label { width: 100%; font-weight: 600; }
+    input { flex: 1; padding: .5rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid gainsboro; }
+    li .name { flex: 1; }
+    .done .name { text-decoration: line-through; }
+  js: |
+    // ---- storage (falls back to memory inside the sandboxed preview; real localStorage once downloaded)
+    const KEY = 'habits.v1';
+    let memory = null;
+    const storage = {
+      load() { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch { return memory ?? []; } },
+      save(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { memory = data; } },
+    };
+
+    // ---- state
+    // habit = { id: string, name: string, doneDates: ['2026-11-30', ...] }
+    let habits = storage.load();
+    const today = () => new Date().toISOString().slice(0, 10);
+
+    // ---- pure logic (test me in the console!)
+    function streak(doneDates, from = today()) {
+      // TODO: count consecutive days ending at `from` that are in doneDates
+      return 0;
+    }
+
+    // ---- rendering: state → DOM
+    const list = document.querySelector('#habits');
+    function render() {
+      list.replaceChildren();
+      document.querySelector('#empty').hidden = habits.length > 0;
+      for (const h of habits) {
+        const li = document.createElement('li');
+        li.dataset.id = h.id;
+        // TODO: add the name (textContent!), streak, a "Done today" button and a "Delete" button
+        list.append(li);
+      }
+    }
+
+    // ---- events
+    document.querySelector('#add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // TODO: read the name, push a new habit, save, render, reset the form
+    });
+    list.addEventListener('click', (e) => {
+      // TODO: one delegated listener: find the li via e.target.closest('li'), then toggle or delete
+    });
+
+    render();
+    console.log('streak test:', streak(['2026-11-29', '2026-11-30'], '2026-11-30'), '(expected 2)');
+---
+
+## The brief
+Make a habit tracker you'd actually use: add habits like "Read 10 pages" or "Walk 20 minutes", tick them off each day, and watch your streak grow. Everything stays in the browser, with no account and no server. It's small, but it's built like a real app: **state → render → events → save**.
+
+## What you'll practise
+Accessible forms, arrays of objects, `map`/`filter`, rendering lists from state, event delegation, `localStorage` with JSON, safe text insertion, and a small pure function you can test.
+
+## Milestones
+1. **State and render (60 min):** hard-code two habits in the array and make `render()` draw them, with the name via `textContent`.
+2. **Add (30 min):** handle the form's submit, validate, `push`, re-render.
+3. **Toggle and delete with delegation (60 min):** one click listener on the `<ul>`; use `data-id` and `closest('li')`.
+4. **Persistence (30 min):** call `storage.save(habits)` after every change. **Download** the file and confirm a reload keeps everything. (The in-page preview is sandboxed, so it uses memory there.)
+5. **Streaks (60 min):** write `streak(doneDates, from)` as a pure function. Test it in the console with a few date lists, including a gap.
+6. **Polish (60 min):** empty state, keyboard check, mobile check, then a stretch goal.
+
+## Tips
+- Keep **one source of truth**: change the array, then call `render()`. Don't patch the DOM in five places.
+- Dates as `YYYY-MM-DD` strings compare and sort correctly as text. Note that `toISOString()` is in UTC; for local dates near midnight, build the string from `getFullYear()`, `getMonth()` and `getDate()` instead.
+- To step back a day: `const d = new Date(from); d.setDate(d.getDate() - 1); d.toISOString().slice(0, 10)`.
+- Try the XSS rubric item. If an alert pops up, you used `innerHTML`.

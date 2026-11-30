@@ -35,7 +35,7 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 28 | The event loop | event-loop | ✅ |
 | 29 | fetch & JSON | request-journey | ✅ |
 | 30 | Web storage | storage | ✅ |
-Capstones: portfolio page ⬜ · habit tracker ⬜
+Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
 
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
 Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox
@@ -49,4 +49,4 @@ Tools ✅: capacity calculator · request journey · availability · scaling · 
 
 ## Platform
 Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ✅ · README/CONTRIBUTING/licences ✅ · 404 + footer + meta ✅ · Netlify headers ✅ · Mobile (375px) overflow check ✅
-Before public launch ⬜: human review → `status: stable`, connect Netlify, capstones
+Before public launch ⬜: human review → `status: stable`, connect Netlify

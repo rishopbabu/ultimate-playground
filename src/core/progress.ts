@@ -1,6 +1,7 @@
 // PLAN §17.7 — versioned store, forward-only migrations, unknown IDs preserved.
 export type Status = 'not-started' | 'in-progress' | 'done' | 'mastered';
-export interface ItemV1 { status: Status; bestScore?: number; hintsUsed?: number; lastSeen?: string; revision?: number }
+// `checks` (ticked checklist item indexes) was added later as an OPTIONAL field: stores written before it still load unchanged.
+export interface ItemV1 { status: Status; bestScore?: number; hintsUsed?: number; lastSeen?: string; revision?: number; checks?: number[] }
 export interface StoreV1 { v: 1; items: Record<string, ItemV1>; settings: Record<string, unknown> }
 export type Store = StoreV1;
 

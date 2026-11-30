@@ -1,0 +1,107 @@
+---
+id: portfolio-page
+title: "Personal Portfolio Page"
+track: frontend-web
+level: L1
+difficulty: beginner
+estHours: 4
+status: preview
+summary: "Build and publish a one-page portfolio that introduces you, shows three projects and works beautifully on phones, keyboards and screen readers."
+prerequisites: [html-semantic, html-text-content, css-flexbox, css-grid, css-responsive, html-accessibility]
+requirements:
+  - "Semantic structure: one <header>, <nav>, <main> and <footer>, and a single <h1> with headings in order"
+  - "An About section with a photo or illustration that has meaningful alt text"
+  - "A Projects section with at least 3 project cards (title, short description, link), laid out with CSS Grid"
+  - "A Contact section with a working mailto: link and at least one profile link"
+  - "Mobile-first: one column on phones, more columns from about 640px; no sideways scrolling at 375px"
+  - "Colours and spacing defined once as CSS custom properties on :root"
+  - "All text meets WCAG AA contrast (4.5:1 for body text)"
+  - "Every link and button is reachable by Tab, with a visible focus style"
+stretch:
+  - "Add a dark mode with prefers-color-scheme and the same variables"
+  - "Add a subtle hover lift on cards with transform, and turn it off under prefers-reduced-motion"
+  - "Deploy it (Netlify drop or GitHub Pages) and share the link"
+rubric:
+  - "Page reads sensibly with CSS turned off (the order and headings make sense)"
+  - "Tab key reaches every interactive element in a logical order with a visible focus ring"
+  - "No horizontal scroll at 320px; layout looks intentional at 1280px"
+  - "Images have alt text that describes their purpose (decorative ones use alt=\"\")"
+  - "Link text makes sense out of context (no \"click here\")"
+  - "No colour is used as the only way to convey information"
+  - "CSS uses custom properties for colours and spacing, with no repeated magic numbers"
+  - "Lighthouse accessibility score is 95 or higher (DevTools → Lighthouse)"
+starter:
+  html: |
+    <header>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section id="about">
+        <h1>Hi, I'm …</h1>
+        <!-- TODO: a photo/illustration with alt text, and 2–3 sentences about you -->
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Project one</h3>
+            <p>What it does and what you learned.</p>
+            <a href="#">View project one</a>
+          </article>
+          <!-- TODO: two more cards -->
+        </div>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <!-- TODO: mailto link + a profile link -->
+      </section>
+    </main>
+    <footer><p>© 2026 Your Name</p></footer>
+  css: |
+    :root {
+      --bg: white;
+      --text: midnightblue;
+      --accent: royalblue;
+      --space: 1rem;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header, main, footer { max-width: 60rem; margin: 0 auto; padding: var(--space); }
+    nav { display: flex; gap: var(--space); }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    /* TODO: .cards grid — 1 column, then more from ~640px */
+    .card { padding: var(--space); border: 1px solid; border-radius: var(--radius); }
+  js: |
+    // Optional: no JavaScript is required for this project.
+    // Quick self-check in the console:
+    console.log({
+      h1s: document.querySelectorAll('h1').length,
+      cards: document.querySelectorAll('.card').length,
+      imgsWithoutAlt: document.querySelectorAll('img:not([alt])').length,
+      landmarks: ['header', 'nav', 'main', 'footer'].filter(t => document.querySelector(t)),
+    });
+---
+
+## The brief
+You're applying for your first developer role or internship, and you need a single page that says *who you are*, *what you've built* and *how to reach you*. It must look good on the recruiter's phone, work for someone using only a keyboard, and load instantly. No frameworks: HTML and CSS are enough, and that's the point.
+
+## What you'll practise
+Semantic HTML landmarks, a mobile-first Grid layout, CSS custom properties, accessible links and images, and contrast. It's everything from Frontend Web L1, in one real thing you'll keep using.
+
+## Milestones
+1. **Structure first (30 min):** fill in the HTML with real content. Check the page reads well with no CSS at all.
+2. **Layout (60 min):** make `.cards` one column, then two or three from about 640px. Use `gap`, not margins.
+3. **Theme (30 min):** move every colour and spacing value into `:root` variables. Check contrast with the contrast checker in the Labs.
+4. **Accessibility pass (30 min):** Tab through everything. Check alt text and focus styles, then run Lighthouse in DevTools.
+5. **Polish and publish (60 min):** a hover lift, dark mode, then **Download** and deploy.
+
+## Tips
+- Write the *content* before the CSS. Real text exposes layout problems that placeholder text hides.
+- If something overflows on mobile, look for fixed widths in px; prefer `max-width` and `minmax()`.
+- Keep it to one page. Recruiters skim.

@@ -69,4 +69,25 @@ const quizzes = defineCollection({
   }),
 });
 
-export const collections = { lessons, problems, quizzes };
+// Capstone projects: a brief (MDX body), requirements, a self-review rubric and a starter for the playground.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string(),
+    track: z.enum(['frontend-web', 'dsa', 'system-design']),
+    level: z.enum(['L1', 'L2', 'L3']),
+    difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
+    estHours: z.number(),
+    schemaVersion: z.literal(2).default(2),
+    status: z.enum(['draft', 'preview', 'stable', 'deprecated']).default('draft'),
+    summary: z.string(),
+    prerequisites: z.array(z.string()).min(1),
+    requirements: z.array(z.string()).min(5),
+    stretch: z.array(z.string()).default([]),
+    rubric: z.array(z.string()).min(5),
+    starter: z.object({ html: z.string(), css: z.string(), js: z.string() }),
+  }),
+});
+
+export const collections = { lessons, problems, quizzes, projects };

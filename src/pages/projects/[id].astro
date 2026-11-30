@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import TrackChip from '../../components/TrackChip.astro';
+import Callout from '../../components/Callout.astro';
+import Checklist from '../../islands/Checklist.tsx';
+import WebPlayground from '../../islands/WebPlayground.tsx';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { id: p.data.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const lessons = await getCollection('lessons');
+const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id)).filter((l) => !!l);
+---
+<Base title={`Capstone: ${p.title}`} description={`${p.title}: a ${p.difficulty} capstone project. ${p.summary}`}>
+  <article data-pagefind-body data-track={p.track} class="mx-auto max-w-[80ch] border-l-4 border-l-track pl-6">
+    <div class="flex flex-wrap items-center gap-2"><TrackChip track={p.track} label={`Capstone · ${p.level}`} /><span class="text-sm text-muted">{p.difficulty} · ~{p.estHours} h</span></div>
+    <h1 class="text-4xl">{p.title}</h1>
+    <p class="text-lg text-muted">{p.summary}</p>
+    <Callout kind="concept" title="Before you start">
+      Lessons this builds on: {prereqs.map((l, i) => <>{i > 0 && ' · '}<a href={`/learn/${l.data.track}/${l.data.id}`}>{l.data.title}</a></>)}
+    </Callout>
+    <Content />
+    <h2>Requirements</h2>
+    <Checklist client:idle id={`project:${p.id}`} title="Must have" items={p.requirements} />
+    {p.stretch.length > 0 && <><h2>Stretch goals</h2><ul>{p.stretch.map((s) => <li>{s}</li>)}</ul></>}
+    <h2>Build it</h2>
+    <p>Start from the starter below. Your work saves in this browser automatically. Use <strong>Download</strong> to get a single <code>index.html</code> you can open locally, put on GitHub, or deploy to Netlify.</p>
+  </article>
+  <div class="mx-auto mt-4 max-w-[1200px]"><WebPlayground client:visible id={`project-${p.id}`} initial={p.starter} filename={`${p.id}.html`} /></div>
+  <article class="mx-auto max-w-[80ch] pl-6">
+    <h2>Self-review rubric</h2>
+    <p class="text-muted">Be honest: tick an item only when it's true for your finished project. Ask a friend to try it too.</p>
+    <Checklist client:idle id={`project-rubric:${p.id}`} title="Quality check" items={p.rubric} />
+  </article>
+</Base>

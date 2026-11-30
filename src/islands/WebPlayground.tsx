@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import CodeEditor, { type Lang } from '../components/CodeEditor';
+import { standalonePage } from './standalone-page';
 
 // PLAN §9.7 3-pane playground. User code runs in <iframe sandbox="allow-scripts"> (no same-origin → can't touch our page/storage).
 // ponytail: console only; DevTools-lite (Elements/box overlay/network) lands with the lessons that need it.
@@ -12,9 +13,18 @@ const build = (h: string, c: string, j: string) =>
   `<!doctype html><html><head><meta charset="utf-8">${consoleShim}<style>${c}</style></head><body>${h}<script>${j}</` + 'script></body></html>';
 
 type Files = { html: string; css: string; js: string };
+
+
+function download(name: string, f: Files) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([standalonePage(name, f)], { type: 'text/html' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); // revoking immediately can cancel the download
+}
 const panes: [keyof Files, Lang, string][] = [['html', 'html', 'HTML'], ['css', 'css', 'CSS'], ['js', 'javascript', 'JS']];
 
-export default function WebPlayground({ id, initial }: { id: string; initial: Files }) {
+export default function WebPlayground({ id, initial, filename }: { id: string; initial: Files; filename?: string }) {
   const key = `devladder.web.${id}`;
   const [files, setFiles] = useState<Files>(initial);
   const [doc, setDoc] = useState('');
@@ -43,7 +53,10 @@ export default function WebPlayground({ id, initial }: { id: string; initial: Fi
             <div className="h-36"><CodeEditor value={files[k]} lang={lang} label={`${label} editor`} resetKey={resetKey} onChange={edit(k)} /></div>
           </div>
         ))}
-        <button type="button" className="self-start rounded-md border border-line-strong px-3 py-1.5 text-sm" onClick={() => { localStorage.removeItem(key); setFiles(initial); setResetKey((k) => k + 1); }}>Reset</button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="rounded-md border border-line-strong px-3 py-1.5 text-sm" onClick={() => { localStorage.removeItem(key); setFiles(initial); setResetKey((k) => k + 1); }}>Reset</button>
+          {filename && <button type="button" className="rounded-md border border-line-strong px-3 py-1.5 text-sm" onClick={() => download(filename, files)}>⬇ Download {filename}</button>}
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <p className="m-0 text-xs font-bold text-muted">Preview (live)</p>
