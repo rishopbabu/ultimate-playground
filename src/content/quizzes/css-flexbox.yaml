@@ -1,0 +1,43 @@
+lesson: css-flexbox
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "With flex-direction: column, which property centres items vertically?"
+    options:
+      - { id: a, text: "align-items: center", why: "In a column, align-items works horizontally (the cross axis)." }
+      - { id: b, text: "justify-content: center", correct: true }
+      - { id: c, text: "vertical-align: middle", why: "vertical-align doesn't apply to flex items." }
+    explanation: "Column makes the main axis vertical, and justify-content works along the main axis."
+  - id: q2
+    type: single
+    prompt: "Where does display: flex go?"
+    options:
+      - { id: a, text: "On the parent (container)", correct: true }
+      - { id: b, text: "On every child", why: "That makes each child a container for its own children instead." }
+      - { id: c, text: "On the <html> element only", why: "Any element can be a flex container." }
+    explanation: "The container gets display: flex; its direct children become flex items."
+  - id: q3
+    type: single
+    prompt: "Items overflow a narrow row. What lets them move onto a new line?"
+    options:
+      - { id: a, text: "flex-shrink: 0", why: "That stops shrinking, which makes overflow worse." }
+      - { id: b, text: "flex-wrap: wrap", correct: true }
+      - { id: c, text: "overflow: hidden", why: "That hides the overflow instead of reflowing it." }
+    explanation: "flex-wrap: wrap allows multiple lines."
+  - id: q4
+    type: single
+    prompt: "What does justify-content: space-between do with 3 items in a row?"
+    options:
+      - { id: a, text: "First at the start, last at the end, equal gaps between", correct: true }
+      - { id: b, text: "Equal space around every item including the edges", why: "That's space-around / space-evenly." }
+      - { id: c, text: "Packs all items in the middle", why: "That's center." }
+    explanation: "space-between pins the ends and spreads the gaps evenly between items."
+  - id: q5
+    type: single
+    prompt: "Two items have flex-grow: 1 and 2. There's 300px of spare space. How is it shared?"
+    options:
+      - { id: a, text: "150px each", why: "Different grow values mean different shares." }
+      - { id: b, text: "100px and 200px", correct: true }
+      - { id: c, text: "0px and 300px", why: "Both have a non-zero grow, so both get some." }
+    explanation: "Spare space is split in proportion to flex-grow: 1/3 and 2/3."

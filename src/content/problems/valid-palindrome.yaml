@@ -1,0 +1,42 @@
+id: valid-palindrome
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Valid Palindrome"
+difficulty: easy
+level: D1
+topics: ["strings", "two-pointers"]
+tier: 1
+patterns: ["two-pointers"]
+statement: |
+  A phrase is a palindrome if it reads the same forwards and backwards once you ignore case and keep only letters and digits.
+  Given a string s, return true if it is a palindrome under that rule.
+constraints: ["1 <= s.length <= 2 * 10^5", "s contains printable ASCII"]
+examples:
+  - { input: "s = \"Was it a car or a cat I saw?\"", output: "true", note: "\"wasitacaroracatisaw\"" }
+  - { input: "s = \"race a car\"", output: "false" }
+signature:
+  name: isPalindrome
+  params: [{"name": "s", "type": "string"}]
+  returns: "bool"
+compareMode: exact
+tests:
+  - {"input": {"s": "Was it a car or a cat I saw?"}, "expected": true}
+  - {"input": {"s": "race a car"}, "expected": false}
+  - {"input": {"s": " "}, "expected": true}
+  - {"input": {"s": "0P"}, "expected": false}
+  - {"input": {"s": "No lemon, no melon"}, "expected": true}
+  - {"input": {"s": "ab2a"}, "expected": false}
+hints:
+  - "Which characters actually matter?"
+  - "Compare the outermost meaningful characters, then move inwards."
+  - "Two pointers: skip non-alphanumerics on each side, compare lowercased chars, move both inward."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Clean then reverse", "time": "O(n)", "space": "O(n)", "explanation": "Build the filtered string and compare with its reverse."}
+  - {"name": "Two pointers", "time": "O(n)", "space": "O(1)", "explanation": "Compare in place from both ends."}
+realWorld:
+  - "Fun-fact features in word games"
+  - "Validating symmetric codes such as some product serials"
+  - "Normalising user input before comparing it (case and punctuation)"
+followUps: ["What if you may delete at most one character?"]

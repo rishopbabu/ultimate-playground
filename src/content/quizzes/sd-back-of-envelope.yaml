@@ -1,0 +1,43 @@
+lesson: sd-back-of-envelope
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "About how many seconds are in a day, for quick maths?"
+    options:
+      - { id: a, text: "≈ 10⁵ (86,400)", correct: true }
+      - { id: b, text: "≈ 10³", why: "That's about 17 minutes." }
+      - { id: c, text: "≈ 10⁷", why: "That's about 4 months." }
+    explanation: "86,400 ≈ 100,000 makes per-day ÷ per-second conversions easy."
+  - id: q2
+    type: single
+    prompt: "8.6M new posts per day is roughly how many writes per second on average?"
+    options:
+      - { id: a, text: "≈ 100", correct: true }
+      - { id: b, text: "≈ 10,000", why: "Divide by ~86,400, not ~860." }
+      - { id: c, text: "≈ 1", why: "That would be ~86,400 posts a day." }
+    explanation: "8,600,000 ÷ 86,400 = 100."
+  - id: q3
+    type: single
+    prompt: "Why multiply by a peak factor?"
+    options:
+      - { id: a, text: "Traffic isn't flat; busy hours can be several times the average", correct: true }
+      - { id: b, text: "To account for replication", why: "Replication affects storage, not request rate." }
+      - { id: c, text: "Because estimates are always too high", why: "Averages under-estimate the busiest moments." }
+    explanation: "You must survive the busiest hour, not the average one."
+  - id: q4
+    type: single
+    prompt: "1M items/day × 1 KB each, kept 3 years with 3 replicas. Roughly how much storage?"
+    options:
+      - { id: a, text: "≈ 3 TB", correct: true }
+      - { id: b, text: "≈ 1 GB", why: "That's one day before replication." }
+      - { id: c, text: "≈ 3 PB", why: "Off by 1000×; check KB → GB → TB." }
+    explanation: "1 GB/day × 365 × 3 years ≈ 1.1 TB, × 3 replicas ≈ 3.3 TB."
+  - id: q5
+    type: single
+    prompt: "What matters most in an interview estimate?"
+    options:
+      - { id: a, text: "The right order of magnitude, with stated assumptions", correct: true }
+      - { id: b, text: "Exact numbers to two decimal places", why: "False precision wastes time and hides the reasoning." }
+      - { id: c, text: "Skipping estimates to save time", why: "The numbers justify your design choices." }
+    explanation: "Estimates exist to drive decisions, so magnitude and assumptions matter."

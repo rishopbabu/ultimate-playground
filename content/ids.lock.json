@@ -1,5 +1,18 @@
 {
   "what-is-the-web": "/learn/frontend-web/what-is-the-web",
   "css-box-model": "/learn/frontend-web/css-box-model",
-  "two-sum": "/dsa/python/two-sum"
+  "two-sum": "/dsa/python/two-sum",
+  "css-flexbox": "/learn/frontend-web/css-flexbox",
+  "big-o-notation": "/learn/dsa/big-o-notation",
+  "sd-back-of-envelope": "/learn/system-design/sd-back-of-envelope",
+  "best-time-to-buy-sell-stock": "/dsa/python/best-time-to-buy-sell-stock",
+  "binary-search": "/dsa/python/binary-search",
+  "climbing-stairs": "/dsa/python/climbing-stairs",
+  "contains-duplicate": "/dsa/python/contains-duplicate",
+  "majority-element": "/dsa/python/majority-element",
+  "maximum-subarray": "/dsa/python/maximum-subarray",
+  "missing-number": "/dsa/python/missing-number",
+  "valid-anagram": "/dsa/python/valid-anagram",
+  "valid-palindrome": "/dsa/python/valid-palindrome",
+  "valid-parentheses": "/dsa/python/valid-parentheses"
 }

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "typecheck": "astro check",
     "test": "vitest run",
@@ -37,6 +37,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "pagefind": "^1.6.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

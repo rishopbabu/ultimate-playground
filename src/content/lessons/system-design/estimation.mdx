@@ -1,0 +1,63 @@
+---
+id: sd-back-of-envelope
+title: "Back-of-Envelope Estimation"
+track: system-design
+level: S1
+module: foundations
+order: 4
+estMinutes: 20
+tags: [estimation, capacity, qps]
+status: preview
+visuals: [capacity]
+playables: [capacity]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+**Back-of-envelope estimation** is quick, rough arithmetic about a system's load: requests per second (QPS), storage and bandwidth. The goal is the right **order of magnitude** — is it 10, 10,000 or 10 million? — not a precise number.
+
+<Callout kind="concept">One day is about 100,000 seconds (86,400). So "X per day ÷ 100,000" gives you "per second" in your head.</Callout>
+
+## Why do we need it?
+Estimates decide the design. Forty writes a second fits on one database. Forty thousand needs sharding. Three terabytes fits on one machine. Three petabytes does not. Without numbers you either over-build (wasting money) or under-build (outages). In interviews, it shows you reason from requirements, not habit.
+
+## How does it work?
+1. **Start from users or events:** daily active users × actions per user, or items created per day.
+2. **Convert to per second:** divide by 86,400 (≈ 10⁵). Multiply by a **peak factor** (often 2–3×).
+3. **Reads vs writes:** apply the read:write ratio, which is often 10:1 to 100:1 for social and content apps.
+4. **Storage:** items per day × bytes per item × 365 × years. Then multiply by about 3 for replicas.
+5. **Bandwidth:** QPS × response size.
+6. **Round aggressively** and say your assumptions out loud.
+
+## See it
+<Visual id="capacity" />
+
+## Real-world examples
+- **Everyday:** estimating a road trip's fuel. Distance ÷ km per litre × price gets you close enough to budget, without knowing exact traffic.
+- **Mini calculation:** 100M new short links a month ≈ 3.3M a day ≈ 40 writes/s. At 100 reads per write, that's ≈ 4,000 reads/s.
+- **Production:** a photo app with 10M uploads a day at 200 KB each stores ≈ 2 TB a day, about 730 TB a year. That decides object storage plus a CDN, not a database column.
+
+## Play with it
+Load the **Chat app** preset. Change "Bytes per item" from 100 to 1,000 (messages with metadata) and watch the 3-year storage jump tenfold. Then halve the retention period.
+
+## Try it
+Estimate a ride-hailing app: 20M rides a day, each producing a location update every 4 seconds over a 15-minute ride, at 50 bytes per update. Work out writes/s on paper first, then check it in the calculator. (Hint: 20M × 225 updates.)
+
+## Common mistakes
+- Forgetting the **peak** factor and designing for the average.
+- Mixing bits and bytes (network speeds are quoted in bits).
+- False precision: "41.37 QPS" signals you missed the point. Say "about 40".
+- Skipping replication and backups in the storage numbers.
+
+## Interview angle
+After clarifying requirements, say "let me size this" and spend 2–3 minutes on writes/s, reads/s, storage over 5 years and bandwidth. Then **use** the numbers: "4K reads/s with a 100:1 ratio — a cache in front of the DB will absorb most of that."
+
+## Recap
+- 1 day ≈ 10⁵ seconds.
+- QPS = daily volume ÷ 86,400, × peak factor.
+- Storage = items/day × size × 365 × years × replicas.
+- Bandwidth = QPS × payload size.
+- Round, state assumptions, then let the numbers drive the design.
+
+## Quiz

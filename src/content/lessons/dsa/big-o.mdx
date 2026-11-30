@@ -1,0 +1,75 @@
+---
+id: big-o-notation
+title: "Big-O Notation"
+track: dsa
+level: D1
+module: foundations
+order: 1
+estMinutes: 20
+tags: [big-o, complexity]
+runner: js
+status: preview
+visuals: [big-o, binary-search]
+playables: [big-o]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Big-O** describes how an algorithm's work **grows** as its input grows. It doesn't measure seconds. It describes the *shape* of the growth: flat, gentle, straight, or exploding.
+
+<Callout kind="concept">O(n) means "double the input, roughly double the work". O(n²) means "double the input, four times the work".</Callout>
+
+## Why do we need it?
+Two solutions can both feel instant with 10 items. With 10 million items, one might take a second and the other eleven days. Big-O lets you spot that **before** you ship. It's also how interviewers and code reviewers talk about efficiency in one word.
+
+## How does it work?
+1. **Count the basic steps** as a function of the input size *n*.
+2. **Keep the dominant term.** For 3n² + 5n + 2, the n² part wins as n grows.
+3. **Drop constants.** 3n² is still O(n²).
+4. **Name the curve:** O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!).
+
+A loop over the input is O(n). A loop inside a loop over the same input is O(n²). Halving the problem each step, like binary search, is O(log n). Unless stated otherwise, we usually quote the **worst case**.
+
+## See it
+<Visual id="big-o" />
+
+Binary search halves the range on each check, which is why it's O(log n):
+
+<Visual id="binary-search" />
+
+## Real-world examples
+- **Everyday:** finding a name in a phone book by checking every page is O(n). Opening it in the middle and halving each time is O(log n).
+- **Mini code:** checking a contact list for duplicates with two nested loops is O(n²). Using a `Set` is O(n).
+- **Production:** a list screen that re-sorts every item on every scroll event (O(n log n) per frame) stutters with 5,000 rows. Sorting once when the data changes fixes it.
+
+## Play with it
+In the growth-curve visual, drag *n* to 30 with log scale **off**, and watch O(2ⁿ) leave the chart. Then turn log scale on to compare all the curves.
+
+## Try it
+Run the code and compare the operation counts. Then change `n` to 2000 and predict each count before you run it again.
+
+<WebPlayground client:visible id="big-o-notation" initial={{
+  html: '<p>Open the console below ↓</p>',
+  css: '',
+  js: "const n = 1000;\nlet linear = 0, quadratic = 0, logarithmic = 0;\nfor (let i = 0; i < n; i++) linear++;\nfor (let i = 0; i < n; i++) for (let j = 0; j < n; j++) quadratic++;\nfor (let i = n; i > 1; i = Math.floor(i / 2)) logarithmic++;\nconsole.log({ n, logarithmic, linear, quadratic });",
+}} />
+
+## Common mistakes
+- Treating Big-O as seconds. A slow O(n) can beat a fast O(n log n) for small *n*.
+- Missing hidden loops, like `array.includes(x)` inside a loop, which is O(n²) overall.
+- Forgetting **space** complexity: a hash map trades memory for speed.
+- Mixing up best, average and worst case. Quick sort is O(n log n) on average and O(n²) in the worst case.
+
+## Interview angle
+After every solution, expect "What's the time and space complexity?" State both, say which input size drives them, and if you can, name the trade-off: "O(n) time using O(n) extra space for the hash map; sorting would be O(1) space but O(n log n) time."
+
+## Recap
+- Big-O = growth rate, not speed.
+- Keep the dominant term and drop constants.
+- Loop = n, nested loop = n², halving = log n.
+- Always state time **and** space.
+- Default to the worst case unless asked otherwise.
+
+## Quiz

@@ -22,7 +22,7 @@ const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[l
 ---
 <Base title={`${p.title} (${lang})`}>
   <div class="grid gap-8 lg:grid-cols-2">
-    <section class="prose max-w-[68ch]">
+    <section data-pagefind-body={lang === "python" ? "" : undefined} class="prose max-w-[68ch]">
       <div class="flex flex-wrap items-center gap-2"><TrackChip track="dsa" label={`DSA · ${p.level}`} /><span class="text-sm text-muted">{p.difficulty} · {p.topics.join(', ')}</span></div>
       <h1 class="text-4xl">{p.title}</h1>
       <nav class="text-sm" aria-label="Language">

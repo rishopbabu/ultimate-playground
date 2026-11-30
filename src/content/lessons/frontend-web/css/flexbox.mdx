@@ -1,0 +1,72 @@
+---
+id: css-flexbox
+title: "Flexbox"
+track: frontend-web
+level: L1
+module: css-basics
+order: 6
+estMinutes: 20
+prerequisites: [css-box-model]
+tags: [css, layout, flexbox]
+runner: html
+status: preview
+visuals: [flexbox]
+playables: [flexbox]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Flexbox** is a CSS layout mode for arranging items in **one direction**: a row or a column. You put `display: flex` on a container, and its direct children become flex items that line up, share space and align, without floats or position hacks.
+
+<Callout kind="concept">Picture books on a shelf. The shelf is the container. You decide which way the books run, how the gaps are spread, and whether they sit at the top, middle or bottom of the shelf.</Callout>
+
+## Why do we need it?
+Before Flexbox, vertically centring something or making equal-height columns needed tricks that broke easily. Navbars, toolbars, card rows and centred forms are everywhere, and Flexbox handles all of them in a few lines that keep working when the content changes size.
+
+## How does it work?
+1. `display: flex` turns the element into a **flex container**.
+2. `flex-direction` picks the **main axis**: `row` (left → right) or `column` (top → bottom). The **cross axis** is perpendicular to it.
+3. `justify-content` distributes items along the **main** axis (`flex-start`, `center`, `space-between` …).
+4. `align-items` positions items along the **cross** axis (`stretch`, `center`, `flex-start` …).
+5. `flex-wrap: wrap` lets items flow onto new lines when space runs out. `gap` spaces them.
+6. On items, `flex-grow` shares out leftover space, `flex-shrink` decides who gives up space, and `flex-basis` is the starting size.
+
+## See it
+<Visual id="flexbox" />
+
+## Real-world examples
+- **Everyday:** cars in a car park lane. The lane is the main axis, the gaps between cars are `justify-content`, and parking at the kerb or in the middle is `align-items`.
+- **Mini code:** `nav { display: flex; justify-content: space-between; align-items: center; }` puts a logo on the left and links on the right, centred vertically.
+- **Production:** an online shop's product row uses `flex-wrap: wrap` with `flex: 1 1 240px`. Cards fill the row on desktop and drop to one per line on a phone, with no media queries.
+
+## Play with it
+In the visual, try the **Navbar** preset, then switch `flex-direction` to `column`. `justify-content` now works vertically, because the main axis turned.
+
+## Try it
+Centre the login box both horizontally and vertically inside the page. You need three declarations on `body`.
+
+<WebPlayground client:visible id="css-flexbox" initial={{
+  html: '<form class="login">\n  <h2>Sign in</h2>\n  <input placeholder="Email">\n  <button>Continue</button>\n</form>',
+  css: 'html, body { height: 100%; margin: 0; }\nbody {\n  /* your flexbox here */\n}\n.login { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid; border-radius: 8px; }',
+  js: "const r = document.querySelector('.login').getBoundingClientRect();\nconsole.log('left gap', Math.round(r.left), 'right gap', Math.round(innerWidth - r.right));",
+}} />
+
+## Common mistakes
+- Putting `display: flex` on the **items** instead of their parent.
+- Mixing up `justify-content` (main axis) and `align-items` (cross axis), especially after switching to `column`.
+- Expecting `align-items: center` to centre vertically when the container has no height.
+- Long words overflowing because flex items default to `min-width: auto`. Add `min-width: 0` to let them shrink.
+
+## Interview angle
+"How do you centre a div?" Answer `display: flex; justify-content: center; align-items: center;` on the parent, mention `place-items: center` with Grid, and explain the difference between the main and cross axes. A follow-up is often "when would you choose Grid over Flexbox?" Flexbox is for one dimension, Grid for two.
+
+## Recap
+- `display: flex` on the parent; its children become flex items.
+- `flex-direction` sets the main axis, and the cross axis is perpendicular.
+- `justify-content` = main axis, `align-items` = cross axis.
+- `flex-wrap` and `gap` handle rows that run out of room.
+- `flex: grow shrink basis` controls how items share space.
+
+## Quiz

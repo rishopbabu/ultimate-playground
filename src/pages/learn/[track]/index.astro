@@ -1,0 +1,42 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TrackChip from '../../../components/TrackChip.astro';
+import TrackProgress from '../../../islands/TrackProgress.tsx';
+import { TRACK_INFO } from '../../../core/tracks';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).filter((l) => l.data.status !== 'draft');
+  const problems = (await getCollection('problems')).filter((p) => p.data.status !== 'draft');
+  return Object.keys(TRACK_INFO).map((track) => ({
+    params: { track },
+    props: { track, lessons: lessons.filter((l) => l.data.track === track).sort((a, b) => a.data.order - b.data.order), problems: track === 'dsa' ? problems : [] },
+  }));
+}
+const { track, lessons, problems } = Astro.props;
+const info = TRACK_INFO[track];
+const ids = [...lessons.map((l) => l.data.id), ...problems.map((p) => p.data.id)];
+---
+<Base title={info.title}>
+  <div data-track={track} class="border-l-4 border-l-track pl-6">
+    <TrackChip track={track} label={info.title} />
+    <h1 class="text-4xl">{info.title}</h1>
+    <p class="max-w-[68ch] text-muted">{info.blurb}</p>
+    <TrackProgress client:idle ids={ids} track={track} />
+  </div>
+  {Object.entries(info.levels).map(([lvl, name]) => {
+    const ls = lessons.filter((l) => l.data.level === lvl);
+    const ps = problems.filter((p) => p.data.level === lvl);
+    return (
+      <section class="mt-8">
+        <h2 class="text-2xl">{lvl} · {name}</h2>
+        {ls.length + ps.length === 0 ? <p class="text-muted">Coming soon.</p> : (
+          <ul class="mt-2 grid gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {ls.map((l) => <li class="list-none rounded-md border border-line bg-surface p-3"><a class="font-bold text-brand" href={`/learn/${track}/${l.data.id}`}>{l.data.title}</a><span class="block text-xs text-muted">Lesson · ~{l.data.estMinutes} min</span></li>)}
+            {ps.map((p) => <li class="list-none rounded-md border border-line bg-surface p-3"><a class="font-bold text-brand" href={`/dsa/python/${p.data.id}`}>{p.data.title}</a><span class="block text-xs text-muted">Problem · {p.data.difficulty} · <a class="text-brand" href={`/dsa/javascript/${p.data.id}`}>JS</a></span></li>)}
+          </ul>
+        )}
+      </section>
+    );
+  })}
+</Base>

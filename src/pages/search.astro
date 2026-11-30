@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search">
+  <h1 class="text-4xl">Search</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search" class="max-w-3xl"></div>
+  <p id="search-missing" hidden class="text-muted">Search index is built by <code>pnpm build</code>; it isn't available in <code>pnpm dev</code>.</p>
+  <script is:inline>
+    {
+      const el = document.createElement('script');
+      el.src = '/pagefind/pagefind-ui.js';
+      el.onload = () => new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+      el.onerror = () => (document.getElementById('search-missing').hidden = false);
+      document.head.append(el);
+    }
+  </script>
+</Base>
+<style is:global>
+  #search { --pagefind-ui-primary: var(--brand-primary); --pagefind-ui-text: var(--text-primary); --pagefind-ui-background: var(--bg-surface); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--bg-canvas); --pagefind-ui-font: var(--font-sans); }
+</style>

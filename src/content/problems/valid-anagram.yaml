@@ -1,0 +1,42 @@
+id: valid-anagram
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Valid Anagram"
+difficulty: easy
+level: D1
+topics: ["strings", "hash-table"]
+tier: 1
+patterns: ["frequency-count"]
+statement: |
+  Two lowercase words are anagrams if one can be rearranged into the other using every letter exactly once.
+  Given two strings s and t, return true if t is an anagram of s.
+constraints: ["1 <= s.length, t.length <= 5 * 10^4", "s and t contain only a\u2013z"]
+examples:
+  - { input: "s = \"listen\", t = \"silent\"", output: "true" }
+  - { input: "s = \"rat\", t = \"car\"", output: "false", note: "t has a c, s does not" }
+signature:
+  name: isAnagram
+  params: [{"name": "s", "type": "string"}, {"name": "t", "type": "string"}]
+  returns: "bool"
+compareMode: exact
+tests:
+  - {"input": {"s": "listen", "t": "silent"}, "expected": true}
+  - {"input": {"s": "rat", "t": "car"}, "expected": false}
+  - {"input": {"s": "a", "t": "a"}, "expected": true}
+  - {"input": {"s": "ab", "t": "a"}, "expected": false}
+  - {"input": {"s": "aacc", "t": "ccac"}, "expected": false}
+  - {"input": {"s": "anagram", "t": "nagaram"}, "expected": true}
+hints:
+  - "If the lengths differ, can they be anagrams?"
+  - "Anagrams have exactly the same count of each letter."
+  - "Count letters of s up, letters of t down; every count must end at zero."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Sort both", "time": "O(n log n)", "space": "O(n)", "explanation": "Sorted anagrams are identical strings."}
+  - {"name": "Count letters", "time": "O(n)", "space": "O(1)", "explanation": "26 counters, since the alphabet is fixed."}
+realWorld:
+  - "Word-game apps checking whether a guess uses the given tiles"
+  - "Grouping search queries that are the same words in a different order"
+  - "Checking two inventory lists contain exactly the same items"
+followUps: ["What if the input can contain any Unicode characters?"]

@@ -1,0 +1,42 @@
+id: best-time-to-buy-sell-stock
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Best Time to Buy and Sell Stock"
+difficulty: easy
+level: D1
+topics: ["arrays", "sliding-window"]
+tier: 1
+patterns: ["running-minimum"]
+statement: |
+  You get a list of daily prices for one share. You may buy once and later sell once.
+  Return the largest profit you can make, or 0 if no profitable trade exists.
+constraints: ["1 <= n <= 10^5", "0 <= prices[i] <= 10^4"]
+examples:
+  - { input: "prices = [8, 2, 6, 1, 7, 4]", output: "6", note: "buy at 1, sell at 7" }
+  - { input: "prices = [9, 7, 3]", output: "0", note: "prices only fall" }
+signature:
+  name: maxProfit
+  params: [{"name": "prices", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"prices": [8, 2, 6, 1, 7, 4]}, "expected": 6}
+  - {"input": {"prices": [9, 7, 3]}, "expected": 0}
+  - {"input": {"prices": [5]}, "expected": 0}
+  - {"input": {"prices": [1, 2]}, "expected": 1}
+  - {"input": {"prices": [3, 3, 3]}, "expected": 0}
+  - {"input": {"prices": [2, 4, 1, 10]}, "expected": 9}
+hints:
+  - "For each selling day, which buying day would be best?"
+  - "The best buy before day i is the lowest price seen so far."
+  - "Track min price so far; profit today = price \u2212 min; keep the max."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Every pair", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Try all buy/sell pairs."}
+  - {"name": "Running minimum", "time": "O(n)", "space": "O(1)", "explanation": "One pass with the cheapest price so far."}
+realWorld:
+  - "Back-testing a single trade in a finance dashboard"
+  - "Finding the biggest rise in a metrics chart (e.g. daily active users)"
+  - "Picking the best time to sell a used car given forecast prices"
+followUps: ["What if you can trade many times?", "What if each trade costs a fee?"]

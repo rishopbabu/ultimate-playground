@@ -1,0 +1,41 @@
+id: valid-parentheses
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Valid Parentheses"
+difficulty: easy
+level: D1
+topics: ["stack", "strings"]
+tier: 1
+patterns: ["stack-matching"]
+statement: |
+  A string made only of the characters ()[]{} is balanced when every opening bracket is closed by the same kind, in the right order.
+  Return true if s is balanced.
+constraints: ["1 <= s.length <= 10^4", "s contains only ()[]{}"]
+examples:
+  - { input: "s = \"{[()]}\"", output: "true" }
+  - { input: "s = \"([)]\"", output: "false", note: "closed in the wrong order" }
+signature:
+  name: isValid
+  params: [{"name": "s", "type": "string"}]
+  returns: "bool"
+compareMode: exact
+tests:
+  - {"input": {"s": "{[()]}"}, "expected": true}
+  - {"input": {"s": "([)]"}, "expected": false}
+  - {"input": {"s": "()[]{}"}, "expected": true}
+  - {"input": {"s": "("}, "expected": false}
+  - {"input": {"s": ")"}, "expected": false}
+  - {"input": {"s": "(("}, "expected": false}
+hints:
+  - "Which opening bracket must the next closing bracket match?"
+  - "The most recent unmatched opener \u2014 last in, first out."
+  - "Push openers on a stack; on a closer, pop and check it matches. Valid if the stack ends empty."
+  - "See the Solution tab."
+approaches:
+  - {"name": "Stack", "time": "O(n)", "space": "O(n)", "explanation": "Match each closer with the latest opener."}
+realWorld:
+  - "Code editors highlighting an unmatched bracket"
+  - "Validating nested JSON or HTML before parsing it"
+  - "Checking undo/redo groups are opened and closed in order"
+followUps: ["How would you report where the first error is?"]

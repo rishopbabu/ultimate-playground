@@ -12,7 +12,7 @@ const { Content } = await render(lesson);
 const quiz = await getEntry('quizzes', lesson.data.id);
 ---
 <Base title={lesson.data.title}>
-  <article data-track={lesson.data.track} class="mx-auto max-w-[80ch] border-l-4 border-l-track pl-6">
+  <article data-pagefind-body data-track={lesson.data.track} class="mx-auto max-w-[80ch] border-l-4 border-l-track pl-6">
     <div class="flex items-center gap-2"><TrackChip track={lesson.data.track} label={`${lesson.data.track} · ${lesson.data.level}`} /><span class="text-sm text-muted">~{lesson.data.estMinutes} min</span></div>
     <h1 class="text-4xl">{lesson.data.title}</h1>
     <Content />

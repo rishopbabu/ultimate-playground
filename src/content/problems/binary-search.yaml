@@ -1,0 +1,42 @@
+id: binary-search
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Binary Search"
+difficulty: easy
+level: D1
+topics: ["arrays", "binary-search"]
+tier: 1
+patterns: ["binary-search"]
+statement: |
+  You get a list of distinct numbers sorted from smallest to largest, and a target.
+  Return the position of the target, or -1 if it is not present. Aim for O(log n).
+constraints: ["1 <= n <= 10^4", "nums is sorted ascending with distinct values"]
+examples:
+  - { input: "nums = [-4, 0, 3, 8, 12], target = 8", output: "3" }
+  - { input: "nums = [-4, 0, 3, 8, 12], target = 5", output: "-1" }
+signature:
+  name: search
+  params: [{"name": "nums", "type": "int[]"}, {"name": "target", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [-4, 0, 3, 8, 12], "target": 8}, "expected": 3}
+  - {"input": {"nums": [-4, 0, 3, 8, 12], "target": 5}, "expected": -1}
+  - {"input": {"nums": [7], "target": 7}, "expected": 0}
+  - {"input": {"nums": [7], "target": 1}, "expected": -1}
+  - {"input": {"nums": [1, 3, 5, 7, 9, 11], "target": 1}, "expected": 0}
+  - {"input": {"nums": [1, 3, 5, 7, 9, 11], "target": 11}, "expected": 5}
+hints:
+  - "Checking the middle tells you which half can be thrown away."
+  - "Keep a range [lo, hi] that must contain the target if it exists."
+  - "mid = (lo+hi)//2; if nums[mid] < target then lo = mid+1, elif greater then hi = mid\u22121, else return mid."
+  - "See the Solution tab (and the Binary search visual in Labs)."
+approaches:
+  - {"name": "Linear scan", "time": "O(n)", "space": "O(1)", "explanation": "Ignores the sorting."}
+  - {"name": "Binary search", "time": "O(log n)", "space": "O(1)", "explanation": "Halve the range each step."}
+realWorld:
+  - "Looking up a word in a printed dictionary"
+  - "git bisect finding the commit that introduced a bug"
+  - "Databases searching a sorted index page"
+followUps: ["Find the first position \u2265 target (lower bound)."]

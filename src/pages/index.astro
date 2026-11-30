@@ -1,15 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import TrackChip from '../components/TrackChip.astro';
+import Visual from '../components/Visual.astro';
+import TrackProgress from '../islands/TrackProgress.tsx';
+import ContinueCard from '../islands/ContinueCard.tsx';
+import { TRACK_INFO } from '../core/tracks';
 import { getCollection } from 'astro:content';
 const lessons = (await getCollection('lessons')).filter((l) => l.data.status !== 'draft');
-const problems = await getCollection('problems');
+const problems = (await getCollection('problems')).filter((p) => p.data.status !== 'draft');
+const urls = Object.fromEntries([...lessons.map((l) => [l.data.id, `/learn/${l.data.track}/${l.data.id}`]), ...problems.map((p) => [p.data.id, `/dsa/python/${p.data.id}`])]);
+const titles = Object.fromEntries([...lessons.map((l) => [l.data.id, l.data.title]), ...problems.map((p) => [p.data.id, p.data.title])]);
+const idsFor = (t: string) => [...lessons.filter((l) => l.data.track === t).map((l) => l.data.id), ...(t === 'dsa' ? problems.map((p) => p.data.id) : [])];
 ---
-<Base title="Home">
-  <h1 class="text-4xl">DevLadder</h1>
-  <h2 class="text-xl">Lessons</h2>
-  <ul>{lessons.map((l) => <li><a class="text-brand" href={`/learn/${l.data.track}/${l.data.id}`}>{l.data.title}</a></li>)}</ul>
-  <h2 class="text-xl">Problems</h2>
-  <ul>{problems.map((p) => <li>{p.data.title} — <a class="text-brand" href={`/dsa/python/${p.data.id}`}>Python</a> · <a class="text-brand" href={`/dsa/javascript/${p.data.id}`}>JavaScript</a></li>)}</ul>
-  <h2 class="text-xl">Labs</h2>
-  <ul><li><a class="text-brand" href="/labs">Visual labs</a></li><li><a class="text-brand" href="/design-system">Design system</a></li></ul>
+<Base title="Learn to code, visually">
+  <section class="grid items-center gap-8 lg:grid-cols-2">
+    <div>
+      <h1 class="text-5xl">Climb from zero to hero — by seeing, playing and running.</h1>
+      <p class="max-w-[60ch] text-lg text-muted">Free, visual lessons for web, DSA and system design. Every page has something to see, something to play with, and real code to run. No installs, no account.</p>
+      <div class="mt-4 rounded-md border border-line bg-surface p-4"><ContinueCard client:idle urls={urls} titles={titles} /></div>
+    </div>
+    <div><Visual id="big-o" /></div>
+  </section>
+  <h2 class="mt-12 text-3xl">Pick your path</h2>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {Object.entries(TRACK_INFO).map(([id, t]) => (
+      <Card interactive track={id}>
+        <TrackChip track={id} label={t.title} />
+        <h3 class="mt-2 text-xl"><a href={`/learn/${id}`} class="text-ink">{t.title} →</a></h3>
+        <p class="text-sm text-muted">{t.blurb}</p>
+        <TrackProgress client:idle ids={idsFor(id)} track={id} />
+      </Card>
+    ))}
+  </div>
+  <p class="mt-10 text-sm text-muted"><a class="text-brand" href="/labs">Visual labs</a> · <a class="text-brand" href="/search">Search</a> · <a class="text-brand" href="/design-system">Design system</a></p>
 </Base>

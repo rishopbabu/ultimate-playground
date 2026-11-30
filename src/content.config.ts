@@ -9,7 +9,7 @@ const lessons = defineCollection({
     id: z.string().regex(/^[a-z0-9-]+$/),
     title: z.string(),
     track: z.enum(['frontend-web', 'dsa', 'system-design', 'ios-swift', 'ios-swiftui', 'android-kotlin', 'react-native', 'flutter', 'backend-fastapi']),
-    level: z.enum(['L0', 'L1', 'L2', 'L3', 'L4']),
+    level: z.enum(['L0', 'L1', 'L2', 'L3', 'L4', 'D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'S0', 'S1', 'S2', 'S3', 'S4', 'S5']), // additive: DSA D*, System Design S* ladders
     module: z.string(),
     order: z.number().int(),
     estMinutes: z.number().int().max(25),
