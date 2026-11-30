@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Expose tokens to Tailwind; default palette removed so only tokens are usable. */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-brand: var(--brand-primary);
+  --color-on-brand: var(--on-brand-primary);
+  --color-play: var(--highlighter);
+  --color-on-play: var(--on-highlighter);
+  --color-line: var(--line-default);
+  --color-line-strong: var(--line-strong);
+  --color-track: var(--track-fill);
+  --color-on-track: var(--on-track-fill);
+  --color-success: var(--success); --color-on-success: var(--on-success);
+  --color-warning: var(--warning); --color-on-warning: var(--on-warning);
+  --color-danger: var(--danger);   --color-on-danger: var(--on-danger);
+  --color-info: var(--info);       --color-on-info: var(--on-info);
+  --color-transparent: transparent;
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Modular scale 1.2, body 16px (rem so user text-size setting scales it). */
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem; --text-2xl: 1.75rem; --text-3xl: 2.125rem; --text-4xl: 2.5625rem; --text-5xl: 3.125rem;
+
+  --spacing: calc(0.25rem * var(--density));
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --breakpoint-xs: 360px;
+}
+
+html { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.65; }
+code, pre, kbd { font-family: var(--font-mono); font-variant-ligatures: none; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Signature: blueprint canvas grid. */
+.blueprint { background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 16px 16px; }

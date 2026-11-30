@@ -1,0 +1,10 @@
+---
+// Signature rung ladder (PLAN §4.2): progress as filled rungs instead of a bar.
+interface Props { done: number; total: number; label: string; track?: string }
+const { done, total, label, track } = Astro.props;
+const rungs = Array.from({ length: total }, (_, i) => i < done);
+---
+<div data-track={track} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} class="inline-flex flex-col-reverse gap-1 border-x-2 border-line-strong px-1 py-1">
+  {rungs.map((filled) => <span class:list={['block h-1.5 w-8 rounded-sm', filled ? 'bg-track' : 'bg-line']} />)}
+</div>
+<span class="ml-2 text-sm text-muted">{done}/{total}</span>

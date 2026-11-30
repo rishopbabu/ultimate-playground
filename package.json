@@ -9,11 +9,15 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "ids": "node scripts/check-ids.mjs",
-    "check": "pnpm typecheck && pnpm ids && pnpm test"
+    "check": "pnpm typecheck && pnpm ids && pnpm design && pnpm test",
+    "design": "node scripts/check-design.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "react": "^19.3.1",

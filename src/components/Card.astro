@@ -1,0 +1,15 @@
+---
+// interactive=true adds registration-mark corners: "corners = I can play with this" (PLAN §4.2).
+interface Props { interactive?: boolean; track?: string; class?: string }
+const { interactive, track, class: extra = '' } = Astro.props;
+---
+<div data-track={track} class:list={['relative rounded-lg border border-line bg-surface p-6', track && 'border-l-4 border-l-track', interactive && 'reg-marks', extra]}>
+  <slot />
+</div>
+<style>
+  .reg-marks::before, .reg-marks::after {
+    content: ''; position: absolute; width: 10px; height: 10px; border-color: var(--brand-primary); pointer-events: none;
+  }
+  .reg-marks::before { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
+  .reg-marks::after { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
+</style>

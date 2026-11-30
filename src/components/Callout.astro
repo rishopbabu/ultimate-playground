@@ -1,0 +1,19 @@
+---
+// SectionCallout kinds (PLAN §4.5). Icon + label so meaning isn't colour-only.
+type Kind = 'concept' | 'why' | 'how' | 'example' | 'warning' | 'interview';
+interface Props { kind: Kind; title?: string }
+const { kind, title } = Astro.props;
+const meta: Record<Kind, [string, string, string]> = {
+  concept: ['◆', 'Concept', 'border-l-brand'],
+  why: ['?', 'Why', 'border-l-info'],
+  how: ['⚙', 'How', 'border-l-brand'],
+  example: ['★', 'Example', 'border-l-success'],
+  warning: ['!', 'Watch out', 'border-l-warning'],
+  interview: ['☞', 'Interview angle', 'border-l-track'],
+};
+const [icon, label, edge] = meta[kind];
+---
+<aside class={`my-4 rounded-md border border-line border-l-4 bg-surface p-4 ${edge}`}>
+  <p class="m-0 text-sm font-bold"><span aria-hidden="true">{icon} </span>{title ?? label}</p>
+  <div class="mt-1"><slot /></div>
+</aside>

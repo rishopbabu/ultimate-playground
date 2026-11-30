@@ -1,12 +1,10 @@
 ---
-import '../styles.css';
+import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const lessons = await getCollection('lessons');
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>DevLadder</title></head>
-  <body class="p-8">
-    <h1 class="text-3xl font-bold">DevLadder</h1>
-    <ul>{lessons.map((l) => <li><a href={`/learn/${l.data.track}/${l.data.id}`}>{l.data.title}</a></li>)}</ul>
-  </body>
-</html>
+<Base title="Home">
+  <h1 class="text-4xl">DevLadder</h1>
+  <ul>{lessons.map((l) => <li><a class="text-brand" href={`/learn/${l.data.track}/${l.data.id}`}>{l.data.title}</a></li>)}</ul>
+  <p><a class="text-brand" href="/design-system">Design system</a></p>
+</Base>

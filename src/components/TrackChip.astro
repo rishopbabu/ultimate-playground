@@ -1,0 +1,11 @@
+---
+// Colour + glyph, never colour alone (PLAN §4.2).
+const glyphs: Record<string, string> = {
+  'frontend-web': '</>', ios: '◢', android: '⬡', 'react-native': '⚛', flutter: '❯', backend: '☰', dsa: '⌬', 'system-design': '⧉',
+};
+interface Props { track: string; label: string }
+const { track, label } = Astro.props;
+---
+<span data-track={track} class="inline-flex items-center gap-1.5 rounded-full bg-track px-3 py-0.5 text-xs font-bold text-on-track">
+  <span aria-hidden="true" class="font-mono">{glyphs[track] ?? '•'}</span>{label}
+</span>

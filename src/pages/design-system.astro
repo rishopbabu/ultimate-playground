@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import TrackChip from '../components/TrackChip.astro';
+import Callout from '../components/Callout.astro';
+import RungProgress from '../components/RungProgress.astro';
+import Tabs from '../components/Tabs.tsx';
+import HintLadder from '../components/HintLadder.tsx';
+import QuizCard from '../components/QuizCard.tsx';
+
+const colours = ['bg-canvas', 'bg-surface', 'text-primary', 'text-muted', 'brand-primary', 'highlighter', 'line-default', 'line-strong', 'success', 'warning', 'danger', 'info'];
+const tracks: [string, string][] = [['frontend-web', 'Frontend Web'], ['ios', 'iOS'], ['android', 'Android'], ['react-native', 'React Native'], ['flutter', 'Flutter'], ['backend', 'Backend'], ['dsa', 'DSA'], ['system-design', 'System Design']];
+const sizes = ['text-xs', 'text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl', 'text-3xl', 'text-4xl', 'text-5xl'];
+const quiz = {
+  id: 'ds-demo', prompt: 'What does O(n) describe?', explanation: 'Big-O describes how work grows with input size, not wall-clock time.',
+  options: [
+    { id: 'a', text: 'Exact runtime in seconds', why: 'Seconds depend on hardware; Big-O is about growth.' },
+    { id: 'b', text: 'How work grows as input grows', correct: true },
+    { id: 'c', text: 'Memory used by the program', why: 'That is space complexity, a separate measure.' },
+  ],
+};
+---
+<Base title="Design system">
+  <h1 class="text-4xl">Blueprint Workbench</h1>
+  <p class="max-w-[68ch] text-muted">Living style guide. Switch theme and density in the header; every swatch and component re-themes from tokens.</p>
+
+  <section class="mt-10"><h2 class="text-2xl">Colour tokens</h2>
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+      {colours.map((c) => (
+        <div class="rounded-md border border-line bg-surface p-2 text-xs">
+          <div class="h-12 rounded-sm border border-line" style={`background: var(--${c})`} />
+          <code class="mt-1 block">--{c}</code>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-10"><h2 class="text-2xl">Tracks</h2>
+    <div class="mt-4 flex flex-wrap gap-2">{tracks.map(([t, l]) => <TrackChip track={t} label={l} />)}</div>
+  </section>
+
+  <section class="mt-10"><h2 class="text-2xl">Type scale</h2>
+    {sizes.map((s) => <p class:list={[s, 'm-0 font-display']}>{s} — The quick ladder climbs</p>)}
+    <p class="mt-3">Body: Atkinson Hyperlegible Next. <code>Code: JetBrains Mono, ligatures off != ===</code></p>
+  </section>
+
+  <section class="mt-10"><h2 class="text-2xl">Buttons</h2>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button><Button variant="play">▶ Try it</Button><Button disabled>Disabled</Button>
+    </div>
+  </section>
+
+  <section class="mt-10 grid gap-4 md:grid-cols-2"><h2 class="col-span-full text-2xl">Cards</h2>
+    <Card><h3 class="m-0">Static card</h3><p class="m-0 text-muted">Read-only content, no corners.</p></Card>
+    <Card interactive track="dsa"><h3 class="m-0">Interactive card</h3><p class="m-0 text-muted">Registration-mark corners + track stripe = playable.</p></Card>
+  </section>
+
+  <section class="mt-10"><h2 class="text-2xl">Rung progress</h2>
+    <div class="mt-4 flex items-end gap-8">
+      <span><RungProgress done={3} total={5} label="Frontend Web" track="frontend-web" /></span>
+      <span><RungProgress done={1} total={5} label="DSA" track="dsa" /></span>
+      <span><RungProgress done={5} total={5} label="System Design" track="system-design" /></span>
+    </div>
+  </section>
+
+  <section class="mt-10 max-w-[68ch]"><h2 class="text-2xl">Callouts</h2>
+    <Callout kind="concept">A variable is a labelled box holding a value.</Callout>
+    <Callout kind="why">Without it you'd re-type every value everywhere.</Callout>
+    <Callout kind="warning">`=` assigns; `===` compares.</Callout>
+    <Callout kind="interview">"Explain hoisting" is a classic opener.</Callout>
+  </section>
+
+  <section class="mt-10 max-w-[68ch]"><h2 class="text-2xl">Tabs</h2>
+    <Tabs client:visible tabs={[{ label: 'Read', content: 'Lesson text.' }, { label: 'Try', content: 'Playground goes here.' }, { label: 'Quiz', content: 'Quiz goes here.' }]} />
+  </section>
+
+  <section class="mt-10 max-w-[68ch]"><h2 class="text-2xl">Hint ladder</h2>
+    <HintLadder client:visible hints={['What must you find for each number?', 'Remember numbers you have seen.', 'Map value → index; check target − x.', 'for i,x: if target-x in seen return [seen[target-x], i]; seen[x]=i']} />
+  </section>
+
+  <section class="mt-10 max-w-[68ch]"><h2 class="text-2xl">Quiz card</h2>
+    <QuizCard client:visible q={quiz} />
+  </section>
+
+  <section class="blueprint mt-10 rounded-lg border border-line p-10"><h2 class="text-2xl">Blueprint canvas</h2>
+    <p class="text-muted">Background for every playground and visual.</p>
+  </section>
+</Base>
