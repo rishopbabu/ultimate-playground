@@ -1,0 +1,17 @@
+---
+import '../../../styles.css';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((l) => ({ params: { track: l.data.track, id: l.data.id }, props: { lesson: l } }));
+}
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>{lesson.data.title}</title></head>
+  <body class="p-8 max-w-[68ch]">
+    <h1 class="text-3xl font-bold">{lesson.data.title}</h1>
+    <Content />
+  </body>
+</html>
