@@ -1,0 +1,64 @@
+---
+id: sd-how-the-web-works
+title: "How the Web and Apps Work"
+track: system-design
+level: S0
+module: basics
+order: 1
+estMinutes: 15
+tags: [client-server, dns, http]
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Every app you use, whether a website, a phone app or a smart TV, is a **client** that talks over a network to **servers**. Behind those servers sit more parts: load balancers, application code, caches and databases. **System design** starts with knowing what each part does and what it costs to go through it.
+
+<Callout kind="concept">A request is a journey. Every stop on the route (DNS, network, load balancer, app, cache, database) adds a little time and a little risk.</Callout>
+
+## Why do we need it?
+You can't scale, speed up or make reliable something you can't picture. When an app feels slow, the cause is one of these stops. When it goes down, one of them failed. Knowing the route turns "it's broken" into "the database is slow" or "DNS is misconfigured".
+
+## How does it work?
+1. **Client:** a browser or mobile app sends a request.
+2. **DNS** resolves the domain to an IP address. This is usually cached.
+3. **Network:** TCP and TLS handshakes cost round trips, so distance matters.
+4. **CDN (optional):** serves static files from an edge server near the user.
+5. **Load balancer:** spreads requests across many identical app servers.
+6. **App server:** runs your code, which is stateless so any server can handle any request.
+7. **Cache:** fast in-memory answers for hot data.
+8. **Database:** the durable source of truth, slower but reliable.
+
+## See it
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** a restaurant chain. The host (load balancer) seats you at any free table, any waiter (app server) can serve you, the pass (cache) has popular dishes ready, and the kitchen (database) cooks everything else.
+- **Mini calculation:** at 150 ms per round trip, DNS + TCP + TLS + request means about 4 round trips, or roughly 600 ms before any HTML arrives. That's why distance matters.
+- **Production:** a mobile banking app reuses one connection for many API calls (keep-alive), so it doesn't pay the handshakes on every tap.
+
+## Play with it
+Turn **App cache hit** on and off and compare 1 ms with 10 ms. Then toggle **User far from the data centre** and notice that the network dwarfs both.
+
+## Try it
+For a URL-shortener redirect (`GET /abc123`), list every stop the request makes and estimate each one's latency. Then decide which single change would help a user on another continent most. (Hint: look at the biggest bar.)
+
+## Common mistakes
+- Optimising the database query from 10 ms to 5 ms while users wait 600 ms on network round trips.
+- Storing user sessions in one app server's memory, which breaks load balancing.
+- Forgetting DNS and TLS when estimating "first request" latency.
+
+## Interview angle
+Most design interviews start with this skeleton: client → (CDN) → load balancer → stateless app servers → cache → database. Draw it in 30 seconds, then spend your time on whatever the question makes hard.
+
+## Recap
+- Client → DNS → network → (CDN) → load balancer → app → cache → database.
+- Each hop adds latency and a possible failure.
+- Distance (round trips) often dominates.
+- Stateless app servers make load balancing easy.
+- Caches and CDNs exist to skip slow hops.
+
+## Quiz

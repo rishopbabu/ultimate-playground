@@ -1,0 +1,43 @@
+lesson: sd-caching
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "80% hit rate, 1 ms hits, 20 ms misses. Average latency?"
+    options:
+      - { id: a, text: "4.8 ms", correct: true }
+      - { id: b, text: "10.5 ms", why: "That's the simple average of 1 and 20." }
+      - { id: c, text: "1 ms", why: "Misses still cost 20 ms." }
+    explanation: "0.8 \u00d7 1 + 0.2 \u00d7 20 = 4.8 ms."
+  - id: q2
+    type: single
+    prompt: "In cache-aside, what happens on a miss?"
+    options:
+      - { id: a, text: "Read the DB, then store the result in the cache", correct: true }
+      - { id: b, text: "Return an error", why: "A miss isn't an error." }
+      - { id: c, text: "Wait for the cache to fill itself", why: "The app fills it." }
+    explanation: "The app populates the cache lazily."
+  - id: q3
+    type: single
+    prompt: "Why does a small cache help so much for most apps?"
+    options:
+      - { id: a, text: "Traffic is skewed toward a few popular items", correct: true }
+      - { id: b, text: "Memory is free", why: "It isn't." }
+      - { id: c, text: "Databases are always down", why: "Unrelated." }
+    explanation: "A few hot keys get most of the reads."
+  - id: q4
+    type: single
+    prompt: "What is a cache stampede?"
+    options:
+      - { id: a, text: "Many simultaneous misses on a hot key overload the DB", correct: true }
+      - { id: b, text: "A cache that's too big", why: "Size isn't the issue." }
+      - { id: c, text: "Evicting by LRU", why: "That's normal eviction." }
+    explanation: "Fix with request coalescing, locks or jittered TTLs."
+  - id: q5
+    type: single
+    prompt: "Which should NOT be served from a cache without a strict invalidation plan?"
+    options:
+      - { id: a, text: "An account balance used for payments", correct: true }
+      - { id: b, text: "A product image", why: "Static and safe to cache." }
+      - { id: c, text: "The home-page article list", why: "Slight staleness is fine." }
+    explanation: "Money needs exact, fresh values."

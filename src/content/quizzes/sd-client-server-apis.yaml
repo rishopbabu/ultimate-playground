@@ -1,0 +1,43 @@
+lesson: sd-client-server-apis
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which is the RESTful way to fetch user 42?"
+    options:
+      - { id: a, text: "GET /users/42", correct: true }
+      - { id: b, text: "POST /getUser?id=42", why: "Verbs belong in the method, not the URL." }
+      - { id: c, text: "GET /user/get/42", why: "Resource-style URLs avoid verbs." }
+    explanation: "Resources in URLs, actions as HTTP methods."
+  - id: q2
+    type: single
+    prompt: "What status fits a successfully created order?"
+    options:
+      - { id: a, text: "201 Created", correct: true }
+      - { id: b, text: "200 with an error field", why: "Errors deserve error status codes." }
+      - { id: c, text: "404", why: "That means not found." }
+    explanation: "201 signals a new resource was created."
+  - id: q3
+    type: single
+    prompt: "Why must the server validate input even if the app does?"
+    options:
+      - { id: a, text: "Clients can be modified or bypassed", correct: true }
+      - { id: b, text: "To slow attackers down", why: "It's about correctness and security." }
+      - { id: c, text: "It doesn't need to", why: "Never trust the client." }
+    explanation: "The server is the trust boundary."
+  - id: q4
+    type: single
+    prompt: "Why paginate list endpoints?"
+    options:
+      - { id: a, text: "To bound response size and cost", correct: true }
+      - { id: b, text: "REST requires it", why: "It's a practice, not a REST rule." }
+      - { id: c, text: "To make caching impossible", why: "Pagination often helps caching." }
+    explanation: "Unbounded lists break clients and databases."
+  - id: q5
+    type: single
+    prompt: "What does 'stateless' mean for APIs?"
+    options:
+      - { id: a, text: "Each request carries all the context it needs (e.g. the token)", correct: true }
+      - { id: b, text: "The server has no database", why: "It still stores data." }
+      - { id: c, text: "Responses are never cached", why: "Unrelated." }
+    explanation: "Stateless requests let any server answer."

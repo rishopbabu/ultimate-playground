@@ -1,0 +1,69 @@
+---
+id: sd-networking-basics
+title: "Networking Basics: DNS, TCP, TLS and HTTP"
+track: system-design
+level: S1
+module: foundations
+order: 5
+estMinutes: 20
+prerequisites: [sd-how-the-web-works]
+tags: [dns, tcp, tls, http, websockets]
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Networking is how bytes get from a client to a server and back:
+- **DNS** names → IP addresses.
+- **TCP** is a reliable, ordered connection. **UDP** is fast but unreliable.
+- **TLS** adds encryption on top of TCP, making HTTP into HTTPS.
+- **HTTP** is the request/response protocol for the web and APIs.
+- **WebSockets, SSE and long polling** keep a channel open for real-time updates.
+
+<Callout kind="concept">Each layer solves one problem: DNS finds *where*, TCP makes delivery *reliable*, TLS makes it *private*, and HTTP says *what* you want.</Callout>
+
+## Why do we need it?
+Network choices set your latency floor and shape your design. A chat app needs a persistent connection. A video call prefers UDP. A global API needs to cut round trips. When "the app is slow", the network is often the reason.
+
+## How does it work?
+1. **DNS:** the resolver asks root → TLD → authoritative servers. Answers are cached for their **TTL**.
+2. **TCP handshake:** SYN, SYN-ACK, ACK costs 1 round trip before any data flows.
+3. **TLS 1.3 handshake:** about 1 more round trip to agree on keys (0 on resumption).
+4. **HTTP:** a method (GET, POST, PUT, DELETE), a path, headers and an optional body. The response has a status (2xx ok, 3xx redirect, 4xx client error, 5xx server error), headers and a body.
+5. **Connection reuse:** keep-alive, and HTTP/2 multiplexing (many requests on one connection), avoid repeating the handshakes. HTTP/3 runs over QUIC (UDP) to reduce them further.
+6. **Real-time:** polling (ask repeatedly), long polling (server holds the request open), SSE (server → client stream), WebSockets (two-way, persistent).
+
+## See it
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** a phone call. Look up the number (DNS), dial and both say "hello?" (TCP handshake), agree to speak in code (TLS), then have the conversation (HTTP).
+- **Mini calculation:** a user 150 ms away on a fresh HTTPS connection waits about 3 round trips, roughly 450 ms, before the first byte. A reused connection waits one.
+- **Production:** a live sports-score app switched from polling every 2 seconds to SSE. It cut requests by 90% and pushed updates instantly.
+
+## Play with it
+Turn **HTTPS** off and on to see one round trip appear and disappear. With **User far from the data centre** on, notice that the handshakes alone exceed the server's work.
+
+## Try it
+For each scenario, pick polling, long polling, SSE or WebSockets and say why: (1) a stock ticker, (2) a two-player chess game, (3) a report-export progress bar, (4) an email inbox that refreshes every few minutes.
+
+## Common mistakes
+- Opening a new connection per request instead of reusing it.
+- Choosing WebSockets for one-way updates where SSE is simpler.
+- Forgetting DNS TTLs when migrating servers, so users keep hitting the old IP.
+- Treating 4xx and 5xx the same. Retry 5xx (carefully), not 4xx.
+
+## Interview angle
+Expect "TCP vs UDP?", "What happens in a TLS handshake (at a high level)?", "WebSockets vs SSE vs long polling?" and "Why is HTTP/2 faster?" Tie every answer to latency (round trips) and to the use case.
+
+## Recap
+- DNS finds the server; its answers are cached by TTL.
+- TCP = reliable connection (+1 RTT); TLS = encryption (+1 RTT).
+- HTTP = method + path + headers + body; status codes 2xx–5xx.
+- Reuse connections; HTTP/2 and HTTP/3 cut round trips.
+- Pick the real-time method by direction and frequency.
+
+## Quiz

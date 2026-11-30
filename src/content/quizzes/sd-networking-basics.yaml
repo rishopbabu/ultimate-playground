@@ -1,0 +1,43 @@
+lesson: sd-networking-basics
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "How many round trips does a TCP handshake add?"
+    options:
+      - { id: a, text: "1", correct: true }
+      - { id: b, text: "0", why: "SYN/SYN-ACK/ACK takes a round trip." }
+      - { id: c, text: "3", why: "Three messages, but one round trip before data." }
+    explanation: "One round trip before the request can be sent."
+  - id: q2
+    type: single
+    prompt: "Best fit for a two-player game with moves in both directions?"
+    options:
+      - { id: a, text: "WebSockets", correct: true }
+      - { id: b, text: "SSE", why: "SSE is server \u2192 client only." }
+      - { id: c, text: "Polling every minute", why: "Far too slow for gameplay." }
+    explanation: "WebSockets are two-way and persistent."
+  - id: q3
+    type: single
+    prompt: "What does a DNS TTL control?"
+    options:
+      - { id: a, text: "How long a DNS answer may be cached", correct: true }
+      - { id: b, text: "Packet size", why: "Unrelated." }
+      - { id: c, text: "Encryption strength", why: "That's TLS." }
+    explanation: "High TTLs mean slow migrations; low TTLs mean more lookups."
+  - id: q4
+    type: single
+    prompt: "Which status codes are generally safe to retry?"
+    options:
+      - { id: a, text: "5xx (with backoff)", correct: true }
+      - { id: b, text: "4xx", why: "The request itself is wrong; retrying repeats the error." }
+      - { id: c, text: "2xx", why: "They already succeeded." }
+    explanation: "Server errors may be temporary."
+  - id: q5
+    type: single
+    prompt: "Main benefit of HTTP/2 multiplexing?"
+    options:
+      - { id: a, text: "Many requests share one connection", correct: true }
+      - { id: b, text: "Encrypts by default", why: "Encryption comes from TLS." }
+      - { id: c, text: "Removes DNS", why: "DNS is still needed." }
+    explanation: "Fewer connections means fewer handshakes."

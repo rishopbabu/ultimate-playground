@@ -1,0 +1,64 @@
+---
+id: sd-caching
+title: "Caching Fundamentals"
+track: system-design
+level: S1
+module: foundations
+order: 7
+estMinutes: 20
+prerequisites: [sd-scaling]
+tags: [caching, redis, cdn]
+status: preview
+visuals: [cache]
+playables: [cache]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+A **cache** keeps a copy of frequently used data somewhere faster and closer than its original source, usually in memory, so repeat requests skip the slow path. Caches appear at every layer: the browser, the CDN, the app's memory, a shared cache (Redis or Memcached) and the database's own buffer.
+
+<Callout kind="concept">A cache is the snacks drawer by your desk. Most of what you want is there instantly; for anything else you walk to the kitchen (the database).</Callout>
+
+## Why do we need it?
+Reading from memory takes about 1 ms; a database query takes about 10–100 ms. Most traffic is **skewed**: a small set of items (the home page, trending posts, popular products) gets most of the reads. Caching those cuts latency *and* takes most of the load off the database, which is often the hardest part to scale.
+
+## How does it work?
+1. **Hit vs miss:** found in the cache = a hit (fast); not found = a miss (go to the source, then usually store the result).
+2. **Cache-aside (the most common pattern):** the app checks the cache, and on a miss reads the database and writes the cache.
+3. **Write strategies:** *write-through* updates the cache and database together; *write-back* writes to the cache and saves to the database later (fast, but risky); or simply *invalidate* the cached copy on writes.
+4. **Eviction:** when the cache is full, drop something. **LRU** (least recently used) is the usual default; LFU (least frequently used) is another option.
+5. **Expiry (TTL):** entries expire after a set time, which bounds how stale data can get.
+6. **Hard problems:** invalidation (stale data), **stampedes** (many misses at once hit the database) and **hot keys**.
+
+## See it
+<Visual id="cache" />
+
+## Real-world examples
+- **Everyday:** a library's "popular books" shelf by the entrance. A small shelf serves most visitors, and the rest go to the stacks.
+- **Mini calculation:** at an 80% hit rate with 1 ms hits and 20 ms misses, the average is 0.8 × 1 + 0.2 × 20 = 4.8 ms, and the database sees only 20% of the reads.
+- **Production:** an e-commerce site caches product pages in Redis with a 60-second TTL, and in a CDN for images. On sale day, 95% of reads never touch the database.
+
+## Play with it
+Set skew to **1.2** and slide the cache size up from 0. The first 5–10% of items gives most of the hit rate. Now drop skew to **0.2** (evenly spread traffic) and see how little a cache helps.
+
+## Try it
+Your product page shows price and stock. Price changes rarely; stock changes on every purchase. Decide what to cache, for how long, and what should happen on a purchase. Write it as cache-aside steps.
+
+## Common mistakes
+- Caching data that must always be exact (like a bank balance) without an invalidation plan.
+- No TTL, so stale data lives forever.
+- Making the cache the only copy of data: it's a copy, so the database stays the source of truth.
+- Ignoring stampedes. When a hot key expires, thousands of requests hit the database at once.
+
+## Interview angle
+Say where you'd cache (CDN for static files, Redis for hot reads), which pattern you'd use (cache-aside), the TTL, and the invalidation plan. Mention the expected hit rate and the database load it saves. Bonus: stampede protection (request coalescing, jittered TTLs).
+
+## Recap
+- A cache is a fast copy of hot data.
+- Skewed traffic makes a small cache very effective.
+- Cache-aside is the default; choose a write strategy deliberately.
+- LRU eviction plus a TTL bound memory use and staleness.
+- Invalidation and stampedes are the hard parts.
+
+## Quiz

@@ -47,5 +47,12 @@
   "search-rotated-array": "/dsa/python/search-rotated-array",
   "three-sum": "/dsa/python/three-sum",
   "top-k-frequent": "/dsa/python/top-k-frequent",
-  "validate-bst": "/dsa/python/validate-bst"
+  "validate-bst": "/dsa/python/validate-bst",
+  "sd-how-the-web-works": "/learn/system-design/sd-how-the-web-works",
+  "sd-what-is-system-design": "/learn/system-design/sd-what-is-system-design",
+  "sd-core-vocabulary": "/learn/system-design/sd-core-vocabulary",
+  "sd-networking-basics": "/learn/system-design/sd-networking-basics",
+  "sd-client-server-apis": "/learn/system-design/sd-client-server-apis",
+  "sd-scaling": "/learn/system-design/sd-scaling",
+  "sd-caching": "/learn/system-design/sd-caching"
 }

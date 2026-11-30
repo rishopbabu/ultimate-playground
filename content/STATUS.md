@@ -5,7 +5,7 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 ## Frontend Web L0–L2 (target ≈ 30 lessons)
 | # | Lesson | Visual / playable | Status |
 |---|---|---|---|
-| 1 | What is the web? | request-journey | ⬜ (placeholder, draft) |
+| 1 | What is the web? | request-journey | ✅ |
 | 2 | HTML, CSS, JS: skeleton, skin, muscles | dom-tree | ✅ |
 | 3 | Your first page in 60 seconds | web playground | ⬜ |
 | 4 | Reading errors & DevTools | web playground | ⬜ |
@@ -44,8 +44,8 @@ Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-c
 Deferred ⬜: min-stack and linked-list-cycle (need class-design / cycle-building test support)
 
 ## System Design S0–S1 (target 8 lessons)
-1 How the web & apps work ⬜ · 2 What is system design + 5-step framework ⬜ · 3 Core vocabulary (latency, throughput, nines) ⬜ · 4 Back-of-envelope estimation ✅ · 5 Networking basics ⬜ · 6 Client-server & APIs ⬜ · 7 Scaling: vertical vs horizontal ⬜ · 8 Caching intro ⬜
-Tools: capacity calculator ✅ · request-journey visual ⬜
+All 8 ✅: how the web works · client-server & APIs · what is system design · latency/throughput/availability · estimation · networking basics · scaling · caching
+Tools ✅: capacity calculator · request journey · availability · scaling · cache simulator
 
 ## Platform
 Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ⬜ · README/CONTRIBUTING ⬜

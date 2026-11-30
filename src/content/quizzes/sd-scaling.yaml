@@ -1,0 +1,43 @@
+lesson: sd-scaling
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Main limit of vertical scaling?"
+    options:
+      - { id: a, text: "A hardware ceiling and a single point of failure", correct: true }
+      - { id: b, text: "Needs code changes", why: "It usually doesn't." }
+      - { id: c, text: "Can't use databases", why: "Unrelated." }
+    explanation: "Bigger boxes run out, and one box failing means downtime."
+  - id: q2
+    type: single
+    prompt: "What does horizontal scaling require of app servers?"
+    options:
+      - { id: a, text: "Statelessness (shared session store)", correct: true }
+      - { id: b, text: "Larger disks", why: "Unrelated." }
+      - { id: c, text: "A different language", why: "Unrelated." }
+    explanation: "Any server must be able to handle any request."
+  - id: q3
+    type: single
+    prompt: "Why target ~60\u201370% utilisation?"
+    options:
+      - { id: a, text: "Headroom for spikes and server failures", correct: true }
+      - { id: b, text: "CPUs break above 70%", why: "They don't; queues and latency grow." }
+      - { id: c, text: "It's cheaper", why: "It costs more, but it's safer." }
+    explanation: "Busy systems queue up and latency jumps."
+  - id: q4
+    type: single
+    prompt: "12,000 req/s; each server handles 400 req/s at your target utilisation. Servers needed?"
+    options:
+      - { id: a, text: "30", correct: true }
+      - { id: b, text: "12", why: "That would be 1,000 req/s each." }
+      - { id: c, text: "300", why: "Off by 10\u00d7." }
+    explanation: "12,000 \u00f7 400 = 30 (plus spares for failures)."
+  - id: q5
+    type: single
+    prompt: "You scaled app servers 10\u00d7 but latency didn't improve. Likely cause?"
+    options:
+      - { id: a, text: "The database is the bottleneck", correct: true }
+      - { id: b, text: "Too many load balancers", why: "Unlikely to be the issue." }
+      - { id: c, text: "Servers are too fast", why: "That doesn't add latency." }
+    explanation: "Find the tier that's actually saturated."

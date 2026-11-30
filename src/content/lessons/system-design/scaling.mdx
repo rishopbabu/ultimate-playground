@@ -1,0 +1,68 @@
+---
+id: sd-scaling
+title: "Scaling: Vertical vs Horizontal"
+track: system-design
+level: S1
+module: foundations
+order: 6
+estMinutes: 20
+prerequisites: [sd-core-vocabulary]
+tags: [scalability, load-balancing]
+status: preview
+visuals: [scaling]
+playables: [scaling]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+**Scaling** means handling more load. There are two basic moves:
+- **Vertical scaling (scale up):** a bigger machine, with more CPU and RAM.
+- **Horizontal scaling (scale out):** more machines behind a **load balancer**.
+
+<Callout kind="concept">Vertical is hiring one superhuman chef. Horizontal is hiring more chefs and a host who shares out the orders.</Callout>
+
+## Why do we need it?
+Traffic grows, and spikes happen: launches, sales, the news. A system that can't scale gets slow, then falls over. The choice affects cost, reliability (one big box is a single point of failure) and how far you can grow, because even the biggest machine has a ceiling.
+
+## How does it work?
+1. **Vertical:** simple, with no code changes, but it has a hard ceiling, costs more per unit at the top end, and one machine failing means total downtime.
+2. **Horizontal:** a load balancer spreads requests across N identical servers.
+   - App servers must be **stateless**: sessions live in a shared store such as Redis, files in object storage.
+   - Lose one server and the rest absorb its load (**N+1** capacity).
+   - **Autoscaling** adds and removes servers based on CPU or queue depth.
+3. **Headroom:** run at about 60–70% utilisation so spikes and failures don't push you over 100%.
+4. **Databases** are the hard part. Read replicas scale reads; sharding scales writes. Both have their own lessons later.
+5. In practice, teams scale vertically first because it's cheap and simple, then horizontally once they need resilience or more capacity than one box can give.
+
+## See it
+<Visual id="scaling" />
+
+## Real-world examples
+- **Everyday:** a supermarket at Christmas opens more tills (horizontal) rather than training one cashier to scan ten times faster (vertical).
+- **Mini calculation:** 12,000 req/s at 500 req/s per small server and 70% target utilisation needs ceil(12,000 / 350) = 35 servers, or one X-Large machine with no redundancy.
+- **Production:** a ticketing site autoscales app servers from 20 to 400 during a big on-sale, then back down. The stateless design (sessions in Redis) is what makes that possible.
+
+## Play with it
+Push traffic to 20,000 req/s in **Vertical** mode and find the ceiling. Switch to **Horizontal** and compare the cost and the "survives one server failing" row.
+
+## Try it
+Your app server keeps user sessions in local memory. List what breaks when you add a second server behind a round-robin load balancer, and two ways to fix it.
+
+## Common mistakes
+- Scaling app servers while the database is the real bottleneck.
+- Running servers at 95% utilisation with no headroom for spikes or failures.
+- Sticky sessions used as a crutch instead of stateless design.
+- Forgetting that the load balancer itself needs redundancy.
+
+## Interview angle
+State which tier you're scaling and why: "App servers are stateless, so we scale them horizontally behind an L7 load balancer with autoscaling on CPU; the database comes next: read replicas first, then sharding by user ID if writes grow." Always mention removing single points of failure.
+
+## Recap
+- Vertical = bigger box: simple, but it has a ceiling and is a single point of failure.
+- Horizontal = more boxes + a load balancer: resilient and elastic.
+- Stateless app servers are required for horizontal scaling.
+- Keep headroom (~60–70% utilisation).
+- The database is usually the hardest tier to scale.
+
+## Quiz

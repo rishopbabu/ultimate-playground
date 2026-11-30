@@ -13,5 +13,9 @@ export const manifests: VisualManifest[] = [
   { id: 'event-loop', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Step through the call stack, Web APIs, microtask and task queues as JavaScript code runs.' },
   { id: 'closures', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Create counters and call them to see each closure keep its own scope and variable.' },
   { id: 'event-propagation', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Toggle capture and bubble listeners and step a click event down and back up the DOM.' },
+  { id: 'request-journey', version: '1.0.0', tracks: ['system-design', 'frontend-web'], a11yDescription: 'Step a web request through DNS, TCP, TLS, CDN, load balancer, app, cache and database with a latency waterfall.' },
+  { id: 'availability', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Combine tiers in series and replicas in parallel to see system availability and yearly downtime.' },
+  { id: 'scaling', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Increase traffic and compare one bigger server with more servers behind a load balancer.' },
+  { id: 'cache', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Change cache size and traffic skew and watch the LRU hit rate and average latency.' },
 ];
 manifests.forEach(registerVisual);

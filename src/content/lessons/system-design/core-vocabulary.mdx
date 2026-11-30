@@ -1,0 +1,68 @@
+---
+id: sd-core-vocabulary
+title: "Latency, Throughput and Availability"
+track: system-design
+level: S1
+module: foundations
+order: 3
+estMinutes: 20
+prerequisites: [sd-what-is-system-design]
+tags: [latency, throughput, availability, sla]
+status: preview
+visuals: [availability]
+playables: [availability]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Three words describe how well a system performs:
+- **Latency:** how long *one* request takes (ms). Often quoted as percentiles: p50, p95, p99.
+- **Throughput:** how *many* requests are handled per second (QPS or RPS).
+- **Availability:** the share of time the system works, often written in "nines". 99.9% is "three nines".
+
+<Callout kind="concept">A motorway: latency is how long your trip takes, throughput is how many cars pass per hour, and availability is how often the road is open.</Callout>
+
+## Why do we need it?
+Requirements like "fast" and "reliable" can't be designed or tested. "p99 under 200 ms at 5,000 RPS with 99.95% availability" can. These words also let teams agree on promises: an **SLA** is the promise to customers, an **SLO** is the internal target, and an **SLI** is the measurement.
+
+## How does it work?
+1. **Latency percentiles:** p99 = 200 ms means 99% of requests are faster than that. Averages hide slow outliers, and users notice the outliers.
+2. **Throughput vs latency:** as a server gets busier, queues form and latency climbs sharply near full capacity.
+3. **Availability maths:**
+   - Parts in **series** (all must work) **multiply**: 99.9% × 99.9% ≈ 99.8%.
+   - **Replicas** in parallel (any one is enough): 1 − (1 − a)ⁿ. Two 99% replicas give 99.99%.
+4. **Downtime budgets:** 99.9% ≈ 8.8 h a year; 99.99% ≈ 53 min; 99.999% ≈ 5 min.
+5. **Reliability** (working correctly) and **durability** (not losing data) are related but separate.
+
+## See it
+<Visual id="availability" />
+
+## Real-world examples
+- **Everyday:** a coffee shop. Latency is your wait for one coffee; throughput is coffees per hour; availability is the hours it's actually open versus advertised.
+- **Mini calculation:** a load balancer (99.99%) → app (99.9%) → database (99.9%) ≈ 99.79%, about 18 hours of downtime a year. Add a second app server and a database replica and it rises above 99.98%.
+- **Production:** a payments API promises a 99.95% monthly SLA, about 22 minutes of downtime. The team sets an SLO of 99.97% to keep a safety margin, and alerts on the error-rate SLI.
+
+## Play with it
+Start with every tier at one replica. Add replicas to the **weakest** tier (it's outlined), and watch the yearly downtime fall. Then notice that the load balancer becomes the new weakest link.
+
+## Try it
+A product manager asks for "five nines". Use the calculator to find a combination of tiers and replicas that reaches 99.999%, and note how many extra machines it takes. Then argue whether the product really needs it.
+
+## Common mistakes
+- Reporting average latency instead of p95 or p99.
+- Assuming that adding parts in series makes things more reliable. Each one *lowers* availability.
+- Promising more nines than your dependencies (cloud region, DNS, payment provider) offer.
+- Confusing throughput with bandwidth (requests per second vs bytes per second).
+
+## Interview angle
+Turn vague requirements into numbers: "Let's target p99 < 200 ms for reads and 99.9% availability." When you add replicas, explain the maths. When asked "how do you get more nines?", talk about removing single points of failure, redundancy across zones, and graceful degradation.
+
+## Recap
+- Latency = time per request; use percentiles.
+- Throughput = requests per second.
+- Availability = uptime share; parts in series multiply, replicas add nines.
+- SLA (promise) ⊇ SLO (target) ← SLI (measurement).
+- Every extra nine costs much more.
+
+## Quiz

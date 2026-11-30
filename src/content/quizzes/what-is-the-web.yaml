@@ -1,0 +1,43 @@
+lesson: what-is-the-web
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does DNS do?"
+    options:
+      - { id: a, text: "Turns a domain name into an IP address", correct: true }
+      - { id: b, text: "Encrypts the page", why: "That's TLS/HTTPS." }
+      - { id: c, text: "Draws the page on screen", why: "That's the browser's rendering engine." }
+    explanation: "DNS is the internet's address book."
+  - id: q2
+    type: single
+    prompt: "Which part is the 'client'?"
+    options:
+      - { id: a, text: "Your browser", correct: true }
+      - { id: b, text: "The database", why: "It's behind the server." }
+      - { id: c, text: "The DNS server", why: "It's a helper service, not the client." }
+    explanation: "The browser sends requests; servers answer."
+  - id: q3
+    type: single
+    prompt: "What does a 404 status mean?"
+    options:
+      - { id: a, text: "Not found", correct: true }
+      - { id: b, text: "Success", why: "That's 200." }
+      - { id: c, text: "Server crashed", why: "That's 5xx." }
+    explanation: "4xx = the request asked for something wrong or missing."
+  - id: q4
+    type: single
+    prompt: "Why do big sites use CDNs?"
+    options:
+      - { id: a, text: "To serve files from servers close to each user", correct: true }
+      - { id: b, text: "To store passwords", why: "A CDN caches public content." }
+      - { id: c, text: "To replace DNS", why: "CDNs rely on DNS; they don't replace it." }
+    explanation: "Shorter distance = fewer, faster round trips."
+  - id: q5
+    type: single
+    prompt: "When you open a page, how many requests usually happen?"
+    options:
+      - { id: a, text: "Many: the HTML first, then CSS, JS and images", correct: true }
+      - { id: b, text: "Exactly one", why: "Pages pull in many sub-resources." }
+      - { id: c, text: "None, pages are installed", why: "Pages are fetched over HTTP." }
+    explanation: "The HTML lists more files to fetch."

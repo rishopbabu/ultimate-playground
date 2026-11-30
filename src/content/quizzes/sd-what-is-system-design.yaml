@@ -1,0 +1,43 @@
+lesson: sd-what-is-system-design
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What's the FIRST step of the framework?"
+    options:
+      - { id: a, text: "Clarify requirements", correct: true }
+      - { id: b, text: "Draw the boxes", why: "Without requirements you can't justify the boxes." }
+      - { id: c, text: "Pick a database", why: "Choose after you know the needs." }
+    explanation: "Requirements drive every later choice."
+  - id: q2
+    type: single
+    prompt: "Which is a NON-functional requirement?"
+    options:
+      - { id: a, text: "p99 latency under 200 ms", correct: true }
+      - { id: b, text: "Users can post photos", why: "That's a feature (functional)." }
+      - { id: c, text: "Users can follow others", why: "Also functional." }
+    explanation: "Non-functional = qualities: speed, scale, availability, cost."
+  - id: q3
+    type: single
+    prompt: "Why estimate scale early?"
+    options:
+      - { id: a, text: "Numbers decide which components you need", correct: true }
+      - { id: b, text: "Interviewers like maths", why: "It's about justifying the design." }
+      - { id: c, text: "To pick a programming language", why: "Scale rarely decides the language." }
+    explanation: "40 QPS and 40,000 QPS need different designs."
+  - id: q4
+    type: single
+    prompt: "A good deep dive focuses on\u2026"
+    options:
+      - { id: a, text: "The hardest or riskiest part", correct: true }
+      - { id: b, text: "Every component equally", why: "There isn't time; prioritise." }
+      - { id: c, text: "The UI colours", why: "Out of scope." }
+    explanation: "Spend time where the design can fail."
+  - id: q5
+    type: single
+    prompt: "Naming 'Kafka' without explaining why is\u2026"
+    options:
+      - { id: a, text: "A weak signal: tie each component to a need", correct: true }
+      - { id: b, text: "Always impressive", why: "Tools without reasons look like guessing." }
+      - { id: c, text: "Required in interviews", why: "No specific tool is required." }
+    explanation: "Justify every component with a requirement."

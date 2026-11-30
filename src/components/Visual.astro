@@ -12,7 +12,11 @@ import DomTree from '../visuals/DomTree';
 import EventLoop from '../visuals/EventLoop';
 import Closures from '../visuals/Closures';
 import EventPropagation from '../visuals/EventPropagation';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
+import RequestJourney from '../visuals/RequestJourney';
+import Availability from '../visuals/Availability';
+import Scaling from '../visuals/Scaling';
+import CacheSim from '../visuals/CacheSim';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -26,3 +30,7 @@ const { id, preset } = Astro.props;
 {id === 'event-loop' && <EventLoop client:visible preset={preset} />}
 {id === 'closures' && <Closures client:visible />}
 {id === 'event-propagation' && <EventPropagation client:visible />}
+{id === 'request-journey' && <RequestJourney client:visible />}
+{id === 'availability' && <Availability client:visible />}
+{id === 'scaling' && <Scaling client:visible />}
+{id === 'cache' && <CacheSim client:visible />}

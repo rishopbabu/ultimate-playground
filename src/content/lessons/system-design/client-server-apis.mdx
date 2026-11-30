@@ -1,0 +1,66 @@
+---
+id: sd-client-server-apis
+title: "Client–Server and APIs"
+track: system-design
+level: S0
+module: basics
+order: 2
+estMinutes: 15
+prerequisites: [sd-how-the-web-works]
+tags: [api, rest, client-server]
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+In the **client–server** model, many clients (apps, browsers, other services) send requests to a server that owns the data and the rules. An **API** (Application Programming Interface) is the contract they use: which endpoints exist, what to send, and what comes back. Most web APIs follow **REST**: resources at URLs, acted on with HTTP methods and exchanged as JSON.
+
+<Callout kind="concept">An API is a restaurant menu. You don't walk into the kitchen; you order from a fixed list, in a known format, and get a predictable dish back.</Callout>
+
+## Why do we need it?
+Clients can't be trusted with the database: anyone can modify an app. The server enforces the rules (auth, validation, business logic) in one place, and one API can serve the iPhone app, the Android app, the website and partner integrations all at once.
+
+## How does it work?
+1. **Resources as URLs:** `/users/42`, `/users/42/orders`.
+2. **Methods:** GET (read), POST (create), PUT/PATCH (update), DELETE (remove).
+3. **Request:** method + URL + headers (auth token, content type) + JSON body.
+4. **Response:** a status code (200, 201, 400, 401, 404, 500) + a JSON body.
+5. **Stateless:** every request carries everything needed, such as the auth token, so any server can answer it.
+6. **Good contracts:** pagination for lists, versioning (`/v1/`), idempotency keys for retries, and clear error bodies.
+
+## See it
+One API call, end to end:
+
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** a bank teller window. You can't open the vault; you submit a slip (the request), the teller checks your ID (auth) and rules (validation), then returns a receipt (the response).
+- **Mini code:** `POST /v1/orders` with `{"items":[{"sku":"TEA","qty":2}]}` returns `201 Created` with `{"id":"o_91","total":7.5}`.
+- **Production:** a food-delivery company has one orders API behind its customer app, courier app, restaurant tablet and web dashboard, so the business rules live in one place.
+
+## Play with it
+Turn on **App cache hit** for a "GET menu" call (cacheable), then imagine "POST order". Why can't that one be served from a cache?
+
+## Try it
+Design the endpoints for a simple to-do app: list, create, update, complete and delete tasks. Write the method, URL, an example body and the success status code for each. Then add pagination to the list endpoint.
+
+## Common mistakes
+- Verbs in URLs (`/getUser`) instead of resources plus methods (`GET /users/42`).
+- Returning 200 with `{"error": …}` instead of the right status code.
+- Trusting client-side validation alone.
+- Unbounded list endpoints with no pagination, so one request returns a million rows.
+
+## Interview angle
+In design rounds, write the API early: 3–5 key endpoints with methods, paths and payloads. Mention auth, pagination (cursor vs offset), idempotency for POSTs that may be retried, and versioning.
+
+## Recap
+- Clients ask; the server owns data and rules.
+- An API is the contract; REST = resources + HTTP methods + JSON.
+- Status codes carry meaning: 2xx, 4xx, 5xx.
+- Stateless requests make scaling easy.
+- Paginate, version and make retries safe.
+
+## Quiz

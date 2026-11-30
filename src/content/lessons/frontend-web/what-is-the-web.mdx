@@ -5,9 +5,60 @@ track: frontend-web
 level: L0
 module: absolute-zero
 order: 1
-estMinutes: 10
-status: draft
+estMinutes: 12
+tags: [web, http, basics]
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
 ---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
 
 ## What is it?
-Placeholder lesson. Real content lands in Phase 2.
+The **web** is a huge collection of pages and apps that live on computers called **servers**. Your **browser** (the client) asks a server for a page using a URL, and the server sends it back. That ask-and-answer is called **HTTP**.
+
+<Callout kind="concept">The browser is a customer, the URL is the shop's address, HTTP is the language they speak at the counter, and the server is the shop.</Callout>
+
+## Why do we need it?
+Before the web, sharing a document meant posting a disk or emailing a file. The web lets anyone publish once, and anyone with a link can open it instantly on any device. Every web app you'll build, from a portfolio to a shop, sits on this one idea.
+
+## How does it work?
+1. You type `shop.example` or tap a link.
+2. **DNS** turns the name into an IP address (the server's phone number).
+3. The browser opens a **connection** to that address. With HTTPS it's encrypted.
+4. It sends an **HTTP request**: `GET /products`.
+5. The server replies with a **response**: a status code (200 OK, 404 Not Found) plus content such as HTML, CSS, JavaScript and images.
+6. The browser turns that into the page you see, then fetches any extra files the page needs.
+
+## See it
+Step through one request and watch where the time goes:
+
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** ordering at a takeaway counter. You (the browser) give an order (the request), the kitchen (the server) prepares it, and you get a bag back (the response) with a receipt (the status code).
+- **Mini code:** opening `https://shop.example/products` sends roughly `GET /products HTTP/1.1`, and the server replies `200 OK` with the HTML.
+- **Production:** a news site serves images from a **CDN** close to each reader, so a reader in Sydney doesn't wait for a server in London.
+
+## Play with it
+Tick **User far from the data centre** and watch the handshakes get slower. Then tick **CDN enabled** and **Requesting a static file** to see why big sites use CDNs.
+
+## Try it
+Open your browser's DevTools (F12) → **Network** tab, then reload any website. Find the first request: its status code, its size, and how long it took. Compare that with the steps in the visual.
+
+## Common mistakes
+- Thinking "the internet" and "the web" are the same thing. The web is one service that runs *on* the internet (email is another).
+- Believing the whole page arrives in one go. The HTML arrives first, then dozens of follow-up requests fetch images, CSS and JS.
+- Forgetting that every request has a cost. Distance and handshakes add delay before any data flows.
+
+## Interview angle
+"What happens when you type a URL and press Enter?" is the classic opener. Walk through DNS → TCP (+TLS) → HTTP request → server work → response → rendering, and mention caching and CDNs as ways to speed it up.
+
+## Recap
+- Browser (client) asks; server answers.
+- DNS turns names into addresses.
+- HTTP is the request/response language; HTTPS is its encrypted version.
+- A response has a status code and content.
+- Distance and round trips cost time; CDNs and caches cut it down.
+
+## Quiz

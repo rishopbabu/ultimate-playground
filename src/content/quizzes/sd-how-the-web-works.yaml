@@ -1,0 +1,43 @@
+lesson: sd-how-the-web-works
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does a load balancer do?"
+    options:
+      - { id: a, text: "Spreads requests across many servers", correct: true }
+      - { id: b, text: "Stores user data", why: "That's the database." }
+      - { id: c, text: "Encrypts traffic only", why: "It may terminate TLS, but its main job is distribution." }
+    explanation: "It picks a healthy server for each request."
+  - id: q2
+    type: single
+    prompt: "Why should app servers be stateless?"
+    options:
+      - { id: a, text: "So any server can handle any request", correct: true }
+      - { id: b, text: "To save disk space", why: "It's about routing and scaling, not disk." }
+      - { id: c, text: "Because databases require it", why: "It's an app-tier design choice." }
+    explanation: "Statelessness makes load balancing and scaling simple."
+  - id: q3
+    type: single
+    prompt: "A user 150 ms away opens a fresh HTTPS connection. Roughly how long before the first byte?"
+    options:
+      - { id: a, text: "\u2248 450\u2013600 ms", correct: true }
+      - { id: b, text: "\u2248 15 ms", why: "Each round trip alone is 150 ms." }
+      - { id: c, text: "\u2248 5 s", why: "That's far more than a few round trips." }
+    explanation: "DNS + TCP + TLS + request \u2248 3\u20134 round trips."
+  - id: q4
+    type: single
+    prompt: "What is the cache's role?"
+    options:
+      - { id: a, text: "Serve hot data fast and reduce DB load", correct: true }
+      - { id: b, text: "Be the permanent source of truth", why: "That's the database." }
+      - { id: c, text: "Balance traffic", why: "That's the load balancer." }
+    explanation: "Caches skip the slow path for popular data."
+  - id: q5
+    type: single
+    prompt: "Which usually dominates latency for distant users?"
+    options:
+      - { id: a, text: "Network round trips", correct: true }
+      - { id: b, text: "Reading from the cache", why: "A cache hit is about 1 ms." }
+      - { id: c, text: "The load balancer", why: "It adds about 1 ms." }
+    explanation: "Distance multiplied by round trips adds up fastest."

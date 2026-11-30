@@ -1,0 +1,43 @@
+lesson: sd-core-vocabulary
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Two components in series, each 99.9% available. System availability?"
+    options:
+      - { id: a, text: "\u2248 99.8%", correct: true }
+      - { id: b, text: "99.9%", why: "Each one can fail independently." }
+      - { id: c, text: "99.99%", why: "That's two in parallel." }
+    explanation: "Series multiply: 0.999 \u00d7 0.999 \u2248 0.998."
+  - id: q2
+    type: single
+    prompt: "Two replicas in parallel, each 99% available?"
+    options:
+      - { id: a, text: "99.99%", correct: true }
+      - { id: b, text: "98%", why: "That's series." }
+      - { id: c, text: "99%", why: "A replica adds redundancy." }
+    explanation: "1 \u2212 (0.01)\u00b2 = 0.9999."
+  - id: q3
+    type: single
+    prompt: "About how much downtime per year is 99.9%?"
+    options:
+      - { id: a, text: "\u2248 8.8 hours", correct: true }
+      - { id: b, text: "\u2248 5 minutes", why: "That's five nines." }
+      - { id: c, text: "\u2248 3.6 days", why: "That's 99%." }
+    explanation: "0.1% of 8,760 hours \u2248 8.76 hours."
+  - id: q4
+    type: single
+    prompt: "Why use p99 rather than average latency?"
+    options:
+      - { id: a, text: "Averages hide the slow requests users actually feel", correct: true }
+      - { id: b, text: "p99 is always lower", why: "It's the slow tail, so it's higher." }
+      - { id: c, text: "Averages can't be measured", why: "They can; they're just misleading." }
+    explanation: "Tail latency shows the worst real experiences."
+  - id: q5
+    type: single
+    prompt: "SLO vs SLA?"
+    options:
+      - { id: a, text: "SLO = internal target; SLA = promise to customers", correct: true }
+      - { id: b, text: "They're identical", why: "The SLA usually has penalties; the SLO is stricter and internal." }
+      - { id: c, text: "SLA is the measurement", why: "That's the SLI." }
+    explanation: "SLI measures, SLO targets, SLA promises."

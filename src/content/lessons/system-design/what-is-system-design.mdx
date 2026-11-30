@@ -1,0 +1,66 @@
+---
+id: sd-what-is-system-design
+title: "What is System Design? The 5-Step Framework"
+track: system-design
+level: S1
+module: foundations
+order: 2
+estMinutes: 15
+prerequisites: [sd-how-the-web-works]
+tags: [framework, interviews]
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+**System design** is deciding *which parts* a software system needs, *how they connect* and *what trade-offs* you accept, so it meets its requirements for features, scale, speed, reliability and cost. It's the architecture of software, like city planning rather than building one house.
+
+<Callout kind="concept">Coding answers "how do I build this function?". System design answers "what pieces do we need so this still works with 10 million users, at 3 a.m., when a server dies?".</Callout>
+
+## Why do we need it?
+A design that works for 100 users can collapse at 100,000. Changing an architecture later is slow and expensive. Good design up front, written down with its trade-offs, saves months. It's also a core interview round for mid-level and senior engineers.
+
+## How does it work?
+Use the same **5 steps** every time:
+1. **Clarify requirements.** *Functional:* what does it do? *Non-functional:* how many users, how fast, how available, how consistent?
+2. **Estimate scale.** Back-of-envelope QPS, storage and bandwidth (covered in its own lesson).
+3. **High-level design.** Draw the boxes: client, load balancer, services, cache, database, queue. Show the main request paths.
+4. **Deep dive.** Pick the hardest parts, such as the data model, a hot path or a bottleneck, and design them properly.
+5. **Trade-offs and evolution.** What fails, and what then? What changes at 10× the traffic? What did you choose *not* to do, and why?
+
+## See it
+Every high-level design starts from this baseline path. Treat each toggle as a design decision:
+
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** planning a wedding. Clarify (how many guests, what budget), estimate (seats, food), lay out the plan (venue, catering), dive into the risky parts (weather backup), and accept trade-offs (cost vs size).
+- **Mini example:** a URL shortener. Requirements → 40 writes/s and 4K reads/s → load balancer + app + key-value store + cache → deep dive on short-code generation → trade-off between 301 and 302 redirects.
+- **Production:** a team writes a one-page design doc using these steps before building a notifications service. Reviewers catch that "exactly-once delivery" wasn't actually a requirement, which saves weeks.
+
+## Play with it
+In the visual, imagine you're designing a photo-sharing app. Which toggles (CDN, app cache) would you choose, and what requirement justifies each?
+
+## Try it
+Pick an app you use daily. Write two functional and three non-functional requirements for it, then sketch the five boxes it most likely has. Five minutes, pen and paper.
+
+## Common mistakes
+- Jumping straight to boxes without clarifying requirements.
+- Designing for Google scale when the requirement is 1,000 users.
+- Naming technologies ("Kafka!") without saying what problem they solve.
+- Never mentioning failure modes or trade-offs.
+
+## Interview angle
+Interviewers grade the *process*: clarifying questions, numbers, a clear diagram, a focused deep dive and honest trade-offs. Say the steps out loud ("let me clarify requirements first…") and keep an eye on time: about 5 / 5 / 10 / 15 / 5 minutes.
+
+## Recap
+- System design = parts + connections + trade-offs.
+- Clarify → Estimate → High-level → Deep dive → Trade-offs.
+- Non-functional requirements drive most decisions.
+- Justify every component with a requirement.
+- Always discuss failure and growth.
+
+## Quiz
