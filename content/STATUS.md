@@ -10,19 +10,19 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 3 | Your first page in 60 seconds | web playground | ⬜ |
 | 4 | Reading errors & DevTools | web playground | ⬜ |
 | 5 | Elements, tags, attributes | dom-tree | ✅ |
-| 6 | Text, links, images, lists, tables | web playground | ⬜ |
+| 6 | Text, links, images, lists, tables | dom-tree | ✅ |
 | 7 | Semantic HTML | dom-tree | ✅ |
-| 8 | Forms & validation | web playground | ⬜ |
-| 9 | Accessibility fundamentals | a11y-tree | ⬜ |
-| 10 | How CSS works: selectors → declarations | selector-tester | ⬜ |
-| 11 | Colours, units, typography | contrast-checker | ⬜ |
+| 8 | Forms & validation | dom-tree | ✅ |
+| 9 | Accessibility fundamentals | contrast | ✅ |
+| 10 | How CSS works: selectors → declarations | selector-tester | ✅ |
+| 11 | Colours, units, typography | contrast | ✅ |
 | 12 | The box model | box-model | ✅ |
-| 13 | Display & positioning | position-playground | ⬜ |
+| 13 | Display & positioning | position | ✅ |
 | 14 | Cascade, specificity, inheritance | specificity | ✅ |
 | 15 | Flexbox | flexbox | ✅ |
 | 16 | Grid | grid | ✅ |
-| 17 | Responsive design & media queries | viewport-slider | ⬜ |
-| 18 | Transitions & animations | bezier-editor | ⬜ |
+| 17 | Responsive design & media queries | responsive | ✅ |
+| 18 | Transitions & animations | bezier | ✅ |
 | 19 | CSS variables & modern CSS | web playground | ⬜ |
 | 20 | JS variables, types, operators | web playground | ⬜ |
 | 21 | Control flow & functions | web playground | ⬜ |

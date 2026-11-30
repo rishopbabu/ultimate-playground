@@ -1,0 +1,43 @@
+lesson: html-forms
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Why use type=\"email\" instead of type=\"text\"?"
+    options:
+      - { id: a, text: "Email keyboard on phones + built-in format check", correct: true }
+      - { id: b, text: "It encrypts the email", why: "Inputs don't encrypt anything." }
+      - { id: c, text: "It's required by servers", why: "Servers can't see the input type." }
+    explanation: "The right type improves input and validation."
+  - id: q2
+    type: single
+    prompt: "How do you connect a label to an input?"
+    options:
+      - { id: a, text: "for on the label matches the input's id", correct: true }
+      - { id: b, text: "Put them next to each other", why: "Being close isn't a programmatic link." }
+      - { id: c, text: "Use a placeholder", why: "Placeholders aren't labels." }
+    explanation: "Or wrap the input inside the label."
+  - id: q3
+    type: single
+    prompt: "Is client-side validation enough for security?"
+    options:
+      - { id: a, text: "No, always re-validate on the server", correct: true }
+      - { id: b, text: "Yes, browsers enforce it", why: "Anyone can bypass the browser." }
+      - { id: c, text: "Only for passwords", why: "It applies to all input." }
+    explanation: "Client checks are for user experience; server checks are for safety."
+  - id: q4
+    type: single
+    prompt: "Which groups a set of radio buttons accessibly?"
+    options:
+      - { id: a, text: "<fieldset> with <legend>", correct: true }
+      - { id: b, text: "<div class=\"group\">", why: "It has no semantics." }
+      - { id: c, text: "<section>", why: "Not meant for form groups." }
+    explanation: "The legend names the group for screen readers."
+  - id: q5
+    type: single
+    prompt: "What does autocomplete=\"email\" do?"
+    options:
+      - { id: a, text: "Lets browsers and password managers fill the field", correct: true }
+      - { id: b, text: "Validates the email", why: "That's type=\"email\"." }
+      - { id: c, text: "Hides the input", why: "Unrelated." }
+    explanation: "Autofill saves typing and errors."

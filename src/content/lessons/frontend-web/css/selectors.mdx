@@ -1,0 +1,76 @@
+---
+id: css-selectors
+title: "How CSS Works: Selectors and Declarations"
+track: frontend-web
+level: L1
+module: css-basics
+order: 1
+estMinutes: 15
+prerequisites: [html-elements]
+tags: [css, selectors]
+runner: html
+status: preview
+visuals: [selector-tester]
+playables: [selector-tester]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+CSS is a list of **rules**. Each rule has a **selector** (which elements to style) and a **declaration block** (what to change): `selector { property: value; }`. For example, `.card h3 { color: navy; }` means "make h3s inside .card elements navy".
+
+<Callout kind="concept">A selector is a search query over the page. The declarations are what happens to every result.</Callout>
+
+## Why do we need it?
+Styling each element one by one would be endless and inconsistent. Selectors let one rule style hundreds of elements, and today's *and* tomorrow's content, in one place. Choosing selectors well keeps CSS predictable as a site grows.
+
+## How does it work?
+1. **Type:** `p` matches every paragraph.
+2. **Class:** `.card` matches `class="card"`. This is the main workhorse.
+3. **ID:** `#main` matches `id="main"`. It's unique, and best kept out of styling.
+4. **Attribute:** `a[href^="https"]` matches links whose href starts with "https".
+5. **Combinators:** `nav a` (descendant), `.card > h3` (direct child), `h2 + p` (the next sibling), `h2 ~ p` (any later sibling).
+6. **Pseudo-classes:** `:hover`, `:focus-visible`, `li:first-child`, `li:nth-child(2n)`, `:not(.lead)`, `:is(h2, h3)`.
+7. **Pseudo-elements:** `p::first-line`, `.req::after { content: "*" }`.
+8. Group with commas: `h1, h2 { … }`.
+
+## See it
+Type selectors and see exactly what they match:
+
+<Visual id="selector-tester" />
+
+## Real-world examples
+- **Everyday:** a teacher saying "everyone in the front row with a red jumper, stand up". Position (a combinator), group (a class) and a property (an attribute) narrow it down.
+- **Mini code:** `tr:nth-child(even) { background: var(--stripe); }` gives a zebra-striped table with no extra classes.
+- **Production:** a design system styles `.btn`, `.btn--primary` and `.btn:focus-visible` with flat, class-only selectors, so any team can reuse buttons without specificity fights.
+
+## Play with it
+Try `li:nth-child(2n)`, then `li:nth-child(2n+1)`. Then type `article p + p` and work out why only one paragraph matches.
+
+## Try it
+Write **one** rule that styles only the external link (the one starting with https), and another that makes every second list item bold.
+
+<WebPlayground client:visible id="css-selectors" initial={{
+  html: '<nav><a href="/home">Home</a> <a href="https://example.com">Docs ↗</a></nav>\n<ul><li>One</li><li>Two</li><li>Three</li><li>Four</li></ul>',
+  css: '/* your selectors here */\n',
+  js: "console.log('bold items:', [...document.querySelectorAll('li')].filter(li => getComputedStyle(li).fontWeight >= 600).map(li => li.textContent));",
+}} />
+
+## Common mistakes
+- Over-long selectors (`body div.main ul li a`) that are fragile and hard to override.
+- Styling with IDs.
+- Forgetting that `.a .b` (with a space) and `.a.b` (no space) mean different things.
+- Expecting a parent selector without `:has()`.
+
+## Interview angle
+"What's the difference between `div p` and `div > p`?" "How does `:nth-child(2n+1)` work?" "What does `:has()` enable?" (styling a parent based on its children). Be ready to read a selector out loud in plain English.
+
+## Recap
+- A rule = selector + declarations.
+- Class selectors are the default tool.
+- Combinators express relationships: space, `>`, `+`, `~`.
+- Pseudo-classes describe state or position; pseudo-elements describe parts.
+- Keep selectors short and flat.
+
+## Quiz

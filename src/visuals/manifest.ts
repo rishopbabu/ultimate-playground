@@ -17,5 +17,10 @@ export const manifests: VisualManifest[] = [
   { id: 'availability', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Combine tiers in series and replicas in parallel to see system availability and yearly downtime.' },
   { id: 'scaling', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Increase traffic and compare one bigger server with more servers behind a load balancer.' },
   { id: 'cache', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Change cache size and traffic skew and watch the LRU hit rate and average latency.' },
+  { id: 'selector-tester', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Type a CSS selector and see which elements of a sample page it matches, with its specificity.' },
+  { id: 'contrast', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Pick text and background colours, read the WCAG contrast ratio, and simulate colour-vision deficiencies.' },
+  { id: 'position', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Switch an element between static, relative, absolute, fixed and sticky and adjust offsets and z-index.' },
+  { id: 'responsive', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Drag the viewport width across breakpoints and watch a mobile-first layout adapt.' },
+  { id: 'bezier', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit a cubic-bezier easing curve and compare its animation with linear timing.' },
 ];
 manifests.forEach(registerVisual);

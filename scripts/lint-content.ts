@@ -27,7 +27,8 @@ for (const { f, fm, body } of lessons) {
   const quiz = `src/content/quizzes/${fm.id}.yaml`;
   if (!existsSync(quiz)) err(`missing quiz ${quiz}`);
   else if ((parse(readFileSync(quiz, 'utf8')).questions?.length ?? 0) < 5) err('quiz needs ≥5 questions');
-  if (/#[0-9a-f]{3,8}\b(?![\w-])|\brgba?\(/i.test(body)) err('hard-coded colour; use tokens');
+  const colourLine = body.split('\n').find((l) => /#[0-9a-f]{3,8}\b(?![\w-])|\brgba?\(/i.test(l) && !/design-ok/.test(l));
+  if (colourLine) err(`hard-coded colour; use tokens (or mark a teaching example with design-ok): ${colourLine.trim().slice(0, 60)}`);
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`content ok (${lessons.filter((l) => l.fm.status !== 'draft').length} lessons linted)`);

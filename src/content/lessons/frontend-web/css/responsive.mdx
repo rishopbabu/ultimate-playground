@@ -1,0 +1,76 @@
+---
+id: css-responsive
+title: "Responsive Design and Media Queries"
+track: frontend-web
+level: L1
+module: css-basics
+order: 8
+estMinutes: 20
+prerequisites: [css-grid]
+tags: [css, responsive, media-queries]
+runner: html
+status: preview
+visuals: [responsive]
+playables: [responsive]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Responsive design** means one page that adapts to any screen, from a 320px phone to a 2,560px monitor. The tools are the **viewport meta tag**, fluid layouts (Flexbox, Grid, %), **media queries** (`@media (min-width: 640px) { … }`), fluid type with `clamp()`, and **container queries**.
+
+<Callout kind="concept">Mobile-first: write the simple single-column layout as the default, then *add* complexity as the screen gets wider using `min-width` queries.</Callout>
+
+## Why do we need it?
+More than half of web traffic is on phones. A desktop-only layout forces pinch-zooming and sideways scrolling, and people leave. Search engines rank mobile-friendly pages higher. One responsive codebase is also cheaper than separate mobile and desktop sites.
+
+## How does it work?
+1. Add `<meta name="viewport" content="width=device-width, initial-scale=1">`, or phones will pretend to be 980px wide.
+2. Build **fluid** layouts first: `%`, `fr`, `minmax()`, `flex-wrap` and `max-width` instead of fixed widths.
+3. Add **breakpoints** where the *content* breaks, not at specific device sizes. Common ones are around 640px and 1024px.
+4. **Mobile-first queries:** base styles + `@media (min-width: …)` overrides.
+5. **Fluid type:** `font-size: clamp(1.25rem, 4vw, 2.5rem)` gives a minimum, a preferred and a maximum.
+6. **Responsive images:** `max-width: 100%`, plus `srcset` and `sizes` so phones download smaller files.
+7. **Container queries** (`@container`) adapt a component to the space it's given, not the whole screen.
+
+## See it
+Drag across the breakpoints:
+
+<Visual id="responsive" />
+
+## Real-world examples
+- **Everyday:** water takes the shape of its container. A responsive layout does the same with the screen.
+- **Mini code:** `.cards { display: grid; gap: 1rem; } @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }`
+- **Production:** a recipe site changed its desktop-first layout to mobile-first. Phone users stopped zooming, and the bounce rate on mobile fell noticeably.
+
+## Play with it
+Drag slowly from 320px to 1280px. Watch the menu icon turn into links at 640px, the sidebar appear at 1024px, and the heading grow smoothly with no jumps.
+
+## Try it
+Make the gallery one column by default, two from 600px and four from 1000px, using mobile-first `min-width` media queries. Resize the preview by dragging the panel, or change the widths and check the console.
+
+<WebPlayground client:visible id="css-responsive" initial={{
+  html: '<div class="gallery">' + '<div class="tile">photo</div>'.repeat(8) + '</div>',
+  css: '.gallery { display: grid; gap: 8px; }\n.tile { background: gainsboro; padding: 24px; text-align: center; }\n/* add media queries */\n',
+  js: "addEventListener('resize', log); log();\nfunction log() { console.log(innerWidth + 'px →', getComputedStyle(document.querySelector('.gallery')).gridTemplateColumns.split(' ').length, 'columns'); }",
+}} />
+
+## Common mistakes
+- Forgetting the viewport meta tag.
+- Desktop-first `max-width` queries piled up into conflicts.
+- Breakpoints for specific phones instead of where the content breaks.
+- Fixed pixel widths causing sideways scrolling.
+- Hiding important content on mobile instead of reorganising it.
+
+## Interview angle
+"Mobile-first vs desktop-first?" "Media queries vs container queries?" (Page vs component.) "How do you serve the right image size?" (`srcset` and `sizes`, `<picture>`.) Mention testing on real devices and with zoom.
+
+## Recap
+- Viewport meta tag first.
+- Fluid layouts, then breakpoints where the content breaks.
+- Mobile-first with `min-width` queries.
+- `clamp()` for fluid type; `srcset` for images.
+- Container queries for reusable components.
+
+## Quiz

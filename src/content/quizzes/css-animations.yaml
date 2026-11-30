@@ -1,0 +1,43 @@
+lesson: css-animations
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which properties are cheapest to animate?"
+    options:
+      - { id: a, text: "transform and opacity", correct: true }
+      - { id: b, text: "width and height", why: "They force layout every frame." }
+      - { id: c, text: "margin and top", why: "They force layout too." }
+    explanation: "They can run on the compositor/GPU."
+  - id: q2
+    type: single
+    prompt: "Best easing for an element entering the screen?"
+    options:
+      - { id: a, text: "ease-out", correct: true }
+      - { id: b, text: "ease-in", why: "That's better for leaving." }
+      - { id: c, text: "linear", why: "It feels mechanical for UI." }
+    explanation: "A fast start and soft landing feels responsive."
+  - id: q3
+    type: single
+    prompt: "How should you respect users who get motion sickness?"
+    options:
+      - { id: a, text: "@media (prefers-reduced-motion: reduce)", correct: true }
+      - { id: b, text: "Make animations faster", why: "Fast motion can still trigger symptoms." }
+      - { id: c, text: "Use GIFs instead", why: "GIFs are motion too." }
+    explanation: "Reduce or remove the motion for those users."
+  - id: q4
+    type: single
+    prompt: "Transition vs animation?"
+    options:
+      - { id: a, text: "Transition animates a state change; animation runs keyframes", correct: true }
+      - { id: b, text: "They're the same thing", why: "Different triggers and capabilities." }
+      - { id: c, text: "Animations can't loop", why: "They can (infinite)." }
+    explanation: "Use a transition for hover/toggle, keyframes for sequences."
+  - id: q5
+    type: single
+    prompt: "Why avoid transition: all?"
+    options:
+      - { id: a, text: "It can animate properties you didn't intend", correct: true }
+      - { id: b, text: "It's invalid CSS", why: "It's valid, just risky." }
+      - { id: c, text: "It disables hover", why: "Unrelated." }
+    explanation: "List the specific properties instead."

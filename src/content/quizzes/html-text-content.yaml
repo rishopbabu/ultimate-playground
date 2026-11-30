@@ -1,0 +1,43 @@
+lesson: html-text-content
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which list fits step-by-step instructions?"
+    options:
+      - { id: a, text: "<ol>", correct: true }
+      - { id: b, text: "<ul>", why: "Bullets suggest order doesn't matter." }
+      - { id: c, text: "<dl>", why: "That's for term/definition pairs." }
+    explanation: "Ordered steps belong in an ordered list."
+  - id: q2
+    type: single
+    prompt: "Best alt text for a purely decorative divider image?"
+    options:
+      - { id: a, text: "alt=\"\" (empty)", correct: true }
+      - { id: b, text: "alt=\"image\"", why: "That's noise for screen-reader users." }
+      - { id: c, text: "No alt attribute", why: "Missing alt makes some readers announce the file name." }
+    explanation: "Empty alt tells assistive tech to skip it."
+  - id: q3
+    type: single
+    prompt: "Which link text is best?"
+    options:
+      - { id: a, text: "Download the 2026 report", correct: true }
+      - { id: b, text: "Click here", why: "Meaningless out of context." }
+      - { id: c, text: "More", why: "Unclear where it goes." }
+    explanation: "Link text should make sense on its own."
+  - id: q4
+    type: single
+    prompt: "When should you use <table>?"
+    options:
+      - { id: a, text: "For data with rows and columns", correct: true }
+      - { id: b, text: "For page layout", why: "Use CSS Grid/Flexbox for layout." }
+      - { id: c, text: "Never, tables are deprecated", why: "Tables are correct for tabular data." }
+    explanation: "Tables are for tabular data."
+  - id: q5
+    type: single
+    prompt: "What does <th scope=\"col\"> do?"
+    options:
+      - { id: a, text: "Marks a header cell for its column", correct: true }
+      - { id: b, text: "Makes the column wider", why: "That's CSS." }
+      - { id: c, text: "Sorts the column", why: "HTML doesn't sort tables." }
+    explanation: "Screen readers announce column headers with each cell."

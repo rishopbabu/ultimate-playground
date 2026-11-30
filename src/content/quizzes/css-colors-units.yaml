@@ -1,0 +1,43 @@
+lesson: css-colors-units
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Why use rem for font sizes?"
+    options:
+      - { id: a, text: "It scales with the user's browser font setting", correct: true }
+      - { id: b, text: "It's faster to render", why: "There's no performance difference." }
+      - { id: c, text: "px is deprecated", why: "px still works; it just ignores the preference." }
+    explanation: "rem respects the user's default size."
+  - id: q2
+    type: single
+    prompt: "Why a unitless line-height (e.g. 1.5)?"
+    options:
+      - { id: a, text: "Children inherit the ratio, not a fixed pixel value", correct: true }
+      - { id: b, text: "Units aren't allowed", why: "They are allowed, just less flexible." }
+      - { id: c, text: "It looks bolder", why: "Unrelated." }
+    explanation: "A ratio scales with each element's font size."
+  - id: q3
+    type: single
+    prompt: "A comfortable line length is about\u2026"
+    options:
+      - { id: a, text: "45\u201375 characters", correct: true }
+      - { id: b, text: "150+ characters", why: "Long lines are tiring to read." }
+      - { id: c, text: "10 characters", why: "Far too short." }
+    explanation: "max-width: 65ch is a handy rule."
+  - id: q4
+    type: single
+    prompt: "em is relative to\u2026"
+    options:
+      - { id: a, text: "The parent element's font size", correct: true }
+      - { id: b, text: "The root font size", why: "That's rem." }
+      - { id: c, text: "The viewport width", why: "That's vw." }
+    explanation: "em compounds when nested."
+  - id: q5
+    type: single
+    prompt: "Why include fallbacks in font-family?"
+    options:
+      - { id: a, text: "In case the web font fails to load", correct: true }
+      - { id: b, text: "To load fonts faster", why: "Fallbacks are about resilience." }
+      - { id: c, text: "Browsers require three fonts", why: "There's no such rule." }
+    explanation: "Always end with a generic family like sans-serif."

@@ -1,0 +1,43 @@
+lesson: html-accessibility
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Minimum WCAG AA contrast for normal body text?"
+    options:
+      - { id: a, text: "4.5:1", correct: true }
+      - { id: b, text: "3:1", why: "That's for large text and UI components." }
+      - { id: c, text: "7:1", why: "That's AAA." }
+    explanation: "AA body text needs 4.5:1."
+  - id: q2
+    type: single
+    prompt: "What is the first rule of ARIA?"
+    options:
+      - { id: a, text: "Use a native HTML element if one exists", correct: true }
+      - { id: b, text: "Add role to every div", why: "Overusing ARIA often harms accessibility." }
+      - { id: c, text: "ARIA replaces HTML", why: "ARIA only adds semantics; it doesn't add behaviour." }
+    explanation: "Native elements come with semantics and behaviour built in."
+  - id: q3
+    type: single
+    prompt: "A status shown only as a green or red dot is\u2026"
+    options:
+      - { id: a, text: "Inaccessible to many colour-blind users", correct: true }
+      - { id: b, text: "Fine if the colours are bright", why: "Brightness doesn't fix hue confusion." }
+      - { id: c, text: "Required by WCAG", why: "WCAG says don't rely on colour alone." }
+    explanation: "Add text or icons alongside colour."
+  - id: q4
+    type: single
+    prompt: "Why keep visible focus styles?"
+    options:
+      - { id: a, text: "Keyboard users need to see where they are", correct: true }
+      - { id: b, text: "Browsers require it", why: "They're needed for people, not browsers." }
+      - { id: c, text: "It improves SEO", why: "Unrelated." }
+    explanation: "Never remove an outline without replacing it."
+  - id: q5
+    type: single
+    prompt: "Automated tools like axe catch\u2026"
+    options:
+      - { id: a, text: "Only part of the issues; manual testing is still needed", correct: true }
+      - { id: b, text: "Every accessibility issue", why: "Many issues need human judgement." }
+      - { id: c, text: "Nothing useful", why: "They catch many common issues quickly." }
+    explanation: "Combine automated checks with keyboard and screen-reader testing."

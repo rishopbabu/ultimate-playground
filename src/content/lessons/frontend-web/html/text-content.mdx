@@ -1,0 +1,76 @@
+---
+id: html-text-content
+title: "Text, Links, Images, Lists and Tables"
+track: frontend-web
+level: L1
+module: html-basics
+order: 2
+estMinutes: 15
+prerequisites: [html-elements]
+tags: [html]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+Most of a web page is made from a handful of content elements:
+- **Text:** headings `<h1>`–`<h6>`, paragraphs `<p>`, emphasis `<strong>` and `<em>`.
+- **Links:** `<a href="…">` goes to another page or another part of the same page.
+- **Images:** `<img src="…" alt="…">`.
+- **Lists:** `<ul>` (bullets), `<ol>` (numbered), each with `<li>` items.
+- **Tables:** `<table>` with `<tr>` rows, `<th>` headers and `<td>` cells, for genuinely tabular data.
+
+<Callout kind="concept">Pick the element that matches what the content *is*. A list of steps is an `<ol>`; a price comparison is a `<table>`; a line break for looks is CSS, not `<br>`.</Callout>
+
+## Why do we need it?
+The right element brings behaviour for free. Links get focus and keyboard support. Lists announce "list, 5 items" to screen readers. Tables let assistive technology read "row 3, Price: £4". Search engines understand headings and links. Using `<div>` for everything throws all of that away.
+
+## How does it work?
+1. **Headings** form the page outline. Use one `<h1>`, then nest `<h2>`, `<h3>` in order.
+2. **Links:** `href="/about"` is a page, `href="#faq"` jumps to `id="faq"`, `href="mailto:…"` opens email. The link text should make sense on its own: write "Download the report", not "click here".
+3. **Images:** always add `alt` text describing the image's purpose. Decorative images get `alt=""` so screen readers skip them. Add `width` and `height` to avoid layout jumps.
+4. **Lists** nest: an `<li>` can contain another `<ul>`.
+5. **Tables:** `<caption>` titles it, `<thead>`/`<tbody>` group rows, and `<th scope="col">` labels columns. Never use tables for page layout.
+
+## See it
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a recipe card. The title is a heading, the ingredients are a bulleted list, the method is a numbered list, and the nutrition facts are a table.
+- **Mini code:** `<a href="/pricing">See pricing plans</a>` is descriptive link text, read out sensibly by screen readers in a "links list".
+- **Production:** a phone-comparison page uses a real `<table>` with `<th scope="col">`, so screen-reader users hear "Battery, Model X: 4,500 mAh" instead of a stream of numbers.
+
+## Play with it
+In the visual, replace the `<p>` with a `<ul>` holding three `<li>` items and watch the tree. Then nest a second list inside one item.
+
+## Try it
+Build a small recipe: an `<h1>`, an image with good alt text, a `<ul>` of ingredients, an `<ol>` of steps, and a two-column `<table>` of nutrition facts with header cells.
+
+<WebPlayground client:visible id="html-text-content" initial={{
+  html: '<h1>Pancakes</h1>\n<!-- image, ingredients list, steps list, nutrition table -->',
+  css: 'table { border-collapse: collapse; } th, td { border: 1px solid; padding: 4px 8px; }',
+  js: "console.log({ lists: document.querySelectorAll('ul, ol').length, tables: document.querySelectorAll('table').length, imgsWithoutAlt: document.querySelectorAll('img:not([alt])').length });",
+}} />
+
+## Common mistakes
+- "Click here" link text, which is meaningless out of context.
+- Skipping heading levels, or choosing headings by size.
+- Using `<br><br>` for spacing instead of paragraphs and CSS margins.
+- Laying out a page with a `<table>`.
+
+## Interview angle
+"How would you make this table accessible?" Mention `<caption>`, `<th scope>` and not using tables for layout. "What makes good alt text?" Describe the purpose in context, and use empty alt text for decorative images.
+
+## Recap
+- Headings outline the page; keep levels in order.
+- Links need descriptive text.
+- Every `<img>` needs `alt` (empty if decorative).
+- `<ul>` for unordered, `<ol>` for ordered.
+- Tables are for data, with headers and a caption.
+
+## Quiz

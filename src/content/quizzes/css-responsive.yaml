@@ -1,0 +1,43 @@
+lesson: css-responsive
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What happens on phones without the viewport meta tag?"
+    options:
+      - { id: a, text: "The page renders as if about 980px wide and zoomed out", correct: true }
+      - { id: b, text: "Nothing changes", why: "Phones assume a desktop width." }
+      - { id: c, text: "The page fails to load", why: "It loads, just badly." }
+    explanation: "Always include width=device-width."
+  - id: q2
+    type: single
+    prompt: "Mobile-first means\u2026"
+    options:
+      - { id: a, text: "Base styles for small screens + min-width queries to add", correct: true }
+      - { id: b, text: "Only supporting phones", why: "Every size is supported." }
+      - { id: c, text: "max-width queries everywhere", why: "That's desktop-first." }
+    explanation: "Start simple and add as space allows."
+  - id: q3
+    type: single
+    prompt: "Where should breakpoints go?"
+    options:
+      - { id: a, text: "Where the content starts to break", correct: true }
+      - { id: b, text: "At exact iPhone widths", why: "Devices change constantly." }
+      - { id: c, text: "Every 100px", why: "Arbitrary and hard to maintain." }
+    explanation: "Let the content decide."
+  - id: q4
+    type: single
+    prompt: "clamp(1rem, 4vw, 2rem) means\u2026"
+    options:
+      - { id: a, text: "Fluid size between 1rem and 2rem", correct: true }
+      - { id: b, text: "Always 4vw", why: "It's limited by the min and max." }
+      - { id: c, text: "Choose randomly", why: "clamp is deterministic." }
+    explanation: "Min, preferred, max."
+  - id: q5
+    type: single
+    prompt: "Container queries respond to\u2026"
+    options:
+      - { id: a, text: "The size of the component's container", correct: true }
+      - { id: b, text: "The device type", why: "That's not what they measure." }
+      - { id: c, text: "The user's location", why: "Unrelated." }
+    explanation: "Great for reusable components."

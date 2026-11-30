@@ -1,0 +1,43 @@
+lesson: css-selectors
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does nav a select?"
+    options:
+      - { id: a, text: "Every <a> inside a <nav>, at any depth", correct: true }
+      - { id: b, text: "Only direct children", why: "That's nav > a." }
+      - { id: c, text: "Both nav and a elements", why: "That's nav, a." }
+    explanation: "A space means 'descendant'."
+  - id: q2
+    type: single
+    prompt: "What does .a.b (no space) match?"
+    options:
+      - { id: a, text: "Elements with both classes a and b", correct: true }
+      - { id: b, text: "b inside a", why: ".a .b (with a space) means that." }
+      - { id: c, text: "a or b", why: "That's .a, .b." }
+    explanation: "Chained classes must all be on the same element."
+  - id: q3
+    type: single
+    prompt: "Which matches the 2nd, 4th, 6th\u2026 list items?"
+    options:
+      - { id: a, text: "li:nth-child(2n)", correct: true }
+      - { id: b, text: "li:nth-child(2)", why: "Only the second one." }
+      - { id: c, text: "li:first-child", why: "Only the first." }
+    explanation: "2n = every even position."
+  - id: q4
+    type: single
+    prompt: "h2 + p selects\u2026"
+    options:
+      - { id: a, text: "The paragraph immediately after an h2", correct: true }
+      - { id: b, text: "All paragraphs after h2", why: "That's h2 ~ p." }
+      - { id: c, text: "Paragraphs inside h2", why: "That's h2 p." }
+    explanation: "+ is the adjacent sibling combinator."
+  - id: q5
+    type: single
+    prompt: "What does :has() add?"
+    options:
+      - { id: a, text: "Selecting an element based on what it contains", correct: true }
+      - { id: b, text: "Hover states", why: "That's :hover." }
+      - { id: c, text: "Inline styles", why: "Unrelated." }
+    explanation: "e.g. .card:has(img) styles cards that contain an image."

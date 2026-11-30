@@ -16,7 +16,12 @@ import RequestJourney from '../visuals/RequestJourney';
 import Availability from '../visuals/Availability';
 import Scaling from '../visuals/Scaling';
 import CacheSim from '../visuals/CacheSim';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
+import SelectorTester from '../visuals/SelectorTester';
+import ContrastChecker from '../visuals/ContrastChecker';
+import Positioning from '../visuals/Positioning';
+import Responsive from '../visuals/Responsive';
+import Bezier from '../visuals/Bezier';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -34,3 +39,8 @@ const { id, preset } = Astro.props;
 {id === 'availability' && <Availability client:visible />}
 {id === 'scaling' && <Scaling client:visible />}
 {id === 'cache' && <CacheSim client:visible />}
+{id === 'selector-tester' && <SelectorTester client:visible />}
+{id === 'contrast' && <ContrastChecker client:visible />}
+{id === 'position' && <Positioning client:visible />}
+{id === 'responsive' && <Responsive client:visible />}
+{id === 'bezier' && <Bezier client:visible />}

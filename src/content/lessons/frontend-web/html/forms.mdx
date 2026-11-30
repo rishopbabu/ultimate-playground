@@ -1,0 +1,74 @@
+---
+id: html-forms
+title: "Forms and Validation"
+track: frontend-web
+level: L1
+module: html-basics
+order: 4
+estMinutes: 20
+prerequisites: [html-semantic]
+tags: [html, forms, accessibility]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+A **form** collects input from people: sign-ups, searches, checkouts. It's built from `<form>`, `<label>`, `<input>` (with types like `email`, `password` and `number`), `<select>`, `<textarea>` and `<button>`. HTML has **built-in validation** through attributes like `required`, `minlength` and `pattern`.
+
+<Callout kind="concept">A form is a conversation. Every question needs a visible label, a sensible input type, and a clear, polite reply when an answer is wrong.</Callout>
+
+## Why do we need it?
+Forms are where money and sign-ups happen, and where users quit most often. Good forms use the right keyboard on phones (`type="email"`), autofill, validate before submitting, and work with screen readers. Bad forms lose customers and break accessibility law.
+
+## How does it work?
+1. Wrap the fields in `<form action="/signup" method="post">`.
+2. Every field gets a `<label for="email">` that matches its `id`. Clicking the label focuses the field, and screen readers read it out.
+3. Choose the input `type`: `email`, `tel`, `number`, `date` or `password`. This gives the right mobile keyboard and free checks.
+4. Add `autocomplete="email"`, `"name"` or `"new-password"` so browsers and password managers can fill it in.
+5. Validation attributes: `required`, `minlength`, `maxlength`, `min`, `max` and `pattern`. The browser blocks submission and shows a message.
+6. Group related options with `<fieldset>` and a `<legend>` (for example, radio buttons).
+7. **Always validate again on the server.** Client checks are for convenience, not security.
+
+## See it
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a paper form at a clinic. Each box has a printed label, some boxes are marked "required", and the receptionist checks it before accepting it.
+- **Mini code:** `<label for="em">Email</label> <input id="em" type="email" autocomplete="email" required>`
+- **Production:** a checkout that added `autocomplete` attributes and the right input types saw faster completion. Autofill entered the address in one tap.
+
+## Play with it
+In the visual, paste `<form><label>Email <input type="email"></label><button>Go</button></form>` and look at how the label wraps the input in the tree. That's another valid way to connect them.
+
+## Try it
+Build a sign-up form with name, email, password (at least 8 characters) and a "subscribe" checkbox. Use labels, input types, `autocomplete` and `required`. Press **Sign up** with empty fields and watch the built-in validation.
+
+<WebPlayground client:visible id="html-forms" initial={{
+  html: '<form id="signup">\n  <!-- fields here -->\n  <button>Sign up</button>\n</form>',
+  css: 'form { display: grid; gap: 8px; max-width: 280px; } input:invalid { border-color: crimson; }',
+  js: "document.querySelector('#signup').addEventListener('submit', e => {\n  e.preventDefault();\n  console.log('valid! data:', Object.fromEntries(new FormData(e.target)));\n});",
+}} />
+
+## Common mistakes
+- Placeholder text instead of a label. It disappears as you type and is often low-contrast.
+- `type="text"` for everything, so there's no email or number keyboard on phones.
+- Disabling paste in password fields, which breaks password managers.
+- Trusting client-side validation for security.
+- Error messages that don't say how to fix the problem.
+
+## Interview angle
+"How do you build an accessible form?" Labels tied to inputs, fieldset and legend for groups, error messages linked with `aria-describedby`, not relying on colour alone, and keyboard operation. Also expect "client- vs server-side validation".
+
+## Recap
+- Every input needs a real `<label>`.
+- The right `type` and `autocomplete` mean less typing.
+- HTML validation attributes give instant feedback.
+- Group options with fieldset and legend.
+- Always re-validate on the server.
+
+## Quiz

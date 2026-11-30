@@ -1,0 +1,77 @@
+---
+id: css-colors-units
+title: "Colours, Units and Typography"
+track: frontend-web
+level: L1
+module: css-basics
+order: 2
+estMinutes: 20
+prerequisites: [css-selectors]
+tags: [css, typography, colour]
+runner: html
+status: preview
+visuals: [contrast]
+playables: [contrast]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+- **Colours** can be written as `#1f3fd9`, `rgb(31 63 217)`, `hsl(229 75% 49%)` or modern `oklch()`, and with transparency (`/ 50%`). {/* design-ok: teaching colour syntax */}
+- **Units:** `px` (absolute), `rem` (relative to the root font size), `em` (relative to the parent's font size), `%`, `vw`/`vh` (the viewport) and `ch` (character width).
+- **Typography:** `font-family`, `font-size`, `font-weight`, `line-height` and `letter-spacing`.
+
+<Callout kind="concept">Use `rem` for sizes, so that when a user sets a bigger default font in their browser, your whole design scales with them.</Callout>
+
+## Why do we need it?
+Text is most of the web. Readable type (good size, line length and line height) and accessible colour (enough contrast) decide whether people can actually read your page. Relative units make designs respect user settings and adapt to screens.
+
+## How does it work?
+1. **Base size:** browsers default to 16px = `1rem`. Body text should be at least about 1rem.
+2. **rem vs em:** `rem` always refers to the root, so it's predictable. `em` compounds inside nested elements.
+3. **Line height:** use about 1.5 for body text, unitless (`line-height: 1.5`) so it scales with the font size.
+4. **Line length:** about 45–75 characters. `max-width: 65ch` does this neatly.
+5. **Font stacks:** `font-family: "Inter", system-ui, sans-serif;` has fallbacks in case the web font fails.
+6. **Colour contrast:** check text and background against WCAG (4.5:1 for body text).
+7. **Custom properties:** define colours once (`--brand: …`) and reuse them everywhere. A later lesson covers these.
+
+## See it
+Colour choices have a measurable effect on readability:
+
+<Visual id="contrast" />
+
+## Real-world examples
+- **Everyday:** a printed book uses a comfortable type size, wide margins and lines that aren't too long, because readers' eyes get tired otherwise.
+- **Mini code:** `html { font-size: 100%; } body { font: 1rem/1.6 system-ui, sans-serif; max-width: 65ch; }` is a readable baseline in two lines.
+- **Production:** a news site switched its body text from 14px light grey to 18px at 7:1 contrast. Time on page rose, and accessibility complaints dropped.
+
+## Play with it
+Use the colour pickers to find the *lightest* grey that still passes **AA body** on white. Then simulate **achromatopsia** (no colour vision) to check that your design still has contrast.
+
+## Try it
+Make this article comfortable to read: set the body font size in `rem`, a unitless line height, a max width in `ch`, and text colour with at least 4.5:1 contrast.
+
+<WebPlayground client:visible id="css-colors-units" initial={{
+  html: '<article><h1>Why sleep matters</h1><p>Sleep helps your brain store memories, repair your body and keep your mood steady. Most adults need seven to nine hours a night, but many get far less, especially during busy weeks.</p></article>',
+  css: 'body { font-size: 12px; color: darkgray; line-height: 14px; }\n',
+  js: "const p = getComputedStyle(document.querySelector('p'));\nconsole.log({ fontSize: p.fontSize, lineHeight: p.lineHeight, color: p.color, width: document.querySelector('article').offsetWidth + 'px' });",
+}} />
+
+## Common mistakes
+- Setting the root font size in px, which ignores the user's browser preference.
+- Fixed line heights in px that break when the font size changes.
+- Light grey text on white "for elegance".
+- Full-width text lines of 150+ characters on wide screens.
+
+## Interview angle
+"rem vs em?" "Why unitless line-height?" (It's inherited as a ratio, not a fixed px value.) "How do you ensure accessible colour?" Mention contrast ratios, not using colour alone, and supporting dark mode.
+
+## Recap
+- Prefer `rem` for sizes; know that `em` compounds.
+- Unitless line-height around 1.5; line length about 65ch.
+- Use font stacks with fallbacks.
+- Check contrast: 4.5:1 for body text.
+- Define colours once as variables.
+
+## Quiz

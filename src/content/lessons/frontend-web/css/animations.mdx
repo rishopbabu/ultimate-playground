@@ -1,0 +1,77 @@
+---
+id: css-animations
+title: "Transitions and Animations"
+track: frontend-web
+level: L1
+module: css-basics
+order: 9
+estMinutes: 20
+prerequisites: [css-positioning]
+tags: [css, animation, motion]
+runner: html
+status: preview
+visuals: [bezier]
+playables: [bezier]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+- A **transition** smoothly animates a property when its value changes: `transition: transform 200ms ease-out;`.
+- An **animation** runs keyframes you define: `@keyframes pulse { from {…} to {…} }` with `animation: pulse 1s infinite;`.
+- The **timing function** (easing), such as `ease`, `linear` or `cubic-bezier(…)`, shapes how the speed changes over time.
+
+<Callout kind="concept">Motion should *explain* something, like where a panel came from or what changed, not decorate. And always offer a reduced-motion version.</Callout>
+
+## Why do we need it?
+Good motion helps people follow change: a menu sliding in from the button that opened it, a card lifting on hover, a "saved" checkmark. Easing makes it feel natural, because real objects speed up and slow down. Bad motion is distracting, and for people with vestibular disorders it can cause dizziness or nausea.
+
+## How does it work?
+1. **transition:** property + duration + easing + delay. It triggers on state changes like `:hover`, a class toggle or `:focus-visible`.
+2. **Animate cheap properties:** `transform` and `opacity` run on the GPU. Animating `width`, `top` or `margin` forces layout every frame and stutters.
+3. **@keyframes** define the stages (0%, 50%, 100%); `animation` sets the duration, iteration count, direction and fill mode.
+4. **Easing:** `ease-out` for things entering (fast start, gentle stop), `ease-in` for things leaving, and custom `cubic-bezier()` for character or overshoot.
+5. **Durations:** micro-interactions take about 100–200 ms; larger movements about 300–500 ms.
+6. **`prefers-reduced-motion: reduce`:** remove or simplify the motion for users who ask for it.
+
+## See it
+Drag the handles to shape the easing, then press **Animate** to compare it with linear:
+
+<Visual id="bezier" />
+
+## Real-world examples
+- **Everyday:** a car pulling away and stopping at lights. It never jumps instantly to full speed; that's easing.
+- **Mini code:** `.card { transition: transform 150ms ease-out; } .card:hover { transform: translateY(-4px); }`
+- **Production:** a banking app's skeleton-loader shimmer runs only when motion is allowed. Users with reduced motion get a static grey placeholder instead.
+
+## Play with it
+Choose **back-out (overshoot)**, press Animate, and notice the ball goes past the end before settling. Then drag the second handle above the box yourself to create your own overshoot.
+
+## Try it
+Make the button lift (transform) and brighten smoothly on hover over 150 ms with `ease-out`, and turn the transition off for reduced-motion users.
+
+<WebPlayground client:visible id="css-animations" initial={{
+  html: '<button class="cta">Get started</button>',
+  css: '.cta { padding: 12px 20px; font-size: 16px; border: 0; border-radius: 8px; background: royalblue; color: white; }\n/* hover + transition + reduced motion */\n',
+  js: "console.log('transition:', getComputedStyle(document.querySelector('.cta')).transition);",
+}} />
+
+## Common mistakes
+- Animating `width`, `height`, `top` or `left` instead of `transform`, which stutters.
+- Long, slow animations (800 ms or more) that make the UI feel sluggish.
+- `transition: all`, which animates things you didn't intend.
+- No reduced-motion alternative.
+- Endless decorative animations competing for attention.
+
+## Interview angle
+"Which properties are cheap to animate and why?" (`transform` and `opacity` avoid layout and paint.) "Transition vs animation?" (Triggered by a state change vs keyframes on their own.) "How do you respect motion preferences?" (A `prefers-reduced-motion` media query.)
+
+## Recap
+- Transitions animate state changes; keyframes run sequences.
+- Animate `transform` and `opacity` for smoothness.
+- Easing shapes speed: ease-out to enter, ease-in to leave.
+- Keep it short: 100–500 ms.
+- Always honour `prefers-reduced-motion`.
+
+## Quiz

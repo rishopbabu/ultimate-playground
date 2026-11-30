@@ -1,0 +1,43 @@
+lesson: css-positioning
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "position: absolute is placed relative to\u2026"
+    options:
+      - { id: a, text: "The nearest positioned ancestor", correct: true }
+      - { id: b, text: "Always the viewport", why: "That's fixed." }
+      - { id: c, text: "Its previous sibling", why: "Siblings don't anchor it." }
+    explanation: "Give the parent position: relative to anchor it."
+  - id: q2
+    type: single
+    prompt: "Which keeps the element's original space in the flow?"
+    options:
+      - { id: a, text: "relative", correct: true }
+      - { id: b, text: "absolute", why: "It leaves the flow." }
+      - { id: c, text: "fixed", why: "It leaves the flow too." }
+    explanation: "relative only shifts it visually."
+  - id: q3
+    type: single
+    prompt: "A sticky header doesn't stick. Common cause?"
+    options:
+      - { id: a, text: "An ancestor has overflow: hidden, or there's no top value", correct: true }
+      - { id: b, text: "z-index too low", why: "z-index affects stacking, not sticking." }
+      - { id: c, text: "display: block", why: "That's fine for sticky." }
+    explanation: "Sticky needs a top offset and a scrolling ancestor."
+  - id: q4
+    type: single
+    prompt: "z-index: 9999 still sits below another element. Why?"
+    options:
+      - { id: a, text: "It's inside a different stacking context", correct: true }
+      - { id: b, text: "z-index maxes out at 999", why: "There's no such limit." }
+      - { id: c, text: "z-index only works on images", why: "It works on positioned elements." }
+    explanation: "Stacking contexts (transform, opacity\u2026) isolate z-index."
+  - id: q5
+    type: single
+    prompt: "display: none vs visibility: hidden?"
+    options:
+      - { id: a, text: "none removes it from layout; hidden keeps its space", correct: true }
+      - { id: b, text: "They're identical", why: "Layout differs." }
+      - { id: c, text: "hidden removes it from the DOM", why: "Neither removes it from the DOM." }
+    explanation: "Choose based on whether layout should shift."

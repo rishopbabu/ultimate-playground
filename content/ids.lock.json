@@ -54,5 +54,13 @@
   "sd-networking-basics": "/learn/system-design/sd-networking-basics",
   "sd-client-server-apis": "/learn/system-design/sd-client-server-apis",
   "sd-scaling": "/learn/system-design/sd-scaling",
-  "sd-caching": "/learn/system-design/sd-caching"
+  "sd-caching": "/learn/system-design/sd-caching",
+  "html-text-content": "/learn/frontend-web/html-text-content",
+  "html-forms": "/learn/frontend-web/html-forms",
+  "html-accessibility": "/learn/frontend-web/html-accessibility",
+  "css-selectors": "/learn/frontend-web/css-selectors",
+  "css-colors-units": "/learn/frontend-web/css-colors-units",
+  "css-positioning": "/learn/frontend-web/css-positioning",
+  "css-responsive": "/learn/frontend-web/css-responsive",
+  "css-animations": "/learn/frontend-web/css-animations"
 }

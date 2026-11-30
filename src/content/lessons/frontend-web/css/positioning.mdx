@@ -1,0 +1,74 @@
+---
+id: css-positioning
+title: "Display and Positioning"
+track: frontend-web
+level: L1
+module: css-basics
+order: 4
+estMinutes: 20
+prerequisites: [css-box-model]
+tags: [css, layout, position]
+runner: html
+status: preview
+visuals: [position]
+playables: [position]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+- **`display`** sets how an element takes part in layout: `block` (full width, starts a new line), `inline` (flows inside text), `inline-block`, `flex`, `grid` or `none`.
+- **`position`** moves elements out of normal flow: `static` (the default), `relative`, `absolute`, `fixed` or `sticky`, combined with `top`, `right`, `bottom`, `left` and `z-index`.
+
+<Callout kind="concept">`absolute` is relative to its nearest *positioned* ancestor. So the classic recipe is: parent `position: relative`, child `position: absolute`.</Callout>
+
+## Why do we need it?
+Badges on avatars, dropdown menus, tooltips, sticky table headers, modals and "back to top" buttons all need an element placed precisely or pinned while the page scrolls. Flexbox and Grid handle the main layout; positioning handles the overlays and exceptions.
+
+## How does it work?
+1. **static:** normal flow. Offsets do nothing.
+2. **relative:** shifts the element visually, but its original space is kept. It also becomes the anchor for absolute children.
+3. **absolute:** removed from flow (siblings close the gap) and placed against the nearest positioned ancestor, or the page if there isn't one.
+4. **fixed:** placed against the viewport, so it stays put when you scroll. (A `transform` on an ancestor changes this.)
+5. **sticky:** normal flow until it reaches its `top` offset, then it sticks inside its parent.
+6. **z-index:** a higher value is on top, but only among positioned elements in the same *stacking context*.
+7. `display: none` removes the element completely; `visibility: hidden` hides it but keeps its space.
+
+## See it
+<Visual id="position" />
+
+## Real-world examples
+- **Everyday:** a sticky note on a document. The page (the parent) is the reference, and the note sits at a fixed spot on that page, whatever is written underneath.
+- **Mini code:** `.avatar { position: relative } .badge { position: absolute; top: -4px; right: -4px; }` puts a notification count on the avatar's corner.
+- **Production:** a long pricing table uses `thead th { position: sticky; top: 0; }`, so the column headers stay visible while users scroll through the features.
+
+## Play with it
+Set B to **absolute**, then untick **container is position: relative** and watch B lose its anchor. Next try **sticky** with top 0 and scroll the box.
+
+## Try it
+Put the red "3" badge on the top-right corner of the bell, and make the header stick to the top of the scrolling area.
+
+<WebPlayground client:visible id="css-positioning" initial={{
+  html: '<header>My app <span class="bell">🔔<span class="badge">3</span></span></header>\n<main>' + '<p>Scroll me…</p>'.repeat(30) + '</main>',
+  css: 'header { background: lavender; padding: 8px; }\n.bell { font-size: 24px; }\n.badge { background: crimson; color: white; border-radius: 999px; padding: 0 6px; font-size: 12px; }',
+  js: "const b = document.querySelector('.badge').getBoundingClientRect(), bell = document.querySelector('.bell').getBoundingClientRect();\nconsole.log('badge near bell top-right?', Math.abs(b.right - bell.right) < 12 && Math.abs(b.top - bell.top) < 12);",
+}} />
+
+## Common mistakes
+- `position: absolute` without a positioned parent, so the element flies to the page corner.
+- Raising `z-index` to 9999 when the real problem is a stacking context.
+- `sticky` not working because an ancestor has `overflow: hidden`, or no `top` is set.
+- Using absolute positioning for whole-page layouts instead of Flexbox or Grid.
+
+## Interview angle
+"Explain relative vs absolute vs fixed vs sticky." "Why isn't my z-index working?" (Stacking contexts: `opacity`, `transform` and positioned elements with a z-index create new ones.) "How do you centre an absolutely positioned element?" (`inset: 0; margin: auto;` with a set size, or `translate(-50%, -50%)`.)
+
+## Recap
+- `display` = how it flows; `position` = how it's placed.
+- relative nudges and keeps its space; absolute leaves the flow.
+- absolute anchors to the nearest positioned ancestor.
+- fixed sticks to the viewport; sticky sticks within its parent.
+- z-index works within stacking contexts.
+
+## Quiz

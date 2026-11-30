@@ -1,0 +1,76 @@
+---
+id: html-accessibility
+title: "Accessibility Fundamentals"
+track: frontend-web
+level: L1
+module: html-basics
+order: 5
+estMinutes: 20
+prerequisites: [html-semantic]
+tags: [accessibility, a11y]
+runner: html
+status: preview
+visuals: [contrast]
+playables: [contrast]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Accessibility (a11y)** means people with disabilities can use what you build: people who are blind (screen readers), have low vision (zoom, contrast), are colour-blind, are deaf (captions), have motor impairments (keyboard or switch control) or have cognitive differences. The **WCAG** guidelines turn this into testable rules.
+
+<Callout kind="concept">Accessibility is about removing obstacles. A ramp helps wheelchair users, but also parents with buggies and couriers with trolleys. Captions help deaf users, and everyone on a noisy train.</Callout>
+
+## Why do we need it?
+More than 1 in 6 people live with a disability, and many more have temporary or situational limits, like a broken arm or bright sunlight on a screen. In many countries accessibility is a legal requirement. Accessible sites are also better for SEO and usability, and they're easier to test automatically.
+
+## How does it work?
+1. **Semantic HTML first:** real buttons, links, headings, labels and landmarks. This gets you most of the way.
+2. **Text alternatives:** `alt` on images, captions and transcripts for media.
+3. **Keyboard:** everything works with Tab, Enter, Space and the arrow keys, with a **visible focus** style. No keyboard traps.
+4. **Contrast:** body text needs at least **4.5:1**; large text and UI parts at least **3:1** (WCAG AA).
+5. **Don't rely on colour alone:** add text, icons or patterns ("✓ Paid", not just green).
+6. **ARIA only when needed:** the first rule of ARIA is to use a native element if one exists.
+7. **Respect user settings:** zoom to 200%, `prefers-reduced-motion` and the system's dark mode.
+
+## See it
+Check contrast, and see your colours through different colour-vision types:
+
+<Visual id="contrast" />
+
+## Real-world examples
+- **Everyday:** lifts with Braille buttons, audible floor announcements and raised edges. The same task, many ways to do it.
+- **Mini code:** `button:focus-visible { outline: 3px solid; }` gives keyboard users a clear marker of where they are.
+- **Production:** a transport app's red and green "delayed" and "on time" dots were invisible to colour-blind users. Adding the words "Delayed" and "On time" next to the dots fixed it.
+
+## Play with it
+Pick the **Red on green** preset, then simulate **deuteranopia**. The two colours become almost the same. Then try **Grey on white** and fix it until AA body text passes.
+
+## Try it
+This "card" has three accessibility bugs: a clickable div, an image with no alt text, and low-contrast text. Fix all three. The console reports what it finds.
+
+<WebPlayground client:visible id="html-accessibility" initial={{
+  html: '<div class="card">\n  <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2250%22/%3E">\n  <p class="muted">Limited offer</p>\n  <div class="btn" onclick="console.log(\'bought\')">Buy</div>\n</div>',
+  css: '.muted { color: silver; } .btn { display: inline-block; padding: 6px 12px; border: 1px solid; cursor: pointer; }',
+  js: "setTimeout(() => console.log({\n  imgsMissingAlt: document.querySelectorAll('img:not([alt])').length,\n  clickableDivs: document.querySelectorAll('div[onclick]').length,\n  buttons: document.querySelectorAll('button').length,\n  mutedColour: getComputedStyle(document.querySelector('.muted') ?? document.body).color,\n}), 50);",
+}} />
+
+## Common mistakes
+- Removing focus outlines with `outline: none` and replacing them with nothing.
+- Low-contrast "elegant" grey text.
+- Meaning conveyed by colour alone.
+- Click handlers on divs and spans.
+- Adding ARIA roles on top of the wrong elements instead of using native ones.
+
+## Interview angle
+"How do you test accessibility?" Use automated tools (axe, Lighthouse) for the roughly 30–40% of issues they catch, then keyboard-only testing, a screen reader (VoiceOver or NVDA), zoom to 200% and contrast checks. Know the WCAG AA contrast numbers and the first rule of ARIA.
+
+## Recap
+- Semantic HTML gives you most accessibility for free.
+- Every interaction must work by keyboard, with visible focus.
+- Contrast: 4.5:1 for body text, 3:1 for large text and UI.
+- Never use colour alone.
+- Use native elements before ARIA.
+
+## Quiz
