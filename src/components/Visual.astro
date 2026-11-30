@@ -1,0 +1,14 @@
+---
+// <Visual id="…" /> in MDX. Islands need static imports, so this maps IDs → components explicitly.
+// Server render of the island = static poster for no-JS/SEO/print.
+import BoxModel from '../visuals/BoxModel';
+import Flexbox from '../visuals/Flexbox';
+import BigOCurves from '../visuals/BigOCurves';
+import BinarySearch from '../visuals/BinarySearch';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' }
+const { id } = Astro.props;
+---
+{id === 'box-model' && <BoxModel client:visible />}
+{id === 'flexbox' && <Flexbox client:visible />}
+{id === 'big-o' && <BigOCurves client:visible />}
+{id === 'binary-search' && <BinarySearch client:visible />}

@@ -1,0 +1,33 @@
+// PLAN §7/§13.3 lesson linter. Applies to every lesson that isn't `status: draft`.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+
+const REQUIRED = ['What is it?', 'Why do we need it?', 'How does it work?', 'See it', 'Real-world examples', 'Play with it', 'Try it', 'Common mistakes', 'Interview angle', 'Recap', 'Quiz'];
+const visualIds = new Set([...readFileSync('src/visuals/manifest.ts', 'utf8').matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
+const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+const lessons = walk('src/content/lessons').filter((f) => f.endsWith('.mdx')).map((f) => {
+  const [, fm, body] = readFileSync(f, 'utf8').split(/^---$/m);
+  return { f, fm: parse(fm), body };
+});
+const ids = new Set(lessons.map((l) => l.fm.id));
+const errors: string[] = [];
+
+for (const { f, fm, body } of lessons) {
+  if (fm.status === 'draft') continue;
+  const err = (m: string) => errors.push(`${f}: ${m}`);
+  const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+  for (const h of REQUIRED) if (!headings.includes(h)) err(`missing section "## ${h}"`);
+  if (headings.join('|') !== REQUIRED.filter((h) => headings.includes(h)).join('|')) err('sections out of order');
+  const examples = body.split(/^## Real-world examples$/m)[1]?.split(/^## /m)[0] ?? '';
+  if ((examples.match(/^- /gm) ?? []).length < 3) err('Real-world examples needs ≥3 list items');
+  if (!fm.visualExemption && (!fm.visuals?.length || !fm.playables?.length)) err('needs ≥1 visual and ≥1 playable (or visualExemption)');
+  for (const v of [...(fm.visuals ?? []), ...(fm.playables ?? [])]) if (!visualIds.has(v)) err(`unknown visual "${v}"`);
+  for (const p of fm.prerequisites ?? []) if (!ids.has(p)) err(`unknown prerequisite "${p}"`);
+  const quiz = `src/content/quizzes/${fm.id}.yaml`;
+  if (!existsSync(quiz)) err(`missing quiz ${quiz}`);
+  else if ((parse(readFileSync(quiz, 'utf8')).questions?.length ?? 0) < 5) err('quiz needs ≥5 questions');
+  if (/#[0-9a-f]{3,8}\b|rgba?\(/i.test(body)) err('hard-coded colour; use tokens');
+}
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log(`content ok (${lessons.filter((l) => l.fm.status !== 'draft').length} lessons linted)`);

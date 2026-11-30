@@ -82,6 +82,12 @@
 [data-track='dsa']           { --track-fill: var(--track-dsa);           --on-track-fill: var(--on-track-dsa); }
 [data-track='system-design'] { --track-fill: var(--track-system-design); --on-track-fill: var(--on-track-system-design); }
 
+/* Categorical chart series (≤ 8, colour-blind-safe; always paired with direct labels). */
+:root {
+  --chart-1: var(--track-ios); --chart-2: var(--track-frontend-web); --chart-3: var(--track-android); --chart-4: var(--track-system-design);
+  --chart-5: var(--track-backend); --chart-6: var(--track-flutter); --chart-7: var(--track-react-native);
+}
+
 /* Density: spacing multiplier. */
 :root { --density: 1; }
 [data-density='compact'] { --density: 0.75; }

@@ -1,1 +1,5 @@
-{ "what-is-the-web": "/learn/frontend-web/what-is-the-web" }
+{
+  "what-is-the-web": "/learn/frontend-web/what-is-the-web",
+  "css-box-model": "/learn/frontend-web/css-box-model",
+  "two-sum": "/dsa/python/two-sum"
+}

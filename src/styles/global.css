@@ -45,3 +45,12 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
 
 /* Signature: blueprint canvas grid. */
 .blueprint { background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 16px 16px; }
+
+/* Long-form content (lessons, problem statements). */
+article ul, article ol, .prose ul, .prose ol { padding-left: 1.5rem; margin: 0.75rem 0; }
+article ul, .prose ul { list-style: disc; }
+article ol, .prose ol { list-style: decimal; }
+article h2 { font-size: var(--text-2xl); margin-top: 2.5rem; margin-bottom: 0.5rem; }
+article p { margin: 0.75rem 0; }
+article :not(pre) > code, .prose :not(pre) > code { background: var(--bg-surface); border: 1px solid var(--line-default); border-radius: var(--radius-sm); padding: 0 0.25em; font-size: 0.9em; }
+article a { color: var(--brand-primary); text-decoration: underline; }

@@ -1,0 +1,43 @@
+lesson: css-box-model
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "With box-sizing: content-box, what is the visible width of width: 100px; padding: 10px; border: 2px solid?"
+    options:
+      - { id: a, text: "100px", why: "That would be border-box; content-box adds the padding and border on top." }
+      - { id: b, text: "124px", correct: true }
+      - { id: c, text: "112px", why: "Padding and border count on both the left and the right sides." }
+    explanation: "100 + 2×10 + 2×2 = 124px."
+  - id: q2
+    type: single
+    prompt: "Which layer does the element's background colour NOT fill?"
+    options:
+      - { id: a, text: "Padding", why: "The background extends under the padding." }
+      - { id: b, text: "Content", why: "The content area is always painted." }
+      - { id: c, text: "Margin", correct: true }
+    explanation: "Margin is always transparent; it only creates space."
+  - id: q3
+    type: single
+    prompt: "What does box-sizing: border-box change?"
+    options:
+      - { id: a, text: "width now includes the padding and border", correct: true }
+      - { id: b, text: "It removes the border", why: "The border still renders; only the sizing maths changes." }
+      - { id: c, text: "Margins stop collapsing", why: "Margin collapsing isn't affected by box-sizing." }
+    explanation: "With border-box, the padding and border are carved out of the declared width."
+  - id: q4
+    type: single
+    prompt: "Two stacked paragraphs have margin-bottom: 20px and margin-top: 30px. What's the gap between them?"
+    options:
+      - { id: a, text: "50px", why: "Vertical margins between siblings collapse instead of adding up." }
+      - { id: b, text: "30px", correct: true }
+      - { id: c, text: "20px", why: "The larger margin wins." }
+    explanation: "Adjacent vertical margins collapse to the larger value."
+  - id: q5
+    type: single
+    prompt: "Why do many sites add *, *::before, *::after { box-sizing: border-box; }?"
+    options:
+      - { id: a, text: "So the declared width is the width you actually see", correct: true }
+      - { id: b, text: "It makes pages load faster", why: "It has no measurable performance effect." }
+      - { id: c, text: "It's required for Flexbox", why: "Flexbox works with either value." }
+    explanation: "Predictable sizing: padding and border no longer push elements past their declared width."

@@ -1,0 +1,43 @@
+id: two-sum
+schemaVersion: 2
+revision: 1
+status: preview
+title: Two Sum
+difficulty: easy
+level: D1
+topics: [arrays, hash-table]
+tier: 1
+patterns: [hash-map-lookup]
+statement: |
+  You are given a list of whole numbers and a target value. Find the two different
+  positions whose numbers add up exactly to the target, and return those two positions.
+  You may assume exactly one such pair exists, and you may not use the same position twice.
+constraints: ["2 <= n <= 10^4", "-10^9 <= nums[i], target <= 10^9", "exactly one valid pair"]
+examples:
+  - { input: "nums = [2, 7, 11, 15], target = 9", output: "[0, 1]", note: "2 + 7 = 9" }
+  - { input: "nums = [3, 3], target = 6", output: "[0, 1]" }
+signature:
+  name: twoSum
+  params: [{ name: nums, type: "int[]" }, { name: target, type: int }]
+  returns: "int[]"
+compareMode: unordered
+tests:
+  - { input: { nums: [2, 7, 11, 15], target: 9 }, expected: [0, 1] }
+  - { input: { nums: [3, 2, 4], target: 6 }, expected: [1, 2] }
+  - { input: { nums: [3, 3], target: 6 }, expected: [0, 1] }
+  - { input: { nums: [-1, -2, -3, -4, -5], target: -8 }, expected: [2, 4] }
+  - { input: { nums: [0, 4, 3, 0], target: 0 }, expected: [0, 3] }
+  - { input: { nums: [1000000000, 5, -999999995], target: 5 }, expected: [0, 2] }
+hints:
+  - "For each number, what other number would you need to reach the target?"
+  - "If you could instantly check whether you've already seen that needed number, one pass would be enough."
+  - "Keep a dictionary of value → position. For each x at i: if target − x is in it, return both positions; otherwise store x."
+  - "Open the Solution tab for the full code and walkthrough."
+approaches:
+  - { name: Brute force, time: "O(n²)", space: "O(1)", explanation: "Try every pair with two nested loops." }
+  - { name: Hash map, time: "O(n)", space: "O(n)", explanation: "One pass; look up the complement before storing the current value." }
+realWorld:
+  - "Finding two items in a cart that exactly use up a gift-card balance"
+  - "Matching a bank payment against two open invoices"
+  - "Pairing two time slots that together fill a meeting window"
+followUps: ["What if the array is sorted? (two pointers, O(1) space)", "What if you must return all pairs?"]

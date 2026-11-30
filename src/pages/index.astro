@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const lessons = await getCollection('lessons');
+const lessons = (await getCollection('lessons')).filter((l) => l.data.status !== 'draft');
+const problems = await getCollection('problems');
 ---
 <Base title="Home">
   <h1 class="text-4xl">DevLadder</h1>
+  <h2 class="text-xl">Lessons</h2>
   <ul>{lessons.map((l) => <li><a class="text-brand" href={`/learn/${l.data.track}/${l.data.id}`}>{l.data.title}</a></li>)}</ul>
-  <p><a class="text-brand" href="/design-system">Design system</a></p>
+  <h2 class="text-xl">Problems</h2>
+  <ul>{problems.map((p) => <li>{p.data.title} — <a class="text-brand" href={`/dsa/python/${p.data.id}`}>Python</a> · <a class="text-brand" href={`/dsa/javascript/${p.data.id}`}>JavaScript</a></li>)}</ul>
+  <h2 class="text-xl">Labs</h2>
+  <ul><li><a class="text-brand" href="/labs">Visual labs</a></li><li><a class="text-brand" href="/design-system">Design system</a></li></ul>
 </Base>

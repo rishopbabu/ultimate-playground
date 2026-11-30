@@ -20,7 +20,53 @@ const lessons = defineCollection({
     status: z.enum(['draft', 'preview', 'stable', 'deprecated']).default('draft'),
     visuals: z.array(z.string()).default([]),
     playables: z.array(z.string()).default([]),
+    visualExemption: z.string().optional(),
   }),
 });
 
-export const collections = { lessons };
+// PLAN §13.1. Tests are append-only: add new ones with a bumped revision, never edit existing ones (§17.8).
+const problems = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/problems' }),
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    schemaVersion: z.literal(2).default(2),
+    revision: z.number().int().min(1),
+    status: z.enum(['draft', 'preview', 'stable', 'deprecated']).default('draft'),
+    title: z.string(),
+    difficulty: z.enum(['easy', 'medium', 'hard']),
+    level: z.enum(['D0', 'D1', 'D2', 'D3', 'D4', 'D5']),
+    topics: z.array(z.string()),
+    tier: z.number().int().optional(),
+    patterns: z.array(z.string()).default([]),
+    statement: z.string(),
+    constraints: z.array(z.string()).default([]),
+    examples: z.array(z.object({ input: z.string(), output: z.string(), note: z.string().optional() })).min(1),
+    signature: z.object({ name: z.string(), params: z.array(z.object({ name: z.string(), type: z.string() })), returns: z.string() }),
+    compareMode: z.enum(['exact', 'unordered']).default('exact'),
+    tests: z.array(z.object({ input: z.record(z.string(), z.unknown()), expected: z.unknown() })).min(6),
+    hints: z.array(z.string()).length(4),
+    approaches: z.array(z.object({ name: z.string(), time: z.string(), space: z.string(), explanation: z.string() })).min(1),
+    realWorld: z.array(z.string()).min(3),
+    followUps: z.array(z.string()).default([]),
+  }),
+});
+
+const quizzes = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/quizzes' }),
+  schema: z.object({
+    lesson: z.string(),
+    schemaVersion: z.literal(2).default(2),
+    questions: z.array(z.object({
+      id: z.string(),
+      type: z.literal('single'),
+      difficulty: z.enum(['easy', 'medium', 'hard']).default('easy'),
+      prompt: z.string(),
+      options: z.array(z.object({ id: z.string(), text: z.string(), correct: z.boolean().optional(), why: z.string().optional() })).min(2)
+        .refine((o) => o.filter((x) => x.correct).length === 1, 'exactly one correct option')
+        .refine((o) => o.every((x) => x.correct || x.why), 'every wrong option needs a `why`'),
+      explanation: z.string(),
+    })).min(5),
+  }),
+});
+
+export const collections = { lessons, problems, quizzes };

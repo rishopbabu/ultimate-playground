@@ -1,0 +1,6 @@
+def twoSum(nums, target):
+    seen = {}  # value -> index
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i

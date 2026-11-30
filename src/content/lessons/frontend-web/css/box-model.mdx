@@ -1,0 +1,72 @@
+---
+id: css-box-model
+title: "The Box Model"
+track: frontend-web
+level: L1
+module: css-basics
+order: 3
+estMinutes: 15
+prerequisites: [what-is-the-web]
+tags: [css, layout, box-model]
+runner: html
+status: preview
+visuals: [box-model]
+playables: [box-model]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+Every element on a web page is a rectangle. The **box model** is the rule for how big that rectangle is. From the inside out it has four layers: **content**, **padding**, **border** and **margin**.
+
+<Callout kind="concept">Think of a framed photo on a wall. The photo is the content. The mat around it is the padding. The frame is the border. The gap to the next frame is the margin.</Callout>
+
+## Why do we need it?
+Without it you can't predict sizes. You set `width: 200px`, add some padding, and suddenly the card is wider than its column and the layout breaks. Knowing the box model tells you exactly where those extra pixels come from.
+
+## How does it work?
+1. The **content** box holds text and images. `width` and `height` size it by default.
+2. **Padding** adds space inside the border. The background colour fills it.
+3. The **border** wraps the padding.
+4. **Margin** pushes neighbours away. It is always transparent.
+
+With the default `box-sizing: content-box`, the visible width is `width + 2 × padding + 2 × border`. With `box-sizing: border-box`, `width` already includes the padding and border, which is why most sites set it globally.
+
+## See it
+<Visual id="box-model" />
+
+## Real-world examples
+- **Everyday:** a parcel. The item is the content, the bubble wrap is the padding, the cardboard is the border, and the space you leave between parcels on a shelf is the margin.
+- **Mini code:** `.card { width: 300px; padding: 16px; border: 1px solid; }` renders 334px wide unless you add `box-sizing: border-box`.
+- **Production:** a three-column product grid where each card is `width: 33.33%` plus padding wraps onto two rows. The usual fix is `*, *::before, *::after { box-sizing: border-box; }`.
+
+## Play with it
+Switch the visual above between `content-box` and `border-box` without changing `width`, and watch the dimension line under the box.
+
+## Try it
+Make the two cards the same visible width. Hint: one line of CSS.
+
+<WebPlayground client:visible id="css-box-model" initial={{
+  html: '<div class="card a">content-box</div>\n<div class="card b">border-box</div>',
+  css: '.card { width: 200px; padding: 20px; border: 4px solid; margin: 8px 0; }\n.b { box-sizing: border-box; }',
+  js: "for (const el of document.querySelectorAll('.card')) console.log(el.className, el.getBoundingClientRect().width + 'px');",
+}} />
+
+## Common mistakes
+- Forgetting that padding and border **add** to `width` under `content-box`.
+- Expecting the top and bottom margins of neighbours to add up. Vertical margins **collapse** to the larger of the two.
+- Using margin when you mean padding. A background only fills the padding.
+- Setting `height` on text containers, so long content overflows.
+
+## Interview angle
+"What's the difference between `content-box` and `border-box`?" Answer with the formula, then say you'd set `border-box` globally and why. Follow-ups often ask about margin collapsing.
+
+## Recap
+- Every element is a box: content → padding → border → margin.
+- `content-box` (the default): `width` is the content only.
+- `border-box`: `width` includes the padding and border.
+- Margins are transparent and can collapse vertically.
+- DevTools shows the box model of any element you select.
+
+## Quiz

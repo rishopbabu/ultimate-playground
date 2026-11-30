@@ -14,6 +14,10 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => {
   urls.add(`/learn/${get('track')}/${get('id')}`);
 });
 walk('src/content/lessons');
+for (const f of readdirSync('src/content/problems')) {
+  const id = readFileSync(join('src/content/problems', f), 'utf8').match(/^id:\s*(\S+)/m)?.[1];
+  for (const lang of ['python', 'javascript']) urls.add(`/dsa/${lang}/${id}`);
+}
 
 const missing = Object.entries(lock).filter(([, url]) => !urls.has(url) && !redirects[url]);
 if (missing.length) {

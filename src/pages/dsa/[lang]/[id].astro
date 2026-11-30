@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import TrackChip from '../../../components/TrackChip.astro';
+import ProblemRunner from '../../../islands/ProblemRunner.tsx';
+import { getCollection } from 'astro:content';
+
+const LANGS = { python: 'py', javascript: 'js' } as const;
+type Lang = keyof typeof LANGS;
+const solutions = import.meta.glob('../../../content/solutions/*/*', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export async function getStaticPaths() {
+  const problems = await getCollection('problems');
+  return problems.flatMap((p) => (['python', 'javascript'] as const).map((lang) => ({ params: { lang, id: p.data.id }, props: { p: p.data, lang } })));
+}
+const { p, lang } = Astro.props as { p: any; lang: Lang };
+const names = p.signature.params.map((x: { name: string }) => x.name);
+const starter = lang === 'python'
+  ? `def ${p.signature.name}(${names.join(', ')}):\n    # your code here\n    pass\n`
+  : `function ${p.signature.name}(${names.join(', ')}) {\n  // your code here\n}\n`;
+const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[lang]}`];
+---
+<Base title={`${p.title} (${lang})`}>
+  <div class="grid gap-8 lg:grid-cols-2">
+    <section class="prose max-w-[68ch]">
+      <div class="flex flex-wrap items-center gap-2"><TrackChip track="dsa" label={`DSA · ${p.level}`} /><span class="text-sm text-muted">{p.difficulty} · {p.topics.join(', ')}</span></div>
+      <h1 class="text-4xl">{p.title}</h1>
+      <nav class="text-sm" aria-label="Language">
+        {(['python', 'javascript'] as const).map((l) => <a href={`/dsa/${l}/${p.id}`} class:list={['mr-3', l === lang ? 'font-bold text-ink' : 'text-brand']} aria-current={l === lang ? 'page' : undefined}>{l}</a>)}
+      </nav>
+      <p class="whitespace-pre-line">{p.statement}</p>
+      <h2 class="text-xl">Examples</h2>
+      {p.examples.map((e: any) => <pre class="rounded-md border border-line bg-surface p-3 text-sm">Input: {e.input}{'\n'}Output: {e.output}{e.note && `\n// ${e.note}`}</pre>)}
+      <h2 class="text-xl">Constraints</h2>
+      <ul>{p.constraints.map((c: string) => <li><code>{c}</code></li>)}</ul>
+      <h2 class="text-xl">Real-world</h2>
+      <ul>{p.realWorld.map((r: string) => <li>{r}</li>)}</ul>
+      <details class="mt-6 rounded-md border border-line bg-surface p-4">
+        <summary class="cursor-pointer font-bold">Approaches & solution</summary>
+        {p.approaches.map((a: any) => <p><strong>{a.name}</strong> — time {a.time}, space {a.space}. {a.explanation}</p>)}
+        {solution && <pre class="overflow-auto rounded-md border border-line p-3 text-sm"><code>{solution}</code></pre>}
+        {p.followUps.length > 0 && <><h3>Follow-ups</h3><ul>{p.followUps.map((f: string) => <li>{f}</li>)}</ul></>}
+      </details>
+    </section>
+    <Card interactive track="dsa">
+      <ProblemRunner client:load id={p.id} revision={p.revision} lang={lang} starter={starter} entry={p.signature.name} params={names} tests={p.tests} compareMode={p.compareMode} hints={p.hints} />
+    </Card>
+  </div>
+</Base>
