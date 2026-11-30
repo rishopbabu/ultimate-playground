@@ -10,5 +10,8 @@ export const manifests: VisualManifest[] = [
   { id: 'specificity', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare two CSS selectors column by column to see which one wins.' },
   { id: 'grid', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Change grid columns, gap, container width and named areas and watch the layout update.' },
   { id: 'dom-tree', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit HTML and see the DOM tree and rendered page side by side, linked by hover and focus.' },
+  { id: 'event-loop', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Step through the call stack, Web APIs, microtask and task queues as JavaScript code runs.' },
+  { id: 'closures', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Create counters and call them to see each closure keep its own scope and variable.' },
+  { id: 'event-propagation', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Toggle capture and bubble listeners and step a click event down and back up the DOM.' },
 ];
 manifests.forEach(registerVisual);

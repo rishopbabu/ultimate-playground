@@ -1,0 +1,72 @@
+---
+id: js-events
+title: "Events, Bubbling and Delegation"
+track: frontend-web
+level: L2
+module: javascript
+order: 11
+estMinutes: 20
+prerequisites: [js-dom]
+tags: [javascript, dom, events]
+runner: html
+status: preview
+visuals: [event-propagation]
+playables: [event-propagation]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+An **event** is a signal that something happened: a click, a key press, a form submit. You react with `el.addEventListener('click', handler)`. A click on a button is also a click on everything *around* it, so the event travels through the DOM tree in phases. That travel is **propagation**.
+
+<Callout kind="concept">Drop a stone in a well: it goes down (capture), hits the bottom (target), and the ripples come back up (bubble).</Callout>
+
+## Why do we need it?
+Propagation lets one listener on a parent handle clicks for all of its children. This is **event delegation**. A table with 1,000 rows needs one listener instead of 1,000, and rows added later work automatically. It also explains surprising bugs, like a click inside a modal closing the modal.
+
+## How does it work?
+1. **Capture phase:** the event travels from `window` down through each ancestor to the target. Only listeners registered with `{ capture: true }` run here.
+2. **Target phase:** listeners on the element that was clicked run.
+3. **Bubble phase:** the event travels back up through the ancestors to `window`. Normal listeners run here.
+4. `event.target` is the element that was actually clicked. `event.currentTarget` is the element whose listener is running.
+5. `event.stopPropagation()` stops the journey. `event.preventDefault()` cancels the browser's default action (following a link, submitting a form). They're unrelated.
+6. Delegation: listen on the parent, then check `event.target.closest('.delete')`.
+
+## See it
+<Visual id="event-propagation" />
+
+## Real-world examples
+- **Everyday:** a letter addressed to "Flat 3, Building B, Main St". The post goes down through the street, building and flat (capture), arrives (target), and the receipt goes back up the same chain (bubble).
+- **Mini code:** `list.addEventListener('click', e => { const btn = e.target.closest('.delete'); if (btn) btn.closest('li').remove(); });`
+- **Production:** a chat app with thousands of messages has one listener on the message list. It handles "react", "reply" and "delete" for every message, including ones that arrive later.
+
+## Play with it
+Choose **Delegation: one listener on ul**, then step through. The click starts at the button but is handled by `ul#list` on the way up. Then try **stopPropagation on li** and see where the event dies.
+
+## Try it
+Make **one** listener on the list delete whichever item's ✕ was clicked, including items added by the "Add" button.
+
+<WebPlayground client:visible id="js-events" initial={{
+  html: '<ul id="list">\n  <li>Milk <button class="delete">✕</button></li>\n  <li>Eggs <button class="delete">✕</button></li>\n</ul>\n<button id="add-item">Add</button>',
+  css: 'li { padding: 4px 0; }',
+  js: "const list = document.querySelector('#list');\ndocument.querySelector('#add-item').onclick = () => {\n  list.insertAdjacentHTML('beforeend', '<li>New <button class=\"delete\">✕</button></li>');\n};\n// one listener on list: use e.target.closest('.delete')\n",
+}} />
+
+## Common mistakes
+- Using `e.target` when you meant `e.currentTarget`. The target may be a child icon inside the button.
+- Calling `stopPropagation` "to be safe". It breaks delegation and analytics further up.
+- Mixing up `stopPropagation` with `preventDefault`.
+- Adding listeners inside a loop and forgetting to remove them, which leaks memory in long-lived pages.
+
+## Interview angle
+"Explain event delegation and why you'd use it" (performance, dynamic content). Expect follow-ups on `target` vs `currentTarget`, the capture vs bubble order, and which events don't bubble (`focus` and `blur`; use `focusin` and `focusout` instead).
+
+## Recap
+- Events travel capture → target → bubble.
+- Normal listeners run in the bubble phase.
+- Delegation: one parent listener plus `closest()`.
+- `stopPropagation` stops travel; `preventDefault` stops the default action.
+- `target` = where it happened; `currentTarget` = who is listening.
+
+## Quiz

@@ -1,0 +1,43 @@
+lesson: js-events
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Default addEventListener listeners run in which phase?"
+    options:
+      - { id: a, text: "Bubble", correct: true }
+      - { id: b, text: "Capture", why: "Only with { capture: true }." }
+      - { id: c, text: "Neither", why: "They run on the way back up." }
+    explanation: "Normal listeners run during bubbling (and at the target)."
+  - id: q2
+    type: single
+    prompt: "What is event delegation?"
+    options:
+      - { id: a, text: "One listener on a parent handling events from its children", correct: true }
+      - { id: b, text: "Copying listeners to every child", why: "That's the opposite: many listeners." }
+      - { id: c, text: "Sending events to a server", why: "Unrelated." }
+    explanation: "Bubbling lets a parent see its children's events."
+  - id: q3
+    type: single
+    prompt: "event.target vs event.currentTarget?"
+    options:
+      - { id: a, text: "target = where it happened; currentTarget = whose listener is running", correct: true }
+      - { id: b, text: "They're always the same", why: "They differ whenever the listener is on an ancestor." }
+      - { id: c, text: "currentTarget is the window", why: "It's whichever element the listener is attached to." }
+    explanation: "With delegation, the target is the child and the currentTarget is the parent."
+  - id: q4
+    type: single
+    prompt: "Which stops a link from navigating?"
+    options:
+      - { id: a, text: "event.preventDefault()", correct: true }
+      - { id: b, text: "event.stopPropagation()", why: "That stops travel up the tree, not the default action." }
+      - { id: c, text: "return true", why: "Returning true doesn't cancel anything." }
+    explanation: "preventDefault cancels the browser's default behaviour."
+  - id: q5
+    type: single
+    prompt: "Why does delegation handle items added later?"
+    options:
+      - { id: a, text: "The listener is on the parent, which already exists", correct: true }
+      - { id: b, text: "Browsers copy listeners to new nodes", why: "They don't." }
+      - { id: c, text: "It doesn't", why: "It does, because events bubble to the parent." }
+    explanation: "New children's events still bubble to the same parent."

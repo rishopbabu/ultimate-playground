@@ -1,0 +1,43 @@
+lesson: js-closures
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is a closure?"
+    options:
+      - { id: a, text: "A function plus the outer variables it remembers", correct: true }
+      - { id: b, text: "A function with no parameters", why: "Parameters have nothing to do with it." }
+      - { id: c, text: "A way to close a browser tab", why: "It's a language concept." }
+    explanation: "Functions keep a reference to the scope where they were created."
+  - id: q2
+    type: single
+    prompt: "const a = makeCounter(); const b = makeCounter(); a(); a(); b(); \u2014 what does the next a() return?"
+    options:
+      - { id: a, text: "3", correct: true }
+      - { id: b, text: "4", why: "b() has its own count; it doesn't affect a." }
+      - { id: c, text: "1", why: "a's count persists between calls." }
+    explanation: "a has been called twice, so the next call returns 3. b's scope is separate."
+  - id: q3
+    type: single
+    prompt: "Why does a for (var i\u2026) loop with click handlers log the final value every time?"
+    options:
+      - { id: a, text: "var creates one shared i for the whole function", correct: true }
+      - { id: b, text: "Click handlers run before the loop", why: "They run later, after the loop finishes, which is exactly the problem." }
+      - { id: c, text: "var is block-scoped", why: "var is function-scoped; let is block-scoped." }
+    explanation: "All the handlers close over the same variable. let creates a new binding per iteration."
+  - id: q4
+    type: single
+    prompt: "Does a closure copy the variable's value when it's created?"
+    options:
+      - { id: a, text: "No, it keeps a live reference", correct: true }
+      - { id: b, text: "Yes, a snapshot", why: "Later changes are visible inside the closure." }
+      - { id: c, text: "Only for numbers", why: "Primitives and objects behave the same here." }
+    explanation: "Closures see the variable's current value."
+  - id: q5
+    type: single
+    prompt: "Which is a common real use of closures?"
+    options:
+      - { id: a, text: "Private state, e.g. a counter or memoize cache", correct: true }
+      - { id: b, text: "Making CSS faster", why: "Closures are a JS feature." }
+      - { id: c, text: "Compressing images", why: "Unrelated." }
+    explanation: "Closures hide state without globals or classes."

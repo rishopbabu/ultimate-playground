@@ -1,0 +1,43 @@
+lesson: js-async
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does an async function always return?"
+    options:
+      - { id: a, text: "A Promise", correct: true }
+      - { id: b, text: "undefined", why: "Even with no return, it returns a Promise." }
+      - { id: c, text: "The awaited value directly", why: "Callers get a Promise of that value." }
+    explanation: "async wraps the return value in a Promise."
+  - id: q2
+    type: single
+    prompt: "Three independent 1-second requests awaited one after another take\u2026"
+    options:
+      - { id: a, text: "\u2248 3 s", correct: true }
+      - { id: b, text: "\u2248 1 s", why: "That's with Promise.all." }
+      - { id: c, text: "\u2248 0 s", why: "Each await waits for its request." }
+    explanation: "Sequential awaits add up; Promise.all runs them together."
+  - id: q3
+    type: single
+    prompt: "Where should you handle errors from await?"
+    options:
+      - { id: a, text: "try/catch around the await", correct: true }
+      - { id: b, text: "Errors can't happen with await", why: "Rejections throw at the await." }
+      - { id: c, text: "Only in window.onerror", why: "Handle them locally where you can recover." }
+    explanation: "A rejected promise throws at the await, so catch it there."
+  - id: q4
+    type: single
+    prompt: "Does await block the whole page?"
+    options:
+      - { id: a, text: "No, only the current async function pauses", correct: true }
+      - { id: b, text: "Yes, everything stops", why: "That would freeze the UI; await yields." }
+      - { id: c, text: "Only in Chrome", why: "It's standard behaviour everywhere." }
+    explanation: "The caller and the event loop keep running."
+  - id: q5
+    type: single
+    prompt: "What's wrong with items.forEach(async x => await save(x))?"
+    options:
+      - { id: a, text: "forEach doesn't wait for the async callbacks", correct: true }
+      - { id: b, text: "Nothing, it runs in order", why: "forEach ignores the returned promises." }
+      - { id: c, text: "await is invalid there", why: "It's valid; it just doesn't do what you expect." }
+    explanation: "Use for\u2026of for sequential work, or Promise.all(items.map(save)) for parallel work."

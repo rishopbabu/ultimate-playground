@@ -1,0 +1,70 @@
+---
+id: js-closures
+title: "Scope and Closures"
+track: frontend-web
+level: L2
+module: javascript
+order: 6
+estMinutes: 20
+tags: [javascript, scope, closures]
+runner: html
+status: preview
+visuals: [closures]
+playables: [closures]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Scope** is where a variable can be seen. A **closure** is a function that remembers the variables from the place it was *created*, even after that outer function has finished running.
+
+<Callout kind="concept">A closure is a function carrying a backpack. Whatever variables were in reach when it was made go in the backpack, and travel with it wherever it's called.</Callout>
+
+## Why do we need it?
+Closures let you keep **private state** without classes or globals: counters, caches, "once" functions, event handlers that remember which item they belong to. Nearly every callback you write in JavaScript is a closure, so not understanding them leads to confusing bugs, like every button logging the same number.
+
+## How does it work?
+1. Every function call creates a new **scope** for its local variables.
+2. Scopes nest. Code looks up a name in its own scope, then the enclosing one, and so on up to the global scope. This is the **scope chain**.
+3. When a function is created inside another, it keeps a reference to the outer scope.
+4. As long as the inner function is reachable, that outer scope stays alive in memory.
+5. `let` and `const` are **block-scoped** (to the nearest `{ }`). `var` is function-scoped, which is why old loops with `var` share one variable.
+
+## See it
+<Visual id="closures" />
+
+## Real-world examples
+- **Everyday:** a coat-check ticket. The cloakroom (the outer function) closes its window, but your ticket (the closure) still gets you *your* coat, not anyone else's.
+- **Mini code:** `const once = (fn) => { let done = false; return (...a) => done ? undefined : (done = true, fn(...a)); };` The `done` flag is private to each wrapped function.
+- **Production:** a list rendering a "Delete" button per item uses `onClick={() => remove(item.id)}`. Each handler closes over its own `item`, so it deletes the right row.
+
+## Play with it
+Make counters **a** and **b**, then call **a()** three times and **b()** once. Two separate scope boxes keep separate counts, even though both came from the same function.
+
+## Try it
+The buttons should log 0, 1 and 2, but every one logs 3. Fix it by changing **one word**.
+
+<WebPlayground client:visible id="js-closures" initial={{
+  html: '<button>0</button> <button>1</button> <button>2</button>',
+  css: '',
+  js: "const buttons = document.querySelectorAll('button');\nfor (var i = 0; i < buttons.length; i++) {\n  buttons[i].addEventListener('click', () => console.log('clicked', i));\n}\nbuttons.forEach(b => b.click());",
+}} />
+
+## Common mistakes
+- Using `var` in loops with callbacks, so every callback shares the same variable.
+- Assuming a closure copies a value. It keeps a **live reference** to the variable.
+- Accidentally keeping large objects alive in long-lived closures, which leaks memory.
+- Reading a stale variable in a React effect or timer: a stale closure.
+
+## Interview angle
+Classic prompts include "What is a closure?", "Fix the `var` loop bug", "Implement `once`, `memoize` or `debounce`", and "What does this print?" Explain the scope chain, the live reference, and `let` creating a new binding on each iteration.
+
+## Recap
+- Scope = where a name is visible; scopes nest into a chain.
+- A closure = a function plus the outer variables it remembers.
+- Each call creates a fresh scope, so each closure has its own state.
+- Closures hold live references, not copies.
+- Prefer `let` and `const` over `var`.
+
+## Quiz

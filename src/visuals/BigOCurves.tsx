@@ -24,6 +24,7 @@ export default function BigOCurves() {
     const t = s.log ? Math.log10(Math.max(1, v)) / Math.log10(yMax) : v / yMax;
     return H - PAD.b - Math.min(1, t) * (H - PAD.t - PAD.b);
   };
+  // Points are rounded to 1 decimal: server and client float maths differ in the last digits, which breaks hydration.
   const ns = Array.from({ length: s.n }, (_, i) => i + 1);
   const ratio = curves[4].f(s.n) / curves[2].f(s.n);
   // Direct labels at line ends, nudged apart so close curves stay readable.
@@ -42,7 +43,7 @@ export default function BigOCurves() {
         <text x={W - PAD.r} y={H - PAD.b + 14} textAnchor="end" fontSize="11" fill="var(--text-muted)">{s.n}</text>
         {curves.map((c, i) => !s.hidden.includes(c.id) && (
           <g key={c.id}>
-            <polyline fill="none" stroke={`var(--chart-${i + 1})`} strokeWidth="2.5" points={ns.map((n) => `${x(n)},${y(c.f(n))}`).join(' ')} />
+            <polyline fill="none" stroke={`var(--chart-${i + 1})`} strokeWidth="2.5" points={ns.map((n) => `${x(n).toFixed(1)},${y(c.f(n)).toFixed(1)}`).join(' ')} />
             {c.id in labelY && <text x={W - PAD.r + 6} y={labelY[c.id] + 4} fontSize="12" fill="var(--text-primary)">{c.id}</text>}
           </g>
         ))}

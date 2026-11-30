@@ -1,0 +1,43 @@
+lesson: js-event-loop
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "console.log('A'); setTimeout(()=>log('B')); Promise.resolve().then(()=>log('C')); console.log('D') \u2014 order?"
+    options:
+      - { id: a, text: "A D C B", correct: true }
+      - { id: b, text: "A B C D", why: "Async callbacks wait for the synchronous code to finish." }
+      - { id: c, text: "A D B C", why: "Microtasks (C) run before tasks (B)." }
+    explanation: "Synchronous code, then microtasks, then tasks."
+  - id: q2
+    type: single
+    prompt: "Which queue do Promise .then callbacks go to?"
+    options:
+      - { id: a, text: "Microtask queue", correct: true }
+      - { id: b, text: "Task queue", why: "That's for timers and events." }
+      - { id: c, text: "They run immediately", why: "They always wait for the stack to empty." }
+    explanation: "Promise reactions are microtasks."
+  - id: q3
+    type: single
+    prompt: "When can the browser render?"
+    options:
+      - { id: a, text: "Between tasks, after microtasks are drained", correct: true }
+      - { id: b, text: "In the middle of any function", why: "Rendering waits for the stack to empty." }
+      - { id: c, text: "Only after page load", why: "It renders continuously between tasks." }
+    explanation: "Long tasks delay rendering."
+  - id: q4
+    type: single
+    prompt: "A microtask schedules another microtask. When does the new one run?"
+    options:
+      - { id: a, text: "Before the next task", correct: true }
+      - { id: b, text: "After the next timer", why: "Microtasks drain completely first." }
+      - { id: c, text: "Never", why: "It runs in the same drain cycle." }
+    explanation: "The microtask queue is emptied completely, including new entries."
+  - id: q5
+    type: single
+    prompt: "The 'Try it' snippet logs which order?"
+    options:
+      - { id: a, text: "1 4 7 3 5 6 2", correct: true }
+      - { id: b, text: "1 2 3 4 5 6 7", why: "Async callbacks don't run in source order." }
+      - { id: c, text: "1 4 7 2 3 5 6", why: "The timer (2) runs after all microtasks." }
+    explanation: "Sync: 1 4 7. Microtasks in queue order: 3, 5 (after await), 6. Then task: 2."

@@ -1,0 +1,73 @@
+---
+id: js-event-loop
+title: "The Event Loop"
+track: frontend-web
+level: L2
+module: javascript
+order: 13
+estMinutes: 25
+prerequisites: [js-async]
+tags: [javascript, async, event-loop]
+runner: html
+status: preview
+visuals: [event-loop]
+playables: [event-loop]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+The **event loop** is how single-threaded JavaScript juggles timers, network responses, clicks and promises. It's a simple rule the browser follows forever: *when the call stack is empty, run all microtasks, maybe render, then run the next task.*
+
+<Callout kind="concept">One chef (the call stack) cooks one dish at a time. Urgent notes (microtasks: promises) are always handled before the next ticket from the order rail (tasks: timers, clicks).</Callout>
+
+## Why do we need it?
+It explains things that otherwise look random: why `setTimeout(fn, 0)` doesn't run immediately, why a promise logs before a timer, why a long loop freezes the page so clicks and animations stop, and why an endless chain of promises can block rendering. Event-loop ordering puzzles are also a favourite interview question.
+
+## How does it work?
+1. **Call stack:** the functions running right now. Only one stack, one thing at a time.
+2. **Web APIs:** the browser handles timers, network requests and event listening *outside* JavaScript.
+3. When they finish, callbacks are queued:
+   - **Task queue** (also called the macrotask queue): `setTimeout`, `setInterval`, UI events, message events.
+   - **Microtask queue:** Promise `.then`/`.catch`/`.finally`, the code after `await`, `queueMicrotask`.
+4. **The loop:** run a task → when the stack is empty, drain *every* microtask, including new ones → the browser may render → take the next task.
+5. Rendering happens *between* tasks. A long task blocks rendering, so keep work under about 50 ms, or split it up.
+
+## See it
+<Visual id="event-loop" preset="timeout-vs-promise" />
+
+## Real-world examples
+- **Everyday:** a single bank teller. Customers in the queue are tasks. "Just one more form for this customer" is a microtask: the teller finishes all of those before calling the next customer.
+- **Mini code:** `setTimeout(() => log('B')); Promise.resolve().then(() => log('C')); log('A');` logs **A C B**.
+- **Production:** a search box filters 50,000 items on every keystroke in one synchronous loop. Typing lags because rendering waits. Debouncing and processing in chunks (or a Web Worker) keeps it smooth.
+
+## Play with it
+Try all three presets in **Predict mode**. **Microtasks queue more microtasks** is the tricky one: new microtasks still run before *any* timer.
+
+## Try it
+Before running, write down the order you expect in a comment. Then run it and see whether you were right.
+
+<WebPlayground client:visible id="js-event-loop" initial={{
+  html: '<p>Predict, then check the console.</p>',
+  css: '',
+  js: "// My prediction: ...\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nqueueMicrotask(() => console.log('3'));\n(async () => {\n  console.log('4');\n  await null;\n  console.log('5');\n})();\nPromise.resolve().then(() => console.log('6'));\nconsole.log('7');",
+}} />
+
+## Common mistakes
+- Thinking `setTimeout(fn, 0)` runs right away. It runs after the current script *and* all microtasks.
+- Believing async code runs in parallel threads. JavaScript itself is single-threaded (Web Workers aside).
+- Running heavy synchronous work on the main thread and wondering why the UI freezes.
+- Creating endless microtask loops, which starve rendering completely.
+
+## Interview angle
+You'll get "What's the output?" puzzles mixing `console.log`, `setTimeout`, Promises and `async`/`await`. Narrate it: synchronous code first, then *all* microtasks in order, then one task, then microtasks again. Bonus: mention rendering between tasks and `requestAnimationFrame`.
+
+## Recap
+- One call stack: one thing at a time.
+- Async results wait in queues: microtasks (promises) and tasks (timers, events).
+- Empty stack → drain all microtasks → maybe render → next task.
+- `setTimeout(fn, 0)` means "after everything currently queued as a microtask".
+- Long synchronous work blocks rendering and input.
+
+## Quiz

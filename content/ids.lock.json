@@ -20,5 +20,9 @@
   "html-semantic": "/learn/frontend-web/html-semantic",
   "css-specificity": "/learn/frontend-web/css-specificity",
   "css-grid": "/learn/frontend-web/css-grid",
-  "js-dom": "/learn/frontend-web/js-dom"
+  "js-dom": "/learn/frontend-web/js-dom",
+  "js-closures": "/learn/frontend-web/js-closures",
+  "js-events": "/learn/frontend-web/js-events",
+  "js-async": "/learn/frontend-web/js-async",
+  "js-event-loop": "/learn/frontend-web/js-event-loop"
 }

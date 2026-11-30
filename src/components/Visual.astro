@@ -9,8 +9,11 @@ import CapacityCalculator from '../visuals/CapacityCalculator';
 import Specificity from '../visuals/Specificity';
 import Grid from '../visuals/Grid';
 import DomTree from '../visuals/DomTree';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' }
-const { id } = Astro.props;
+import EventLoop from '../visuals/EventLoop';
+import Closures from '../visuals/Closures';
+import EventPropagation from '../visuals/EventPropagation';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
+const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
 {id === 'flexbox' && <Flexbox client:visible />}
@@ -20,3 +23,6 @@ const { id } = Astro.props;
 {id === 'specificity' && <Specificity client:visible />}
 {id === 'grid' && <Grid client:visible />}
 {id === 'dom-tree' && <DomTree client:visible />}
+{id === 'event-loop' && <EventLoop client:visible preset={preset} />}
+{id === 'closures' && <Closures client:visible />}
+{id === 'event-propagation' && <EventPropagation client:visible />}

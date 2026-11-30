@@ -1,0 +1,73 @@
+---
+id: js-async
+title: "Callbacks, Promises and async/await"
+track: frontend-web
+level: L2
+module: javascript
+order: 12
+estMinutes: 25
+prerequisites: [js-closures]
+tags: [javascript, async, promises]
+runner: html
+status: preview
+visuals: [event-loop]
+playables: [event-loop]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+Some work takes time: network requests, timers, reading files. **Asynchronous** code starts that work and keeps going, then handles the result later. JavaScript has three styles for "later": **callbacks**, **Promises** and **async/await**. Each newer style is built on the one before it.
+
+<Callout kind="concept">A Promise is an order receipt at a café: you don't stand at the counter blocking everyone; you get a receipt and are called when your coffee is ready (or if they ran out).</Callout>
+
+## Why do we need it?
+JavaScript runs your code on **one thread**. If it waited for a 2-second network request, the whole page would freeze: no scrolling, no clicks. Async code keeps the page responsive. Promises and `async`/`await` also fix "callback hell", where nested callbacks become unreadable and errors get lost.
+
+## How does it work?
+1. **Callback:** pass a function to call later: `setTimeout(() => …, 1000)`.
+2. **Promise:** an object that will be *fulfilled* with a value or *rejected* with an error. Chain with `.then(…)` and handle errors with `.catch(…)`.
+3. **async/await:** `async function` always returns a Promise. `await p` pauses *that function only* until `p` settles, so the code reads top to bottom. Handle errors with `try`/`catch`.
+4. Run things in parallel with `await Promise.all([a(), b()])`, rather than awaiting them one after another.
+5. Promise callbacks run as **microtasks**, which run before timers. The next lesson covers why.
+
+## See it
+`await` pauses the function, lets the caller continue, then resumes:
+
+<Visual id="event-loop" preset="async-await" />
+
+## Real-world examples
+- **Everyday:** ordering food delivery. You don't stare at the door. You get a confirmation (a Promise) and carry on, and the doorbell (resolution) or a cancellation text (rejection) comes later.
+- **Mini code:** `const res = await fetch('/api/user'); const user = await res.json();`
+- **Production:** a dashboard loads profile, notifications and stats with `Promise.all`, so they load in parallel. Load time drops from the *sum* of the three requests to the *slowest* one.
+
+## Play with it
+Switch the visual to **setTimeout vs Promise** and turn on **Predict mode**. Guess the log order before you step to the end.
+
+## Try it
+`loadAll` takes about 3 seconds because it waits for each item in turn. Make it take about 1 second with `Promise.all`.
+
+<WebPlayground client:visible id="js-async" initial={{
+  html: '<p>Watch the console.</p>',
+  css: '',
+  js: "const wait = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));\nasync function loadAll() {\n  const t = performance.now();\n  const a = await wait(1000, 'profile');\n  const b = await wait(1000, 'posts');\n  const c = await wait(1000, 'stats');\n  console.log([a, b, c], Math.round(performance.now() - t) + 'ms');\n}\nloadAll();",
+}} />
+
+## Common mistakes
+- Forgetting `await`, and getting a `Promise` object instead of the value.
+- Awaiting independent requests one after another instead of with `Promise.all`.
+- No `catch` or `try`, so errors become silent "unhandled rejections".
+- Using `await` inside `forEach`. It doesn't wait; use `for…of` or `Promise.all(items.map(…))`.
+
+## Interview angle
+"What's the difference between callbacks, Promises and async/await?" Follow-ups: "Implement `Promise.all`", "`Promise.all` vs `allSettled` vs `race` vs `any`", and "What does this log?" with mixed timers and promises. Mention that `await` only pauses the current async function.
+
+## Recap
+- Async work starts now and finishes later; the page stays responsive.
+- A Promise is pending, then either fulfilled or rejected.
+- `async` functions return Promises; `await` pauses only that function.
+- Use `Promise.all` for independent work.
+- Always handle errors with `.catch` or `try`/`catch`.
+
+## Quiz

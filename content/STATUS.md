@@ -28,11 +28,11 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 21 | Control flow & functions | web playground | ⬜ |
 | 22 | Arrays & objects | web playground | ⬜ |
 | 23 | Higher-order functions | web playground | ⬜ |
-| 24 | Scope & closures | scope-chain | ⬜ |
+| 24 | Scope & closures | closures | ✅ |
 | 25 | The DOM | dom-tree | ✅ |
-| 26 | Events & delegation | event-propagation | ⬜ |
-| 27 | Callbacks → Promises → async/await | promise-timeline | ⬜ |
-| 28 | The event loop | event-loop | ⬜ |
+| 26 | Events & delegation | event-propagation | ✅ |
+| 27 | Callbacks → Promises → async/await | event-loop | ✅ |
+| 28 | The event loop | event-loop | ✅ |
 | 29 | fetch & JSON | fetch-waterfall | ⬜ |
 | 30 | Web storage | web playground | ⬜ |
 Capstones: portfolio page ⬜ · habit tracker ⬜
