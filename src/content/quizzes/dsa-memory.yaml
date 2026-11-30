@@ -1,0 +1,43 @@
+lesson: dsa-memory
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Why is arr[i] O(1)?"
+    options:
+      - { id: a, text: "Its address is start + i \u00d7 size: one calculation", correct: true }
+      - { id: b, text: "Arrays are always small", why: "Size doesn't matter." }
+      - { id: c, text: "The CPU caches every array", why: "Caching helps speed, but the O(1) comes from address maths." }
+    explanation: "Contiguous layout means direct jumps."
+  - id: q2
+    type: single
+    prompt: "Inserting at the front of an array of n items costs\u2026"
+    options:
+      - { id: a, text: "O(n)", correct: true }
+      - { id: b, text: "O(1)", why: "Every item must shift." }
+      - { id: c, text: "O(log n)", why: "There's no halving involved." }
+    explanation: "All n items move one slot."
+  - id: q3
+    type: single
+    prompt: "Reaching the 1,000th node of a singly linked list costs\u2026"
+    options:
+      - { id: a, text: "O(n): follow 999 pointers", correct: true }
+      - { id: b, text: "O(1)", why: "There's no address maths for scattered nodes." }
+      - { id: c, text: "O(log n)", why: "There's no way to skip ahead." }
+    explanation: "Linked lists trade fast access for cheap inserts."
+  - id: q4
+    type: single
+    prompt: "What does 'amortised O(1) append' mean?"
+    options:
+      - { id: a, text: "Usually O(1); occasional O(n) resizes average out", correct: true }
+      - { id: b, text: "Always exactly O(1)", why: "Resizes copy everything." }
+      - { id: c, text: "O(n) every time", why: "Only occasionally." }
+    explanation: "Doubling capacity makes the copies rare."
+  - id: q5
+    type: single
+    prompt: "const b = a; where a is an object. What is copied?"
+    options:
+      - { id: a, text: "The reference (address)", correct: true }
+      - { id: b, text: "The whole object", why: "Use spread or structuredClone for that." }
+      - { id: c, text: "Nothing", why: "b holds the same reference." }
+    explanation: "Both variables point at one object."

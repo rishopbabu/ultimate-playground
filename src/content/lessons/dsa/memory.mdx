@@ -1,0 +1,78 @@
+---
+id: dsa-memory
+title: "How Computers Store Data"
+track: dsa
+level: D0
+module: foundations
+order: 2
+estMinutes: 20
+tags: [memory, arrays, linked-lists, references]
+runner: js
+status: preview
+visuals: [memory-layout, references]
+playables: [memory-layout]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Memory (RAM) is a long row of numbered boxes called **addresses**. Every data structure is a way of arranging values in those boxes:
+- An **array** puts its items **side by side** in one block.
+- A **linked list** scatters its items around, each one holding the **address of the next** (a pointer or reference).
+- Variables live on the **stack**, the scratch space for function calls. Objects live on the **heap**, and variables point to them.
+
+<Callout kind="concept">The layout *is* the performance. Side by side means instant jumps by position; scattered means following arrows one at a time.</Callout>
+
+## Why do we need it?
+Every Big-O answer in DSA comes from memory layout. Why is `arr[i]` O(1) but inserting at the front O(n)? Why can a linked list insert at the head in O(1) but not jump to the middle? Why does changing an object inside a function affect the caller? Once you can picture the boxes, the complexities stop being facts to memorise.
+
+## How does it work?
+1. **Array indexing:** the address of item i = start + i × item size. That's one multiplication, so it's **O(1)**.
+2. **Array insert or delete in the middle:** everything after that spot must shift, so it's **O(n)**.
+3. **Dynamic arrays** (Python `list`, JS `Array`) reserve spare capacity. When full, they copy into a block about twice as big, so appending is O(1) *amortised*.
+4. **Linked list:** reaching item i means following i pointers (**O(n)**), but inserting or removing once you're there is just rewiring arrows (**O(1)**).
+5. **Cache-friendliness:** CPUs load nearby memory together, so arrays are fast in practice too. Linked lists jump around.
+6. **References:** variables holding objects store an *address*. Copying the variable copies the address, not the object.
+
+## See it
+<Visual id="memory-layout" />
+
+And how variables point into the heap:
+
+<Visual id="references" preset="array-copies" />
+
+## Real-world examples
+- **Everyday:** cinema seats (an array): "row F, seat 12", walk straight there. A treasure hunt (a linked list): each clue tells you where the next one is, so finding the 8th clue means visiting all 7 before it.
+- **Mini code:** `arr.unshift(x)` in JS or `list.insert(0, x)` in Python is O(n), because every item shifts. If you do it in a loop, it's O(n²).
+- **Production:** an undo history built on a JS array with `shift()` slowed down as it grew. A ring buffer (a fixed array with a moving index) made it O(1).
+
+## Play with it
+Choose **Insert at front** and slide **n** up to 12. Count the highlighted cells in the array versus the list. Then switch to **Read item i** and watch the two swap places.
+
+## Try it
+Time `unshift` (insert at front) against `push` (append) for growing sizes. Predict the pattern before running.
+
+<WebPlayground client:visible id="dsa-memory" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "for (const n of [1000, 10000, 50000]) {\n  let a = [], t = performance.now();\n  for (let i = 0; i < n; i++) a.push(i);\n  const push = performance.now() - t;\n  a = []; t = performance.now();\n  for (let i = 0; i < n; i++) a.unshift(i);\n  const unshift = performance.now() - t;\n  console.log(n, 'push', push.toFixed(1) + 'ms', 'unshift', unshift.toFixed(1) + 'ms');\n}",
+}} />
+
+## Common mistakes
+- Assuming every array operation is O(1). Inserting at the front or in the middle is O(n).
+- Choosing a linked list "for speed" without needing O(1) middle inserts. Arrays usually win in practice.
+- Forgetting that copying an object variable copies a *reference*.
+- Ignoring the occasional O(n) resize when reasoning about worst-case latency.
+
+## Interview angle
+"Array vs linked list: trade-offs?" "Why is array access O(1)?" "What does amortised O(1) append mean?" "Stack vs heap memory?" Draw the boxes on the whiteboard; interviewers love seeing the mental model rather than memorised answers.
+
+## Recap
+- Memory is numbered boxes (addresses).
+- Arrays are contiguous: O(1) indexing, O(n) insert or delete in the middle.
+- Linked lists are scattered: O(n) access, O(1) insert once you're there.
+- Dynamic arrays double their capacity: amortised O(1) append.
+- Object variables hold references (addresses).
+
+## Quiz

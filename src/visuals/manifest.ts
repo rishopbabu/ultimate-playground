@@ -26,5 +26,8 @@ export const manifests: VisualManifest[] = [
   { id: 'array-pipeline', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Choose filter, map and reduce steps and watch a list of products transform at each stage.' },
   { id: 'css-variables', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit CSS custom properties, override one locally, and use :has() to style a parent from its child.' },
   { id: 'storage', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Save a value in memory, sessionStorage, localStorage and cookies, then reload, open tabs or restart to see what survives.' },
+  { id: 'recursion-tree', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through the call tree of fib or factorial, with and without memoization, and watch the call stack.' },
+  { id: 'memory-layout', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare how an array and a linked list sit in memory and how many steps common operations take.' },
+  { id: 'ds-toolbox', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Pick a task and a language to see which built-in data structure to use, with code and Big-O.' },
 ];
 manifests.forEach(registerVisual);

@@ -1,0 +1,43 @@
+lesson: dsa-recursion
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Every recursive function needs\u2026"
+    options:
+      - { id: a, text: "A base case and a smaller recursive call", correct: true }
+      - { id: b, text: "A loop", why: "Recursion replaces the loop." }
+      - { id: c, text: "A global variable", why: "Not required." }
+    explanation: "Without a base case it never stops."
+  - id: q2
+    type: single
+    prompt: "Time complexity of naive fib(n)?"
+    options:
+      - { id: a, text: "About O(2\u207f)", correct: true }
+      - { id: b, text: "O(n)", why: "That's with memoization." }
+      - { id: c, text: "O(log n)", why: "Far too optimistic." }
+    explanation: "Each call branches twice, repeating sub-problems."
+  - id: q3
+    type: single
+    prompt: "What does memoization do?"
+    options:
+      - { id: a, text: "Caches results so each sub-problem is solved once", correct: true }
+      - { id: b, text: "Makes recursion use less stack", why: "Depth stays similar." }
+      - { id: c, text: "Turns recursion into a loop", why: "That's tabulation." }
+    explanation: "Memoized fib is O(n)."
+  - id: q4
+    type: single
+    prompt: "Space used by recursion of depth d?"
+    options:
+      - { id: a, text: "O(d) for the call stack", correct: true }
+      - { id: b, text: "O(1)", why: "Each frame takes space." }
+      - { id: c, text: "O(2^d)", why: "Only the current path is on the stack at once." }
+    explanation: "Stack depth determines space."
+  - id: q5
+    type: single
+    prompt: "'Maximum call stack size exceeded' usually means\u2026"
+    options:
+      - { id: a, text: "A missing or unreachable base case (or input too deep)", correct: true }
+      - { id: b, text: "Not enough RAM in general", why: "It's the stack limit specifically." }
+      - { id: c, text: "A syntax error", why: "It's a runtime error." }
+    explanation: "Check the base case, or convert to iteration."

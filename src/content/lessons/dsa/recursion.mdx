@@ -1,0 +1,75 @@
+---
+id: dsa-recursion
+title: "Recursion"
+track: dsa
+level: D1
+module: foundations
+order: 3
+estMinutes: 25
+prerequisites: [big-o-notation]
+tags: [recursion, call-stack, memoization]
+runner: js
+status: preview
+visuals: [recursion-tree]
+playables: [recursion-tree]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Recursion** is when a function solves a problem by calling **itself** on a smaller version of the same problem. Every recursive function needs:
+1. A **base case:** a problem small enough to answer directly.
+2. A **recursive case:** break the problem down and call yourself on the smaller part(s).
+
+<Callout kind="concept">Russian dolls: to count them, open one, then count the dolls inside it, which is the same task, only smaller, until you reach the solid one (the base case).</Callout>
+
+## Why do we need it?
+Many problems are naturally self-similar: trees (a tree is a node plus smaller trees), file folders, nested comments, JSON, divide-and-conquer sorts, and backtracking puzzles. Recursion expresses them in a few clear lines. It's also the doorway to dynamic programming, where **memoization** turns exponential recursion into linear time.
+
+## How does it work?
+1. Every call pushes a **frame** onto the call stack with its own parameters and locals.
+2. Calls keep stacking until a base case returns.
+3. Results then flow back up as each frame finishes and is popped.
+4. **Branching recursion** (like `fib(n-1) + fib(n-2)`) builds a call *tree*, and the same sub-problems repeat. Naive `fib` is O(2ⁿ).
+5. **Memoization:** cache each result the first time; later calls return instantly. Memoized `fib` is O(n).
+6. **Stack limits:** very deep recursion (around 10,000 frames or more) can overflow. Convert it to a loop or an explicit stack.
+
+## See it
+<Visual id="recursion-tree" />
+
+## Real-world examples
+- **Everyday:** two mirrors facing each other: a reflection containing a smaller reflection, and so on until it's too small to see (the base case).
+- **Mini code:** `const sizeOf = (folder) => folder.files.length + folder.subfolders.reduce((n, f) => n + sizeOf(f), 0);` counts files in a whole folder tree.
+- **Production:** rendering nested comments on a forum is one `Comment` component that renders its replies as `Comment` components, which is recursive UI.
+
+## Play with it
+Set **fib** with n = 7 and look at the call count, then tick **memoize**. Step through and watch the green cache hits cut off whole branches. Compare with **factorial**, which is a single chain.
+
+## Try it
+`fib(32)` is slow. Add a `memo` Map so each value is computed once, then compare the time.
+
+<WebPlayground client:visible id="dsa-recursion" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "let calls = 0;\nfunction fib(n) {\n  calls++;\n  if (n < 2) return n;            // base case\n  return fib(n - 1) + fib(n - 2); // recursive case\n}\nconst t = performance.now();\nconsole.log('fib(32) =', fib(32), 'calls:', calls, Math.round(performance.now() - t) + 'ms');",
+}} />
+
+## Common mistakes
+- No base case (or one that's never reached), causing infinite recursion and a stack overflow.
+- Not making the problem smaller on each call.
+- Exponential blow-up from repeated sub-problems (use memoization).
+- Forgetting to *return* the recursive call's result.
+- Mutating shared state across branches in backtracking without undoing it.
+
+## Interview angle
+Trees, DFS and backtracking all need recursion. Interviewers check: is there a base case, is the time complexity correct (count the calls and the work per call), what's the space (the stack depth), and can you memoize it or convert it to iteration? Say "the recursion depth is O(h)" for trees.
+
+## Recap
+- Base case + recursive case on a smaller input.
+- Each call has its own stack frame.
+- Branching recursion can repeat work exponentially.
+- Memoization caches answers, often from O(2ⁿ) to O(n).
+- Deep recursion can overflow the stack; iteration is the fallback.
+
+## Quiz

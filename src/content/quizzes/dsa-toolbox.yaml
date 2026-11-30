@@ -1,0 +1,43 @@
+lesson: dsa-toolbox
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Fastest way to check 'have I seen x?' in a loop?"
+    options:
+      - { id: a, text: "A Set / set", correct: true }
+      - { id: b, text: "arr.includes(x)", why: "That's O(n) per check." }
+      - { id: c, text: "Sorting first", why: "Sorting is O(n log n) and still needs a search." }
+    explanation: "O(1) average membership."
+  - id: q2
+    type: single
+    prompt: "Which is O(n) and a common trap?"
+    options:
+      - { id: a, text: "arr.shift() / list.pop(0)", correct: true }
+      - { id: b, text: "arr.push(x)", why: "Push is O(1) amortised." }
+      - { id: c, text: "map.get(k)", why: "O(1) average." }
+    explanation: "Use a deque or a head index for queues."
+  - id: q3
+    type: single
+    prompt: "Best structure for 'always take the smallest next'?"
+    options:
+      - { id: a, text: "A min-heap", correct: true }
+      - { id: b, text: "A sorted array re-sorted on every insert", why: "O(n log n) per insert." }
+      - { id: c, text: "A Set", why: "Sets have no order." }
+    explanation: "Push and pop are O(log n)."
+  - id: q4
+    type: single
+    prompt: "In Python, counting letters in a string is easiest with\u2026"
+    options:
+      - { id: a, text: "collections.Counter", correct: true }
+      - { id: b, text: "heapq", why: "That's for priorities." }
+      - { id: c, text: "deque", why: "That's for queues." }
+    explanation: "Counter('banana')['a'] == 3."
+  - id: q5
+    type: single
+    prompt: "Why prefer Map over a plain object for user-supplied keys in JS?"
+    options:
+      - { id: a, text: "Any key type, no prototype key collisions, ordered, has size", correct: true }
+      - { id: b, text: "Objects can't store strings", why: "They can." }
+      - { id: c, text: "Map is always faster for 3 items", why: "Speed isn't the main reason." }
+    explanation: "Map is designed to be a dictionary."

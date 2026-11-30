@@ -71,5 +71,8 @@
   "js-arrays-objects": "/learn/frontend-web/js-arrays-objects",
   "js-higher-order": "/learn/frontend-web/js-higher-order",
   "js-fetch": "/learn/frontend-web/js-fetch",
-  "js-storage": "/learn/frontend-web/js-storage"
+  "js-storage": "/learn/frontend-web/js-storage",
+  "dsa-memory": "/learn/dsa/dsa-memory",
+  "dsa-recursion": "/learn/dsa/dsa-recursion",
+  "dsa-toolbox": "/learn/dsa/dsa-toolbox"
 }

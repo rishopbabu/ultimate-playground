@@ -1,0 +1,75 @@
+---
+id: dsa-toolbox
+title: "Your Data-Structure Toolbox (Python & JavaScript)"
+track: dsa
+level: D1
+module: foundations
+order: 4
+estMinutes: 20
+prerequisites: [dsa-memory]
+tags: [data-structures, python, javascript]
+runner: js
+status: preview
+visuals: [ds-toolbox]
+playables: [ds-toolbox]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Every language ships ready-made data structures. Most interview and real-world problems become easy once you pick the right one:
+- **Python:** `list`, `dict`, `set`, `collections.deque`, `collections.Counter`, `defaultdict` and `heapq`.
+- **JavaScript:** `Array`, `Map`, `Set` and plain objects. There's no built-in heap or efficient queue, so you write small helpers.
+
+<Callout kind="concept">Most optimisations swap one structure for another: a nested loop becomes a set lookup, repeated sorting becomes a heap.</Callout>
+
+## Why do we need it?
+The difference between O(n²) and O(n) is often just "use a hash set instead of searching a list". Knowing each structure's operation costs lets you see the fast solution, and avoid hidden traps like JavaScript's O(n) `shift()` or Python's O(n) `list.pop(0)`.
+
+## How does it work?
+1. **List / Array:** indexed reads are O(1), append is O(1)\*, insert or remove at the front is O(n). Use them for ordered data and stacks.
+2. **dict / Map:** lookup by key in O(1) on average. Use them for counts, indexes and caches.
+3. **set / Set:** membership checks in O(1) on average, which is perfect for "seen before?".
+4. **deque:** O(1) at both ends, for queues and BFS. In JavaScript, use an array plus a head index.
+5. **heapq:** the smallest item in O(1), push and pop in O(log n), for "top k" and scheduling. In JavaScript, write a small MinHeap.
+6. **Counter / defaultdict:** shortcuts for counting and grouping.
+7. Hash-based O(1) is an *average*: bad hashing can degrade it, but in practice it's reliable.
+
+## See it
+<Visual id="ds-toolbox" />
+
+## Real-world examples
+- **Everyday:** a kitchen has a fridge (fast lookup by shelf, like a dict), a plate rack (a stack), and a ticket rail at the pass (a queue). Use the wrong one and dinner service grinds to a halt.
+- **Mini code:** checking duplicates with `new Set(arr).size !== arr.length` is O(n), instead of nested loops at O(n²).
+- **Production:** a job scheduler kept tasks in an array and sorted it on every insert (O(n log n) each time). A min-heap made each insert O(log n), and CPU use dropped sharply.
+
+## Play with it
+Click **Queue: first in, first out** and switch between Python and JavaScript. Notice the warning about `shift()`. Then look at **Always get the smallest next** in both languages.
+
+## Try it
+Rewrite `hasCommon` from nested loops (O(n·m)) to O(n + m) using a `Set`.
+
+<WebPlayground client:visible id="dsa-toolbox" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function hasCommon(a, b) {\n  for (const x of a) for (const y of b) if (x === y) return true;\n  return false;\n}\nconst a = Array.from({ length: 20000 }, (_, i) => i * 2);\nconst b = Array.from({ length: 20000 }, (_, i) => i * 2 + 1);\nconst t = performance.now();\nconsole.log(hasCommon(a, b), Math.round(performance.now() - t) + 'ms');",
+}} />
+
+## Common mistakes
+- `list.pop(0)` or `arr.shift()` in a loop: each call is O(n).
+- `x in list` (Python) or `arr.includes(x)` inside a loop, which is O(n²) overall.
+- Using a plain object as a map with user keys (prototype keys like `__proto__`). Prefer `Map`.
+- Sorting repeatedly when a heap would do.
+
+## Interview angle
+State your structure choice and its cost out loud: "I'll use a hash map of value → index for O(1) lookups, O(n) space." In JavaScript interviews, it's fine to say "I'll assume a MinHeap helper" and sketch its interface. Know which operations hide O(n) costs.
+
+## Recap
+- Arrays and lists: ordered, O(1) index, O(n) front insert.
+- Maps and dicts: O(1) key lookup. Sets: O(1) membership.
+- deque for queues; heapq or a MinHeap for "smallest next".
+- Beware hidden O(n) operations: shift, pop(0), includes in a loop.
+- Most speedups are a better data structure.
+
+## Quiz
