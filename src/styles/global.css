@@ -54,3 +54,13 @@ article h2 { font-size: var(--text-2xl); margin-top: 2.5rem; margin-bottom: 0.5r
 article p { margin: 0.75rem 0; }
 article :not(pre) > code, .prose :not(pre) > code { background: var(--bg-surface); border: 1px solid var(--line-default); border-radius: var(--radius-sm); padding: 0 0.25em; font-size: 0.9em; }
 article a { color: var(--brand-primary); text-decoration: underline; }
+
+/* DOM-tree preview: give headings/lists visible defaults (Tailwind preflight strips them). */
+.dom-preview h1 { font-size: var(--text-2xl); font-weight: 700; }
+.dom-preview h2 { font-size: var(--text-xl); font-weight: 700; }
+.dom-preview h3 { font-size: var(--text-lg); font-weight: 700; }
+.dom-preview ul { list-style: disc; padding-left: 1.25rem; }
+.dom-preview ol { list-style: decimal; padding-left: 1.25rem; }
+.dom-preview a { color: var(--brand-primary); text-decoration: underline; }
+.dom-preview p, .dom-preview nav, .dom-preview header, .dom-preview article { margin: 0.25rem 0; }
+.dom-preview input, .dom-preview button { border: 1px solid var(--line-strong); padding: 0 0.25rem; }

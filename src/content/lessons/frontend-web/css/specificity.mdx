@@ -1,0 +1,77 @@
+---
+id: css-specificity
+title: "The Cascade and Specificity"
+track: frontend-web
+level: L1
+module: css-basics
+order: 5
+estMinutes: 20
+prerequisites: [css-box-model]
+tags: [css, cascade, specificity]
+runner: html
+status: preview
+visuals: [specificity]
+playables: [specificity]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+When several CSS rules try to set the same property on the same element, the **cascade** decides which one wins. Its most important tie-breaker is **specificity**: a score for how precisely a selector targets an element.
+
+<Callout kind="concept">Specificity is scored as three columns: **IDs · classes · elements**. Compare left to right; the first column that differs decides the winner.</Callout>
+
+## Why do we need it?
+On any real site, rules overlap: a base style, a component style and a page override. Without clear rules for who wins, changing one style would randomly break another. Knowing specificity turns "why won't my CSS apply?!" into a two-second diagnosis.
+
+## How does it work?
+The cascade checks, in order:
+1. **Origin and importance:** `!important` beats normal declarations (use it rarely).
+2. **Cascade layers** (`@layer`): later layers win.
+3. **Specificity:**
+   - **IDs** (`#cart`) count in the first column.
+   - **Classes, attributes and pseudo-classes** (`.btn`, `[type="email"]`, `:hover`) count in the second.
+   - **Elements and pseudo-elements** (`p`, `::before`) count in the third.
+   - `*` and combinators count nothing. `:where()` counts zero. `:is()` and `:not()` count as their most specific argument.
+4. **Order:** if everything else ties, the rule written later wins.
+
+Inline `style=""` beats every selector, and **inheritance** only applies when no rule targets the element at all.
+
+## See it
+<Visual id="specificity" />
+
+## Real-world examples
+- **Everyday:** instructions to a waiter. "Table 7" (an ID) beats "the window tables" (a class), which beats "everyone" (an element). If two notes are equally specific, the most recent one wins.
+- **Mini code:** `.btn { color: white }` loses to `#checkout .btn { color: black }`, because 1-1-0 beats 0-1-0.
+- **Production:** a team styles components with IDs, so every theme override needs `!important`, and soon nothing can be overridden. Many teams now use classes only, plus `@layer` or `:where()` to keep specificity flat.
+
+## Play with it
+Try the preset `body div p span` against `.label`. Four elements lose to a single class, because columns never carry over.
+
+## Try it
+The button should be green, but it's red. Fix it **without** `!important` and without changing the HTML.
+
+<WebPlayground client:visible id="css-specificity" initial={{
+  html: '<div id="shop">\n  <button class="btn buy">Buy now</button>\n</div>',
+  css: '#shop button { background: crimson; color: white; }\n\n.buy { background: seagreen; }  /* why doesn\'t this win? */',
+  js: "const b = document.querySelector('.buy');\nconsole.log('background is', getComputedStyle(b).backgroundColor);",
+}} />
+
+## Common mistakes
+- Thinking 11 classes beat 1 ID. They don't: columns never carry over.
+- Reaching for `!important` to win a fight, which starts an arms race.
+- Styling with IDs, which makes components hard to override or reuse.
+- Forgetting that the source order only matters when specificity is equal.
+
+## Interview angle
+Expect "Calculate the specificity of `#nav .item:hover > a`" (that's 1-2-1) and "How would you avoid specificity wars in a large codebase?" Answer with class-only conventions (BEM or utility classes), `@layer`, `:where()` for base styles, and no IDs in CSS.
+
+## Recap
+- The cascade picks a winner when rules conflict.
+- Specificity = IDs · classes · elements, compared left to right.
+- `:where()` = 0; `:is()` and `:not()` = their most specific argument.
+- With equal specificity, the later rule wins.
+- Avoid `!important` and ID selectors in component CSS.
+
+## Quiz

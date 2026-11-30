@@ -1,0 +1,74 @@
+---
+id: js-dom
+title: "The DOM"
+track: frontend-web
+level: L2
+module: javascript
+order: 10
+estMinutes: 20
+prerequisites: [html-elements]
+tags: [javascript, dom]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+The **DOM** (Document Object Model) is the browser's live, in-memory tree of the page. Every element becomes a **node** that JavaScript can find, read, change, add or remove. Change the DOM and the browser updates what you see.
+
+<Callout kind="concept">The HTML file is the blueprint. The DOM is the actual building, and JavaScript can rearrange its furniture while people are inside.</Callout>
+
+## Why do we need it?
+Without the DOM, a page would be fixed once it loads. Every interactive feature, from opening menus and validating forms to infinite feeds and live chat, works by changing the DOM. Frameworks like React exist mostly to manage DOM updates for you, so you need to understand what they do.
+
+## How does it work?
+1. **Find:** `document.querySelector('.card')` returns the first match; `querySelectorAll` returns all of them.
+2. **Read and change:** `el.textContent`, `el.classList.add('open')`, `el.setAttribute('aria-expanded', 'true')`, `el.style`.
+3. **Create:** `const li = document.createElement('li')`, then `list.append(li)`.
+4. **Remove:** `el.remove()`.
+5. **Traverse:** `el.parentElement`, `el.children`, `el.closest('.card')`.
+6. Prefer `textContent` to `innerHTML` for user text. `innerHTML` parses HTML, which opens the door to XSS attacks.
+
+## See it
+Every node in the tree is something JavaScript can grab:
+
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a theatre's set crew moves scenery between scenes. The play (the page) keeps running while parts are swapped in and out.
+- **Mini code:** `document.querySelector('#count').textContent = cart.length` updates the cart badge.
+- **Production:** a notifications dropdown creates one `<li>` per new notification, and adds them all at once with a `DocumentFragment` to avoid repeated layout work.
+
+## Play with it
+Add a third `<a>` inside `<nav>` in the visual. The tree gains a node exactly where JavaScript's `nav.append(link)` would put it.
+
+## Try it
+Build a tiny to-do list: typing in the box and pressing **Add** should append a new `<li>`. Use `textContent`, not `innerHTML`.
+
+<WebPlayground client:visible id="js-dom" initial={{
+  html: '<input id="task" placeholder="New task">\n<button id="add-btn">Add</button>\n<ul id="list"></ul>',
+  css: 'li { padding: 4px 0; }',
+  js: "const input = document.querySelector('#task');\nconst list = document.querySelector('#list');\ndocument.querySelector('#add-btn').addEventListener('click', () => {\n  // create an <li>, set its textContent to input.value, append it to list\n  console.log('items:', list.children.length);\n});",
+}} />
+
+## Common mistakes
+- Running a script before the elements exist. Put scripts at the end of `<body>` or use `defer`.
+- Using `innerHTML` with user input, which is an XSS risk.
+- Calling `querySelectorAll` and expecting a real array. It's a NodeList, so use `forEach` or `Array.from`.
+- Touching the DOM inside a big loop, which forces repeated layout. Batch the changes instead.
+
+## Interview angle
+"What's the difference between `textContent`, `innerText` and `innerHTML`?" and "How would you add 1,000 items efficiently?" (a `DocumentFragment`, or build the list once, plus event delegation). Explaining XSS with `innerHTML` is a strong signal.
+
+## Recap
+- The DOM is the live tree of the page.
+- Find with `querySelector` and `querySelectorAll`.
+- Change with `textContent`, `classList` and attributes.
+- Create with `createElement` + `append`; delete with `remove()`.
+- Never put user text into `innerHTML`.
+
+## Quiz

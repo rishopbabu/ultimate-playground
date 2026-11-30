@@ -1,0 +1,43 @@
+lesson: css-specificity
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is the specificity of #nav .item:hover > a?"
+    options:
+      - { id: a, text: "1-2-1", correct: true }
+      - { id: b, text: "1-1-1", why: ":hover counts as a class, so the middle column is 2." }
+      - { id: c, text: "0-3-1", why: "#nav is an ID, so the first column is 1." }
+    explanation: "IDs: #nav = 1. Classes/pseudo-classes: .item, :hover = 2. Elements: a = 1."
+  - id: q2
+    type: single
+    prompt: "Does .a.b.c.d.e.f.g.h.i.j.k (11 classes) beat #x?"
+    options:
+      - { id: a, text: "No, one ID beats any number of classes", correct: true }
+      - { id: b, text: "Yes, 11 > 1", why: "Columns never carry over." }
+      - { id: c, text: "They tie", why: "The first column differs: 1 vs 0." }
+    explanation: "Compare column by column, left to right."
+  - id: q3
+    type: single
+    prompt: "Two rules have equal specificity. Which wins?"
+    options:
+      - { id: a, text: "The one written later", correct: true }
+      - { id: b, text: "The one written first", why: "Later declarations win ties." }
+      - { id: c, text: "Neither applies", why: "One always wins." }
+    explanation: "Source order breaks ties."
+  - id: q4
+    type: single
+    prompt: "What does :where(#id) contribute to specificity?"
+    options:
+      - { id: a, text: "Nothing (0-0-0)", correct: true }
+      - { id: b, text: "1-0-0", why: "That's :is(#id); :where is always zero." }
+      - { id: c, text: "0-1-0", why: "Pseudo-class rules don't apply to :where." }
+    explanation: ":where() is designed to add zero specificity."
+  - id: q5
+    type: single
+    prompt: "Best way to avoid specificity wars in a big codebase?"
+    options:
+      - { id: a, text: "Class-only selectors, flat specificity, @layer", correct: true }
+      - { id: b, text: "Use !important everywhere", why: "That just moves the war up a level." }
+      - { id: c, text: "Style everything with IDs", why: "IDs make overrides harder." }
+    explanation: "Keep specificity low and predictable."

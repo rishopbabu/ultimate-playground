@@ -7,5 +7,8 @@ export const manifests: VisualManifest[] = [
   { id: 'big-o', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Plot operation counts of common complexity classes as n grows, on linear or log scale.' },
   { id: 'binary-search', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through binary search halving the search range on a sorted array.' },
   { id: 'capacity', version: '1.0.0', tracks: ['system-design'], a11yDescription: 'Estimate QPS, storage and bandwidth from daily volume, read ratio and item size.' },
+  { id: 'specificity', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare two CSS selectors column by column to see which one wins.' },
+  { id: 'grid', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Change grid columns, gap, container width and named areas and watch the layout update.' },
+  { id: 'dom-tree', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit HTML and see the DOM tree and rendered page side by side, linked by hover and focus.' },
 ];
 manifests.forEach(registerVisual);

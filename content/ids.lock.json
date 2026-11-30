@@ -14,5 +14,11 @@
   "missing-number": "/dsa/python/missing-number",
   "valid-anagram": "/dsa/python/valid-anagram",
   "valid-palindrome": "/dsa/python/valid-palindrome",
-  "valid-parentheses": "/dsa/python/valid-parentheses"
+  "valid-parentheses": "/dsa/python/valid-parentheses",
+  "html-css-js-intro": "/learn/frontend-web/html-css-js-intro",
+  "html-elements": "/learn/frontend-web/html-elements",
+  "html-semantic": "/learn/frontend-web/html-semantic",
+  "css-specificity": "/learn/frontend-web/css-specificity",
+  "css-grid": "/learn/frontend-web/css-grid",
+  "js-dom": "/learn/frontend-web/js-dom"
 }

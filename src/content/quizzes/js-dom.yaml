@@ -1,0 +1,43 @@
+lesson: js-dom
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which safely shows user-typed text on the page?"
+    options:
+      - { id: a, text: "el.textContent = input", correct: true }
+      - { id: b, text: "el.innerHTML = input", why: "Parses HTML, so a crafted input can run script (XSS)." }
+      - { id: c, text: "document.write(input)", why: "Also parses HTML, and is blocking." }
+    explanation: "textContent inserts plain text."
+  - id: q2
+    type: single
+    prompt: "What does document.querySelector('.card') return?"
+    options:
+      - { id: a, text: "The first matching element (or null)", correct: true }
+      - { id: b, text: "All .card elements", why: "That's querySelectorAll." }
+      - { id: c, text: "A CSS rule", why: "It returns DOM nodes, not styles." }
+    explanation: "querySelector returns the first match."
+  - id: q3
+    type: single
+    prompt: "How do you add a new <li> to a list?"
+    options:
+      - { id: a, text: "createElement('li') then list.append(li)", correct: true }
+      - { id: b, text: "list.add('li')", why: "There's no add method for that." }
+      - { id: c, text: "li.appendTo(list)", why: "That's jQuery, not the DOM API." }
+    explanation: "Create the node, then insert it."
+  - id: q4
+    type: single
+    prompt: "Your script can't find an element that's clearly in the HTML. Likely cause?"
+    options:
+      - { id: a, text: "The script ran before the element was parsed", correct: true }
+      - { id: b, text: "Browsers block querySelector", why: "They don't." }
+      - { id: c, text: "ids are case-insensitive", why: "Selectors are case-sensitive for ids and classes." }
+    explanation: "Use defer or put scripts at the end of body."
+  - id: q5
+    type: single
+    prompt: "Efficient way to add 1,000 items?"
+    options:
+      - { id: a, text: "Build them in a DocumentFragment and append once", correct: true }
+      - { id: b, text: "Append each item and read its height every time", why: "Interleaved reads and writes force repeated layout." }
+      - { id: c, text: "Use innerHTML with user data", why: "It's fast but unsafe with untrusted text." }
+    explanation: "Batch DOM writes to avoid repeated layout."

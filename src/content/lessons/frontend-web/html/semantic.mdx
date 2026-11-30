@@ -1,0 +1,77 @@
+---
+id: html-semantic
+title: "Semantic HTML"
+track: frontend-web
+level: L1
+module: html-basics
+order: 3
+estMinutes: 15
+prerequisites: [html-elements]
+tags: [html, accessibility, seo]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Semantic HTML** means choosing elements for what the content *is*, not how it looks. Use `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`, `<button>` and headings `<h1>`–`<h6>` instead of a page full of `<div>`s.
+
+<Callout kind="concept">`<div>` and `<span>` say nothing about their content. `<nav>` says "these are the site's links", and assistive technology can jump straight to it.</Callout>
+
+## Why do we need it?
+- **Accessibility:** screen-reader users jump between landmarks and headings, like a table of contents.
+- **Keyboard support for free:** a real `<button>` can be focused and pressed with Enter or Space. A clickable `<div>` can't, unless you add a lot of code.
+- **SEO:** search engines understand the structure and the main content better.
+- **Maintainability:** `<nav>` is easier to read than `<div class="nav-wrapper-2">`.
+
+## How does it work?
+1. One `<header>` and one `<footer>` per page (or per article).
+2. `<nav>` for major groups of links.
+3. One `<main>` per page, holding the unique content.
+4. `<article>` for self-contained content (a post or a product card). `<section>` for a themed group with a heading.
+5. Headings form an outline. Don't skip levels, such as going from `<h2>` straight to `<h4>`.
+6. Use interactive elements for interaction: `<button>` for actions and `<a href>` for navigation.
+
+## See it
+The sample below is already semantic. Look at how the tree names each part of the page.
+
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a newspaper has a masthead (header), a contents strip (nav), stories (articles) and a back page (footer). Readers find things because the structure is predictable.
+- **Mini code:** `<button type="button">Delete</button>` instead of `<div class="btn" onclick="…">Delete</div>`. The button gets focus, keyboard and screen-reader support for free.
+- **Production:** an e-commerce product page with `<main>`, an `<article>` per product and `<nav aria-label="Breadcrumb">`. It scores higher on accessibility audits and shows richer search results.
+
+## Play with it
+In the visual, change `<header>` and `<main>` to `<div>`. The page looks the same, but the tree no longer says what each part *is*, and neither can a screen reader.
+
+## Try it
+Rewrite this div-only page with semantic elements. The console counts the landmarks you add.
+
+<WebPlayground client:visible id="html-semantic" initial={{
+  html: '<div class="top">\n  <div class="title">Recipes</div>\n  <div class="links"><a href="#">Home</a> <a href="#">Soups</a></div>\n</div>\n<div class="content">\n  <div class="post">\n    <div class="post-title">Tomato soup</div>\n    <div>Simmer, blend, enjoy.</div>\n  </div>\n</div>\n<div class="bottom">© 2026</div>',
+  css: 'body { font-family: sans-serif; }',
+  js: "const tags = ['header','nav','main','article','footer','h1','h2'];\nconsole.log(tags.map(t => `${t}: ${document.querySelectorAll(t).length}`).join('  '));",
+}} />
+
+## Common mistakes
+- Using a `<div>` with a click handler instead of a `<button>`.
+- Picking headings by size (`<h4>` because it looks right) instead of by level. Style the size with CSS.
+- Wrapping everything in `<section>` with no heading.
+- Adding `role="button"` to a `<div>` when a real `<button>` would do it all.
+
+## Interview angle
+"Why does semantic HTML matter?" Cover accessibility (landmarks, keyboard support), SEO and maintainability. Bonus points for the first rule of ARIA: use a native element instead of ARIA whenever one exists.
+
+## Recap
+- Choose elements by meaning, not looks.
+- Landmarks: `header`, `nav`, `main`, `aside`, `footer`.
+- Headings form an outline, so don't skip levels.
+- `<button>` for actions, `<a href>` for navigation.
+- Native elements give you accessibility for free.
+
+## Quiz

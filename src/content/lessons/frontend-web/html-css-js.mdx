@@ -1,0 +1,73 @@
+---
+id: html-css-js-intro
+title: "HTML, CSS and JS: Skeleton, Skin and Muscles"
+track: frontend-web
+level: L0
+module: absolute-zero
+order: 2
+estMinutes: 12
+tags: [html, css, javascript, basics]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Every web page is built from three languages that each do one job:
+- **HTML** describes *what* is on the page: headings, paragraphs, buttons, images.
+- **CSS** describes *how it looks*: colours, sizes, spacing, layout.
+- **JavaScript** describes *what it does*: reacting to clicks, loading data, changing the page.
+
+<Callout kind="concept">HTML is the skeleton, CSS is the skin and clothes, and JavaScript is the muscles that make it move.</Callout>
+
+## Why do we need it?
+Keeping the jobs separate means you can restyle a whole site without touching its content, or add behaviour without rewriting the layout. Browsers, search engines and screen readers also rely on HTML meaning *what things are*, not just how they look.
+
+## How does it work?
+1. The browser downloads the **HTML** and builds a tree of elements, called the **DOM**.
+2. It downloads the **CSS** and works out the style of every element in that tree.
+3. It lays out and paints the page.
+4. It runs the **JavaScript**, which can read and change the DOM. The browser then updates what you see.
+
+## See it
+Edit the HTML on the left. The browser-style tree in the middle and the page on the right update together.
+
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a house. The frame and rooms are HTML, the paint and furniture are CSS, and the lights and doorbell wired to switches are JavaScript.
+- **Mini code:** `<button>Like</button>` (HTML), `button { background: gold; }` (CSS), `button.onclick = () => count++` (JS).
+- **Production:** a shop's "Add to cart" button. HTML puts it there, CSS makes it stand out, and JavaScript updates the cart badge without reloading the page.
+
+## Play with it
+In the visual, wrap the `<p>` in a `<section>`. Watch a new level appear in the tree, while the page looks almost the same.
+
+## Try it
+Change the heading colour in **CSS**, then make the button count clicks in **JS**.
+
+<WebPlayground client:visible id="html-css-js-intro" initial={{
+  html: '<h1>Hello, web!</h1>\n<button id="like">Like (0)</button>',
+  css: 'h1 { font-family: sans-serif; }\nbutton { padding: 8px 16px; }',
+  js: "let count = 0;\nconst btn = document.getElementById('like');\nbtn.addEventListener('click', () => {\n  count++;\n  btn.textContent = `Like (${count})`;\n  console.log('likes:', count);\n});",
+}} />
+
+## Common mistakes
+- Using HTML elements for their *look* (like `<h1>` just for big text) instead of their meaning.
+- Writing styles inline everywhere instead of in CSS, so you can't change them in one place.
+- Running JavaScript that looks for an element before that element exists on the page.
+
+## Interview angle
+"What happens when you load a web page?" A good answer walks through downloading the HTML → DOM, CSS → styles, layout → paint, then JavaScript execution. Mention that JS can block rendering unless it's deferred.
+
+## Recap
+- HTML = structure and meaning.
+- CSS = presentation.
+- JavaScript = behaviour.
+- The browser turns HTML into a DOM tree.
+- JavaScript changes the page by changing the DOM.
+
+## Quiz

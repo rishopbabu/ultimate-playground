@@ -1,0 +1,43 @@
+lesson: html-css-js-intro
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which language decides how a page LOOKS?"
+    options:
+      - { id: a, text: "HTML", why: "HTML says what the content is, not how it looks." }
+      - { id: b, text: "CSS", correct: true }
+      - { id: c, text: "JavaScript", why: "JS adds behaviour; it can change styles, but styling is CSS's job." }
+    explanation: "CSS handles presentation: colour, size, spacing, layout."
+  - id: q2
+    type: single
+    prompt: "What is the DOM?"
+    options:
+      - { id: a, text: "The browser's live tree of the page's elements", correct: true }
+      - { id: b, text: "A CSS framework", why: "It's a browser data structure, not a library." }
+      - { id: c, text: "The server that hosts the site", why: "The DOM lives in the browser." }
+    explanation: "The browser parses HTML into the DOM, and JavaScript reads and changes it."
+  - id: q3
+    type: single
+    prompt: "A button should update a counter when clicked. Which language handles the click?"
+    options:
+      - { id: a, text: "HTML", why: "HTML can place the button but can't count." }
+      - { id: b, text: "CSS", why: "CSS can style states like :hover, but can't keep a count." }
+      - { id: c, text: "JavaScript", correct: true }
+    explanation: "Behaviour and state changes are JavaScript's job."
+  - id: q4
+    type: single
+    prompt: "Why keep HTML, CSS and JS separate?"
+    options:
+      - { id: a, text: "You can change one without rewriting the others", correct: true }
+      - { id: b, text: "Browsers require three separate files", why: "They can be inline; separation is a practice, not a rule." }
+      - { id: c, text: "It makes pages load slower", why: "It usually improves caching and maintainability." }
+    explanation: "Separation of concerns makes sites easier to restyle and maintain."
+  - id: q5
+    type: single
+    prompt: "In what order does the browser usually work?"
+    options:
+      - { id: a, text: "Run JS \u2192 parse HTML \u2192 paint", why: "JS needs the DOM, which comes from the HTML." }
+      - { id: b, text: "Parse HTML \u2192 apply CSS \u2192 layout and paint \u2192 run JS", correct: true }
+      - { id: c, text: "Paint \u2192 parse HTML \u2192 apply CSS", why: "It can't paint before knowing what to paint." }
+    explanation: "HTML \u2192 DOM, CSS \u2192 styles, layout \u2192 paint, with JS running (and possibly changing things) along the way."

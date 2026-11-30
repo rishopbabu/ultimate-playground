@@ -1,0 +1,43 @@
+lesson: html-semantic
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What should a clickable 'Delete' action be?"
+    options:
+      - { id: a, text: "<div onclick=\u2026>", why: "It isn't focusable or keyboard-operable without extra work." }
+      - { id: b, text: "<button>", correct: true }
+      - { id: c, text: "<span class=\"btn\">", why: "A span has no button semantics either." }
+    explanation: "Native buttons come with focus, keyboard and screen-reader support."
+  - id: q2
+    type: single
+    prompt: "How many <main> elements should a page normally have?"
+    options:
+      - { id: a, text: "One", correct: true }
+      - { id: b, text: "One per section", why: "Use <section> for that; <main> is the page's unique content." }
+      - { id: c, text: "None, it's optional decoration", why: "It's an important landmark for assistive technology." }
+    explanation: "One visible <main> per page."
+  - id: q3
+    type: single
+    prompt: "Why not pick <h4> just because its default size looks right?"
+    options:
+      - { id: a, text: "Headings define the outline; size belongs in CSS", correct: true }
+      - { id: b, text: "<h4> is deprecated", why: "It isn't deprecated." }
+      - { id: c, text: "Browsers don't render <h4>", why: "They do." }
+    explanation: "Choose heading levels by structure, then style them."
+  - id: q4
+    type: single
+    prompt: "What's the best element for the site's main menu of links?"
+    options:
+      - { id: a, text: "<nav>", correct: true }
+      - { id: b, text: "<menu>", why: "<menu> is for toolbar-like lists of commands." }
+      - { id: c, text: "<div class=\"nav\">", why: "That works visually but has no meaning." }
+    explanation: "<nav> marks major navigation as a landmark."
+  - id: q5
+    type: single
+    prompt: "Which benefit is NOT a reason to use semantic HTML?"
+    options:
+      - { id: a, text: "Faster CSS animations", correct: true }
+      - { id: b, text: "Screen-reader landmarks", why: "That is a key benefit." }
+      - { id: c, text: "Better SEO", why: "That is a benefit too." }
+    explanation: "Semantics affects meaning, accessibility and SEO, not animation speed."

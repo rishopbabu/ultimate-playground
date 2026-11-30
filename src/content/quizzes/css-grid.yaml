@@ -1,0 +1,43 @@
+lesson: css-grid
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "When is Grid a better fit than Flexbox?"
+    options:
+      - { id: a, text: "Two-dimensional layouts (rows AND columns)", correct: true }
+      - { id: b, text: "A single row of buttons", why: "Flexbox is simpler for one dimension." }
+      - { id: c, text: "Centring one item", why: "Either works; Flexbox is common." }
+    explanation: "Grid controls rows and columns together."
+  - id: q2
+    type: single
+    prompt: "What does 1fr mean?"
+    options:
+      - { id: a, text: "One share of the remaining free space", correct: true }
+      - { id: b, text: "1 font-size", why: "That's em." }
+      - { id: c, text: "1 pixel", why: "fr is a flexible unit, not a fixed one." }
+    explanation: "fr units split the free space."
+  - id: q3
+    type: single
+    prompt: "grid-template-columns: 1fr 2fr with 300px free. Widths?"
+    options:
+      - { id: a, text: "100px and 200px", correct: true }
+      - { id: b, text: "150px and 150px", why: "2fr gets twice the share." }
+      - { id: c, text: "1px and 2px", why: "fr isn't pixels." }
+    explanation: "Free space is split 1:2."
+  - id: q4
+    type: single
+    prompt: "How many grid LINES do 3 columns have?"
+    options:
+      - { id: a, text: "4", correct: true }
+      - { id: b, text: "3", why: "Lines sit on both edges of every track." }
+      - { id: c, text: "6", why: "That would be 5 columns." }
+    explanation: "n tracks have n + 1 lines."
+  - id: q5
+    type: single
+    prompt: "What does repeat(auto-fit, minmax(150px, 1fr)) do?"
+    options:
+      - { id: a, text: "As many \u2265150px columns as fit, sharing extra space", correct: true }
+      - { id: b, text: "Exactly 150 columns", why: "150px is the minimum width, not a count." }
+      - { id: c, text: "One column of 150px", why: "auto-fit creates as many as fit." }
+    explanation: "A responsive grid with no media queries."

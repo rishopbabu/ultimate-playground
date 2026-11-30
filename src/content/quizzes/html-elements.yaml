@@ -1,0 +1,43 @@
+lesson: html-elements
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which is a correctly nested element?"
+    options:
+      - { id: a, text: "<p><em>hi</p></em>", why: "Close the inner element first." }
+      - { id: b, text: "<p><em>hi</em></p>", correct: true }
+      - { id: c, text: "<p>hi<p>", why: "That opens a second paragraph instead of closing the first." }
+    explanation: "Inner elements close before outer ones."
+  - id: q2
+    type: single
+    prompt: "Which element is void (no closing tag)?"
+    options:
+      - { id: a, text: "<img>", correct: true }
+      - { id: b, text: "<p>", why: "Paragraphs have content and a closing tag." }
+      - { id: c, text: "<a>", why: "Links wrap their text and need </a>." }
+    explanation: "img, input, br and hr are void elements."
+  - id: q3
+    type: single
+    prompt: "What is the alt attribute on <img> for?"
+    options:
+      - { id: a, text: "Alternative text for screen readers and broken images", correct: true }
+      - { id: b, text: "Setting the image size", why: "Use width/height or CSS for that." }
+      - { id: c, text: "A tooltip on hover", why: "That's the title attribute, and it isn't reliable for accessibility." }
+    explanation: "alt describes the image when it can't be seen."
+  - id: q4
+    type: single
+    prompt: "How many elements per page may share the same id?"
+    options:
+      - { id: a, text: "One", correct: true }
+      - { id: b, text: "Any number", why: "Use class for groups; ids must be unique." }
+      - { id: c, text: "Two", why: "There's no 'two' rule; ids are unique." }
+    explanation: "ids are unique; classes can repeat."
+  - id: q5
+    type: single
+    prompt: "In <a href=\"/about\">About us</a>, what is href?"
+    options:
+      - { id: a, text: "An attribute", correct: true }
+      - { id: b, text: "A tag", why: "The tag is <a>." }
+      - { id: c, text: "The content", why: "The content is 'About us'." }
+    explanation: "Attributes are name=\"value\" pairs inside the opening tag."

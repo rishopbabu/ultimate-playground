@@ -6,21 +6,21 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | # | Lesson | Visual / playable | Status |
 |---|---|---|---|
 | 1 | What is the web? | request-journey | ⬜ (placeholder, draft) |
-| 2 | HTML, CSS, JS: skeleton, skin, muscles | web playground | ⬜ |
+| 2 | HTML, CSS, JS: skeleton, skin, muscles | dom-tree | ✅ |
 | 3 | Your first page in 60 seconds | web playground | ⬜ |
 | 4 | Reading errors & DevTools | web playground | ⬜ |
-| 5 | Elements, tags, attributes | web playground | ⬜ |
+| 5 | Elements, tags, attributes | dom-tree | ✅ |
 | 6 | Text, links, images, lists, tables | web playground | ⬜ |
-| 7 | Semantic HTML | dom-tree | ⬜ |
+| 7 | Semantic HTML | dom-tree | ✅ |
 | 8 | Forms & validation | web playground | ⬜ |
 | 9 | Accessibility fundamentals | a11y-tree | ⬜ |
 | 10 | How CSS works: selectors → declarations | selector-tester | ⬜ |
 | 11 | Colours, units, typography | contrast-checker | ⬜ |
 | 12 | The box model | box-model | ✅ |
 | 13 | Display & positioning | position-playground | ⬜ |
-| 14 | Cascade, specificity, inheritance | specificity-calculator | ⬜ |
+| 14 | Cascade, specificity, inheritance | specificity | ✅ |
 | 15 | Flexbox | flexbox | ✅ |
-| 16 | Grid | grid-playground | ⬜ |
+| 16 | Grid | grid | ✅ |
 | 17 | Responsive design & media queries | viewport-slider | ⬜ |
 | 18 | Transitions & animations | bezier-editor | ⬜ |
 | 19 | CSS variables & modern CSS | web playground | ⬜ |
@@ -29,7 +29,7 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 22 | Arrays & objects | web playground | ⬜ |
 | 23 | Higher-order functions | web playground | ⬜ |
 | 24 | Scope & closures | scope-chain | ⬜ |
-| 25 | The DOM | dom-tree | ⬜ |
+| 25 | The DOM | dom-tree | ✅ |
 | 26 | Events & delegation | event-propagation | ⬜ |
 | 27 | Callbacks → Promises → async/await | promise-timeline | ⬜ |
 | 28 | The event loop | event-loop | ⬜ |

@@ -1,0 +1,73 @@
+---
+id: css-grid
+title: "CSS Grid"
+track: frontend-web
+level: L1
+module: css-basics
+order: 7
+estMinutes: 20
+prerequisites: [css-flexbox]
+tags: [css, layout, grid]
+runner: html
+status: preview
+visuals: [grid]
+playables: [grid]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**CSS Grid** lays items out in **two dimensions**, rows *and* columns, at the same time. You define the tracks on the container, and items drop into the cells or into named areas.
+
+<Callout kind="concept">Flexbox is a line of items. Grid is a spreadsheet you design: you choose the columns and rows, and items fill the cells.</Callout>
+
+## Why do we need it?
+Whole-page layouts, dashboards and image galleries need things to line up both across *and* down. With Flexbox that means nested rows and guesswork. Grid does it in a few lines, and with `auto-fit` + `minmax()` it can be responsive with no media queries.
+
+## How does it work?
+1. `display: grid` on the container.
+2. `grid-template-columns` defines column tracks: `200px 1fr` (fixed + flexible), `repeat(3, 1fr)` (three equal columns).
+3. The `fr` unit means "a fraction of the free space".
+4. `gap` sets the space between tracks.
+5. Items fill the cells in order by default, or you place them with `grid-column: 1 / 3` (span lines 1 to 3).
+6. `grid-template-areas` lets you draw the layout as text, and each item claims an area with `grid-area: name`.
+7. `repeat(auto-fit, minmax(120px, 1fr))` fits as many columns as there's room for, each at least 120px wide.
+
+## See it
+<Visual id="grid" />
+
+## Real-world examples
+- **Everyday:** a car park painted into numbered bays. The rows and columns are fixed, and each car takes a bay, or two if it's a van.
+- **Mini code:** `.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }` gives a responsive photo grid in one rule.
+- **Production:** an analytics dashboard uses `grid-template-areas`, with KPIs on top, a big chart on the right and a table bottom-left. On mobile, a single media query rewrites the area map into one column.
+
+## Play with it
+Choose `repeat(auto-fit, minmax(120px, 1fr))`, then drag **container width** down. The columns drop one by one with no media query. Then try the **Holy grail** preset.
+
+## Try it
+Turn the three cards into a responsive grid: three columns on wide screens, and fewer automatically as the preview gets narrower.
+
+<WebPlayground client:visible id="css-grid" initial={{
+  html: '<div class="cards">\n  <div class="card">Plan</div>\n  <div class="card">Build</div>\n  <div class="card">Ship</div>\n</div>',
+  css: '.cards {\n  /* your grid here */\n}\n.card { padding: 24px; border: 1px solid; border-radius: 8px; }',
+  js: "console.log('columns:', getComputedStyle(document.querySelector('.cards')).gridTemplateColumns);",
+}} />
+
+## Common mistakes
+- Using Grid for a single row of items, where Flexbox is simpler.
+- Mixing up line numbers and track numbers: 3 columns have 4 lines.
+- Leaving out `minmax()` with `auto-fit`, so columns shrink to nothing.
+- Area names in `grid-template-areas` that don't form rectangles. The rule is ignored.
+
+## Interview angle
+"Grid or Flexbox?" Flexbox for one dimension (a navbar, a row of buttons), Grid for two (page layouts, galleries). Often they're used together: a Grid page with Flexbox inside each component. Show the `auto-fit` + `minmax` pattern as a responsive layout without media queries.
+
+## Recap
+- Grid is for two-dimensional layout.
+- `fr` = a share of the free space.
+- `repeat()`, `minmax()` and `auto-fit` give responsive columns.
+- `grid-template-areas` draws a layout as text.
+- Combine Grid for the page with Flexbox for the parts.
+
+## Quiz

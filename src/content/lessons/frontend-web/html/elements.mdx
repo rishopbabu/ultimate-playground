@@ -1,0 +1,71 @@
+---
+id: html-elements
+title: "Elements, Tags and Attributes"
+track: frontend-web
+level: L1
+module: html-basics
+order: 1
+estMinutes: 15
+prerequisites: [html-css-js-intro]
+tags: [html]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+An **element** is one piece of a page, such as a paragraph or a link. You write it with **tags**: an opening tag `<p>`, the content, and a closing tag `</p>`. **Attributes** go inside the opening tag and add extra information: `<a href="/about">About</a>`.
+
+<Callout kind="concept">Elements nest like boxes inside boxes. A `<ul>` holds `<li>` items, and an `<li>` can hold an `<a>`.</Callout>
+
+## Why do we need it?
+The browser needs to know where each piece starts and ends, and what it is. Attributes carry the details the tag alone can't: where a link goes, the text for an image if it doesn't load, or which input is for the email address.
+
+## How does it work?
+1. `<tagname attribute="value">content</tagname>` is the basic shape.
+2. Elements nest. Close the inner one before the outer one: `<p><strong>hi</strong></p>`.
+3. **Void elements** have no content and no closing tag: `<img>`, `<br>`, `<input>`, `<hr>`.
+4. Common attributes are `id` (unique name), `class` (a group name for CSS and JS), `href`, `src`, `alt` and `type`.
+5. The browser fixes small mistakes silently, which is why the DOM you get can differ from the HTML you wrote.
+
+## See it
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** labelled moving boxes. The label is the tag, the stuff inside is the content, and a sticker saying "fragile" is an attribute.
+- **Mini code:** `<img src="cat.jpg" alt="A ginger cat asleep">`. Screen readers read the `alt` text, and it shows up if the image fails to load.
+- **Production:** a search box, `<input type="search" name="q" placeholder="Search products">`. The `type` gives phones a search keyboard, and `name` is what the server receives.
+
+## Play with it
+In the visual, delete the closing `</strong>` and watch how the browser repairs the tree. Then add `class="intro"` to the `<p>` and look for `.intro` in the tree.
+
+## Try it
+Add an image with good `alt` text, and a link that opens a new tab using `target="_blank"`.
+
+<WebPlayground client:visible id="html-elements" initial={{
+  html: '<h1>My favourite things</h1>\n<ul>\n  <li>Tea</li>\n  <li>Books</li>\n</ul>\n<!-- add an <img> and an <a> here -->',
+  css: 'img { max-width: 200px; display: block; }',
+  js: "console.log('links:', document.querySelectorAll('a').length, 'images:', document.querySelectorAll('img').length);",
+}} />
+
+## Common mistakes
+- Forgetting to close an element, so the following content ends up nested inside it.
+- Closing nested tags in the wrong order: `<b><i>x</b></i>`.
+- Leaving out `alt` on images, or writing "image of" in it.
+- Reusing the same `id` on several elements. An `id` must be unique.
+
+## Interview angle
+"What's the difference between `id` and `class`?" `id` is unique per page (used for anchors, labels and JS lookups); `class` can be shared and is the main hook for CSS. Also expect "What are void elements?"
+
+## Recap
+- Element = opening tag + content + closing tag.
+- Attributes live in the opening tag as `name="value"`.
+- Void elements like `<img>` and `<input>` have no closing tag.
+- `id` is unique; `class` is reusable.
+- Always give images meaningful `alt` text.
+
+## Quiz

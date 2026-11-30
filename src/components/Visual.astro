@@ -6,7 +6,10 @@ import Flexbox from '../visuals/Flexbox';
 import BigOCurves from '../visuals/BigOCurves';
 import BinarySearch from '../visuals/BinarySearch';
 import CapacityCalculator from '../visuals/CapacityCalculator';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' }
+import Specificity from '../visuals/Specificity';
+import Grid from '../visuals/Grid';
+import DomTree from '../visuals/DomTree';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' }
 const { id } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -14,3 +17,6 @@ const { id } = Astro.props;
 {id === 'big-o' && <BigOCurves client:visible />}
 {id === 'binary-search' && <BinarySearch client:visible />}
 {id === 'capacity' && <CapacityCalculator client:visible />}
+{id === 'specificity' && <Specificity client:visible />}
+{id === 'grid' && <Grid client:visible />}
+{id === 'dom-tree' && <DomTree client:visible />}
