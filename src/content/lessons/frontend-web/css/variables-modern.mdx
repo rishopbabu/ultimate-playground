@@ -1,0 +1,75 @@
+---
+id: css-variables-modern
+title: "CSS Variables and Modern CSS"
+track: frontend-web
+level: L1
+module: css-basics
+order: 10
+estMinutes: 20
+prerequisites: [css-colors-units]
+tags: [css, custom-properties, has]
+runner: html
+status: preview
+visuals: [css-variables]
+playables: [css-variables]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**CSS custom properties** (CSS variables) store values you reuse: `:root { --brand: royalblue; }`, then `color: var(--brand);`. Unlike preprocessor variables, they're **live**: they inherit through the DOM, can be overridden for one part of the page, and can be changed by JavaScript or media queries at runtime.
+
+Modern CSS adds powerful tools too: **`:has()`** (style a parent based on its children), **nesting**, **container queries**, **cascade layers** (`@layer`), `aspect-ratio`, logical properties (`margin-inline`) and `clamp()`.
+
+<Callout kind="concept">A custom property is a setting with a default. Set it once at the top and let it flow down, and change it for one area by overriding it there.</Callout>
+
+## Why do we need it?
+Design systems, theming and dark mode all rely on variables: change one value and the whole site follows. Modern CSS removes many reasons to reach for JavaScript or extra wrapper elements. `:has()` alone replaces lots of "add a class to the parent" scripts.
+
+## How does it work?
+1. Define: `:root { --space: 12px; }`. The name must start with `--`.
+2. Use: `padding: var(--space);`, with a fallback: `var(--space, 8px)`.
+3. **Inheritance:** children inherit the value; override it on any element: `.promo { --brand: deeppink; }`.
+4. **Theming:** `[data-theme="dark"] { --bg: black; --text: white; }`. One attribute swaps everything.
+5. **JavaScript:** `el.style.setProperty('--brand', value)`.
+6. **`:has()`:** `.card:has(img)`, `form:has(:invalid) .submit { opacity: .5 }`.
+7. **Nesting:** `.card { & h3 { … } &:hover { … } }`, written natively without a preprocessor.
+
+## See it
+<Visual id="css-variables" />
+
+## Real-world examples
+- **Everyday:** a building's thermostat sets the default temperature, but one room can override it with its own dial. Everything else follows the main setting.
+- **Mini code:** `@media (prefers-color-scheme: dark) { :root { --bg: #111; --text: #eee; } }` {/* design-ok: teaching example */} gives the whole site a dark mode from four lines.
+- **Production:** a SaaS product lets each customer pick a brand colour. The app sets `--brand` once from their settings, and every button, link and chart recolours.
+
+## Play with it
+Change `--brand` and watch every button follow, except Promo, which overrides it. Then tick **select me** to see `:has()` style the card from inside.
+
+## Try it
+Refactor this CSS so the colour and the radius are defined once as variables on `:root`, and add a `.danger` variant that only overrides the colour.
+
+<WebPlayground client:visible id="css-variables-modern" initial={{
+  html: '<button class="btn">Save</button> <button class="btn danger">Delete</button>',
+  css: '.btn { background: royalblue; color: white; border: 0; border-radius: 6px; padding: 8px 14px; }\n.btn:hover { outline: 2px solid royalblue; }\n',
+  js: "console.log('uses var():', [...document.styleSheets].some(s => [...s.cssRules].some(r => r.cssText.includes('var('))));",
+}} />
+
+## Common mistakes
+- Expecting a variable to work inside a media query condition (`@media (min-width: var(--bp))` doesn't).
+- Forgetting fallbacks for optional variables.
+- Defining variables on a deep element and wondering why siblings can't see them.
+- Confusing Sass `$vars` (compile-time) with CSS `--vars` (live).
+
+## Interview angle
+"CSS variables vs Sass variables?" (Runtime, inherited and changeable by JS vs compile-time.) "How would you implement theming or dark mode?" (Semantic variables plus a data attribute or `prefers-color-scheme`.) "What does `:has()` enable?" (A parent selector.)
+
+## Recap
+- `--name: value` to define; `var(--name, fallback)` to use.
+- Variables inherit and can be overridden per subtree.
+- Theming = swap variable values, not rules.
+- `:has()` styles parents based on their children.
+- Native nesting, container queries and layers modernise CSS.
+
+## Quiz

@@ -1,0 +1,43 @@
+lesson: js-storage
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which survives closing and reopening the browser?"
+    options:
+      - { id: a, text: "localStorage", correct: true }
+      - { id: b, text: "sessionStorage", why: "Cleared with the session." }
+      - { id: c, text: "A JS variable", why: "Gone on reload." }
+    explanation: "localStorage persists until cleared."
+  - id: q2
+    type: single
+    prompt: "Which is sent to the server with every request?"
+    options:
+      - { id: a, text: "Cookies", correct: true }
+      - { id: b, text: "localStorage", why: "Stays in the browser." }
+      - { id: c, text: "sessionStorage", why: "Stays in the browser." }
+    explanation: "Keep cookies small for that reason."
+  - id: q3
+    type: single
+    prompt: "localStorage.setItem('cart', [1,2]) stores\u2026"
+    options:
+      - { id: a, text: "The string '1,2'", correct: true }
+      - { id: b, text: "An array", why: "Only strings are stored." }
+      - { id: c, text: "Nothing", why: "It stores the converted string." }
+    explanation: "Use JSON.stringify and JSON.parse."
+  - id: q4
+    type: single
+    prompt: "Why not keep auth tokens in localStorage?"
+    options:
+      - { id: a, text: "Any XSS script can read them", correct: true }
+      - { id: b, text: "It's too small", why: "Size isn't the issue." }
+      - { id: c, text: "It's slower", why: "Speed isn't the issue." }
+    explanation: "Prefer HttpOnly cookies for sessions."
+  - id: q5
+    type: single
+    prompt: "What does the HttpOnly cookie flag do?"
+    options:
+      - { id: a, text: "Hides the cookie from JavaScript", correct: true }
+      - { id: b, text: "Sends it only over HTTP, not HTTPS", why: "That's not it; Secure is about HTTPS." }
+      - { id: c, text: "Deletes it on reload", why: "No." }
+    explanation: "It protects the cookie from script access."

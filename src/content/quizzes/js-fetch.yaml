@@ -1,0 +1,43 @@
+lesson: js-fetch
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Does fetch reject on a 404 response?"
+    options:
+      - { id: a, text: "No, check res.ok yourself", correct: true }
+      - { id: b, text: "Yes, always", why: "It only rejects on network failure." }
+      - { id: c, text: "Only on POST", why: "Same for every method." }
+    explanation: "404 and 500 still resolve."
+  - id: q2
+    type: single
+    prompt: "How do you get the JSON body?"
+    options:
+      - { id: a, text: "await res.json()", correct: true }
+      - { id: b, text: "res.body.json", why: "Not an API." }
+      - { id: c, text: "JSON.parse(res)", why: "res is a Response object, not text." }
+    explanation: "json() returns a Promise of the parsed data."
+  - id: q3
+    type: single
+    prompt: "What's needed to POST JSON?"
+    options:
+      - { id: a, text: "method, a Content-Type header and JSON.stringify(body)", correct: true }
+      - { id: b, text: "Only the URL", why: "Defaults to GET with no body." }
+      - { id: c, text: "res.post()", why: "Not an API." }
+    explanation: "Send a string and declare its type."
+  - id: q4
+    type: single
+    prompt: "How do you cancel an in-flight fetch?"
+    options:
+      - { id: a, text: "AbortController", correct: true }
+      - { id: b, text: "clearTimeout", why: "That's for timers." }
+      - { id: c, text: "res.cancel()", why: "Not an API." }
+    explanation: "Pass controller.signal, then call abort()."
+  - id: q5
+    type: single
+    prompt: "A cross-origin request is blocked in the browser. Likely cause?"
+    options:
+      - { id: a, text: "The server doesn't allow your origin (CORS)", correct: true }
+      - { id: b, text: "Wrong JSON", why: "That's a different error." }
+      - { id: c, text: "fetch is disabled", why: "No." }
+    explanation: "The server must send the right CORS headers."

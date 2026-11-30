@@ -1,0 +1,43 @@
+lesson: first-page
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Where does visible content go?"
+    options:
+      - { id: a, text: "<body>", correct: true }
+      - { id: b, text: "<head>", why: "head holds information about the page." }
+      - { id: c, text: "<html> attributes", why: "Attributes aren't content." }
+    explanation: "Everything you see lives in body."
+  - id: q2
+    type: single
+    prompt: "What does <!doctype html> do?"
+    options:
+      - { id: a, text: "Puts the browser in standards mode", correct: true }
+      - { id: b, text: "Loads CSS", why: "That's a <link> tag." }
+      - { id: c, text: "Nothing at all", why: "Without it browsers use quirks mode." }
+    explanation: "Always the first line."
+  - id: q3
+    type: single
+    prompt: "Why add the viewport meta tag?"
+    options:
+      - { id: a, text: "So phones use the real device width", correct: true }
+      - { id: b, text: "For SEO only", why: "It's mainly about mobile layout." }
+      - { id: c, text: "To enable JavaScript", why: "Unrelated." }
+    explanation: "Otherwise phones render a zoomed-out desktop width."
+  - id: q4
+    type: single
+    prompt: "What does <title> control?"
+    options:
+      - { id: a, text: "The browser tab text and search result title", correct: true }
+      - { id: b, text: "The biggest heading on the page", why: "That's <h1>." }
+      - { id: c, text: "The URL", why: "Unrelated." }
+    explanation: "It lives in head and names the page."
+  - id: q5
+    type: single
+    prompt: "You edited the file but the page didn't change. Most likely?"
+    options:
+      - { id: a, text: "You didn't save, or didn't refresh", correct: true }
+      - { id: b, text: "Browsers cache forever", why: "A refresh normally shows changes." }
+      - { id: c, text: "HTML can't be edited", why: "It's just text." }
+    explanation: "Edit \u2192 save \u2192 refresh."

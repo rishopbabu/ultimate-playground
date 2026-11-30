@@ -21,7 +21,11 @@ import ContrastChecker from '../visuals/ContrastChecker';
 import Positioning from '../visuals/Positioning';
 import Responsive from '../visuals/Responsive';
 import Bezier from '../visuals/Bezier';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' }
+import References from '../visuals/References';
+import ArrayPipeline from '../visuals/ArrayPipeline';
+import CssVariables from '../visuals/CssVariables';
+import StorageSim from '../visuals/StorageSim';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -32,7 +36,7 @@ const { id, preset } = Astro.props;
 {id === 'specificity' && <Specificity client:visible />}
 {id === 'grid' && <Grid client:visible />}
 {id === 'dom-tree' && <DomTree client:visible />}
-{id === 'event-loop' && <EventLoop client:visible preset={preset} />}
+{id === 'event-loop' && <EventLoop client:visible preset={preset as 'timeout-vs-promise' | undefined} />}
 {id === 'closures' && <Closures client:visible />}
 {id === 'event-propagation' && <EventPropagation client:visible />}
 {id === 'request-journey' && <RequestJourney client:visible />}
@@ -44,3 +48,7 @@ const { id, preset } = Astro.props;
 {id === 'position' && <Positioning client:visible />}
 {id === 'responsive' && <Responsive client:visible />}
 {id === 'bezier' && <Bezier client:visible />}
+{id === 'references' && <References client:visible preset={preset as 'values-vs-references' | undefined} />}
+{id === 'array-pipeline' && <ArrayPipeline client:visible />}
+{id === 'css-variables' && <CssVariables client:visible />}
+{id === 'storage' && <StorageSim client:visible />}

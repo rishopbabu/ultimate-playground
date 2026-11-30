@@ -1,0 +1,43 @@
+lesson: js-higher-order
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "[1,2,3].map(x => x * 2) returns\u2026"
+    options:
+      - { id: a, text: "[2,4,6]", correct: true }
+      - { id: b, text: "12", why: "That's what a reduce sum would give." }
+      - { id: c, text: "[1,2,3]", why: "map returns transformed values." }
+    explanation: "map: same length, transformed."
+  - id: q2
+    type: single
+    prompt: "Which keeps only some items?"
+    options:
+      - { id: a, text: "filter", correct: true }
+      - { id: b, text: "map", why: "Same length, transformed." }
+      - { id: c, text: "forEach", why: "Returns undefined." }
+    explanation: "filter keeps the items whose callback returns true."
+  - id: q3
+    type: single
+    prompt: "Why pass 0 to reduce for a sum?"
+    options:
+      - { id: a, text: "Start value; avoids crashing on empty arrays", correct: true }
+      - { id: b, text: "It's optional style", why: "An empty array with no start value throws." }
+      - { id: c, text: "It makes it faster", why: "Unrelated." }
+    explanation: "Always give reduce an initial value."
+  - id: q4
+    type: single
+    prompt: "[1, 10, 2].sort() gives\u2026"
+    options:
+      - { id: a, text: "[1, 10, 2]", correct: true }
+      - { id: b, text: "[1, 2, 10]", why: "The default sort compares strings." }
+      - { id: c, text: "[10, 2, 1]", why: "No." }
+    explanation: "Use sort((a, b) => a - b) for numbers."
+  - id: q5
+    type: single
+    prompt: "What is a higher-order function?"
+    options:
+      - { id: a, text: "One that takes or returns a function", correct: true }
+      - { id: b, text: "A function in a class", why: "Unrelated." }
+      - { id: c, text: "A very fast function", why: "Unrelated." }
+    explanation: "map, filter and reduce take functions as arguments."

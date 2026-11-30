@@ -1,0 +1,43 @@
+lesson: css-variables-modern
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "How do you read a custom property with a fallback?"
+    options:
+      - { id: a, text: "var(--gap, 8px)", correct: true }
+      - { id: b, text: "$gap || 8px", why: "That's not CSS syntax." }
+      - { id: c, text: "--gap(8px)", why: "Invalid." }
+    explanation: "The second argument to var() is the fallback."
+  - id: q2
+    type: single
+    prompt: "Where do custom properties apply after you set them on .promo?"
+    options:
+      - { id: a, text: ".promo and its descendants", correct: true }
+      - { id: b, text: "The whole page", why: "Only the subtree inherits it." }
+      - { id: c, text: "Only .promo itself", why: "Descendants inherit it too." }
+    explanation: "Custom properties inherit through the DOM."
+  - id: q3
+    type: single
+    prompt: "CSS variables vs Sass variables?"
+    options:
+      - { id: a, text: "CSS ones are live at runtime and inherit", correct: true }
+      - { id: b, text: "They're identical", why: "Sass resolves at build time." }
+      - { id: c, text: "Sass ones work in the browser", why: "Browsers never see Sass." }
+    explanation: "That's why CSS variables enable runtime theming."
+  - id: q4
+    type: single
+    prompt: "What does .card:has(img) select?"
+    options:
+      - { id: a, text: "Cards that contain an image", correct: true }
+      - { id: b, text: "Images inside cards", why: "That's .card img." }
+      - { id: c, text: "Cards next to images", why: "That's .card + img or ~." }
+    explanation: ":has() lets the parent react to its children."
+  - id: q5
+    type: single
+    prompt: "A good way to add dark mode with variables?"
+    options:
+      - { id: a, text: "Override the variable values under a theme attribute or media query", correct: true }
+      - { id: b, text: "Duplicate every rule", why: "Hard to maintain." }
+      - { id: c, text: "Invert colours with a filter", why: "Breaks images and contrast." }
+    explanation: "Swap values, not rules."

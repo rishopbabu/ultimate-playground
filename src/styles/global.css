@@ -87,3 +87,9 @@ article a { color: var(--brand-primary); text-decoration: underline; }
   .rv-layout { grid-template-columns: 1fr 180px; }
   .rv-side { display: block; }
 }
+
+/* CSS variables visual: learner-controlled custom properties (values set inline from the controls). */
+.cv-card { display: flex; flex-direction: column; gap: var(--space); padding: var(--space); border-radius: var(--radius); background: var(--bg-surface); border: 1px solid var(--line-default); }
+.cv-btn { background: var(--brand); color: var(--on-brand-primary); border-radius: var(--radius); padding: calc(var(--space) / 2) var(--space); text-align: center; font-weight: 700; }
+.cv-promo { --brand: deeppink; }
+.cv-card:has(:checked) { outline: 3px solid var(--brand); outline-offset: 2px; }

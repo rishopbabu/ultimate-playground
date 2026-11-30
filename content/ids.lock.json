@@ -62,5 +62,14 @@
   "css-colors-units": "/learn/frontend-web/css-colors-units",
   "css-positioning": "/learn/frontend-web/css-positioning",
   "css-responsive": "/learn/frontend-web/css-responsive",
-  "css-animations": "/learn/frontend-web/css-animations"
+  "css-animations": "/learn/frontend-web/css-animations",
+  "first-page": "/learn/frontend-web/first-page",
+  "devtools-errors": "/learn/frontend-web/devtools-errors",
+  "css-variables-modern": "/learn/frontend-web/css-variables-modern",
+  "js-basics": "/learn/frontend-web/js-basics",
+  "js-control-functions": "/learn/frontend-web/js-control-functions",
+  "js-arrays-objects": "/learn/frontend-web/js-arrays-objects",
+  "js-higher-order": "/learn/frontend-web/js-higher-order",
+  "js-fetch": "/learn/frontend-web/js-fetch",
+  "js-storage": "/learn/frontend-web/js-storage"
 }

@@ -1,0 +1,77 @@
+---
+id: js-storage
+title: "Web Storage: localStorage, sessionStorage and Cookies"
+track: frontend-web
+level: L2
+module: javascript
+order: 15
+estMinutes: 15
+prerequisites: [js-arrays-objects]
+tags: [javascript, storage, cookies]
+runner: html
+status: preview
+visuals: [storage]
+playables: [storage]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+Browsers give pages a few places to keep data:
+- **localStorage:** key/value strings, kept per site until cleared. About 5 MB.
+- **sessionStorage:** the same API, but per tab, and gone when the tab closes.
+- **Cookies:** small strings sent to the server with *every* request. They're used for login sessions.
+- **IndexedDB:** a real database for larger or structured data, with an async API.
+
+<Callout kind="concept">Ask two questions: *how long should it live?* and *does the server need it?* Those answers pick the storage.</Callout>
+
+## Why do we need it?
+Remembering preferences (theme, language), drafts, a cart for a guest, or offline data makes apps feel personal and resilient. DevLadder saves your progress in localStorage, so it works without an account. Choosing wrongly causes bugs, like a cart that vanishes on a new tab, or security problems, like tokens readable by injected scripts.
+
+## How does it work?
+1. `localStorage.setItem('theme', 'dark')`, `getItem('theme')`, `removeItem('theme')`, `clear()`.
+2. **Only strings:** use `JSON.stringify(obj)` to save and `JSON.parse(text)` to read back.
+3. **sessionStorage** has the same API, but each tab is separate and it's cleared when the tab closes.
+4. **Cookies** are set by the server (`Set-Cookie`) or by JS (`document.cookie`). Use `HttpOnly` (JavaScript can't read it), `Secure` (HTTPS only), `SameSite` (cross-site rules) and `Max-Age` or `Expires`.
+5. **IndexedDB:** for large or structured data and offline apps (usually via a small wrapper library).
+6. **Never store secrets** (passwords, long-lived tokens) in localStorage: any XSS can read it.
+
+## See it
+<Visual id="storage" />
+
+## Real-world examples
+- **Everyday:** sticky notes on your fridge (localStorage: they stay until you remove them), a note on today's hotel-room whiteboard (sessionStorage: wiped at checkout), and a wristband the venue checks at every door (a cookie: sent with every request).
+- **Mini code:** `localStorage.setItem('cart', JSON.stringify(cart)); const cart = JSON.parse(localStorage.getItem('cart') ?? '[]');`
+- **Production:** a bank stores its session in an `HttpOnly; Secure; SameSite=Strict` cookie, so page scripts can't read it, and it isn't sent on requests from other sites. That blocks both token theft via XSS and CSRF.
+
+## Play with it
+Save the value, then **Open site in a new tab**. sessionStorage is empty in the new tab, but localStorage isn't. Then **Close & reopen the browser** and see which cookie survives.
+
+## Try it
+Make the theme toggle remember its choice: save it in localStorage when clicked, and apply the saved choice when the page loads.
+
+<WebPlayground client:visible id="js-storage" initial={{
+  html: '<button id="toggle">Toggle theme</button>',
+  css: 'body.dark { background: black; color: white; }',
+  js: "const btn = document.querySelector('#toggle');\nbtn.addEventListener('click', () => {\n  document.body.classList.toggle('dark');\n  // save the choice\n});\n// on load: apply the saved choice\n// (note: this sandboxed preview has no storage access, so wrap calls in try/catch)\ntry { console.log('saved theme:', localStorage.getItem('theme')); } catch (e) { console.log('storage blocked in sandbox:', e.name); }",
+}} />
+
+## Common mistakes
+- Storing objects without `JSON.stringify` (you get `"[object Object]"`).
+- Putting auth tokens or personal data in localStorage.
+- Assuming storage always works (private mode, quotas and sandboxes can throw).
+- Huge cookies that slow down every request.
+- Forgetting that sessionStorage isn't shared between tabs.
+
+## Interview angle
+"localStorage vs sessionStorage vs cookies?" Compare lifetime, scope, size, and whether the data is sent to the server. "Where should you store a JWT?" (Usually an `HttpOnly` cookie, plus a CSRF defence, rather than localStorage.) "What do `SameSite`, `Secure` and `HttpOnly` do?"
+
+## Recap
+- localStorage: per site, persistent, strings only.
+- sessionStorage: per tab, cleared when the tab closes.
+- Cookies: tiny, sent with every request; set security flags.
+- IndexedDB: for big or structured offline data.
+- Never keep secrets in storage that JavaScript can read.
+
+## Quiz

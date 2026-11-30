@@ -1,0 +1,43 @@
+lesson: js-arrays-objects
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which method mutates the original array?"
+    options:
+      - { id: a, text: "push", correct: true }
+      - { id: b, text: "map", why: "Returns a new array." }
+      - { id: c, text: "slice", why: "Returns a copy." }
+    explanation: "push, pop, splice, sort and reverse mutate."
+  - id: q2
+    type: single
+    prompt: "const b = [...a]; b.push(1); \u2014 is a changed?"
+    options:
+      - { id: a, text: "No, b is a new array", correct: true }
+      - { id: b, text: "Yes, they share it", why: "Spread copies." }
+      - { id: c, text: "It throws", why: "No." }
+    explanation: "Spread makes a shallow copy."
+  - id: q3
+    type: single
+    prompt: "Does { ...user } deep-copy user.address?"
+    options:
+      - { id: a, text: "No, nested objects are still shared", correct: true }
+      - { id: b, text: "Yes, always", why: "Spread is shallow." }
+      - { id: c, text: "Only in strict mode", why: "Unrelated." }
+    explanation: "Use structuredClone for deep copies."
+  - id: q4
+    type: single
+    prompt: "How do you read a property whose name is in a variable key?"
+    options:
+      - { id: a, text: "obj[key]", correct: true }
+      - { id: b, text: "obj.key", why: "That reads a property literally named 'key'." }
+      - { id: c, text: "obj->key", why: "Not JavaScript." }
+    explanation: "Bracket notation evaluates the expression."
+  - id: q5
+    type: single
+    prompt: "user.address?.city when address is missing gives\u2026"
+    options:
+      - { id: a, text: "undefined", correct: true }
+      - { id: b, text: "A TypeError", why: "?. short-circuits." }
+      - { id: c, text: "null", why: "It's undefined." }
+    explanation: "Optional chaining stops safely."

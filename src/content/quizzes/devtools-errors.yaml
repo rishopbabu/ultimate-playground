@@ -1,0 +1,43 @@
+lesson: devtools-errors
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "'Cannot read properties of null (reading addEventListener)' usually means\u2026"
+    options:
+      - { id: a, text: "querySelector found nothing", correct: true }
+      - { id: b, text: "The browser is outdated", why: "It's a code issue." }
+      - { id: c, text: "CSS is missing", why: "CSS doesn't cause this." }
+    explanation: "Check the selector, or whether the script ran too early."
+  - id: q2
+    type: single
+    prompt: "Which panel shows failed API requests and status codes?"
+    options:
+      - { id: a, text: "Network", correct: true }
+      - { id: b, text: "Elements", why: "That's DOM and CSS." }
+      - { id: c, text: "Application", why: "That's storage." }
+    explanation: "Network lists every request with its status and timing."
+  - id: q3
+    type: single
+    prompt: "A CSS rule appears crossed out in Elements. Why?"
+    options:
+      - { id: a, text: "Another rule overrides it (the cascade)", correct: true }
+      - { id: b, text: "It has a syntax error", why: "Invalid rules are flagged differently." }
+      - { id: c, text: "It's a comment", why: "Comments don't appear there." }
+    explanation: "Crossed-out declarations lost the cascade."
+  - id: q4
+    type: single
+    prompt: "How do you pause code at a line?"
+    options:
+      - { id: a, text: "A breakpoint or the debugger statement", correct: true }
+      - { id: b, text: "console.log", why: "That logs but doesn't pause." }
+      - { id: c, text: "alert()", why: "It blocks, but you can't inspect state." }
+    explanation: "Paused code lets you inspect every variable."
+  - id: q5
+    type: single
+    prompt: "You fixed a style live in DevTools. What next?"
+    options:
+      - { id: a, text: "Copy the change into your source file", correct: true }
+      - { id: b, text: "Nothing, it's saved", why: "DevTools edits vanish on reload." }
+      - { id: c, text: "Clear the cache", why: "Unrelated." }
+    explanation: "DevTools changes are temporary."

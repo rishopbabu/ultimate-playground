@@ -1,0 +1,73 @@
+---
+id: first-page
+title: "Your First Page in 60 Seconds"
+track: frontend-web
+level: L0
+module: absolute-zero
+order: 3
+estMinutes: 10
+prerequisites: [html-css-js-intro]
+tags: [html, beginner]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A web page is just a text file of HTML. Every page has the same small skeleton: `<!doctype html>`, then `<html>` containing a `<head>` (information *about* the page) and a `<body>` (what you see). Write it, save it as `index.html`, open it in a browser, and you've made a website.
+
+<Callout kind="concept">You don't need to install anything to start. A browser can read HTML, and the playground below *is* a browser.</Callout>
+
+## Why do we need it?
+Seeing your own words on a real page in under a minute is the best motivation there is. The skeleton also matters: `<!doctype html>` switches on standards mode, `<meta charset>` stops strange symbols, the viewport tag makes phones behave, and `<title>` names the browser tab and search results.
+
+## How does it work?
+1. `<!doctype html>` says "this is modern HTML".
+2. `<html lang="en">` is the root. `lang` helps screen readers pronounce words correctly.
+3. `<head>` holds `<meta charset="utf-8">`, the viewport meta tag, `<title>` and links to CSS.
+4. `<body>` holds the content: headings, paragraphs, images, links.
+5. Save the file, double-click it, and it opens in your browser. Edit, save, refresh. That's the whole loop.
+
+## See it
+Every page becomes a tree. Here's yours:
+
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a letter. The envelope (`<head>`) has the address and stamp, and the letter inside (`<body>`) is what the reader actually reads.
+- **Mini code:** `<h1>Hi, I'm Sam</h1><p>I'm learning to code.</p>` is a complete, if tiny, personal homepage.
+- **Production:** every page on every major site, however complex, still starts with this same skeleton. Frameworks just generate it for you.
+
+## Play with it
+In the visual, add an `<img alt="me">` and a second `<p>`, and watch the tree grow.
+
+## Try it
+Make your own "about me" page: a heading with your name, a short paragraph, a list of three things you like, and a link to your favourite website.
+
+<WebPlayground client:visible id="first-page" initial={{
+  html: '<h1>Hello, I am …</h1>\n<p>I am learning to build websites.</p>',
+  css: 'body { font-family: system-ui, sans-serif; max-width: 60ch; margin: 2rem auto; }',
+  js: "console.log('Your page has', document.body.querySelectorAll('*').length, 'elements. 🎉');",
+}} />
+
+## Common mistakes
+- Forgetting to save the file before refreshing.
+- Saving as `index.html.txt` (watch out for hidden file extensions).
+- Missing closing tags, so the rest of the page goes bold or becomes a link.
+- Putting visible content inside `<head>`.
+
+## Interview angle
+Junior interviews may ask "What goes in the `<head>`?" (meta charset, viewport, title, CSS links, SEO meta) and "Why `<!doctype html>`?" (it avoids quirks mode). Showing a page you built from scratch is a great conversation starter.
+
+## Recap
+- A page is a text file of HTML.
+- Skeleton: doctype → html → head + body.
+- head = information about the page; body = what you see.
+- Edit, save, refresh is the core loop.
+- Always set charset, viewport, title and lang.
+
+## Quiz

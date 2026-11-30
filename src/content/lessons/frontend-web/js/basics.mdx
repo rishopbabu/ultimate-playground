@@ -1,0 +1,80 @@
+---
+id: js-basics
+title: "Variables, Types and Operators"
+track: frontend-web
+level: L1
+module: javascript
+order: 1
+estMinutes: 20
+prerequisites: [html-css-js-intro]
+tags: [javascript, basics]
+runner: html
+status: preview
+visuals: [references]
+playables: [references]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+A **variable** is a name for a value: `let score = 0;`. JavaScript has a few kinds of value:
+- **Primitives:** `number`, `string`, `boolean`, `null`, `undefined`, `bigint` and `symbol`.
+- **Objects:** everything else, including arrays, functions and dates.
+
+**Operators** combine values: `+ - * / %`, comparisons `=== !== < >`, and logic `&& || !` and `??`.
+
+<Callout kind="concept">Use `const` by default, `let` when the value must change, and never `var`. Use `===` (strict equality), never `==`.</Callout>
+
+## Why do we need it?
+Every program stores and changes information: a score, a username, a cart. Knowing the types prevents classic bugs like `"5" + 1 === "51"`, and knowing that objects are shared by **reference** explains a whole class of "why did this other variable change?!" surprises.
+
+## How does it work?
+1. **Declare:** `const name = 'Ana';` (can't be reassigned), `let count = 0;` (can be).
+2. **typeof:** `typeof 42` gives `'number'`, `typeof 'hi'` gives `'string'`. (`typeof null` is `'object'`, a famous quirk.)
+3. **Strings:** use template literals for building text: `` `Hello, ${name}!` ``.
+4. **Numbers:** a single number type. `0.1 + 0.2 !== 0.3`, because of floating point.
+5. **Equality:** `===` compares type and value. `==` converts types first (`'0' == 0` is true), so avoid it.
+6. **Truthy and falsy:** `0`, `''`, `null`, `undefined`, `NaN` and `false` are falsy; everything else is truthy.
+7. **Values vs references:** primitives are copied; objects are shared by reference.
+
+## See it
+Step through how values and references live in memory:
+
+<Visual id="references" preset="values-vs-references" />
+
+## Real-world examples
+- **Everyday:** labelled jars. `const` is a jar glued shut (its contents never change), and `let` is a jar you can refill. Two labels on the *same* jar are like two variables referencing one object.
+- **Mini code:** `` const total = price * qty; const label = `Total: £${total.toFixed(2)}`; ``
+- **Production:** a form read `input.value` (always a string) and added it to a number: `"20" + 5` gave `"205"`. Converting it with `Number(input.value)` fixed the checkout total.
+
+## Play with it
+In the visual, step to line 5 and see `p` and `q` point at the *same* object. Then switch to **Copying arrays** to compare spreading with sharing.
+
+## Try it
+Fix the three bugs: a string-plus-number total, a reassigned `const`, and a loose `==` comparison.
+
+<WebPlayground client:visible id="js-basics" initial={{
+  html: '<input id="qty" value="3">',
+  css: '',
+  js: "const price = 4;\nconst qty = document.querySelector('#qty').value;\nconst total = price + qty;\nconsole.log('total', total);\n\nconst discount = 0;\ndiscount = 1;\n\nconsole.log('is zero?', '0' == 0);",
+}} />
+
+## Common mistakes
+- Using `var` (function-scoped, hoisted), which causes subtle bugs.
+- `==` instead of `===`.
+- Forgetting that form values are strings.
+- Thinking `const` makes an object read-only. It only prevents reassignment.
+- Comparing floats with `===` (use a tolerance for money, or work in pence).
+
+## Interview angle
+Expect "let vs const vs var", "== vs ===", "what's `typeof null`?", "why is `0.1 + 0.2 !== 0.3`?" and "primitive vs reference types". Explaining hoisting and the temporal dead zone for `let` is a bonus.
+
+## Recap
+- `const` by default, `let` when needed, never `var`.
+- 7 primitive types; everything else is an object.
+- Always `===`.
+- Know the falsy values.
+- Primitives copy; objects share references.
+
+## Quiz

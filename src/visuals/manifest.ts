@@ -22,5 +22,9 @@ export const manifests: VisualManifest[] = [
   { id: 'position', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Switch an element between static, relative, absolute, fixed and sticky and adjust offsets and z-index.' },
   { id: 'responsive', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Drag the viewport width across breakpoints and watch a mobile-first layout adapt.' },
   { id: 'bezier', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit a cubic-bezier easing curve and compare its animation with linear timing.' },
+  { id: 'references', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Step through code and see variables on the stack, objects on the heap, and which variables share a reference.' },
+  { id: 'array-pipeline', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Choose filter, map and reduce steps and watch a list of products transform at each stage.' },
+  { id: 'css-variables', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Edit CSS custom properties, override one locally, and use :has() to style a parent from its child.' },
+  { id: 'storage', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Save a value in memory, sessionStorage, localStorage and cookies, then reload, open tabs or restart to see what survives.' },
 ];
 manifests.forEach(registerVisual);

@@ -1,0 +1,79 @@
+---
+id: devtools-errors
+title: "Reading Errors and Using DevTools"
+track: frontend-web
+level: L0
+module: absolute-zero
+order: 4
+estMinutes: 15
+prerequisites: [first-page]
+tags: [devtools, debugging]
+runner: html
+status: preview
+visuals: [dom-tree]
+playables: [dom-tree]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**DevTools** is the toolkit built into every browser (open it with F12, or Cmd+Option+I on a Mac). The main panels are:
+- **Elements:** the live DOM tree and the CSS applied to each element.
+- **Console:** messages, errors and a place to run JavaScript.
+- **Network:** every request the page makes, with its timing and status.
+- **Sources:** your code, with breakpoints for pausing it.
+
+An **error message** tells you *what* went wrong and *where*: a file, a line number and a stack trace.
+
+<Callout kind="concept">Errors aren't failures. They're the computer telling you exactly where to look.</Callout>
+
+## Why do we need it?
+Every developer spends a large part of their time debugging. Reading an error carefully and checking the DOM, styles and network turns hours of guessing into minutes of finding. It's the most valuable habit a beginner can build.
+
+## How does it work?
+1. **Read the whole error:** the type (`TypeError`), the message ("Cannot read properties of null (reading 'addEventListener')") and the location (`app.js:12`).
+2. **Elements panel:** right-click → *Inspect*. Hover the DOM to highlight elements. Edit CSS live; crossed-out rules lost the cascade.
+3. **Console:** `console.log(value)` to see values, `console.table(array)` for lists. Red lines are errors; click the file link to jump to the line.
+4. **Network panel:** reload, then look at status codes (404 = wrong path, 500 = server bug), timing and response bodies.
+5. **Breakpoints:** click a line number in Sources, or add `debugger;` to your code. Execution pauses, and you can inspect every variable.
+
+## See it
+The Elements panel shows a live tree just like this one:
+
+<Visual id="dom-tree" />
+
+## Real-world examples
+- **Everyday:** a car's dashboard warning light. It doesn't fix the problem, but it tells you which system to check.
+- **Mini code:** `TypeError: Cannot read properties of null` almost always means `querySelector` found nothing. Check the selector, or whether the script ran before the HTML existed.
+- **Production:** a "checkout button does nothing" bug report. The Network tab shows `POST /api/order 401`, so it's an auth problem, not the button. The fix took ten minutes once someone looked there.
+
+## Play with it
+In the visual, delete a closing tag and see how the browser "repairs" the tree. The Elements panel shows the repaired version, not what you wrote.
+
+## Try it
+This code has two bugs. Run it, read the console error, fix the first bug, run again, and fix the second.
+
+<WebPlayground client:visible id="devtools-errors" initial={{
+  html: '<button id="go">Count</button> <span id="out">0</span>',
+  css: '',
+  js: "let n = 0;\nconst btn = document.querySelector('#Go');\nbtn.addEventListener('click', () => {\n  n++;\n  documnet.querySelector('#out').textContent = n;\n});\nbtn.click();",
+}} />
+
+## Common mistakes
+- Reading only the first word of an error.
+- Ignoring the console entirely: many "it does nothing" bugs are a red error you didn't see.
+- Fixing CSS live in DevTools and forgetting to copy the change into your file.
+- Debugging minified code without source maps.
+
+## Interview angle
+"How would you debug a page that's slow, broken or blank?" Talk through the Console (errors), Network (failed requests, slow responses), Elements (missing nodes, overridden CSS), breakpoints, and Performance or Lighthouse for slowness. A structured approach is what interviewers look for.
+
+## Recap
+- Open DevTools with F12, or right-click → Inspect.
+- Read the whole error: type, message, file and line.
+- Elements = DOM + CSS, Console = logs and errors, Network = requests.
+- Use breakpoints or `debugger;` to pause and inspect.
+- Copy fixes from DevTools back into your code.
+
+## Quiz

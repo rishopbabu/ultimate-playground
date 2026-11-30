@@ -1,0 +1,43 @@
+lesson: js-basics
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is \"5\" + 1 in JavaScript?"
+    options:
+      - { id: a, text: "\"51\"", correct: true }
+      - { id: b, text: "6", why: "+ with a string concatenates." }
+      - { id: c, text: "NaN", why: "It concatenates instead." }
+    explanation: "Convert first: Number(\"5\") + 1."
+  - id: q2
+    type: single
+    prompt: "Which should you default to?"
+    options:
+      - { id: a, text: "const", correct: true }
+      - { id: b, text: "var", why: "Function scope and hoisting cause bugs." }
+      - { id: c, text: "let", why: "Only when you need to reassign." }
+    explanation: "const, unless the value must change."
+  - id: q3
+    type: single
+    prompt: "const user = { n: 1 }; user.n = 2; \u2014 what happens?"
+    options:
+      - { id: a, text: "It works; const stops reassignment, not mutation", correct: true }
+      - { id: b, text: "TypeError", why: "Mutating properties is allowed." }
+      - { id: c, text: "user becomes undefined", why: "No." }
+    explanation: "Freeze objects if you need immutability."
+  - id: q4
+    type: single
+    prompt: "'0' == 0 and '0' === 0 give\u2026"
+    options:
+      - { id: a, text: "true, false", correct: true }
+      - { id: b, text: "true, true", why: "=== checks types too." }
+      - { id: c, text: "false, false", why: "== converts types first." }
+    explanation: "Always use ===."
+  - id: q5
+    type: single
+    prompt: "Which value is falsy?"
+    options:
+      - { id: a, text: "0", correct: true }
+      - { id: b, text: "'0'", why: "A non-empty string is truthy." }
+      - { id: c, text: "[]", why: "Arrays are truthy, even empty ones." }
+    explanation: "Falsy: 0, '', null, undefined, NaN, false."

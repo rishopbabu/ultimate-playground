@@ -1,0 +1,76 @@
+---
+id: js-arrays-objects
+title: "Arrays and Objects"
+track: frontend-web
+level: L1
+module: javascript
+order: 3
+estMinutes: 20
+prerequisites: [js-control-functions]
+tags: [javascript, arrays, objects]
+runner: html
+status: preview
+visuals: [references]
+playables: [references]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+- An **array** is an ordered list: `const cart = ['tea', 'cake'];`. Access items by index: `cart[0]`.
+- An **object** is a set of named properties: `const user = { name: 'Ana', age: 30 };`. Access them with `user.name`.
+
+Together they model almost any data: a list of products, each product an object, which may contain arrays of tags.
+
+<Callout kind="concept">Arrays are for *many of the same thing* (ordered). Objects are for *one thing with named parts*.</Callout>
+
+## Why do we need it?
+Real data is structured: JSON from an API, a shopping cart, a user profile. You need to read nested data, add and remove items, and copy safely without accidentally changing shared data. Most front-end bugs involve exactly that.
+
+## How does it work?
+1. **Arrays:** `.length`, `.push(x)`, `.pop()`, `.includes(x)`, `.indexOf(x)`, `.slice()` (copy), `.splice()` (mutate).
+2. **Objects:** `obj.key`, `obj['key with spaces']`, add with `obj.newKey = 1`, remove with `delete obj.key`, list keys with `Object.keys(obj)` or `Object.entries(obj)`.
+3. **Destructuring:** `const { name, age } = user; const [first, second] = cart;`.
+4. **Spread:** `[...cart, 'juice']` and `{ ...user, age: 31 }` make *new* copies (shallow).
+5. **Optional chaining:** `user.address?.city` gives `undefined` instead of crashing.
+6. **References:** assigning an array or object shares it. Copy with spread, or `structuredClone` for deep copies.
+7. **JSON:** `JSON.stringify(obj)` and `JSON.parse(text)` convert to and from text.
+
+## See it
+<Visual id="references" preset="array-copies" />
+
+## Real-world examples
+- **Everyday:** an array is a numbered queue at a deli counter; an object is a filled-in passport, with named fields like name, nationality and expiry.
+- **Mini code:** `const updated = { ...user, address: { ...user.address, city: 'Leeds' } };` updates one nested field without mutating the original.
+- **Production:** a React app mutated an array in state with `push`. The UI didn't update, because React saw the same reference. Switching to `[...items, newItem]` fixed it.
+
+## Play with it
+Step through **Copying arrays** and pause on line 4: `same.push(3)` changes `list` as well, but not `copy`.
+
+## Try it
+From the products data, log: the name of the second product, all the product names, whether any product is out of stock, and a *new* array with an extra product, without changing the original.
+
+<WebPlayground client:visible id="js-arrays-objects" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const products = [\n  { name: 'Tea', price: 4, stock: 10 },\n  { name: 'Cake', price: 6, stock: 0 },\n  { name: 'Soup', price: 8, stock: 3 },\n];\n\n// 1) second product's name\n// 2) all names (array)\n// 3) any out of stock? (true/false)\n// 4) new array with { name: 'Juice', price: 5, stock: 7 } added\nconsole.log('original length still 3?', products.length === 3);",
+}} />
+
+## Common mistakes
+- Mutating shared arrays or objects by accident (`push`, `sort` and `splice` mutate in place).
+- Expecting spread to deep-copy nested objects.
+- `obj.key` when the key is in a variable (use `obj[key]`).
+- Crashing on missing nested data (use `?.` and `??`).
+
+## Interview angle
+"How do you copy an object? Shallow vs deep?" "Which array methods mutate?" (`push`, `pop`, `splice`, `sort`, `reverse`.) "Implement deep clone" or "flatten an array" are common exercises.
+
+## Recap
+- Arrays: ordered lists by index. Objects: named properties.
+- Destructuring and spread make code concise.
+- Spread copies one level deep; nested objects are still shared.
+- Know which methods mutate.
+- `?.` and `??` handle missing data safely.
+
+## Quiz

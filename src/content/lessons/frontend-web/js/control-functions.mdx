@@ -1,0 +1,76 @@
+---
+id: js-control-functions
+title: "Control Flow and Functions"
+track: frontend-web
+level: L1
+module: javascript
+order: 2
+estMinutes: 20
+prerequisites: [js-basics]
+tags: [javascript, functions]
+runner: html
+status: preview
+visuals: [references]
+playables: [references]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+**Control flow** decides which code runs and how often: `if`/`else`, `switch`, the ternary `a ? b : c`, and loops (`for`, `for…of`, `while`). **Functions** package code under a name so you can run it with different inputs: `function area(w, h) { return w * h; }` or `const area = (w, h) => w * h;`.
+
+<Callout kind="concept">A function is a recipe: ingredients (parameters) in, dish (return value) out. Calling it is cooking it.</Callout>
+
+## Why do we need it?
+Real programs make decisions ("is the user logged in?") and repeat work ("for every item in the cart…"). Functions avoid copy-pasting, give names to ideas, and make code testable: you can check `calculateTotal(cart)` on its own.
+
+## How does it work?
+1. **if / else if / else** runs the first branch whose condition is truthy.
+2. **Ternary:** `const label = stock > 0 ? 'In stock' : 'Sold out';`.
+3. **Loops:** `for (let i = 0; i < n; i++)`, `for (const item of items)`, `while (cond)`. Use `break` to stop and `continue` to skip.
+4. **Functions:** declare with parameters, return a value. Without a `return`, a function returns `undefined`.
+5. **Arrow functions:** `x => x * 2` is a short form. They don't have their own `this`.
+6. **Default parameters:** `function greet(name = 'friend')`.
+7. **Each call gets its own frame** with its own local variables, which vanish when it returns.
+
+## See it
+Watch a function call create, and then remove, its own frame:
+
+<Visual id="references" preset="function-call" />
+
+## Real-world examples
+- **Everyday:** a coffee machine. Buttons are function calls, the cup size is a parameter, the drink is the return value, and "if no water, show a warning" is control flow.
+- **Mini code:** `const shipping = (total) => total >= 30 ? 0 : 3.99;`
+- **Production:** a pricing function `applyDiscounts(cart, code)` lives in one place and is unit-tested, so the website, the app and the emails all calculate the same total.
+
+## Play with it
+Step through **Calling a function** and notice when `tax` exists: only while `addTax` runs. Then think about what would happen if you logged `tax` on the last line.
+
+## Try it
+Write `grade(score)`, returning "A" for 90 and above, "B" for 75 and above, "C" for 50 and above, and "Retry" otherwise. Then loop over the scores and log each grade.
+
+<WebPlayground client:visible id="js-control-functions" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const scores = [95, 81, 50, 12];\n\nfunction grade(score) {\n  // your if / else here\n}\n\nfor (const s of scores) console.log(s, grade(s));",
+}} />
+
+## Common mistakes
+- Forgetting `return`, so the function gives back `undefined`.
+- Off-by-one errors in loops (`<=` vs `<`).
+- Infinite `while` loops with no changing condition.
+- Huge functions that do five things. Split them.
+- Modifying arguments (objects) inside a function unexpectedly.
+
+## Interview angle
+"Function declaration vs expression vs arrow?" (Hoisting, and `this`.) "What does a function return without `return`?" Be ready to write small functions like `fizzBuzz`, `isPrime` or `reverseString` clearly, with good names and edge cases.
+
+## Recap
+- `if`/`else`, ternary and `switch` choose a path.
+- `for`, `for…of` and `while` repeat; `break` and `continue` control them.
+- Functions take parameters and return values.
+- Each call has its own local scope.
+- Small, well-named functions are easy to test.
+
+## Quiz

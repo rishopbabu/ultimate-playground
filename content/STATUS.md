@@ -7,8 +7,8 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 |---|---|---|---|
 | 1 | What is the web? | request-journey | ✅ |
 | 2 | HTML, CSS, JS: skeleton, skin, muscles | dom-tree | ✅ |
-| 3 | Your first page in 60 seconds | web playground | ⬜ |
-| 4 | Reading errors & DevTools | web playground | ⬜ |
+| 3 | Your first page in 60 seconds | dom-tree | ✅ |
+| 4 | Reading errors & DevTools | dom-tree | ✅ |
 | 5 | Elements, tags, attributes | dom-tree | ✅ |
 | 6 | Text, links, images, lists, tables | dom-tree | ✅ |
 | 7 | Semantic HTML | dom-tree | ✅ |
@@ -23,18 +23,18 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 16 | Grid | grid | ✅ |
 | 17 | Responsive design & media queries | responsive | ✅ |
 | 18 | Transitions & animations | bezier | ✅ |
-| 19 | CSS variables & modern CSS | web playground | ⬜ |
-| 20 | JS variables, types, operators | web playground | ⬜ |
-| 21 | Control flow & functions | web playground | ⬜ |
-| 22 | Arrays & objects | web playground | ⬜ |
-| 23 | Higher-order functions | web playground | ⬜ |
+| 19 | CSS variables & modern CSS | css-variables | ✅ |
+| 20 | JS variables, types, operators | references | ✅ |
+| 21 | Control flow & functions | references | ✅ |
+| 22 | Arrays & objects | references | ✅ |
+| 23 | Higher-order functions | array-pipeline | ✅ |
 | 24 | Scope & closures | closures | ✅ |
 | 25 | The DOM | dom-tree | ✅ |
 | 26 | Events & delegation | event-propagation | ✅ |
 | 27 | Callbacks → Promises → async/await | event-loop | ✅ |
 | 28 | The event loop | event-loop | ✅ |
-| 29 | fetch & JSON | fetch-waterfall | ⬜ |
-| 30 | Web storage | web playground | ⬜ |
+| 29 | fetch & JSON | request-journey | ✅ |
+| 30 | Web storage | storage | ✅ |
 Capstones: portfolio page ⬜ · habit tracker ⬜
 
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)

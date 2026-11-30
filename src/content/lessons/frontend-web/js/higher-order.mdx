@@ -1,0 +1,78 @@
+---
+id: js-higher-order
+title: "Higher-Order Functions: map, filter, reduce"
+track: frontend-web
+level: L2
+module: javascript
+order: 4
+estMinutes: 20
+prerequisites: [js-arrays-objects]
+tags: [javascript, functional]
+runner: html
+status: preview
+visuals: [array-pipeline]
+playables: [array-pipeline]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+A **higher-order function** takes a function as an argument, or returns one. The most-used ones are the array methods:
+- `map(fn)` transforms every item into a new array of the same length.
+- `filter(fn)` keeps the items where `fn` returns true.
+- `reduce(fn, start)` folds all the items into one value.
+- Plus `find`, `some`, `every`, `sort((a, b) => …)` and `forEach`.
+
+<Callout kind="concept">Describe *what* you want ("the prices of the drinks"), not *how* to loop ("make an empty array, loop, check, push…").</Callout>
+
+## Why do we need it?
+Most UI code turns data into other data: filtering a product list, mapping items to cards, totalling a cart. These methods make that code short, readable and free of loop bookkeeping bugs. They don't mutate the original array, which is safer, and React expects exactly this style.
+
+## How does it work?
+1. `items.map(i => i.price)` gives `[4, 6, 3, …]`.
+2. `items.filter(i => i.cat === 'drink')` keeps only the drinks.
+3. `prices.reduce((sum, p) => sum + p, 0)` gives the total. Always pass a starting value.
+4. **Chain them:** `items.filter(…).map(…).reduce(…)`.
+5. `find` returns the first match (or `undefined`); `some` and `every` return booleans.
+6. `sort` **mutates** and compares as strings by default. Use `[...arr].sort((a, b) => a - b)`.
+7. Functions can return functions too: `const add = a => b => a + b;`.
+
+## See it
+<Visual id="array-pipeline" />
+
+## Real-world examples
+- **Everyday:** a coffee production line. Sort out bad beans (filter), roast each bean (map), and pour everything into one bag (reduce).
+- **Mini code:** `const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);`
+- **Production:** in React, `products.filter(p => p.inStock).map(p => <Card key={p.id} {...p} />)` renders the list in one readable line.
+
+## Play with it
+Set filter to `i => i.price < 5`, map to `i => i.name` and reduce to `join`. Then remove the filter and see how the result changes.
+
+## Try it
+Using the orders array, log: the total revenue, the names of orders over £20, and whether every order has been paid. Use no `for` loops.
+
+<WebPlayground client:visible id="js-higher-order" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const orders = [\n  { name: 'A', amount: 12, paid: true },\n  { name: 'B', amount: 35, paid: true },\n  { name: 'C', amount: 22, paid: false },\n];\n// revenue, big order names, allPaid — no for loops!\n",
+}} />
+
+## Common mistakes
+- Using `map` when you don't use its result (that's what `forEach` is for).
+- `reduce` without a starting value, which crashes on an empty array.
+- Default `sort()` on numbers gives `[1, 10, 2]`.
+- Doing async work inside `forEach` and expecting it to wait.
+- Chains that are too clever. Name the intermediate results if that reads better.
+
+## Interview angle
+Very common tasks: "Implement `map`, `filter` or `reduce` yourself", "Group items by category with reduce", "Count word frequencies", and "What does `[1, 10, 2].sort()` return?" Explain that higher-order functions take or return functions, and how closures relate.
+
+## Recap
+- map transforms, filter selects, reduce combines.
+- They return new arrays or values and don't mutate (except `sort`).
+- Always give reduce a starting value.
+- Chain them for readable data pipelines.
+- Functions are values: pass them, return them.
+
+## Quiz

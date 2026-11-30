@@ -1,0 +1,43 @@
+lesson: js-control-functions
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does a function return without a return statement?"
+    options:
+      - { id: a, text: "undefined", correct: true }
+      - { id: b, text: "null", why: "It's undefined." }
+      - { id: c, text: "0", why: "No." }
+    explanation: "Every function returns something; the default is undefined."
+  - id: q2
+    type: single
+    prompt: "const f = x => x * 2; f(4) is\u2026"
+    options:
+      - { id: a, text: "8", correct: true }
+      - { id: b, text: "undefined", why: "A concise arrow returns its expression." }
+      - { id: c, text: "x * 2", why: "It evaluates." }
+    explanation: "An arrow without braces returns implicitly."
+  - id: q3
+    type: single
+    prompt: "Which loop is best for 'every item in an array'?"
+    options:
+      - { id: a, text: "for\u2026of", correct: true }
+      - { id: b, text: "for\u2026in", why: "That iterates keys, including inherited ones." }
+      - { id: c, text: "while(true)", why: "Needs manual index handling." }
+    explanation: "for\u2026of gives the values directly."
+  - id: q4
+    type: single
+    prompt: "A variable declared inside a function is\u2026"
+    options:
+      - { id: a, text: "Local to that call", correct: true }
+      - { id: b, text: "Global", why: "Only without a declaration (a bug)." }
+      - { id: c, text: "Shared by all calls", why: "Each call gets a fresh frame." }
+    explanation: "Locals vanish when the call returns."
+  - id: q5
+    type: single
+    prompt: "What does continue do in a loop?"
+    options:
+      - { id: a, text: "Skips to the next iteration", correct: true }
+      - { id: b, text: "Exits the loop", why: "That's break." }
+      - { id: c, text: "Restarts the loop", why: "No." }
+    explanation: "break stops; continue skips."

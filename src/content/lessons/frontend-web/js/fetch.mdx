@@ -1,0 +1,76 @@
+---
+id: js-fetch
+title: "fetch and JSON"
+track: frontend-web
+level: L2
+module: javascript
+order: 14
+estMinutes: 20
+prerequisites: [js-async]
+tags: [javascript, fetch, json, http]
+runner: html
+status: preview
+visuals: [request-journey]
+playables: [request-journey]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import WebPlayground from '../../../../islands/WebPlayground';
+
+## What is it?
+`fetch(url)` makes an HTTP request from JavaScript and returns a Promise of a **Response**. Most APIs send **JSON**, a text format that looks like JavaScript objects, so you call `await res.json()` to turn it into real objects. It's how a page loads data without reloading.
+
+<Callout kind="concept">`fetch` is ordering from a menu by phone: you send a request, wait (asynchronously), check that the order is right (the status), then unpack it (`.json()`).</Callout>
+
+## Why do we need it?
+Almost every modern UI shows live data: a weather widget, search results, a feed, a cart synced to a server. `fetch` plus JSON is the standard way to get and send that data. Getting the error handling right is the difference between "Something went wrong — retry" and a blank, frozen screen.
+
+## How does it work?
+1. `const res = await fetch('/api/products');` resolves once the response *headers* arrive.
+2. **Check `res.ok`** (status 200–299). `fetch` does **not** reject on 404 or 500, only on network failure.
+3. `const data = await res.json();` parses the body.
+4. **Send data:** `fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })`.
+5. **Errors:** wrap in `try`/`catch` for network failures; handle `!res.ok` yourself.
+6. **Cancel:** `AbortController` stops stale requests, for example when the user types a new search.
+7. **CORS:** a browser can only read responses from other origins if that server allows it.
+
+## See it
+Every `fetch` is a full request journey: DNS, connection, server, response.
+
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** a library request slip. You fill it in (the request), wait while the librarian looks (the network), then get the book, a "not found" note (404), or "library closed" (a network error).
+- **Mini code:** `const res = await fetch('/api/user'); if (!res.ok) throw new Error(res.status); const user = await res.json();`
+- **Production:** a search box fires a request on every keystroke. Older, slower responses arrived last and overwrote newer results. Aborting the previous request with `AbortController` fixed it.
+
+## Play with it
+Toggle **App cache hit** and **User far from the data centre** to see why one `fetch` takes 30 ms for one user and 600 ms for another. Then picture showing a loading state during that time.
+
+## Try it
+The fake API below returns JSON. Complete `loadUser` so it checks `res.ok`, parses the JSON, logs the user's name, and logs a friendly message for the 404 case.
+
+<WebPlayground client:visible id="js-fetch" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "// A tiny fake server so this works offline.\nconst fakeFetch = async (url) => url === '/api/user/1'\n  ? new Response(JSON.stringify({ id: 1, name: 'Ana' }), { status: 200 })\n  : new Response('{\"error\":\"not found\"}', { status: 404 });\n\nasync function loadUser(id) {\n  const res = await fakeFetch('/api/user/' + id);\n  // check res.ok, parse JSON, log name or a friendly error\n}\nloadUser(1);\nloadUser(99);",
+}} />
+
+## Common mistakes
+- Not checking `res.ok`. A 404 page then gets parsed as data, or crashes `.json()`.
+- Forgetting `await` before `res.json()`.
+- No loading or error states in the UI.
+- Sending objects without `JSON.stringify` and the `Content-Type` header.
+- Race conditions from overlapping requests (use `AbortController`).
+
+## Interview angle
+"Does `fetch` reject on 404?" (No.) "How do you cancel a request?" (`AbortController`.) "What is CORS?" (A browser security rule; the server must allow your origin.) "fetch vs axios?" A common exercise: build an autocomplete with debouncing and cancellation.
+
+## Recap
+- `fetch` returns a Promise of a Response.
+- Always check `res.ok`; `fetch` only rejects on network errors.
+- `await res.json()` to parse; `JSON.stringify` to send.
+- Show loading and error states.
+- Cancel stale requests with `AbortController`.
+
+## Quiz
