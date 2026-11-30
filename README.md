@@ -44,7 +44,6 @@ src/
   core/           ← registry, progress store (+ migrations), tracks
 content/ids.lock.json   ← every published URL; removing one without a redirect fails CI
 content/STATUS.md       ← what's done / todo
-PLAN.md                 ← the long-term vision and roadmap
 ```
 
 ## Contributing

@@ -1,4 +1,36 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 .astro/
+.netlify/
+
+# Local planning & AI-assistant files (kept on your machine, never committed)
+PLAN.md
+plan.md
+CLAUDE.md
+claude.md
+CLAUDE.local.md
+.claude/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.vite/
+coverage/
+.eslintcache
+
+# Editors & OS
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
