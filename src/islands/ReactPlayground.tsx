@@ -50,7 +50,7 @@ export default function ReactPlayground({ id, initial, css = '' }: { id: string;
         <p className="m-0 text-xs font-bold text-muted">Preview (live, real React)</p>
         <iframe ref={frame} title="React preview" sandbox="allow-scripts allow-modals" srcDoc={doc} className="h-64 w-full rounded-md border border-line bg-white" />
         <p className="m-0 text-xs font-bold text-muted">Console</p>
-        <pre aria-live="polite" className="m-0 h-24 overflow-auto rounded-md border border-line bg-surface p-2 text-xs">
+        <pre aria-live="polite" className="m-0 h-24 overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-surface p-2 text-xs">
           {logs.length ? logs.map((l, i) => <div key={i} className={l.kind === 'error' ? 'text-danger' : l.kind === 'warn' ? 'text-warning' : ''}>{l.text}</div>) : <span className="text-muted">console.log output and React warnings appear here</span>}
         </pre>
       </div>

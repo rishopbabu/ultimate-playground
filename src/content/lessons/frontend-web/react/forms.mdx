@@ -1,0 +1,80 @@
+---
+id: react-forms
+title: "React: Forms and Controlled Inputs"
+track: frontend-web
+level: L3
+module: react
+order: 4
+estMinutes: 25
+prerequisites: [react-components-state, html-forms]
+tags: [react, forms, controlled-inputs, validation, events]
+runner: react
+status: preview
+visuals: [forms]
+playables: [forms]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+Forms are where users give your app information, so getting them right matters. In React there are two ways to handle an input:
+
+- **Controlled input:** React state holds the text, and the input *shows* that state. You pass `value={name}` and an `onChange` handler that updates the state. React is the single source of truth.
+- **Uncontrolled input:** the browser keeps the text inside the input, and you read it when you need it (for example when the form is submitted), usually through a `ref` or `FormData`.
+
+```jsx
+const [name, setName] = useState('');
+<input value={name} onChange={(e) => setName(e.target.value)} />
+```
+
+<Callout kind="concept">A whiteboard that mirrors a notepad. With a controlled input, whatever is written on the notepad (state) is instantly copied onto the whiteboard (the input). You cannot write straight on the whiteboard: you change the notepad, and the board follows.</Callout>
+
+## Why do we need it?
+When state owns the value, the rest of your component can *use* it while the user types: show a live character count, enable or disable the Submit button, validate as they type, format a phone number, or clear the form after saving, all by reading or setting one piece of state. With uncontrolled inputs those jobs need extra code that reaches into the page. Controlled inputs make the form behave like the rest of your React UI: the screen is a function of state.
+
+## How does it work?
+1. **Controlled flow:** the user types a key, the browser fires a `change` event, your handler calls `setName(e.target.value)`, React re-renders, and the input shows the new `value`. This happens on every keystroke.
+2. **Both props are required together:** `value` without `onChange` makes a **read-only** input that appears to ignore typing, and React logs a warning. If you only want a starting value, use `defaultValue` (uncontrolled).
+3. **Derive, don't store:** compute things like `const error = name.trim().length < 3 ? 'Too short' : ''` while rendering. Do not keep `error` in its own state or set it from an effect: it would go out of step with the value.
+4. **Submit handler:** put `onSubmit` on the `<form>` (not `onClick` on the button), call `e.preventDefault()` to stop the page reloading, then use the state.
+5. **One handler for many fields:** keep an object in state and update by field name: `setForm({ ...form, [e.target.name]: e.target.value })`. Always copy the object; never mutate it.
+6. **Checkboxes use `checked`,** not `value`: `<input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />`.
+7. **Always connect labels:** `<label htmlFor="name">` with `id="name"` on the input, so screen readers and clicks on the label work.
+8. **Uncontrolled is fine** for simple cases, file inputs (they can only be uncontrolled), or when you only need the values on submit: `new FormData(e.target)`.
+9. **Cost:** a controlled input re-renders its component on every keystroke. That is normally fast; keep the state close to the form so unrelated parts of the page are not re-rendered.
+
+## See it
+<Visual id="forms" />
+
+## Real-world examples
+- **Everyday:** a sign-up page that shows "At least 3 characters" in red as you type your name and turns the message green when it is long enough. The message is calculated from the name as it changes.
+- **Mini code:** `<input value={query} onChange={(e) => setQuery(e.target.value)} />` plus `items.filter((i) => i.includes(query))` is a live search box in two lines.
+- **Production:** checkout forms, login screens, search boxes with suggestions, and settings pages all use controlled inputs so they can validate, disable buttons and show hints as the user types.
+
+## Play with it
+In the visual, start with **Controlled**: step through the keys. After each key, what do the two boxes show, and how many times has the component rendered? Switch to **Controlled but onChange forgotten** and step again: why does nothing appear, and what does React say? Finally try **Uncontrolled**: how many times does React render, and what does React know about the text?
+
+## Try it
+The form below has the classic bug: the input has a `value` but no `onChange`, so typing does nothing, and the console shows React's warning. Fix it so typing works, then use the derived `error` to disable the button until the name is at least 3 characters long.
+
+<ReactPlayground client:visible id="react-forms" initial={"import { useState } from 'react';\n\nfunction App() {\n  const [name, setName] = useState('');\n  const error = name.trim().length < 3 ? 'At least 3 characters' : '';\n\n  function handleSubmit(e) {\n    e.preventDefault();\n    console.log('Saved:', name);\n  }\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <label htmlFor=\"name\">Name </label>\n      <input id=\"name\" value={name} />\n      <p>{error}</p>\n      <button type=\"submit\">Save</button>\n    </form>\n  );\n}"} />
+
+## Common mistakes
+- Giving an input `value` without `onChange`: the field cannot be edited and React warns.
+- Switching an input between uncontrolled and controlled (for example starting with `value={undefined}`): initialise state with `''`, not `undefined`.
+- Storing derived values (errors, lengths, filtered lists) in state instead of calculating them during render.
+- Forgetting `e.preventDefault()` in `onSubmit`, so the page reloads.
+- Mutating a state object (`form.name = ...`) instead of copying it with the spread operator.
+
+## Interview angle
+Explain controlled versus uncontrolled in one sentence each ("React state is the source of truth" versus "the DOM keeps the value"), say why you would choose one, and describe the data flow for one keystroke. Common follow-ups: why does my input not accept typing, how do you validate (derive from state), how do you handle many fields with one handler, and how do accessibility labels connect to inputs.
+
+## Recap
+- A controlled input shows `value` from state and updates it through `onChange`.
+- `value` without `onChange` freezes the input; use `defaultValue` for an uncontrolled starting value.
+- Derive validation from state while rendering; do not store it separately.
+- Handle `onSubmit` on the form and call `preventDefault()`.
+- Copy objects when updating state, and connect every input to a `<label>`.
+
+## Quiz

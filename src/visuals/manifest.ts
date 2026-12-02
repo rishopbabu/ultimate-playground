@@ -52,5 +52,6 @@ export const manifests: VisualManifest[] = [
   { id: 'react-render', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Click to change state in a small component tree and see which components re-render, with and without memo and with state lifted to the top.' },
   { id: 'effects', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Mount, change state and unmount a component and read a timeline of renders, effects and cleanups for different dependency arrays.' },
   { id: 'keys', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Remove, reverse and add list items with index keys or stable id keys and see which row keeps which note.' },
+  { id: 'forms', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Step through typing into a controlled input, an input missing its onChange, and an uncontrolled input, and compare what the user sees with what React knows.' },
 ];
 manifests.forEach(registerVisual);

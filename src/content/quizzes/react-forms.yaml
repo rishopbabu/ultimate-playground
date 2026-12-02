@@ -1,0 +1,59 @@
+lesson: react-forms
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What makes an input 'controlled' in React?"
+    options:
+      - { id: a, text: "Its value comes from React state and changes go through an onChange handler", correct: true }
+      - { id: b, text: "It has a ref", why: "Refs are typical of uncontrolled inputs." }
+      - { id: c, text: "It is inside a form tag", why: "Any input can be controlled or uncontrolled." }
+    explanation: "State is the single source of truth for what the input shows."
+  - id: q2
+    type: single
+    prompt: "A learner writes <input value={name} /> with no onChange. What happens?"
+    options:
+      - { id: a, text: "The input appears to ignore typing, and React logs a warning", correct: true }
+      - { id: b, text: "It works like a normal input", why: "A controlled input only shows its value prop." }
+      - { id: c, text: "The page reloads", why: "No reload happens." }
+    explanation: "Each keystroke is undone because state never changes."
+  - id: q3
+    type: single
+    prompt: "You only want the input to start with some text and then be free to change. What do you use?"
+    options:
+      - { id: a, text: "defaultValue", correct: true }
+      - { id: b, text: "value with no onChange", why: "That freezes the field." }
+      - { id: c, text: "placeholder", why: "A placeholder is a hint, not a starting value." }
+    explanation: "defaultValue makes the input uncontrolled with an initial value."
+  - id: q4
+    type: single
+    prompt: "Where should a validation message such as 'At least 3 characters' come from?"
+    options:
+      - { id: a, text: "Calculated from the current state during rendering", correct: true }
+      - { id: b, text: "A separate piece of state set from an effect", why: "That can get out of step with the value." }
+      - { id: c, text: "A timer", why: "Nothing time-based is needed." }
+    explanation: "Derived values should be derived, not stored."
+  - id: q5
+    type: single
+    prompt: "Why call e.preventDefault() in an onSubmit handler?"
+    options:
+      - { id: a, text: "To stop the browser reloading the page when the form is submitted", correct: true }
+      - { id: b, text: "To clear the form", why: "It does not clear anything." }
+      - { id: c, text: "To validate the fields", why: "Validation is your own code." }
+    explanation: "The default action of a form submit is a page navigation."
+  - id: q6
+    type: single
+    prompt: "Which prop do you use to control a checkbox?"
+    options:
+      - { id: a, text: "checked (with onChange reading e.target.checked)", correct: true }
+      - { id: b, text: "value", why: "value is for text-like inputs." }
+      - { id: c, text: "selected", why: "selected is for option elements." }
+    explanation: "Checkboxes and radios are controlled through checked."
+  - id: q7
+    type: single
+    prompt: "How should you update an object held in state, such as a form with several fields?"
+    options:
+      - { id: a, text: "Create a copy with the changed field, for example { ...form, name: value }", correct: true }
+      - { id: b, text: "Mutate it: form.name = value", why: "Mutating state does not trigger a re-render reliably." }
+      - { id: c, text: "Reload the page", why: "State updates do not need a reload." }
+    explanation: "React compares references, so a new object is needed."
