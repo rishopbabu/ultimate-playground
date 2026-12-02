@@ -1,0 +1,40 @@
+id: generate-parentheses
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Generate Parentheses"
+difficulty: medium
+level: D3
+topics: ["backtracking", "strings"]
+tier: 1
+patterns: ["constrained-choices"]
+statement: |
+  Given n pairs of parentheses, return every string of length 2n in which the parentheses are balanced: each ( is closed by a later ) and no ) appears before its (.
+  Return them in any order.
+constraints: ["1 <= n <= 8"]
+examples:
+  - { input: "n = 2", output: "[\"(())\",\"()()\"]" }
+signature:
+  name: generateParenthesis
+  params: [{"name": "n", "type": "int"}]
+  returns: "string[]"
+compareMode: unordered
+tests:
+  - {"input": {"n": 1}, "expected": ["()"]}
+  - {"input": {"n": 2}, "expected": ["(())", "()()"]}
+  - {"input": {"n": 3}, "expected": ["((()))", "(()())", "(())()", "()(())", "()()()"]}
+  - {"input": {"n": 4}, "expected": ["(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()", "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()"]}
+  - {"input": {"n": 0}, "expected": [""]}
+  - {"input": {"n": 5}, "expected": ["((((()))))", "(((()())))", "(((())()))", "(((()))())", "(((())))()", "((()(())))", "((()()()))", "((()())())", "((()()))()", "((())(()))", "((())()())", "((())())()", "((()))(())", "((()))()()", "(()((())))", "(()(()()))", "(()(())())", "(()(()))()", "(()()(()))", "(()()()())", "(()()())()", "(()())(())", "(()())()()", "(())((()))", "(())(()())", "(())(())()", "(())()(())", "(())()()()", "()(((())))", "()((()()))", "()((())())", "()((()))()", "()(()(()))", "()(()()())", "()(()())()", "()(())(())", "()(())()()", "()()((()))", "()()(()())", "()()(())()", "()()()(())", "()()()()()"]}
+hints:
+  - "At each position you can write ( or ). When is each choice allowed?"
+  - "You can add ( while you have used fewer than n of them."
+  - "You can add ) only while there are more ( than ) so far."
+  - "Recurse building the string; when its length is 2n, save it."
+approaches:
+  - {"name": "Backtracking with counts", "time": "O(4^n / sqrt(n))", "space": "O(n)", "explanation": "Only valid prefixes are explored, so every branch leads to an answer."}
+realWorld:
+  - "Checking that nested brackets in a code editor can balance"
+  - "Enumerating valid nesting shapes of a menu"
+  - "Generating test inputs for a parser"
+followUps: ["Count the results without generating them."]

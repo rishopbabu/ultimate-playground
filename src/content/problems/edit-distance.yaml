@@ -1,0 +1,44 @@
+id: edit-distance
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Edit Distance"
+difficulty: hard
+level: D3
+topics: ["dynamic-programming", "strings"]
+tier: 1
+patterns: ["dp-2d"]
+statement: |
+  Given two strings, return the fewest single-character edits needed to turn the first into the second.
+  An edit is inserting a character, deleting a character, or replacing a character.
+constraints: ["0 <= length <= 100"]
+examples:
+  - { input: "word1 = \"horse\", word2 = \"ros\"", output: "3" }
+  - { input: "word1 = \"abc\", word2 = \"abc\"", output: "0" }
+signature:
+  name: minDistance
+  params: [{"name": "word1", "type": "string"}, {"name": "word2", "type": "string"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"word1": "horse", "word2": "ros"}, "expected": 3}
+  - {"input": {"word1": "intention", "word2": "execution"}, "expected": 5}
+  - {"input": {"word1": "", "word2": "abc"}, "expected": 3}
+  - {"input": {"word1": "abc", "word2": ""}, "expected": 3}
+  - {"input": {"word1": "abc", "word2": "abc"}, "expected": 0}
+  - {"input": {"word1": "kitten", "word2": "sitting"}, "expected": 3}
+  - {"input": {"word1": "a", "word2": "b"}, "expected": 1}
+  - {"input": {"word1": "sunday", "word2": "saturday"}, "expected": 3}
+hints:
+  - "Compare the strings from the front. What can you do when the first characters differ?"
+  - "You can insert, delete or replace, each leaving a smaller problem."
+  - "Let d[i][j] be the cost to turn the first i characters of word1 into the first j of word2."
+  - "If the characters match, d[i][j] = d[i-1][j-1]; otherwise 1 + the smallest of the three neighbours."
+approaches:
+  - {"name": "2D table", "time": "O(a*b)", "space": "O(a*b)", "explanation": "Fill from empty prefixes upward."}
+  - {"name": "Two rows", "time": "O(a*b)", "space": "O(b)", "explanation": "Only the previous row is needed."}
+realWorld:
+  - "Spell-check suggestions"
+  - "Diff tools showing how a file changed"
+  - "Matching DNA sequences with small mutations"
+followUps: ["Print the actual edits."]

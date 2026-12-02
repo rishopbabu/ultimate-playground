@@ -1,0 +1,43 @@
+id: longest-increasing-subsequence
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Increasing Subsequence"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "binary-search"]
+tier: 1
+patterns: ["dp-1d", "patience-sorting"]
+statement: |
+  Given a list of integers, return the length of the longest strictly increasing subsequence.
+  A subsequence keeps the original order but may skip values; it does not have to be contiguous.
+constraints: ["0 <= n <= 2500"]
+examples:
+  - { input: "nums = [10,9,2,5,3,7,101,18]", output: "4", note: "for example 2, 3, 7, 18" }
+signature:
+  name: lengthOfLIS
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [10, 9, 2, 5, 3, 7, 101, 18]}, "expected": 4}
+  - {"input": {"nums": [0, 1, 0, 3, 2, 3]}, "expected": 4}
+  - {"input": {"nums": [7, 7, 7, 7]}, "expected": 1}
+  - {"input": {"nums": []}, "expected": 0}
+  - {"input": {"nums": [1]}, "expected": 1}
+  - {"input": {"nums": [5, 4, 3, 2, 1]}, "expected": 1}
+  - {"input": {"nums": [1, 2, 3, 4, 5]}, "expected": 5}
+  - {"input": {"nums": [4, 10, 4, 3, 8, 9]}, "expected": 3}
+hints:
+  - "Try the length of the best sequence that ends at each position."
+  - "For position i, look at earlier values smaller than nums[i] and extend their best."
+  - "That is O(n^2). To do better, keep the smallest possible tail value for each length."
+  - "Keep a sorted list of tails; binary-search where each value belongs, replacing or appending."
+approaches:
+  - {"name": "DP over end positions", "time": "O(n^2)", "space": "O(n)", "explanation": "best[i] = 1 + the best earlier smaller value."}
+  - {"name": "Tails + binary search", "time": "O(n log n)", "space": "O(n)", "explanation": "tails[k] is the smallest tail of any increasing run of length k+1."}
+realWorld:
+  - "Longest streak of rising daily scores"
+  - "Layering nested boxes or envelopes"
+  - "Finding the longest ordered chain in version history"
+followUps: ["Return the sequence itself, not just its length."]

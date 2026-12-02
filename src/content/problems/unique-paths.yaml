@@ -1,0 +1,44 @@
+id: unique-paths
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Unique Paths"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "grid"]
+tier: 1
+patterns: ["dp-2d"]
+statement: |
+  A robot starts at the top-left of an m by n grid and wants to reach the bottom-right. It can only move right or down.
+  Return how many different paths it can take.
+constraints: ["1 <= m, n <= 15"]
+examples:
+  - { input: "m = 3, n = 2", output: "3" }
+  - { input: "m = 3, n = 3", output: "6" }
+signature:
+  name: uniquePaths
+  params: [{"name": "m", "type": "int"}, {"name": "n", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"m": 3, "n": 2}, "expected": 3}
+  - {"input": {"m": 3, "n": 3}, "expected": 6}
+  - {"input": {"m": 1, "n": 1}, "expected": 1}
+  - {"input": {"m": 1, "n": 7}, "expected": 1}
+  - {"input": {"m": 7, "n": 1}, "expected": 1}
+  - {"input": {"m": 4, "n": 5}, "expected": 35}
+  - {"input": {"m": 10, "n": 10}, "expected": 48620}
+  - {"input": {"m": 2, "n": 2}, "expected": 2}
+hints:
+  - "How many ways are there to reach a cell on the first row or first column?"
+  - "Any other cell is reached from the cell above or the cell to its left."
+  - "So ways(r, c) = ways(r-1, c) + ways(r, c-1)."
+  - "You only need the previous row, so one list is enough."
+approaches:
+  - {"name": "2D table", "time": "O(m*n)", "space": "O(m*n)", "explanation": "Fill each cell from its top and left neighbours."}
+  - {"name": "Rolling row", "time": "O(m*n)", "space": "O(n)", "explanation": "Keep one row and update it in place."}
+realWorld:
+  - "Counting routes through a street grid with one-way streets"
+  - "Counting ways to order build steps that move forward only"
+  - "Pascal's triangle style counting"
+followUps: ["Some cells are blocked."]

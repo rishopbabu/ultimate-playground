@@ -1,0 +1,41 @@
+id: combination-sum
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Combination Sum"
+difficulty: medium
+level: D3
+topics: ["backtracking", "recursion"]
+tier: 1
+patterns: ["choose-and-reuse"]
+statement: |
+  You have a list of distinct positive integers and a target. Return every distinct combination of those numbers that adds up to the target.
+  A number may be used as many times as you like. Combinations may be returned in any order.
+constraints: ["1 <= candidates.length <= 10", "1 <= target <= 40"]
+examples:
+  - { input: "candidates = [2,3,6,7], target = 7", output: "[[2,2,3],[7]]" }
+signature:
+  name: combinationSum
+  params: [{"name": "candidates", "type": "int[]"}, {"name": "target", "type": "int"}]
+  returns: "int[][]"
+compareMode: unordered-deep
+tests:
+  - {"input": {"candidates": [2, 3, 6, 7], "target": 7}, "expected": [[2, 2, 3], [7]]}
+  - {"input": {"candidates": [2, 3, 5], "target": 8}, "expected": [[2, 2, 2, 2], [2, 3, 3], [3, 5]]}
+  - {"input": {"candidates": [2], "target": 1}, "expected": []}
+  - {"input": {"candidates": [1], "target": 3}, "expected": [[1, 1, 1]]}
+  - {"input": {"candidates": [4, 2, 8], "target": 8}, "expected": [[2, 2, 2, 2], [2, 2, 4], [4, 4], [8]]}
+  - {"input": {"candidates": [3, 5, 7], "target": 2}, "expected": []}
+  - {"input": {"candidates": [2, 3], "target": 6}, "expected": [[2, 2, 2], [3, 3]]}
+hints:
+  - "Think of it as picking numbers one at a time until you hit the target or go over."
+  - "To avoid the same combination in different orders, only allow picks from the current number onwards."
+  - "Sort the numbers. Recurse with the remaining amount; stop when it reaches 0 (save) or a number is too big."
+  - "Recurse with the same start index so a number can be reused."
+approaches:
+  - {"name": "Backtracking with a start index", "time": "exponential", "space": "O(target)", "explanation": "Prune whenever the remaining amount would go negative."}
+realWorld:
+  - "Making exact change from available coin sizes"
+  - "Packing a shipment from box sizes to exactly fill a truck"
+  - "Splitting a budget into allowed spend amounts"
+followUps: ["Each number may be used at most once."]

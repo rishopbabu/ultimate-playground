@@ -1,0 +1,43 @@
+id: number-of-islands
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Number of Islands"
+difficulty: medium
+level: D3
+topics: ["graphs", "grid", "dfs"]
+tier: 1
+patterns: ["flood-fill"]
+statement: |
+  You are given a grid of 0s (water) and 1s (land). An island is a group of land cells connected up, down, left or right.
+  Return how many islands the grid contains.
+constraints: ["0 <= rows, cols <= 50"]
+examples:
+  - { input: "grid = [[1,1,0],[0,1,0],[0,0,1]]", output: "2" }
+  - { input: "grid = [[1,0,1],[0,1,0],[1,0,1]]", output: "5", note: "diagonals do not connect" }
+signature:
+  name: numIslands
+  params: [{"name": "grid", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"grid": [[1, 1, 0], [0, 1, 0], [0, 0, 1]]}, "expected": 2}
+  - {"input": {"grid": [[1, 0, 1], [0, 1, 0], [1, 0, 1]]}, "expected": 5}
+  - {"input": {"grid": [[0]]}, "expected": 0}
+  - {"input": {"grid": [[1]]}, "expected": 1}
+  - {"input": {"grid": []}, "expected": 0}
+  - {"input": {"grid": [[1, 1, 1], [1, 1, 1]]}, "expected": 1}
+  - {"input": {"grid": [[1, 0, 1, 1], [1, 0, 0, 1], [0, 0, 1, 0], [1, 1, 0, 0]]}, "expected": 4}
+  - {"input": {"grid": [[0, 0, 0], [0, 0, 0]]}, "expected": 0}
+hints:
+  - "Every land cell belongs to exactly one island. How can you avoid counting the same island twice?"
+  - "When you find unvisited land, count one island, then visit everything connected to it."
+  - "Use a stack or recursion to walk to the four neighbours, and mark cells as visited."
+  - "Loop over all cells; each unvisited land cell starts a new flood fill and adds 1."
+approaches:
+  - {"name": "Flood fill from every land cell", "time": "O(rows*cols)", "space": "O(rows*cols)", "explanation": "Each cell is visited once; a visited set stops double counting."}
+realWorld:
+  - "Counting separate regions in a map or image"
+  - "Finding clusters of connected servers on a network grid"
+  - "Paint-bucket fill in a drawing app"
+followUps: ["Return the size of the largest island."]

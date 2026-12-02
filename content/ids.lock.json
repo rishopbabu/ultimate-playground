@@ -76,5 +76,17 @@
   "dsa-recursion": "/learn/dsa/dsa-recursion",
   "dsa-toolbox": "/learn/dsa/dsa-toolbox",
   "portfolio-page": "/projects/portfolio-page",
-  "habit-tracker": "/projects/habit-tracker"
+  "habit-tracker": "/projects/habit-tracker",
+  "combination-sum": "/dsa/python/combination-sum",
+  "course-schedule": "/dsa/python/course-schedule",
+  "edit-distance": "/dsa/python/edit-distance",
+  "generate-parentheses": "/dsa/python/generate-parentheses",
+  "linked-list-cycle": "/dsa/python/linked-list-cycle",
+  "longest-increasing-subsequence": "/dsa/python/longest-increasing-subsequence",
+  "min-stack": "/dsa/python/min-stack",
+  "number-of-islands": "/dsa/python/number-of-islands",
+  "permutations": "/dsa/python/permutations",
+  "subsets": "/dsa/python/subsets",
+  "unique-paths": "/dsa/python/unique-paths",
+  "word-break": "/dsa/python/word-break"
 }

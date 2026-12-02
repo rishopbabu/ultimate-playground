@@ -1,0 +1,43 @@
+id: course-schedule
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Course Schedule"
+difficulty: medium
+level: D3
+topics: ["graphs", "topological-sort"]
+tier: 1
+patterns: ["indegree-queue"]
+statement: |
+  There are numCourses courses numbered from 0. Each pair [a, b] in prerequisites means course b must be taken before course a.
+  Return true if it is possible to finish every course.
+constraints: ["1 <= numCourses <= 200", "0 <= prerequisites.length <= 500"]
+examples:
+  - { input: "numCourses = 2, prerequisites = [[1,0]]", output: "true" }
+  - { input: "numCourses = 2, prerequisites = [[1,0],[0,1]]", output: "false", note: "each needs the other" }
+signature:
+  name: canFinish
+  params: [{"name": "numCourses", "type": "int"}, {"name": "prerequisites", "type": "int[][]"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"numCourses": 2, "prerequisites": [[1, 0]]}, "expected": true}
+  - {"input": {"numCourses": 2, "prerequisites": [[1, 0], [0, 1]]}, "expected": false}
+  - {"input": {"numCourses": 1, "prerequisites": []}, "expected": true}
+  - {"input": {"numCourses": 4, "prerequisites": [[1, 0], [2, 1], [3, 2]]}, "expected": true}
+  - {"input": {"numCourses": 4, "prerequisites": [[1, 0], [2, 1], [3, 2], [1, 3]]}, "expected": false}
+  - {"input": {"numCourses": 3, "prerequisites": [[1, 0], [1, 2], [0, 1]]}, "expected": false}
+  - {"input": {"numCourses": 5, "prerequisites": [[1, 0], [2, 0], [3, 1], [3, 2], [4, 3]]}, "expected": true}
+  - {"input": {"numCourses": 3, "prerequisites": []}, "expected": true}
+hints:
+  - "Draw courses as dots and prerequisites as arrows. What makes finishing impossible?"
+  - "A loop of prerequisites makes it impossible."
+  - "Repeatedly take any course with no remaining prerequisites."
+  - "Count how many you can take this way (Kahn's algorithm); if it equals numCourses, there is no loop."
+approaches:
+  - {"name": "Kahn's algorithm", "time": "O(V+E)", "space": "O(V+E)", "explanation": "Track how many prerequisites each course still needs."}
+realWorld:
+  - "Build systems ordering compile steps"
+  - "Package managers resolving dependencies"
+  - "Spreadsheet formulas that must not refer to each other in a loop"
+followUps: ["Return one valid order to take the courses."]

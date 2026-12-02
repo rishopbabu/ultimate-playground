@@ -1,0 +1,43 @@
+id: word-break
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Word Break"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "strings"]
+tier: 1
+patterns: ["dp-1d"]
+statement: |
+  Given a string and a list of allowed words, return true if the string can be split into a sequence of allowed words.
+  A word may be used more than once.
+constraints: ["1 <= s.length <= 300"]
+examples:
+  - { input: "s = \"applepie\", words = [\"apple\",\"pie\"]", output: "true" }
+  - { input: "s = \"catsandog\", words = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]", output: "false" }
+signature:
+  name: wordBreak
+  params: [{"name": "s", "type": "string"}, {"name": "words", "type": "string[]"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"s": "applepie", "words": ["apple", "pie"]}, "expected": true}
+  - {"input": {"s": "catsandog", "words": ["cats", "dog", "sand", "and", "cat"]}, "expected": false}
+  - {"input": {"s": "leetcode", "words": ["leet", "code"]}, "expected": true}
+  - {"input": {"s": "aaaa", "words": ["a", "aa"]}, "expected": true}
+  - {"input": {"s": "abc", "words": ["ab"]}, "expected": false}
+  - {"input": {"s": "cars", "words": ["car", "ca", "rs"]}, "expected": true}
+  - {"input": {"s": "a", "words": ["b"]}, "expected": false}
+  - {"input": {"s": "goalspecial", "words": ["go", "goal", "goals", "special"]}, "expected": true}
+hints:
+  - "Ask: can the first k characters be split? Build up from k = 0."
+  - "The first k characters work if some earlier cut j works and s[j:k] is a word."
+  - "Keep a boolean list ok where ok[0] is true (the empty string)."
+  - "ok[k] = any(ok[j] and s[j:k] in words for j < k). The answer is ok[len(s)]."
+approaches:
+  - {"name": "DP over prefixes", "time": "O(n^2)", "space": "O(n)", "explanation": "Use a set for word lookup."}
+realWorld:
+  - "Splitting a hashtag like #nowornever into words"
+  - "Tokenising text without spaces"
+  - "Checking that a URL path is made of known segments"
+followUps: ["Return one valid split."]
