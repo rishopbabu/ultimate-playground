@@ -12,6 +12,7 @@ export default function ReactPlayground({ id, initial, css = '' }: { id: string;
   const [logs, setLogs] = useState<{ kind: string; text: string }[]>([]);
   const [resetKey, setResetKey] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
+  const first = useRef(true); // the first compile runs immediately; later ones wait for a pause in typing
 
   useEffect(() => { try { const saved = localStorage.getItem(key); if (saved) { setCode(saved); setResetKey((k) => k + 1); } } catch {} }, [key]);
   useEffect(() => {
@@ -24,7 +25,8 @@ export default function ReactPlayground({ id, initial, css = '' }: { id: string;
         if ('error' in out) { setProblem(out.error); return; } // keep the last good preview while the code has a syntax error
         setProblem(''); setDoc(out.html);
       }).catch((e) => live && setProblem(String(e.message ?? e)));
-    }, 400);
+    }, first.current ? 0 : 400);
+    first.current = false;
     return () => { live = false; clearTimeout(t); };
   }, [code, css]);
   useEffect(() => {
