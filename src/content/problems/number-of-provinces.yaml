@@ -1,0 +1,40 @@
+id: number-of-provinces
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Number of Provinces"
+difficulty: medium
+level: D3
+topics: ["graphs", "dfs"]
+tier: 1
+patterns: ["connected-components"]
+statement: |
+  There are n cities. A matrix says whether cities i and j are directly connected (1) or not (0), and every city is connected to itself.
+  A province is a group of cities connected directly or through others. Return the number of provinces.
+constraints: ["1 <= n <= 200"]
+examples:
+  - { input: "isConnected = [[1,1,0],[1,1,0],[0,0,1]]", output: "2" }
+signature:
+  name: findCircleNum
+  params: [{"name": "isConnected", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"isConnected": [[1, 1, 0], [1, 1, 0], [0, 0, 1]]}, "expected": 2}
+  - {"input": {"isConnected": [[1, 0, 0], [0, 1, 0], [0, 0, 1]]}, "expected": 3}
+  - {"input": {"isConnected": [[1]]}, "expected": 1}
+  - {"input": {"isConnected": [[1, 1, 1], [1, 1, 1], [1, 1, 1]]}, "expected": 1}
+  - {"input": {"isConnected": [[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 1, 1], [1, 0, 1, 1]]}, "expected": 1}
+  - {"input": {"isConnected": [[1, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 1]]}, "expected": 2}
+hints:
+  - "Cities are nodes and roads are edges. What is a province in graph terms?"
+  - "It is a connected component."
+  - "Start a search from any city you have not seen and visit everything reachable."
+  - "Each time you start a new search, you have found one more province."
+approaches:
+  - {"name": "DFS from each unseen city", "time": "O(n^2)", "space": "O(n)", "explanation": "Scanning the matrix row for neighbours costs O(n) per city."}
+realWorld:
+  - "Finding separate friend groups in a social network"
+  - "Counting isolated sub-networks of computers"
+  - "Grouping accounts that share a device"
+followUps: ["Solve it with union-find."]

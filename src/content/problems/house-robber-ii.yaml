@@ -1,0 +1,43 @@
+id: house-robber-ii
+schemaVersion: 2
+revision: 1
+status: preview
+title: "House Robber II"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming"]
+tier: 1
+patterns: ["dp-1d", "circular-array"]
+statement: |
+  Houses sit in a circle, each with some money. You cannot take from two neighbouring houses, and the first and last houses are neighbours.
+  Return the most money you can take.
+constraints: ["1 <= n <= 100"]
+examples:
+  - { input: "nums = [2,3,2]", output: "3", note: "houses 1 and 3 touch" }
+  - { input: "nums = [1,2,3,1]", output: "4" }
+signature:
+  name: rob
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [2, 3, 2]}, "expected": 3}
+  - {"input": {"nums": [1, 2, 3, 1]}, "expected": 4}
+  - {"input": {"nums": [5]}, "expected": 5}
+  - {"input": {"nums": [1, 2]}, "expected": 2}
+  - {"input": {"nums": [1, 3, 1, 3, 100]}, "expected": 103}
+  - {"input": {"nums": [200, 3, 140, 20, 10]}, "expected": 340}
+  - {"input": {"nums": [4, 1, 2, 7, 5, 3, 1]}, "expected": 14}
+  - {"input": {"nums": [0, 0]}, "expected": 0}
+hints:
+  - "First solve the straight-line version of the problem."
+  - "In the circle, the first and last houses cannot both be robbed."
+  - "So either skip the first house or skip the last house."
+  - "Answer = max(line(nums[1:]), line(nums[:-1])), handling a single house separately."
+approaches:
+  - {"name": "Two straight-line runs", "time": "O(n)", "space": "O(1)", "explanation": "Run the linear solution twice on slightly shorter lists."}
+realWorld:
+  - "Scheduling non-adjacent time slots on a circular rota"
+  - "Picking non-conflicting items around a ring"
+  - "Choosing non-adjacent tasks on a round-robin schedule"
+followUps: ["Return which houses to pick."]

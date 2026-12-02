@@ -1,0 +1,43 @@
+id: rotting-oranges
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Rotting Oranges"
+difficulty: medium
+level: D3
+topics: ["graphs", "bfs", "grid"]
+tier: 1
+patterns: ["multi-source-bfs"]
+statement: |
+  A grid holds 0 (empty), 1 (fresh orange) and 2 (rotten orange). Every minute, each fresh orange next to a rotten one (up, down, left, right) becomes rotten.
+  Return the number of minutes until no fresh orange remains, or -1 if some fresh orange can never rot.
+constraints: ["1 <= rows, cols <= 10"]
+examples:
+  - { input: "grid = [[2,1,1],[1,1,0],[0,1,1]]", output: "4" }
+  - { input: "grid = [[0,2]]", output: "0", note: "no fresh oranges" }
+signature:
+  name: orangesRotting
+  params: [{"name": "grid", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"grid": [[2, 1, 1], [1, 1, 0], [0, 1, 1]]}, "expected": 4}
+  - {"input": {"grid": [[2, 1, 1], [0, 1, 1], [1, 0, 1]]}, "expected": -1}
+  - {"input": {"grid": [[0, 2]]}, "expected": 0}
+  - {"input": {"grid": [[1]]}, "expected": -1}
+  - {"input": {"grid": [[0]]}, "expected": 0}
+  - {"input": {"grid": [[2, 2], [1, 1]]}, "expected": 1}
+  - {"input": {"grid": [[1, 2, 1, 1, 2, 1, 1]]}, "expected": 2}
+  - {"input": {"grid": [[2, 1, 0, 1, 2]]}, "expected": 1}
+hints:
+  - "Think of the rot as spreading in waves, one minute per wave."
+  - "All rotten oranges start spreading at the same time."
+  - "Put every rotten orange in a queue and process the queue one wave at a time."
+  - "Count fresh oranges; each time one rots, subtract. If any remain at the end, return -1."
+approaches:
+  - {"name": "Multi-source BFS", "time": "O(r*c)", "space": "O(r*c)", "explanation": "Start the queue with every rotten orange, then spread level by level."}
+realWorld:
+  - "Simulating a virus or rumour spreading across a network"
+  - "Fire spreading across a forest grid"
+  - "Time for an outage to propagate to dependent services"
+followUps: ["Return the grid at each minute."]

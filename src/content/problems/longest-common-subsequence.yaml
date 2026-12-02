@@ -1,0 +1,43 @@
+id: longest-common-subsequence
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Common Subsequence"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "strings"]
+tier: 1
+patterns: ["dp-2d"]
+statement: |
+  Given two strings, return the length of their longest common subsequence: the longest sequence of characters that appears in both strings in the same order, though not necessarily next to each other.
+  If they share nothing, return 0.
+constraints: ["0 <= length <= 1000"]
+examples:
+  - { input: "text1 = \"abcde\", text2 = \"ace\"", output: "3", note: "the shared subsequence is a, c, e" }
+signature:
+  name: longestCommonSubsequence
+  params: [{"name": "text1", "type": "string"}, {"name": "text2", "type": "string"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"text1": "abcde", "text2": "ace"}, "expected": 3}
+  - {"input": {"text1": "abc", "text2": "abc"}, "expected": 3}
+  - {"input": {"text1": "abc", "text2": "def"}, "expected": 0}
+  - {"input": {"text1": "", "text2": "abc"}, "expected": 0}
+  - {"input": {"text1": "AGGTAB", "text2": "GXTXAYB"}, "expected": 4}
+  - {"input": {"text1": "bl", "text2": "yby"}, "expected": 1}
+  - {"input": {"text1": "oxcpqrsvwf", "text2": "shmtulqrypy"}, "expected": 2}
+  - {"input": {"text1": "a", "text2": "a"}, "expected": 1}
+hints:
+  - "Compare the strings one letter at a time from the front. What if the two letters match? What if they do not?"
+  - "If the letters match, they extend the best answer for the strings without them."
+  - "If they do not match, drop one letter from either string and take the better result."
+  - "Let t[i][j] be the answer for the first i and j letters. Match: t[i-1][j-1] + 1; else max(t[i-1][j], t[i][j-1])."
+approaches:
+  - {"name": "2D table", "time": "O(a*b)", "space": "O(a*b)", "explanation": "Fill from empty prefixes upward."}
+  - {"name": "Two rows", "time": "O(a*b)", "space": "O(b)", "explanation": "Each row needs only the previous row."}
+realWorld:
+  - "Diff tools finding the lines two file versions share"
+  - "Comparing DNA sequences"
+  - "Detecting how similar two documents are"
+followUps: ["Return the subsequence itself."]

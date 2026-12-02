@@ -1,0 +1,42 @@
+id: partition-equal-subset-sum
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Partition Equal Subset Sum"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "subset-sum"]
+tier: 1
+patterns: ["knapsack"]
+statement: |
+  Given a list of positive integers, return true if you can split it into two groups with exactly the same sum.
+constraints: ["1 <= n <= 200", "1 <= value <= 100"]
+examples:
+  - { input: "nums = [1,5,11,5]", output: "true", note: "11 and 1 + 5 + 5" }
+  - { input: "nums = [1,2,3,5]", output: "false" }
+signature:
+  name: canPartition
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"nums": [1, 5, 11, 5]}, "expected": true}
+  - {"input": {"nums": [1, 2, 3, 5]}, "expected": false}
+  - {"input": {"nums": [2, 2]}, "expected": true}
+  - {"input": {"nums": [1]}, "expected": false}
+  - {"input": {"nums": [3, 3, 3, 4, 5]}, "expected": true}
+  - {"input": {"nums": [1, 1, 1, 1, 1, 1]}, "expected": true}
+  - {"input": {"nums": [100, 100, 100, 100, 99, 1]}, "expected": false}
+  - {"input": {"nums": [2, 4, 6, 8, 10]}, "expected": false}
+hints:
+  - "If the total is odd, can it be split evenly?"
+  - "If it is even, you need a group that adds up to half the total."
+  - "Track which sums you can reach using some of the numbers so far."
+  - "For each number, every reachable sum r also makes r + number reachable (up to half)."
+approaches:
+  - {"name": "Set of reachable sums", "time": "O(n*sum)", "space": "O(sum)", "explanation": "Grow the reachable set one number at a time."}
+realWorld:
+  - "Splitting chores so two people carry equal load"
+  - "Balancing two servers with job sizes"
+  - "Dividing a bill into two equal shares"
+followUps: ["Split into k equal groups."]

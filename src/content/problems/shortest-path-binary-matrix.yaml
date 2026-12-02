@@ -1,0 +1,42 @@
+id: shortest-path-binary-matrix
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Shortest Path in a Binary Grid"
+difficulty: medium
+level: D3
+topics: ["graphs", "bfs", "grid"]
+tier: 1
+patterns: ["bfs-shortest-path"]
+statement: |
+  In an n by n grid of 0s (open) and 1s (blocked), find the length of the shortest path from the top-left to the bottom-right that travels only through open cells.
+  You may move in all 8 directions, including diagonally. The length counts the cells on the path. Return -1 if no path exists.
+constraints: ["1 <= n <= 100"]
+examples:
+  - { input: "grid = [[0,1],[1,0]]", output: "2", note: "one diagonal step" }
+  - { input: "grid = [[1,0],[0,0]]", output: "-1", note: "the start is blocked" }
+signature:
+  name: shortestPathBinaryMatrix
+  params: [{"name": "grid", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"grid": [[0, 1], [1, 0]]}, "expected": 2}
+  - {"input": {"grid": [[0, 0, 0], [1, 1, 0], [1, 1, 0]]}, "expected": 4}
+  - {"input": {"grid": [[1, 0], [0, 0]]}, "expected": -1}
+  - {"input": {"grid": [[0]]}, "expected": 1}
+  - {"input": {"grid": [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}, "expected": 4}
+  - {"input": {"grid": [[0, 1, 1], [1, 1, 1], [1, 1, 0]]}, "expected": -1}
+  - {"input": {"grid": [[0, 0, 1, 0], [1, 0, 1, 0], [1, 0, 0, 0], [1, 1, 1, 0]]}, "expected": 4}
+hints:
+  - "Every move costs the same. What does that suggest?"
+  - "BFS finds the fewest steps when every step costs the same."
+  - "Process the grid in waves, counting how many cells each wave has travelled."
+  - "Check the start and end cells first. Mark cells as seen when you add them to the queue."
+approaches:
+  - {"name": "BFS by levels", "time": "O(n^2)", "space": "O(n^2)", "explanation": "Each cell enters the queue at most once."}
+realWorld:
+  - "Shortest route for a robot on an obstacle grid"
+  - "Path-finding for characters in a tile-based game"
+  - "Routing a wire across a chip layout"
+followUps: ["Give each cell a different cost."]

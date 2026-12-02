@@ -1,0 +1,43 @@
+id: min-path-sum
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Minimum Path Sum"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "grid"]
+tier: 1
+patterns: ["dp-2d"]
+statement: |
+  Given a grid of non-negative numbers, find a path from the top-left to the bottom-right that has the smallest total, moving only right or down.
+  Return that total.
+constraints: ["1 <= rows, cols <= 100"]
+examples:
+  - { input: "grid = [[1,3,1],[1,5,1],[4,2,1]]", output: "7", note: "1 \u2192 3 \u2192 1 \u2192 1 \u2192 1" }
+signature:
+  name: minPathSum
+  params: [{"name": "grid", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"grid": [[1, 3, 1], [1, 5, 1], [4, 2, 1]]}, "expected": 7}
+  - {"input": {"grid": [[1, 2, 3], [4, 5, 6]]}, "expected": 12}
+  - {"input": {"grid": [[5]]}, "expected": 5}
+  - {"input": {"grid": [[1, 2, 3, 4]]}, "expected": 10}
+  - {"input": {"grid": [[1], [2], [3]]}, "expected": 6}
+  - {"input": {"grid": [[7, 1, 9], [2, 8, 1], [4, 3, 2]]}, "expected": 18}
+  - {"input": {"grid": [[0, 0], [0, 0]]}, "expected": 0}
+  - {"input": {"grid": [[9, 1, 4, 8], [6, 2, 9, 3], [1, 5, 1, 7]]}, "expected": 25}
+hints:
+  - "How do you get to a cell? From where can you arrive?"
+  - "Only from the cell above or the cell to the left."
+  - "The cheapest way to a cell is its own cost plus the cheaper of those two."
+  - "The first row and first column have only one way in. Fill row by row; the answer is the bottom-right cell."
+approaches:
+  - {"name": "In-place table", "time": "O(r*c)", "space": "O(r*c)", "explanation": "Fill each cell from its top and left neighbours."}
+  - {"name": "Rolling row", "time": "O(r*c)", "space": "O(c)", "explanation": "Keep one row and update it."}
+realWorld:
+  - "Cheapest route through a city grid with toll costs"
+  - "Lowest-effort hiking path on a terrain grid"
+  - "Minimum-cost routing across a chip layout"
+followUps: ["Return the actual path."]

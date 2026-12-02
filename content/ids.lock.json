@@ -90,5 +90,15 @@
   "unique-paths": "/dsa/python/unique-paths",
   "word-break": "/dsa/python/word-break",
   "dsa-graphs-bfs-dfs": "/learn/dsa/dsa-graphs-bfs-dfs",
-  "dsa-dynamic-programming": "/learn/dsa/dsa-dynamic-programming"
+  "dsa-dynamic-programming": "/learn/dsa/dsa-dynamic-programming",
+  "decode-ways": "/dsa/python/decode-ways",
+  "flood-fill": "/dsa/python/flood-fill",
+  "house-robber-ii": "/dsa/python/house-robber-ii",
+  "is-graph-bipartite": "/dsa/python/is-graph-bipartite",
+  "longest-common-subsequence": "/dsa/python/longest-common-subsequence",
+  "min-path-sum": "/dsa/python/min-path-sum",
+  "number-of-provinces": "/dsa/python/number-of-provinces",
+  "partition-equal-subset-sum": "/dsa/python/partition-equal-subset-sum",
+  "rotting-oranges": "/dsa/python/rotting-oranges",
+  "shortest-path-binary-matrix": "/dsa/python/shortest-path-binary-matrix"
 }

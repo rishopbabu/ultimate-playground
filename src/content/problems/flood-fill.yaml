@@ -1,0 +1,40 @@
+id: flood-fill
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Flood Fill"
+difficulty: easy
+level: D3
+topics: ["graphs", "dfs", "grid"]
+tier: 1
+patterns: ["flood-fill"]
+statement: |
+  An image is a grid of colour numbers. Starting at cell (sr, sc), change that cell and every connected cell (up, down, left, right) that has the same original colour to a new colour.
+  Return the new image.
+constraints: ["1 <= rows, cols <= 50"]
+examples:
+  - { input: "image = [[1,1,0],[1,0,0]], sr = 0, sc = 0, color = 5", output: "[[5,5,0],[5,0,0]]" }
+signature:
+  name: floodFill
+  params: [{"name": "image", "type": "int[][]"}, {"name": "sr", "type": "int"}, {"name": "sc", "type": "int"}, {"name": "color", "type": "int"}]
+  returns: "int[][]"
+compareMode: exact
+tests:
+  - {"input": {"image": [[1, 1, 0], [1, 0, 0]], "sr": 0, "sc": 0, "color": 5}, "expected": [[5, 5, 0], [5, 0, 0]]}
+  - {"input": {"image": [[1, 1, 1], [1, 1, 0], [1, 0, 1]], "sr": 1, "sc": 1, "color": 2}, "expected": [[2, 2, 2], [2, 2, 0], [2, 0, 1]]}
+  - {"input": {"image": [[0, 0, 0], [0, 0, 0]], "sr": 0, "sc": 0, "color": 0}, "expected": [[0, 0, 0], [0, 0, 0]]}
+  - {"input": {"image": [[7]], "sr": 0, "sc": 0, "color": 3}, "expected": [[3]]}
+  - {"input": {"image": [[1, 2], [2, 1]], "sr": 0, "sc": 0, "color": 9}, "expected": [[9, 2], [2, 1]]}
+  - {"input": {"image": [[1, 1, 2], [1, 2, 2], [3, 2, 2]], "sr": 1, "sc": 1, "color": 4}, "expected": [[1, 1, 4], [1, 4, 4], [3, 4, 4]]}
+hints:
+  - "This is the paint-bucket tool. What stops the paint spreading?"
+  - "Paint spreads to neighbours that have the original colour."
+  - "Remember the starting colour before you change anything."
+  - "If the new colour equals the old one, return the image unchanged, otherwise you will loop forever."
+approaches:
+  - {"name": "DFS with a stack", "time": "O(r*c)", "space": "O(r*c)", "explanation": "Each cell is repainted at most once."}
+realWorld:
+  - "The paint bucket in image editors"
+  - "Selecting a connected region in a map editor"
+  - "Highlighting a connected block in a game board"
+followUps: ["Allow diagonal spreading."]

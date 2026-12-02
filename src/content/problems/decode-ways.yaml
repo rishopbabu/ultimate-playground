@@ -1,0 +1,45 @@
+id: decode-ways
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Decode Ways"
+difficulty: medium
+level: D3
+topics: ["dynamic-programming", "strings"]
+tier: 1
+patterns: ["dp-1d"]
+statement: |
+  A message of letters is encoded as digits where A = 1, B = 2, ..., Z = 26. Given a string of digits, return how many different ways it can be decoded back into letters.
+  A 0 on its own cannot be decoded, and numbers like 06 are not valid codes.
+constraints: ["1 <= s.length <= 100"]
+examples:
+  - { input: "s = \"12\"", output: "2", note: "AB (1, 2) or L (12)" }
+  - { input: "s = \"06\"", output: "0" }
+signature:
+  name: numDecodings
+  params: [{"name": "s", "type": "string"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"s": "12"}, "expected": 2}
+  - {"input": {"s": "226"}, "expected": 3}
+  - {"input": {"s": "06"}, "expected": 0}
+  - {"input": {"s": "10"}, "expected": 1}
+  - {"input": {"s": "27"}, "expected": 1}
+  - {"input": {"s": "2101"}, "expected": 1}
+  - {"input": {"s": "1111"}, "expected": 5}
+  - {"input": {"s": "100"}, "expected": 0}
+  - {"input": {"s": "8"}, "expected": 1}
+hints:
+  - "Think about the last digit. How could it have been decoded?"
+  - "It can be a letter by itself (if it is not 0), or the end of a two-digit code from 10 to 26."
+  - "ways(i) adds ways(i-1) when the single digit is valid, and ways(i-2) when the pair is valid."
+  - "You only need the last two values, so two variables are enough."
+approaches:
+  - {"name": "DP over positions", "time": "O(n)", "space": "O(n)", "explanation": "ways[i] built from ways[i-1] and ways[i-2]."}
+  - {"name": "Two variables", "time": "O(n)", "space": "O(1)", "explanation": "Keep only the last two counts."}
+realWorld:
+  - "Parsing run-length or compact encodings that can be ambiguous"
+  - "Counting valid ways to read a stream of codes"
+  - "Interpreting phone keypad texts"
+followUps: ["Allow a * wildcard digit."]

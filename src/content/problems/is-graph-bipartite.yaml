@@ -1,0 +1,41 @@
+id: is-graph-bipartite
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Is the Graph Bipartite?"
+difficulty: medium
+level: D3
+topics: ["graphs", "dfs", "coloring"]
+tier: 1
+patterns: ["two-colouring"]
+statement: |
+  You are given an undirected graph as an adjacency list: graph[i] lists the nodes next to node i. Return true if the nodes can be split into two groups so that every edge joins a node in one group to a node in the other.
+constraints: ["1 <= n <= 100", "The graph may be disconnected"]
+examples:
+  - { input: "graph = [[1,3],[0,2],[1,3],[0,2]]", output: "true" }
+  - { input: "graph = [[1,2],[0,2],[0,1]]", output: "false", note: "a triangle cannot be split" }
+signature:
+  name: isBipartite
+  params: [{"name": "graph", "type": "int[][]"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"graph": [[1, 3], [0, 2], [1, 3], [0, 2]]}, "expected": true}
+  - {"input": {"graph": [[1, 2], [0, 2], [0, 1]]}, "expected": false}
+  - {"input": {"graph": [[]]}, "expected": true}
+  - {"input": {"graph": [[1], [0], [3], [2]]}, "expected": true}
+  - {"input": {"graph": [[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]}, "expected": false}
+  - {"input": {"graph": [[1], [0, 2], [1, 3], [2, 4], [3]]}, "expected": true}
+  - {"input": {"graph": [[1, 2], [0], [0], [4], [3]]}, "expected": true}
+hints:
+  - "Try painting nodes with two colours so that neighbours always differ."
+  - "Paint the start node, then give its neighbours the other colour, and so on."
+  - "If you meet a neighbour that already has the same colour as you, painting is impossible."
+  - "Remember the graph may have several separate pieces: start a new painting in each."
+approaches:
+  - {"name": "Two-colouring with DFS", "time": "O(V+E)", "space": "O(V)", "explanation": "Each node and edge is examined once."}
+realWorld:
+  - "Splitting players into two teams with no rivals together"
+  - "Checking that a schedule of conflicts fits two rooms"
+  - "Detecting odd cycles in a dependency network"
+followUps: ["Split into k groups."]

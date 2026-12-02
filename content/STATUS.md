@@ -43,6 +43,7 @@ Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, 
 Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
 Complexity Lab v1 ✅ (/labs + Big-O lesson; JS in a Worker, 3 challenges, log-log plot, fitted exponent)
 Batch 3 (D3) ✅ (10): number-of-islands, subsets, permutations, combination-sum, generate-parentheses, longest-increasing-subsequence, unique-paths, edit-distance, word-break, course-schedule
+Batch 4 (D3) ✅ (10): longest-common-subsequence, decode-ways, partition-equal-subset-sum, house-robber-ii, min-path-sum, rotting-oranges, flood-fill, number-of-provinces, shortest-path-binary-matrix, is-graph-bipartite
 linked-list-cycle ✅ (new CycleList test type: {values, pos})
 min-stack ✅ (new `Ops` class-design test type: script of method calls)
 
