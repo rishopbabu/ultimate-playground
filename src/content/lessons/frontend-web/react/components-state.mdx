@@ -1,0 +1,77 @@
+---
+id: react-components-state
+title: "React: Components, Props and State"
+track: frontend-web
+level: L3
+module: react
+order: 1
+estMinutes: 25
+prerequisites: [js-dom, js-events, js-higher-order]
+tags: [react, components, jsx, props, state, rendering]
+runner: react
+status: preview
+visuals: [react-render]
+playables: [react-render]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+**React** is a JavaScript library for building user interfaces out of small, reusable pieces called **components**. A component is just a **function that returns what should appear on screen**, written in **JSX**, a syntax that looks like HTML inside JavaScript.
+
+Three ideas carry most of React:
+- **Components:** functions whose names start with a capital letter, used like tags: `<Greeting />`.
+- **Props:** inputs you pass to a component, like function arguments: `<Greeting name="Ana" />`.
+- **State:** data a component remembers between renders, created with `useState`. When state changes, React **re-renders** the component and updates the page to match.
+
+<Callout kind="concept">A recipe card. Props are the ingredients you hand to the recipe, state is the notes the cook keeps while cooking, and the component is the recipe that always turns today's ingredients and notes into the same dish.</Callout>
+
+## Why do we need it?
+With plain DOM code you must remember every place on the page that depends on a piece of data, and update each one by hand: change the count, then find the heading, then the badge, then the button label. That is how bugs appear. React flips this: you describe **what the UI should look like for the current data**, and React works out the changes. The same component can then be reused everywhere, tested alone, and combined into big apps.
+
+## How does it work?
+1. **A component is a function** returning JSX: `function Hello() { return <h1>Hi</h1>; }`.
+2. **JSX** is compiled to plain function calls. Use `{ }` to put any JavaScript expression inside it: `<h1>Hi {name}</h1>`. Use `className` instead of `class`, and every tag must be closed.
+3. **Props** flow **down** from parent to child and are **read-only**: `function Greeting({ name }) { return <p>Hello {name}</p>; }`.
+4. **State** with `const [count, setCount] = useState(0)` gives you the current value and a function to change it. Never change state directly; call the setter.
+5. **Rendering:** calling a setter schedules a re-render. React calls your function again with the new state, compares the new JSX with the old, and updates only the DOM parts that differ.
+6. **A re-render re-runs the component function.** By default it also re-runs every child component below it, even if their props did not change.
+7. **Keep state close to where it is used.** State high in the tree re-renders more components; you can lift it up only when two components need to share it.
+8. **`memo`** wraps a component so React skips re-rendering it when its props are unchanged. Use it when you have measured a real slowdown, not by default.
+9. **Event handlers** are props: `<button onClick={() => setCount(count + 1)}>`.
+
+## See it
+<Visual id="react-render" />
+
+## Real-world examples
+- **Everyday:** a form on a shop checkout page with a quantity box. Changing the quantity updates the line total, the basket badge and the shipping message. One piece of state, everything that uses it stays in step.
+- **Mini code:** `function Counter() { const [n, setN] = useState(0); return <button onClick={() => setN(n + 1)}>{n}</button>; }` is a complete interactive component.
+- **Production:** most large websites and apps (social feeds, dashboards, chat apps, e-commerce sites) build their screens as trees of components, and mobile apps built with React Native use the same ideas.
+
+## Play with it
+Start with **state in Counter** and click: which components re-render? Tick **wrap children in memo** and click again: which ones stop? Now move the state to **App** (lifted to the top) with memo off: how many components re-render for one click? Then turn memo on. What is the smallest set that can ever re-render, and why must it include the component that uses the count?
+
+## Try it
+Edit the component: make the button add 2 instead of 1, then add a second button that resets the count to 0. Notice the preview updates as you type.
+
+<ReactPlayground client:visible id="react-components-state" initial={"import { useState } from 'react';\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <h2>Clicked {count} times</h2>\n      <button onClick={() => setCount(count + 1)}>Add one</button>\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Changing state directly (`count = count + 1`) instead of calling the setter: the page does not update.
+- Lower-case component names (`<greeting />`): React treats them as HTML tags.
+- Trying to change props inside a child: props are read-only; pass a function down to change the parent's state.
+- Calling the setter during rendering, which causes an infinite loop of re-renders.
+- Putting state at the top of the app "just in case", so unrelated components re-render on every change.
+
+## Interview angle
+Be able to explain, in your own words, the one-way data flow (props down, events up), that a re-render means "call the function again" and not "rebuild the whole page", and why state must be updated through the setter. Common questions: the difference between props and state, why keys matter in lists, when `memo` helps, and what lifting state up means. Say "I would measure before optimising".
+
+## Recap
+- Components are functions that return JSX; use them like tags.
+- Props come from the parent and are read-only; state belongs to the component and is changed with its setter.
+- A state change re-renders the component and, by default, its children.
+- Keep state near where it is used; lift it up only to share it.
+- `memo` can skip re-renders when props are unchanged, but measure first.
+
+## Quiz

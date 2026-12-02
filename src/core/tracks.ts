@@ -4,7 +4,7 @@ import { registerTrack, tracks } from './registry';
 export const TRACK_INFO: Record<string, { title: string; blurb: string; levels: Record<string, string> }> = {
   'frontend-web': {
     title: 'Frontend Web', blurb: 'HTML, CSS and JavaScript — 100% real in your browser. The best first track.',
-    levels: { L0: 'Absolute Zero', L1: 'Foundations', L2: 'Builder' },
+    levels: { L0: 'Absolute Zero', L1: 'Foundations', L2: 'Builder', L3: 'Professional' },
   },
   dsa: {
     title: 'DSA', blurb: 'Big-O, data structures and the interview patterns, in Python and JavaScript.',

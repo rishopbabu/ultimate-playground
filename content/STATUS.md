@@ -37,6 +37,10 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 30 | Web storage | storage | ✅ |
 Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
 
+## Phase 3: React (started)
+Runner ✅ (sucrase compiles JSX in the page; React is bundled by `pnpm vendor` and inlined into a sandboxed iframe via an import map, no network or CORS needed) · Lesson 1 ✅ React: components, props and state (react-render visual)
+Next ⬜: effects, lists and keys, forms, hooks timeline, reconciliation visual, performance/a11y labs, React capstones
+
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
 Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking) · Union-Find (union-find) · Greedy (greedy) · Tries (trie) · Bit manipulation (bits)
 D4 advanced ✅: Fenwick & segment trees (fenwick) + range-sum-query-mutable, count-smaller-after-self, reverse-pairs · Weighted graphs: Dijkstra & MST (weighted-graph) + network-delay-time, min-cost-connect-points, path-minimum-effort · String search: KMP (kmp) + find-first-occurrence, longest-happy-prefix, shortest-palindrome · Advanced DP: bitmask & tree (bitmask-dp) + partition-k-subsets, shortest-path-visiting-all-nodes, house-robber-iii · Number theory (number-theory) + count-primes, modular-power, permutation-sequence · Amortized analysis (amortized) + queue-using-stacks (D3), max-frequency-stack

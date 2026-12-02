@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "dev": "pnpm vendor && astro dev",
+    "build": "pnpm vendor && astro build && pagefind --site dist",
     "preview": "astro preview",
     "typecheck": "astro check",
     "test": "vitest run",
@@ -15,7 +15,8 @@
     "review": "node scripts/review-report.mjs",
     "promote": "node scripts/promote.mjs",
     "solutions": "node scripts/validate-solutions.ts",
-    "content": "node scripts/lint-content.ts"
+    "content": "node scripts/lint-content.ts",
+    "vendor": "vite build --config scripts/vendor/vite.config.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -32,6 +33,7 @@
     "codemirror": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sucrase": "^3.35.1",
     "tailwindcss": "^4.3.5",
     "yaml": "^2.9.1"
   },

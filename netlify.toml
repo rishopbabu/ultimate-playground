@@ -11,6 +11,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The React bundle (/vendor) is inlined into the sandboxed iframe by the page, so it needs no CORS headers.
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
 [[headers]]
   for = "/pagefind/*"
   [headers.values]

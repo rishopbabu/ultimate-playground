@@ -154,5 +154,6 @@
   "dsa-balanced-trees": "/learn/dsa/dsa-balanced-trees",
   "kth-ancestor": "/dsa/python/kth-ancestor",
   "recover-bst": "/dsa/python/recover-bst",
-  "dsa-correctness-proofs": "/learn/dsa/dsa-correctness-proofs"
+  "dsa-correctness-proofs": "/learn/dsa/dsa-correctness-proofs",
+  "react-components-state": "/learn/frontend-web/react-components-state"
 }

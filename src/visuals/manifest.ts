@@ -49,5 +49,6 @@ export const manifests: VisualManifest[] = [
   { id: 'hardness', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare brute-force search over all subsets with checking one proposed answer, see projected running times, and test a greedy heuristic.' },
   { id: 'avl', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Insert numbers into an AVL tree and a plain binary search tree side by side and watch rotations keep the AVL tree shallow.' },
   { id: 'invariant', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through binary search, a buggy binary search and insertion sort while an invariant badge shows whether the key claim still holds.' },
+  { id: 'react-render', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Click to change state in a small component tree and see which components re-render, with and without memo and with state lifted to the top.' },
 ];
 manifests.forEach(registerVisual);

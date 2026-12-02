@@ -1,0 +1,51 @@
+lesson: react-components-state
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is a React component?"
+    options:
+      - { id: a, text: "A function that returns the JSX describing part of the UI", correct: true }
+      - { id: b, text: "An HTML file", why: "Components are JavaScript functions, not files of HTML." }
+      - { id: c, text: "A CSS class", why: "Components describe structure and behaviour, not just styling." }
+    explanation: "You use it like a tag, for example <Greeting />."
+  - id: q2
+    type: single
+    prompt: "What is the difference between props and state?"
+    options:
+      - { id: a, text: "Props are passed in by the parent and read-only; state is remembered by the component and changed with its setter", correct: true }
+      - { id: b, text: "They are the same thing", why: "They have different owners and rules." }
+      - { id: c, text: "State is passed from parent to child; props are private", why: "That is reversed." }
+    explanation: "Props flow down; state is owned locally."
+  - id: q3
+    type: single
+    prompt: "A learner writes count = count + 1 inside a click handler. What happens?"
+    options:
+      - { id: a, text: "The variable changes but React is not told, so the page does not update", correct: true }
+      - { id: b, text: "The page updates correctly", why: "Only the setter schedules a re-render." }
+      - { id: c, text: "React shows an error and stops", why: "Nothing crashes; the UI simply stays stale." }
+    explanation: "Use setCount(count + 1) so React re-renders."
+  - id: q4
+    type: single
+    prompt: "What does \"re-render\" mean in React?"
+    options:
+      - { id: a, text: "React calls the component function again and updates only the DOM parts that changed", correct: true }
+      - { id: b, text: "The whole web page is reloaded", why: "The page is not reloaded." }
+      - { id: c, text: "The component is deleted and recreated from scratch every time", why: "State is kept; React compares old and new output." }
+    explanation: "Calling the function is cheap; touching the DOM is what React minimises."
+  - id: q5
+    type: single
+    prompt: "State lives in App. A child far below does not use it. Without memo, what happens when it changes?"
+    options:
+      - { id: a, text: "The child re-renders too, because by default all children re-render", correct: true }
+      - { id: b, text: "The child is skipped automatically", why: "That needs memo (and unchanged props)." }
+      - { id: c, text: "Only the component that uses the state re-renders", why: "The whole subtree re-renders by default." }
+    explanation: "Moving state closer to where it is used reduces this work."
+  - id: q6
+    type: single
+    prompt: "Why must component names start with a capital letter?"
+    options:
+      - { id: a, text: "Lower-case names are treated as built-in HTML tags", correct: true }
+      - { id: b, text: "It is only a style preference", why: "Lower-case names change how JSX is compiled." }
+      - { id: c, text: "Capital letters make components faster", why: "Speed is unaffected." }
+    explanation: "<greeting /> would create an HTML element called greeting."

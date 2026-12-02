@@ -4,7 +4,7 @@
 
 | Track | Levels | What's inside |
 |---|---|---|
-| Frontend Web | L0–L2 | 30 lessons: HTML, CSS, JavaScript, async and the event loop, with a live HTML/CSS/JS playground |
+| Frontend Web | L0–L3 | 30 lessons on HTML, CSS, JavaScript, async and the event loop, with a live HTML/CSS/JS playground, plus the start of the **React** track (a live in-browser React editor and a re-render visual) |
 | DSA | D0–D3 | 14 lessons (Big-O, memory, recursion, linked lists, trees, two pointers, graphs, DP, backtracking, union-find, greedy, tries, bits) + 71 problems, each solvable in **Python** (Pyodide) or **JavaScript** with instant tests and a 4-step hint ladder. Level exams for D1–D3 and a Complexity Lab that times your own code |
 | System Design | S0–S1 | 8 lessons with a capacity estimator, request-journey waterfall, availability, scaling and cache simulators |
 
@@ -26,6 +26,7 @@ Requires Node 22+ and pnpm. Python 3 is needed only for `pnpm check` (it verifie
 | `pnpm dev` | Local dev server |
 | `pnpm build` | Static site in `dist/` + Pagefind search index |
 | `pnpm preview` | Serve the production build (search works here, not in dev) |
+| `pnpm vendor` | Builds the React bundle used by the React playground (runs automatically before `dev` and `build`) |
 | `pnpm a11y` | Static accessibility lint of the built pages (run `pnpm build` first; also runs in CI) |
 | `pnpm review` / `pnpm promote` | Write a review checklist of all `preview` content; promote the items you ticked to `stable` |
 | `pnpm check` | Type check, ID lock, design tokens and contrast, lesson linter, solution validator and unit tests: **run before every commit** |
