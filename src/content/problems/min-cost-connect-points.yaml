@@ -1,0 +1,43 @@
+id: min-cost-connect-points
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Connect All Points"
+difficulty: medium
+level: D4
+topics: ["graphs", "minimum-spanning-tree", "union-find"]
+tier: 1
+patterns: ["kruskal"]
+statement: |
+  You are given points on a plane as [x, y] pairs. Connecting two points costs the Manhattan distance between them: |x1 - x2| + |y1 - y2|.
+  Return the smallest total cost to connect all the points so that there is exactly one path between any two points.
+constraints: ["1 <= n <= 200"]
+examples:
+  - { input: "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]", output: "20" }
+signature:
+  name: minCostConnectPoints
+  params: [{"name": "points", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"points": [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]}, "expected": 20}
+  - {"input": {"points": [[3, 12], [-2, 5], [-4, 1]]}, "expected": 18}
+  - {"input": {"points": [[0, 0]]}, "expected": 0}
+  - {"input": {"points": [[0, 0], [1, 1]]}, "expected": 2}
+  - {"input": {"points": [[0, 0], [0, 5], [0, 10]]}, "expected": 10}
+  - {"input": {"points": [[0, 0], [1, 0], [0, 1], [1, 1]]}, "expected": 3}
+  - {"input": {"points": [[2, -3], [-17, -8], [13, 8], [-17, -15]]}, "expected": 53}
+  - {"input": {"points": [[0, 0], [10, 0], [10, 10], [0, 10], [5, 5]]}, "expected": 40}
+hints:
+  - "You want the cheapest set of links that connects everything with no loops."
+  - "That is a minimum spanning tree."
+  - "Make an edge between every pair of points and sort the edges by cost."
+  - "Take edges cheapest first, skipping any that join two points already connected (use union-find). Stop after n - 1 edges."
+approaches:
+  - {"name": "Kruskal + union-find", "time": "O(n\u00b2 log n)", "space": "O(n\u00b2)", "explanation": "All pairs of points are candidate edges."}
+  - {"name": "Prim with a heap", "time": "O(n\u00b2 log n)", "space": "O(n\u00b2)", "explanation": "Grow one tree by always adding the cheapest edge out of it."}
+realWorld:
+  - "Laying the least cable to wire a set of offices"
+  - "Connecting towns with the cheapest road network"
+  - "Designing a minimum-length circuit board trace"
+followUps: ["Use Prim's algorithm instead."]

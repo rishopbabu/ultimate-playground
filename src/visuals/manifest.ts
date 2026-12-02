@@ -41,5 +41,6 @@ export const manifests: VisualManifest[] = [
   { id: 'tree', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through pre-order, in-order, post-order and level-order traversals of a binary search tree and follow a search path.' },
   { id: 'sliding-window', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through a sliding window over a string or two pointers over a sorted list and watch the edges move.' },
   { id: 'fenwick', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'See which Fenwick tree nodes a prefix query or a point update touches on an 8-item list.' },
+  { id: 'weighted-graph', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through Dijkstra shortest paths or Kruskal minimum spanning tree on a small weighted graph.' },
 ];
 manifests.forEach(registerVisual);

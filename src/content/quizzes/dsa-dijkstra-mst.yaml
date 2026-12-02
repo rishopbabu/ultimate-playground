@@ -1,0 +1,59 @@
+lesson: dsa-dijkstra-mst
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Why is BFS not enough for the cheapest route on a map with road times?"
+    options:
+      - { id: a, text: "BFS minimises the number of hops, not the total weight", correct: true }
+      - { id: b, text: "BFS cannot visit every node", why: "It can; it just ignores weights." }
+      - { id: c, text: "BFS only works on trees", why: "It works on any graph." }
+    explanation: "A route with more roads can still be much faster."
+  - id: q2
+    type: single
+    prompt: "Which data structure makes Dijkstra efficient?"
+    options:
+      - { id: a, text: "A priority queue (heap) ordered by distance", correct: true }
+      - { id: b, text: "A plain queue", why: "That gives BFS order." }
+      - { id: c, text: "A stack", why: "That gives DFS order." }
+    explanation: "It always hands back the closest unfinished node."
+  - id: q3
+    type: single
+    prompt: "What does 'relaxing' an edge u → v mean?"
+    options:
+      - { id: a, text: "If dist[u] + w < dist[v], update dist[v]", correct: true }
+      - { id: b, text: "Delete the edge", why: "Edges are not removed." }
+      - { id: c, text: "Add w to every distance", why: "Only the neighbour's distance may change." }
+    explanation: "It records a better route to v through u."
+  - id: q4
+    type: single
+    prompt: "Why does Dijkstra fail with negative edge weights?"
+    options:
+      - { id: a, text: "A later negative edge can shorten a distance that was already finalised", correct: true }
+      - { id: b, text: "The heap cannot store negative numbers", why: "It can; the logic is the problem." }
+      - { id: c, text: "It runs forever on every graph", why: "It terminates; the answers can be wrong." }
+    explanation: "The 'closest node is final' argument needs non-negative weights."
+  - id: q5
+    type: single
+    prompt: "In Kruskal's algorithm, why is an edge skipped?"
+    options:
+      - { id: a, text: "Its two ends are already connected, so it would create a loop", correct: true }
+      - { id: b, text: "It is the heaviest edge", why: "Heavy edges are kept when they are needed." }
+      - { id: c, text: "It has an odd weight", why: "Parity is irrelevant." }
+    explanation: "Union-find checks whether the ends already share a group."
+  - id: q6
+    type: single
+    prompt: "How many edges does a minimum spanning tree of V nodes have?"
+    options:
+      - { id: a, text: "V - 1", correct: true }
+      - { id: b, text: "V", why: "That would contain a loop." }
+      - { id: c, text: "V + 1", why: "A tree never has more edges than nodes." }
+    explanation: "Connecting V nodes with no loop needs exactly V - 1 edges."
+  - id: q7
+    type: single
+    prompt: "In Path With Minimum Effort, how do you combine costs along a route?"
+    options:
+      - { id: a, text: "Take the maximum step, not the sum", correct: true }
+      - { id: b, text: "Add all the steps", why: "That is plain shortest path." }
+      - { id: c, text: "Multiply the steps", why: "The problem does not multiply." }
+    explanation: "Dijkstra still works because this cost never decreases along a route."

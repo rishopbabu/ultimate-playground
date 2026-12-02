@@ -1,0 +1,77 @@
+---
+id: dsa-dijkstra-mst
+title: "Weighted Graphs: Dijkstra and Spanning Trees"
+track: dsa
+level: D4
+module: advanced
+order: 2
+estMinutes: 25
+prerequisites: [dsa-graphs-bfs-dfs, dsa-union-find]
+tags: [dijkstra, shortest-path, minimum-spanning-tree, kruskal, priority-queue]
+runner: js
+status: preview
+visuals: [weighted-graph]
+playables: [weighted-graph]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+In a **weighted graph** every edge has a cost (distance, time, price). Two questions come up again and again:
+- **Shortest path:** what is the cheapest way to get from one node to every other node? **Dijkstra's algorithm** answers it.
+- **Minimum spanning tree (MST):** what is the cheapest set of edges that connects *all* the nodes with no loops? **Kruskal's algorithm** (or Prim's) answers it.
+
+<Callout kind="concept">Dijkstra is a satnav: always extend the closest place you have not finished yet. Kruskal is a road planner with a tight budget: build the cheapest road that does not duplicate a connection you already have.</Callout>
+
+## Why do we need it?
+BFS finds the fewest *hops*, but it treats a 1-minute road and a 1-hour road as the same. Real maps, networks and prices have weights, so we need algorithms that respect them. Dijkstra powers route planning and network routing. MSTs minimise the cost of cabling, piping or road building. Both are classic interview topics and both build directly on tools you already know: a **priority queue** and **union-find**.
+
+## How does it work?
+1. **Dijkstra: keep best-known distances.** Set `dist[start] = 0` and everything else to infinity. Keep a **priority queue** ordered by distance.
+2. **Take the closest unfinished node `u`.** Its distance is now final, because every other route to it would have to pass through something at least as far away.
+3. **Relax each neighbour `v`:** if `dist[u] + weight(u, v) < dist[v]`, update `dist[v]` and push it.
+4. **Repeat until the queue is empty.** Cost: **O((V + E) log V)** with a binary heap.
+5. **Dijkstra needs non-negative weights.** A negative edge can make a "final" distance wrong (use Bellman-Ford instead).
+6. **Other costs** work too: replace "sum" with "max" to find the route whose *worst step* is smallest (Path With Minimum Effort).
+7. **Kruskal: sort edges by weight** and consider them cheapest first. Keep an edge if its ends are in different groups (check with **union-find**), otherwise skip it because it would close a loop. Stop after V − 1 edges. Cost: **O(E log E)**.
+8. **Prim** grows one tree outward, always adding the cheapest edge leaving it. It gives the same total weight.
+
+## See it
+<Visual id="weighted-graph" />
+
+## Real-world examples
+- **Everyday:** choosing a route on a map app by travel time, not by number of turns. The fastest route may use more roads.
+- **Mini code:** `dist[v] = Math.min(dist[v], dist[u] + w)` is the relaxation step at the heart of Dijkstra.
+- **Production:** network routers (OSPF) compute shortest paths with Dijkstra, mapping services plan routes with it and its variants, and utility companies use MSTs to plan the cheapest cable or pipe layout that reaches every house.
+
+## Play with it
+Run **Dijkstra** from A and watch the numbers above each node drop as better routes are found: why does G first show a bigger number than its final one? Then run **Kruskal** and look for dashed edges: why is the cheap-looking edge between two already-connected nodes skipped? Finally, check that the total you get is the same wherever the tie-breaking goes.
+
+## Try it
+The relaxation line is missing. Add it and compare your distances with the visual's (from A: B = 7, D = 5, F = 11, E = 14, C = 15, G = 22).
+
+<WebPlayground client:visible id="dsa-dijkstra-mst" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const edges = [['A','B',7],['A','D',5],['B','C',8],['B','D',9],['B','E',7],['C','E',5],['D','E',15],['D','F',6],['E','F',8],['E','G',9],['F','G',11]];\nconst graph = {};\nfor (const [a, b, w] of edges) { (graph[a] ??= []).push([b, w]); (graph[b] ??= []).push([a, w]); }\nconst dist = Object.fromEntries(Object.keys(graph).map((n) => [n, Infinity]));\ndist.A = 0;\nconst done = new Set();\nwhile (done.size < Object.keys(graph).length) {\n  const u = Object.keys(dist).filter((n) => !done.has(n)).sort((x, y) => dist[x] - dist[y])[0];\n  done.add(u);\n  for (const [v, w] of graph[u]) {\n    // TODO: if going through u is shorter, update dist[v]\n  }\n}\nconsole.log(dist);",
+}} />
+
+## Common mistakes
+- Using Dijkstra with **negative edge weights**.
+- Using BFS when edges have different costs.
+- Not skipping stale queue entries: a node can be pushed several times, so ignore it if it is already finished.
+- Forgetting the union-find check in Kruskal, which would add loops.
+- Confusing shortest paths with spanning trees: the MST minimises the *total* edge weight, not the distance from any one node.
+
+## Interview angle
+Say the weights are non-negative so Dijkstra applies, name the priority queue, and state O((V + E) log V). For connection-cost questions say "minimum spanning tree" and pick Kruskal with union-find. Be ready to adapt the cost function (sum vs maximum), to explain why a negative edge breaks Dijkstra, and to describe Bellman-Ford and A* as the next steps. Typical problems: Network Delay Time, Path With Minimum Effort, Cheapest Flights Within K Stops, Min Cost to Connect All Points.
+
+## Recap
+- Weighted graphs need algorithms that respect edge costs.
+- Dijkstra repeatedly finalises the closest unfinished node and relaxes its neighbours: O((V + E) log V), non-negative weights only.
+- Swap "sum" for "max" to minimise the worst step on a route.
+- Kruskal sorts edges and keeps those that join separate groups (union-find): an MST of V − 1 edges.
+- MST minimises total cost; shortest paths minimise distance from a start.
+
+## Quiz

@@ -1,0 +1,42 @@
+id: network-delay-time
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Network Delay Time"
+difficulty: medium
+level: D4
+topics: ["graphs", "shortest-path", "dijkstra"]
+tier: 1
+patterns: ["dijkstra"]
+statement: |
+  A network has n nodes numbered 1 to n. Each entry [u, v, w] in `times` is a one-way link: a signal sent from u reaches v after w time units.
+  A signal starts at node k. Return the time it takes for every node to receive it, or -1 if some node can never be reached.
+constraints: ["1 <= n <= 100", "Weights are non-negative integers"]
+examples:
+  - { input: "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2", output: "2" }
+signature:
+  name: networkDelayTime
+  params: [{"name": "times", "type": "int[][]"}, {"name": "n", "type": "int"}, {"name": "k", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"times": [[2, 1, 1], [2, 3, 1], [3, 4, 1]], "n": 4, "k": 2}, "expected": 2}
+  - {"input": {"times": [[1, 2, 1]], "n": 2, "k": 1}, "expected": 1}
+  - {"input": {"times": [[1, 2, 1]], "n": 2, "k": 2}, "expected": -1}
+  - {"input": {"times": [[1, 2, 1], [2, 3, 2], [1, 3, 4]], "n": 3, "k": 1}, "expected": 3}
+  - {"input": {"times": [[1, 2, 5], [1, 3, 1], [3, 2, 1], [2, 4, 1]], "n": 4, "k": 1}, "expected": 3}
+  - {"input": {"times": [[1, 2, 1], [2, 1, 3]], "n": 3, "k": 1}, "expected": -1}
+  - {"input": {"times": [], "n": 1, "k": 1}, "expected": 0}
+  - {"input": {"times": [[1, 2, 7], [1, 3, 2], [3, 2, 3], [2, 4, 1], [3, 4, 9]], "n": 4, "k": 1}, "expected": 6}
+hints:
+  - "Every node must receive the signal. Which single number answers that?"
+  - "It is the largest of the shortest times to each node."
+  - "Links have different weights, so BFS is not enough. Use Dijkstra's algorithm."
+  - "Repeatedly take the closest unfinished node from a priority queue and relax its outgoing links. If fewer than n nodes finish, return -1."
+approaches:
+  - {"name": "Dijkstra with a heap", "time": "O(E log V)", "space": "O(V + E)", "explanation": "Finalise the closest node each time; the answer is the largest final distance."}
+realWorld:
+  - "How long an update takes to reach every server in a network"
+  - "Estimating when a message spreads to everyone in a company chain"
+  - "Time for a power outage alert to reach all substations"
+followUps: ["Return the order in which nodes receive the signal."]

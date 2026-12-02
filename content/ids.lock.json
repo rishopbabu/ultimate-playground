@@ -127,5 +127,9 @@
   "dsa-fenwick-segment-tree": "/learn/dsa/dsa-fenwick-segment-tree",
   "count-smaller-after-self": "/dsa/python/count-smaller-after-self",
   "range-sum-query-mutable": "/dsa/python/range-sum-query-mutable",
-  "reverse-pairs": "/dsa/python/reverse-pairs"
+  "reverse-pairs": "/dsa/python/reverse-pairs",
+  "dsa-dijkstra-mst": "/learn/dsa/dsa-dijkstra-mst",
+  "min-cost-connect-points": "/dsa/python/min-cost-connect-points",
+  "network-delay-time": "/dsa/python/network-delay-time",
+  "path-minimum-effort": "/dsa/python/path-minimum-effort"
 }

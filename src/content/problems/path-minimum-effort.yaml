@@ -1,0 +1,42 @@
+id: path-minimum-effort
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Path With Minimum Effort"
+difficulty: medium
+level: D4
+topics: ["graphs", "shortest-path", "dijkstra", "grid"]
+tier: 1
+patterns: ["dijkstra", "minimax-path"]
+statement: |
+  A hiker is on a grid of heights and wants to go from the top-left cell to the bottom-right cell, moving up, down, left or right.
+  The effort of a route is the largest height difference between two cells next to each other on it. Return the smallest effort over all routes.
+constraints: ["1 <= rows, cols <= 100"]
+examples:
+  - { input: "heights = [[1,2,2],[3,8,2],[5,3,5]]", output: "2" }
+signature:
+  name: minimumEffortPath
+  params: [{"name": "heights", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"heights": [[1, 2, 2], [3, 8, 2], [5, 3, 5]]}, "expected": 2}
+  - {"input": {"heights": [[1, 2, 3], [3, 8, 4], [5, 3, 5]]}, "expected": 1}
+  - {"input": {"heights": [[1]]}, "expected": 0}
+  - {"input": {"heights": [[1, 10, 6, 7, 9, 10, 4, 9]]}, "expected": 9}
+  - {"input": {"heights": [[1, 2], [2, 1]]}, "expected": 1}
+  - {"input": {"heights": [[4, 3, 4, 10, 5, 5, 9, 2], [10, 8, 2, 10, 9, 7, 5, 6], [5, 8, 10, 10, 10, 7, 4, 2], [5, 1, 3, 1, 1, 3, 1, 9], [6, 4, 10, 6, 10, 9, 4, 6]]}, "expected": 5}
+  - {"input": {"heights": [[10, 8], [2, 6]]}, "expected": 2}
+hints:
+  - "The cost of a route is its single worst step, not the sum of the steps."
+  - "Dijkstra works if you change how a route's cost is combined."
+  - "For a neighbour, the new effort is max(current effort, difference in height)."
+  - "Use a priority queue ordered by effort; the first time you pop the bottom-right cell, that effort is the answer."
+approaches:
+  - {"name": "Dijkstra with max instead of sum", "time": "O(rc log rc)", "space": "O(rc)", "explanation": "Cost to a cell is the smallest possible 'worst step' so far."}
+  - {"name": "Binary search on effort + BFS", "time": "O(rc log H)", "space": "O(rc)", "explanation": "Test whether a path exists using steps no bigger than E."}
+realWorld:
+  - "Choosing a hiking route with no steep climbs"
+  - "Routing a wheelchair-friendly path with limited slope"
+  - "Moving a robot across terrain with limited jump height"
+followUps: ["Find the route itself."]
