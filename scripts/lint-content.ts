@@ -36,5 +36,13 @@ for (const f of readdirSync('src/content/projects').filter((x) => x.endsWith('.m
   for (const p of fm.prerequisites ?? []) if (!ids.has(p)) errors.push(`src/content/projects/${f}: unknown prerequisite "${p}"`);
   if ((fm.requirements?.length ?? 0) < 5) errors.push(`src/content/projects/${f}: needs ≥5 requirements`);
 }
+// Level exams: every listed problem must exist and belong to the exam's level or below.
+const exams = (await import('../src/core/exams.ts')).EXAMS;
+const problemLevel = new Map(readdirSync('src/content/problems').map((f) => { const y = parse(readFileSync(join('src/content/problems', f), 'utf8')); return [y.id, y.level as string]; }));
+for (const [level, e] of Object.entries(exams)) {
+  if (e.problems.length !== 3) errors.push(`exam ${level}: needs exactly 3 problems`);
+  for (const id of e.problems) { const l = problemLevel.get(id); if (!l) errors.push(`exam ${level}: unknown problem "${id}"`); else if (l > level) errors.push(`exam ${level}: problem "${id}" is harder (${l})`); }
+  if (lessons.filter((l) => l.fm.track === 'dsa' && l.fm.level === level && l.fm.status !== 'draft').length < 3) errors.push(`exam ${level}: needs ≥3 lessons at that level`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`content ok (${lessons.filter((l) => l.fm.status !== 'draft').length} lessons linted)`);

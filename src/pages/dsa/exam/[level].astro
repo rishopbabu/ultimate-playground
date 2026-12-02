@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TrackChip from '../../../components/TrackChip.astro';
+import Quiz from '../../../islands/Quiz.tsx';
+import ExamTimer from '../../../islands/ExamTimer.tsx';
+import { EXAMS } from '../../../core/exams';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).filter((l) => l.data.track === 'dsa' && l.data.status !== 'draft');
+  const quizzes = await getCollection('quizzes');
+  const problems = await getCollection('problems');
+  return Object.entries(EXAMS).map(([level, exam]) => {
+    const from = lessons.filter((l) => l.data.level === level).sort((a, b) => a.data.order - b.data.order);
+    // Two questions per lesson (first and last) so the exam samples every topic without repeating the lesson quizzes in full.
+    const questions = from.flatMap((l) => {
+      const qs = quizzes.find((q) => q.data.lesson === l.data.id)?.data.questions ?? [];
+      return [...new Set([qs[0], qs[qs.length - 1]])].filter(Boolean).map((q) => ({ ...q, id: `${l.data.id}:${q.id}` }));
+    });
+    return { params: { level }, props: { level, exam, from, questions, problems: exam.problems.map((id) => problems.find((p) => p.data.id === id)!) } };
+  });
+}
+const { level, exam, from, questions, problems } = Astro.props;
+---
+<Base title={exam.title} description={`${exam.title}: a mixed quiz and three timed problems to check you have mastered ${level}.`}>
+  <div data-track="dsa" class="mx-auto max-w-[80ch] border-l-4 border-l-track pl-6">
+    <TrackChip track="dsa" label={`DSA · ${level}`} />
+    <h1 class="text-4xl">{exam.title}</h1>
+    <p class="text-muted">Part 1 is a {questions.length}-question quiz covering {from.map((l) => l.data.title).join(', ')}. Part 2 is three problems to solve against the clock, in Python or JavaScript. Scoring 80% or more on the quiz marks it done. Exams are always optional: you can skip ahead any time.</p>
+    <ExamTimer client:load minutes={exam.minutes} />
+    <h2 class="mt-8 text-2xl">Part 1 · Quiz</h2>
+    <Quiz client:visible id={`exam-${level.toLowerCase()}`} questions={questions} />
+    <h2 class="mt-8 text-2xl">Part 2 · Timed problems</h2>
+    <ul class="mt-2 grid gap-2 p-0">
+      {problems.map((p) => (
+        <li class="list-none rounded-md border border-line bg-surface p-3">
+          <a class="font-bold text-brand" href={`/dsa/python/${p.data.id}`}>{p.data.title}</a>
+          <span class="block text-xs text-muted">{p.data.difficulty} · <a class="text-brand" href={`/dsa/python/${p.data.id}`}>Python</a> · <a class="text-brand" href={`/dsa/javascript/${p.data.id}`}>JavaScript</a></span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-sm text-muted"><a class="text-brand" href="/learn/dsa">← Back to the DSA track</a></p>
+  </div>
+</Base>

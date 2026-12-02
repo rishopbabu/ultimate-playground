@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import TrackChip from '../../../components/TrackChip.astro';
 import TrackProgress from '../../../islands/TrackProgress.tsx';
 import { TRACK_INFO } from '../../../core/tracks';
+import { EXAMS } from '../../../core/exams';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -31,6 +32,7 @@ const ids = [...lessons.map((l) => l.data.id), ...problems.map((p) => p.data.id)
     return (
       <section class="mt-8">
         <h2 class="text-2xl">{lvl} · {name}</h2>
+        {track === 'dsa' && EXAMS[lvl] && <p class="m-0"><a class="font-bold text-brand" href={`/dsa/exam/${lvl}`}>Take the {lvl} exam →</a> <span class="text-sm text-muted">quiz + 3 timed problems</span></p>}
         {ls.length + ps.length === 0 ? <p class="text-muted">Coming soon.</p> : (
           <ul class="mt-2 grid gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {ls.map((l) => <li class="list-none rounded-md border border-line bg-surface p-3"><a class="font-bold text-brand" href={`/learn/${track}/${l.data.id}`}>{l.data.title}</a><span class="block text-xs text-muted">Lesson · ~{l.data.estMinutes} min</span></li>)}
