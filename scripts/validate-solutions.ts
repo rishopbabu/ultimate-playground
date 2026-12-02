@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse } from 'yaml';
 import { same } from '../src/runners/compare.ts';
-import { ListNode, TreeNode, PY_PRELUDE, convertIn, convertOut } from '../src/runners/structures.ts';
+import { ListNode, TreeNode, PY_PRELUDE, bindEntry, convertIn, convertOut } from '../src/runners/structures.ts';
 
 let failed = 0;
 for (const f of readdirSync('src/content/problems')) {
@@ -17,7 +17,7 @@ for (const f of readdirSync('src/content/problems')) {
     let actuals: unknown[];
     if (lang === 'javascript') {
       const fn = new Function('ListNode', 'TreeNode', `${code}\nreturn ${p.signature.name};`)(ListNode, TreeNode);
-      actuals = p.tests.map((t: any) => convertOut(fn(...names.map((n, i) => convertIn(structuredClone(t.input[n]), types[i]))), p.signature.returns));
+      actuals = p.tests.map((t: any) => convertOut(bindEntry(fn, types)(...names.map((n, i) => convertIn(structuredClone(t.input[n]), types[i]))), p.signature.returns));
     } else {
       const harness = `${PY_PRELUDE}\n${code}\nimport sys\ntests=json.loads(sys.stdin.read())\nprint('[' + ','.join(_dl_call(${p.signature.name}, json.dumps([t["input"][n] for n in ${JSON.stringify(names)}]), ${JSON.stringify(JSON.stringify(types))}, ${JSON.stringify(p.signature.returns)}) for t in tests) + ']')`;
       actuals = JSON.parse(execFileSync('python3', ['-c', harness], { input: JSON.stringify(p.tests) }).toString());

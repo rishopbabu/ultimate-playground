@@ -41,7 +41,9 @@ Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/proj
 Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox
 Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, best-time-to-buy-sell-stock, valid-parentheses, binary-search, missing-number, majority-element (D1) · maximum-subarray, climbing-stairs (D2)
 Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
-Deferred ⬜: min-stack and linked-list-cycle (need class-design / cycle-building test support)
+Complexity Lab v1 ✅ (/labs + Big-O lesson; JS in a Worker, 3 challenges, log-log plot, fitted exponent)
+linked-list-cycle ✅ (new CycleList test type: {values, pos})
+min-stack ✅ (new `Ops` class-design test type: script of method calls)
 
 ## System Design S0–S1 (target 8 lessons)
 All 8 ✅: how the web works · client-server & APIs · what is system design · latency/throughput/availability · estimation · networking basics · scaling · caching

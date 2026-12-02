@@ -1,0 +1,44 @@
+id: linked-list-cycle
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Linked List Cycle"
+difficulty: easy
+level: D2
+topics: ["linked-list", "two-pointers"]
+tier: 1
+patterns: ["fast-slow-pointers"]
+statement: |
+  You are given the head of a singly linked list. The last node might point back to an earlier node instead of ending the list.
+  Return true if following `next` pointers can go on forever, and false if the list ends.
+  In the examples, `pos` is the index of the node the last node links back to (-1 means it does not). Your function only receives `head`.
+constraints: ["0 <= length <= 10000", "Do it without changing the list"]
+examples:
+  - { input: "values = [3,2,0,-4], pos = 1", output: "true", note: "the tail links back to the node holding 2" }
+  - { input: "values = [1,2], pos = -1", output: "false" }
+signature:
+  name: hasCycle
+  params: [{"name": "head", "type": "CycleList"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"head": {"values": [3, 2, 0, -4], "pos": 1}}, "expected": true}
+  - {"input": {"head": {"values": [1, 2], "pos": 0}}, "expected": true}
+  - {"input": {"head": {"values": [1], "pos": -1}}, "expected": false}
+  - {"input": {"head": {"values": [1], "pos": 0}}, "expected": true}
+  - {"input": {"head": {"values": [], "pos": -1}}, "expected": false}
+  - {"input": {"head": {"values": [5, 6, 7, 8, 9, 10], "pos": -1}}, "expected": false}
+  - {"input": {"head": {"values": [5, 6, 7, 8, 9, 10], "pos": 5}}, "expected": true}
+hints:
+  - "A list that ends has a last node. What does a cycle look like when you keep walking?"
+  - "You could remember every node you have visited. That works, but costs memory."
+  - "Two runners on a loop track: the faster one eventually laps the slower one."
+  - "slow moves 1 step, fast moves 2. If fast reaches the end there is no cycle; if fast meets slow there is."
+approaches:
+  - {"name": "Visited set", "time": "O(n)", "space": "O(n)", "explanation": "Store every node seen; seeing one twice means a cycle."}
+  - {"name": "Fast & slow pointers", "time": "O(n)", "space": "O(1)", "explanation": "The fast pointer gains one step per round, so inside a cycle it must land on the slow one."}
+realWorld:
+  - "Detecting circular redirects in a chain of URLs"
+  - "Finding a dependency loop where A needs B and B needs A"
+  - "Spotting an endless loop in a chain of linked records"
+followUps: ["Return the node where the cycle begins."]

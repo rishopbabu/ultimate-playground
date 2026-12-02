@@ -29,5 +29,6 @@ export const manifests: VisualManifest[] = [
   { id: 'recursion-tree', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through the call tree of fib or factorial, with and without memoization, and watch the call stack.' },
   { id: 'memory-layout', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare how an array and a linked list sit in memory and how many steps common operations take.' },
   { id: 'ds-toolbox', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Pick a task and a language to see which built-in data structure to use, with code and Big-O.' },
+  { id: 'complexity-lab', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Time two solutions on growing inputs, plot both on log-log axes and read off each one\'s measured growth exponent.' },
 ];
 manifests.forEach(registerVisual);

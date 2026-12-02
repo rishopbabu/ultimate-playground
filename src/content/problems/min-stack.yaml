@@ -1,0 +1,46 @@
+id: min-stack
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Min Stack"
+difficulty: medium
+level: D2
+topics: ["stack", "design"]
+tier: 1
+patterns: ["auxiliary-state"]
+statement: |
+  Build a stack that, besides the usual push, pop and top, can tell you the smallest value it currently holds.
+  Every operation must run in constant time.
+  Write a class `MinStack` with methods `push(val)`, `pop()`, `top()` and `getMin()`. `pop` and `push` return nothing.
+  Tests call your class as a script of operations: the first entry creates the stack, the rest are method calls, and the expected list holds each call's result (null where nothing is returned).
+constraints: ["Operations: up to 1000 per test", "pop, top and getMin are only called on a non-empty stack", "-1000 <= val <= 1000"]
+examples:
+  - { input: "push(5) push(2) push(7) getMin()", output: "2" }
+  - { input: "push(5) push(2) pop() getMin()", output: "5", note: "removing the smallest reveals the previous minimum" }
+signature:
+  name: MinStack
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["push(val)", "pop()", "top()", "getMin()"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "push", "getMin", "pop", "top", "getMin"], "args": [[], [-2], [0], [-3], [], [], [], []]}}, "expected": [null, null, null, null, -3, null, 0, -2]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "getMin", "top"], "args": [[], [7], [], []]}}, "expected": [null, null, 7, 7]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "getMin", "pop", "getMin"], "args": [[], [5], [2], [], [], []]}}, "expected": [null, null, null, 2, null, 5]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "push", "getMin", "pop", "getMin"], "args": [[], [3], [3], [3], [], [], []]}}, "expected": [null, null, null, null, 3, null, 3]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "pop", "getMin"], "args": [[], [1], [9], [], []]}}, "expected": [null, null, null, null, 1]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "push", "pop", "pop", "getMin", "top"], "args": [[], [4], [2], [2], [], [], [], []]}}, "expected": [null, null, null, null, null, null, 4, 4]}
+  - {"input": {"script": {"ops": ["MinStack", "push", "push", "push", "getMin", "pop", "getMin", "pop", "getMin"], "args": [[], [9], [8], [7], [], [], [], [], []]}}, "expected": [null, null, null, null, 7, null, 8, null, 9]}
+hints:
+  - "A stack alone cannot find its minimum without looking at every item. What extra information could you keep?"
+  - "When you push, the new minimum is either the new value or the old minimum."
+  - "Store, with each pushed value, the minimum of the stack at that moment."
+  - "Keep a second stack (or pairs) where the top always holds the current minimum; pop both together."
+approaches:
+  - {"name": "Scan for the minimum", "time": "O(n)", "space": "O(1)", "explanation": "getMin looks at every item, which is too slow."}
+  - {"name": "Pairs (value, min so far)", "time": "O(1)", "space": "O(n)", "explanation": "Each entry remembers the minimum at the time it was pushed, so popping restores the previous minimum for free."}
+realWorld:
+  - "An undo history that always knows its lowest saved version number"
+  - "A price ticker showing the lowest price since the start of a session window"
+  - "A browser tab stack that tracks the oldest-created tab still open"
+followUps: ["Do it using only one stack of numbers (no pairs)."]

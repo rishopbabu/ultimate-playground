@@ -10,7 +10,7 @@ tags: [big-o, complexity]
 runner: js
 status: preview
 visuals: [big-o, binary-search]
-playables: [big-o]
+playables: [big-o, complexity-lab]
 ---
 import Visual from '../../../components/Visual.astro';
 import Callout from '../../../components/Callout.astro';
@@ -46,6 +46,10 @@ Binary search halves the range on each check, which is why it's O(log n):
 
 ## Play with it
 In the growth-curve visual, drag *n* to 30 with log scale **off**, and watch O(2ⁿ) leave the chart. Then turn log scale on to compare all the curves.
+
+Now measure real code. Pick *Has a duplicate?*, press **Measure**, and compare the nested-loop line with the `Set` line. The steeper line has the bigger exponent, and the lab reports it for you:
+
+<Visual id="complexity-lab" />
 
 ## Try it
 Run the code and compare the operation counts. Then change `n` to 2000 and predict each count before you run it again.

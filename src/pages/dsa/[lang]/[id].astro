@@ -16,10 +16,16 @@ export async function getStaticPaths() {
 const { p, lang } = Astro.props as { p: any; lang: Lang };
 const names = p.signature.params.map((x: { name: string }) => x.name);
 const types: string[] = p.signature.params.map((x: { type: string }) => x.type);
-const nodes = [...types, p.signature.returns].filter((t) => t === 'ListNode' || t === 'TreeNode');
+const nodes = [...types, p.signature.returns].map((t) => (t === 'CycleList' ? 'ListNode' : t)).filter((t) => t === 'ListNode' || t === 'TreeNode');
 const kinds = [...new Set(nodes)];
 const note = nodes.length ? kinds.map((t) => (t === 'ListNode' ? 'ListNode(val, next)' : 'TreeNode(val, left, right)')).join(' and ') + (kinds.length > 1 ? ' are predefined.' : ' is predefined.') : '';
-const starter = lang === 'python'
+const isClass = types[0] === 'Ops';
+const methods: string[] = p.signature.methods ?? [];
+const starter = isClass
+  ? lang === 'python'
+    ? `class ${p.signature.name}:\n    def __init__(self):\n        pass\n${methods.map((m) => `\n    def ${m.replace('(', '(self, ').replace('(self, )', '(self)')}:\n        pass\n`).join('')}`
+    : `class ${p.signature.name} {\n  constructor() {\n  }\n${methods.map((m) => `\n  ${m} {\n  }\n`).join('')}}\n`
+  : lang === 'python'
   ? `${note && `# ${note}\n`}def ${p.signature.name}(${names.join(', ')}):\n    # your code here\n    pass\n`
   : `${note && `// ${note}\n`}function ${p.signature.name}(${names.join(', ')}) {\n  // your code here\n}\n`;
 const solution = solutions[`../../../content/solutions/${lang}/${p.id}.${LANGS[lang]}`];
