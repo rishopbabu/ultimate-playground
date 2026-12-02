@@ -1,0 +1,44 @@
+id: modular-power
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Modular Power"
+difficulty: medium
+level: D4
+topics: ["math", "number-theory", "fast-exponentiation"]
+tier: 1
+patterns: ["square-and-multiply"]
+statement: |
+  Compute base raised to the power exp, then take the remainder when divided by mod: (base ^ exp) mod mod.
+  The exponent can be huge, so multiplying exp times is far too slow, and the full power would not fit in a normal integer.
+constraints: ["0 <= base <= 10^9", "0 <= exp <= 10^9", "1 <= mod <= 10^9 + 7"]
+examples:
+  - { input: "base = 2, exp = 10, mod = 1000", output: "24", note: "2^10 = 1024" }
+signature:
+  name: modularPower
+  params: [{"name": "base", "type": "int"}, {"name": "exp", "type": "int"}, {"name": "mod", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"base": 2, "exp": 10, "mod": 1000}, "expected": 24}
+  - {"input": {"base": 3, "exp": 200, "mod": 13}, "expected": 9}
+  - {"input": {"base": 7, "exp": 0, "mod": 5}, "expected": 1}
+  - {"input": {"base": 0, "exp": 0, "mod": 7}, "expected": 1}
+  - {"input": {"base": 5, "exp": 3, "mod": 1}, "expected": 0}
+  - {"input": {"base": 123456, "exp": 98765, "mod": 1000000007}, "expected": 716567240}
+  - {"input": {"base": 2, "exp": 1000000000, "mod": 1000000007}, "expected": 140625001}
+  - {"input": {"base": 10, "exp": 18, "mod": 998244353}, "expected": 716070898}
+  - {"input": {"base": 999999999, "exp": 999999999, "mod": 1000000007}, "expected": 266078474}
+hints:
+  - "Keep numbers small by taking the remainder after every multiplication."
+  - "That still takes exp multiplications when exp is a billion."
+  - "x^10 = (x^5)^2 and x^5 = x * (x^2)^2: squaring halves the work."
+  - "Look at exp in binary. Loop: if the lowest bit is 1, multiply the result by base; then square base and shift exp right. All mod mod."
+approaches:
+  - {"name": "Repeated multiplication", "time": "O(exp)", "space": "O(1)", "explanation": "Far too slow for large exponents."}
+  - {"name": "Square and multiply", "time": "O(log exp)", "space": "O(1)", "explanation": "One squaring per bit of the exponent."}
+realWorld:
+  - "Public-key encryption such as RSA"
+  - "Computing large Fibonacci or combinatorics values modulo a prime"
+  - "Hashing and checksum calculations"
+followUps: ["Compute the modular inverse using this."]

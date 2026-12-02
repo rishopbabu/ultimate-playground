@@ -139,5 +139,9 @@
   "dsa-advanced-dp": "/learn/dsa/dsa-advanced-dp",
   "house-robber-iii": "/dsa/python/house-robber-iii",
   "partition-k-subsets": "/dsa/python/partition-k-subsets",
-  "shortest-path-visiting-all-nodes": "/dsa/python/shortest-path-visiting-all-nodes"
+  "shortest-path-visiting-all-nodes": "/dsa/python/shortest-path-visiting-all-nodes",
+  "dsa-number-theory": "/learn/dsa/dsa-number-theory",
+  "count-primes": "/dsa/python/count-primes",
+  "modular-power": "/dsa/python/modular-power",
+  "permutation-sequence": "/dsa/python/permutation-sequence"
 }

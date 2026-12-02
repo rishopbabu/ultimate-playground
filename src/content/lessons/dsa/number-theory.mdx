@@ -1,0 +1,76 @@
+---
+id: dsa-number-theory
+title: "Number Theory: Primes, GCD and Modular Power"
+track: dsa
+level: D4
+module: advanced
+order: 5
+estMinutes: 25
+prerequisites: [big-o-notation, dsa-bit-manipulation]
+tags: [number-theory, sieve, gcd, modular-arithmetic, fast-exponentiation]
+runner: js
+status: preview
+visuals: [number-theory]
+playables: [number-theory]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Number theory** in programming is a small toolkit for whole numbers that turns slow, brute-force ideas into fast ones. Three tools cover most interview and real-world needs:
+- **Sieve of Eratosthenes:** find *all* primes up to n by crossing out multiples.
+- **Euclid's algorithm:** find the greatest common divisor (gcd) of two numbers by repeatedly taking remainders.
+- **Modular arithmetic and fast exponentiation:** work with numbers "mod m" (the remainder after dividing by m), and compute huge powers by **squaring**.
+
+<Callout kind="concept">Clock arithmetic. On a 12-hour clock, 10 o'clock plus 5 hours is 3 o'clock: you only keep the remainder. "Mod" is the same idea with any clock size.</Callout>
+
+## Why do we need it?
+Primes and remainders sit under hashing, encryption, random number generators and checksums. Brute force is hopeless at real sizes: testing every number up to a million for primality one divisor at a time takes billions of steps, and multiplying a base a billion times is impossible. These three tools cut that to about *n log log n*, *log n* and *log exp* steps.
+
+## How does it work?
+1. **Sieve:** list 2..n. Take the next unmarked number `p`: it is prime. Cross out `p·p, p·p + p, …` (smaller multiples were already crossed out by smaller primes). Only primes with `p·p ≤ n` are needed. Time **O(n log log n)**, space O(n).
+2. **Euclid's gcd:** `gcd(a, b) = gcd(b, a mod b)` until `b` is 0. The remaining `a` is the answer. It takes **O(log min(a, b))** steps; the worst case is consecutive Fibonacci numbers. The lcm is `a / gcd(a, b) * b`.
+3. **Mod rules:** `(a + b) mod m = ((a mod m) + (b mod m)) mod m`, and the same for subtraction and multiplication. So you can reduce after every step and the numbers never get huge. Division is different: it needs a modular inverse.
+4. **Fast power (square and multiply):** to compute `base^exp mod m`, look at `exp` in binary. Loop: if the lowest bit is 1, multiply `result` by `base`; then square `base` and shift `exp` right. All mod m. That is **O(log exp)** multiplications instead of exp.
+5. **Beware overflow:** a product of two numbers near 10⁹ exceeds a 32-bit and, in JavaScript, even exact `Number` range. Use 64-bit integers or `BigInt`; Python integers are unbounded.
+6. **Counting systems:** the **factorial number system** picks the k-th permutation without listing them: the first digit is `(k − 1) / (n − 1)!`, then continue with the remainder.
+
+## See it
+<Visual id="number-theory" />
+
+## Real-world examples
+- **Everyday:** simplifying a fraction like 252/105: divide both by their gcd (21) to get 12/5. A recipe-scaling or screen-ratio calculation does this constantly.
+- **Mini code:** `const gcd = (a, b) => b ? gcd(b, a % b) : a;` is all of Euclid's algorithm.
+- **Production:** RSA and other public-key systems rely on modular exponentiation with huge numbers; hash tables pick prime sizes to spread keys; and many contest and interview answers are reported "modulo 10⁹ + 7" so they stay small.
+
+## Play with it
+In the **sieve**, step through and watch which numbers each prime crosses out. Why does 4 get crossed out by 2 but 9 by 3, and why does the sieve stop at 7 for numbers up to 100? Switch to **Euclid's gcd** and try 252 and 105, then two consecutive Fibonacci numbers like 233 and 144: which needs more steps? In **Fast modular power**, try an exponent of 1000000: how few squarings does it take?
+
+## Try it
+Finish the loop so the function returns `base^exp mod m` quickly, then check `3^13 mod 7` (it is 3).
+
+<WebPlayground client:visible id="dsa-number-theory" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function powMod(base, exp, m) {\n  let result = 1 % m;\n  base %= m;\n  while (exp > 0) {\n    if (exp & 1) result = (result * base) % m;\n    // TODO: square the base (mod m) and shift exp right by one bit\n    break; // remove this line when you finish\n  }\n  return result;\n}\nconsole.log(powMod(3, 13, 7), '(expected 3)');\nconsole.log(powMod(2, 10, 1000), '(expected 24)');",
+}} />
+
+## Common mistakes
+- Running the sieve's inner loop from `2·p` instead of `p·p`, or marking primes themselves.
+- Forgetting the base cases for tiny n (0, 1, 2) in prime counting.
+- Overflow: multiplying two values near 10⁹ before reducing, or using `Number` for exact big products.
+- Applying "mod" to a negative number and getting a negative result: add `m` and mod again.
+- Trying to divide under a modulus as if it were normal division.
+
+## Interview angle
+Say "this is a number-theory problem: sieve for many primes, Euclid for gcd, fast power for big exponents" and state the costs: O(n log log n), O(log n), O(log exp). Mention overflow and the modulus up front. Typical problems: Count Primes, Pow(x, n), Super Pow, Nth Magical Number, Permutation Sequence, GCD of Strings, and anything "return the answer modulo 10⁹ + 7".
+
+## Recap
+- The sieve crosses out multiples of each prime from p², giving all primes up to n in O(n log log n).
+- Euclid's algorithm computes the gcd with repeated remainders in O(log n).
+- Mod arithmetic lets you reduce after every step, so numbers stay small.
+- Square-and-multiply computes huge powers in O(log exp).
+- Watch overflow, negative remainders, and the missing "division".
+
+## Quiz

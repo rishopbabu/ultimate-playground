@@ -1,0 +1,45 @@
+id: count-primes
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Count Primes"
+difficulty: medium
+level: D4
+topics: ["math", "number-theory", "sieve"]
+tier: 1
+patterns: ["sieve-of-eratosthenes"]
+statement: |
+  Return how many prime numbers are strictly less than n.
+  A prime is a whole number greater than 1 whose only divisors are 1 and itself.
+constraints: ["0 <= n <= 5000000"]
+examples:
+  - { input: "n = 10", output: "4", note: "2, 3, 5, 7" }
+signature:
+  name: countPrimes
+  params: [{"name": "n", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"n": 10}, "expected": 4}
+  - {"input": {"n": 0}, "expected": 0}
+  - {"input": {"n": 1}, "expected": 0}
+  - {"input": {"n": 2}, "expected": 0}
+  - {"input": {"n": 3}, "expected": 1}
+  - {"input": {"n": 100}, "expected": 25}
+  - {"input": {"n": 1000}, "expected": 168}
+  - {"input": {"n": 9973}, "expected": 1228}
+  - {"input": {"n": 100000}, "expected": 9592}
+  - {"input": {"n": 1000000}, "expected": 78498}
+hints:
+  - "Testing each number for divisors one by one gets slow quickly."
+  - "Instead of asking 'is k prime?', cross out numbers you know are not prime."
+  - "Every multiple of a prime p is composite. Start crossing out from p * p, since smaller multiples were already crossed out by smaller primes."
+  - "You only need to process primes p with p * p < n. Count the numbers never crossed out."
+approaches:
+  - {"name": "Trial division", "time": "O(n sqrt n)", "space": "O(1)", "explanation": "Check divisors of each number."}
+  - {"name": "Sieve of Eratosthenes", "time": "O(n log log n)", "space": "O(n)", "explanation": "Cross out multiples of each prime."}
+realWorld:
+  - "Generating keys and hash table sizes that use primes"
+  - "Teaching how encryption picks large primes"
+  - "Number puzzles and checking test data"
+followUps: ["Return the primes, not just the count."]

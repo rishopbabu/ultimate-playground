@@ -1,0 +1,59 @@
+lesson: dsa-number-theory
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "In the sieve of Eratosthenes, where does a prime p start crossing out multiples?"
+    options:
+      - { id: a, text: "At p × p", correct: true }
+      - { id: b, text: "At p itself", why: "That would cross out the prime." }
+      - { id: c, text: "At 2 × p", why: "Smaller multiples were already crossed out by smaller primes." }
+    explanation: "Any smaller multiple k × p has a factor below p."
+  - id: q2
+    type: single
+    prompt: "To find all primes up to 100, which primes must the sieve process?"
+    options:
+      - { id: a, text: "Those up to 10 (2, 3, 5, 7)", correct: true }
+      - { id: b, text: "Every number up to 100", why: "The remaining unmarked numbers are already prime." }
+      - { id: c, text: "Only 2", why: "3, 5 and 7 cross out further composites." }
+    explanation: "A composite number up to 100 has a prime factor at most √100 = 10."
+  - id: q3
+    type: single
+    prompt: "What is gcd(48, 18)?"
+    options:
+      - { id: a, text: "6", correct: true }
+      - { id: b, text: "3", why: "3 divides both, but a larger number does too." }
+      - { id: c, text: "12", why: "12 does not divide 18." }
+    explanation: "48 = 2 × 18 + 12, 18 = 1 × 12 + 6, 12 = 2 × 6 + 0."
+  - id: q4
+    type: single
+    prompt: "What does Euclid's algorithm replace (a, b) with on each step?"
+    options:
+      - { id: a, text: "(b, a mod b)", correct: true }
+      - { id: b, text: "(a - 1, b - 1)", why: "That would be far too slow." }
+      - { id: c, text: "(a / b, b)", why: "That is not a valid reduction." }
+    explanation: "The gcd is unchanged by this replacement, and the numbers shrink fast."
+  - id: q5
+    type: single
+    prompt: "How many multiplications does square-and-multiply need for base^1000000?"
+    options:
+      - { id: a, text: "About 20 squarings (one per bit of the exponent), plus a few multiplications", correct: true }
+      - { id: b, text: "1,000,000", why: "That is repeated multiplication." }
+      - { id: c, text: "1,000", why: "That is a square root, not a logarithm." }
+    explanation: "The exponent has about log₂(1,000,000) ≈ 20 bits."
+  - id: q6
+    type: single
+    prompt: "Why reduce mod m after every multiplication?"
+    options:
+      - { id: a, text: "It keeps numbers small without changing the final remainder", correct: true }
+      - { id: b, text: "It makes the answer larger", why: "It only keeps numbers small." }
+      - { id: c, text: "It is only needed for division", why: "It matters for multiplication and addition too." }
+    explanation: "(a × b) mod m = ((a mod m) × (b mod m)) mod m."
+  - id: q7
+    type: single
+    prompt: "In Permutation Sequence, how do you pick the first digit of the k-th permutation of 1..n?"
+    options:
+      - { id: a, text: "Divide (k - 1) by (n - 1)! to get its index among the unused digits", correct: true }
+      - { id: b, text: "Generate all permutations and sort them", why: "That is n! work." }
+      - { id: c, text: "Use k mod n", why: "That ignores how many permutations start with each digit." }
+    explanation: "Each first digit owns (n - 1)! permutations, in order."

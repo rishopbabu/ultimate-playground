@@ -1,0 +1,46 @@
+id: permutation-sequence
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Permutation Sequence"
+difficulty: hard
+level: D4
+topics: ["math", "combinatorics"]
+tier: 1
+patterns: ["factorial-number-system"]
+statement: |
+  Write all permutations of the digits 1 to n in increasing (dictionary) order. Return the k-th one (counting from 1) as a string.
+  Do not generate all the permutations: n can be as large as 9, but the idea should work for much bigger n.
+constraints: ["1 <= n <= 9", "1 <= k <= n!"]
+examples:
+  - { input: "n = 3, k = 3", output: "\"213\"" }
+  - { input: "n = 4, k = 9", output: "\"2314\"" }
+signature:
+  name: getPermutation
+  params: [{"name": "n", "type": "int"}, {"name": "k", "type": "int"}]
+  returns: "string"
+compareMode: exact
+tests:
+  - {"input": {"n": 3, "k": 3}, "expected": "213"}
+  - {"input": {"n": 4, "k": 9}, "expected": "2314"}
+  - {"input": {"n": 3, "k": 1}, "expected": "123"}
+  - {"input": {"n": 1, "k": 1}, "expected": "1"}
+  - {"input": {"n": 2, "k": 2}, "expected": "21"}
+  - {"input": {"n": 3, "k": 6}, "expected": "321"}
+  - {"input": {"n": 4, "k": 24}, "expected": "4321"}
+  - {"input": {"n": 5, "k": 100}, "expected": "51342"}
+  - {"input": {"n": 9, "k": 362880}, "expected": "987654321"}
+  - {"input": {"n": 9, "k": 54494}, "expected": "248716395"}
+hints:
+  - "Generating every permutation is wasteful: there are n! of them."
+  - "How many permutations start with 1? With 2? Each first digit owns (n-1)! of them, in order."
+  - "Divide (k - 1) by (n - 1)! to find which first digit the answer starts with, then continue with the remainder."
+  - "Keep a list of unused digits; at each position pick index (k - 1) // (remaining - 1)!, remove that digit, and set k to the remainder."
+approaches:
+  - {"name": "Generate all, take the k-th", "time": "O(n * n!)", "space": "O(n)", "explanation": "Correct but explodes with n."}
+  - {"name": "Factorial number system", "time": "O(n^2)", "space": "O(n)", "explanation": "Pick one digit per position by division."}
+realWorld:
+  - "Finding the k-th ordering without listing all of them"
+  - "Unranking items in combinatorial search"
+  - "Generating test cases at a specific position in a sequence"
+followUps: ["Return the rank of a given permutation."]
