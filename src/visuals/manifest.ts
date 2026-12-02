@@ -34,5 +34,6 @@ export const manifests: VisualManifest[] = [
   { id: 'dp-table', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Fill an edit-distance or unique-paths table cell by cell and see which earlier cells each answer is built from.' },
   { id: 'backtracking', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through choose, explore and undo for subsets, permutations and balanced parentheses and watch the path and saved answers.' },
   { id: 'union-find', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Connect items one pair at a time and watch disjoint sets merge, with union by size and optional path compression.' },
+  { id: 'greedy', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare greedy choices with the optimal answer for making change and for scheduling non-overlapping activities.' },
 ];
 manifests.forEach(registerVisual);

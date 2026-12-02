@@ -1,0 +1,42 @@
+id: jump-game-ii
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Jump Game II"
+difficulty: medium
+level: D3
+topics: ["greedy", "arrays"]
+tier: 1
+patterns: ["bfs-levels-on-array"]
+statement: |
+  You stand at the first position of a list, and each value is the farthest you can jump forward from there. The last position is always reachable.
+  Return the fewest jumps needed to reach it.
+constraints: ["1 <= n <= 10000"]
+examples:
+  - { input: "nums = [2,3,1,1,4]", output: "2", note: "jump 1 step, then 3 steps" }
+signature:
+  name: jump
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [2, 3, 1, 1, 4]}, "expected": 2}
+  - {"input": {"nums": [2, 3, 0, 1, 4]}, "expected": 2}
+  - {"input": {"nums": [0]}, "expected": 0}
+  - {"input": {"nums": [1, 2]}, "expected": 1}
+  - {"input": {"nums": [1, 1, 1, 1]}, "expected": 3}
+  - {"input": {"nums": [5, 1, 1, 1, 1, 1]}, "expected": 1}
+  - {"input": {"nums": [1, 4, 3, 2, 1, 1, 1]}, "expected": 3}
+  - {"input": {"nums": [4, 1, 1, 3, 1, 1, 1]}, "expected": 2}
+hints:
+  - "Think in waves: which positions can you reach with 1 jump, then with 2 jumps?"
+  - "Each jump covers a range of positions. The next jump starts from somewhere in that range."
+  - "While scanning the current range, track the farthest position reachable."
+  - "When you reach the end of the current range, you must jump: count one and extend the range to the farthest."
+approaches:
+  - {"name": "Greedy range expansion", "time": "O(n)", "space": "O(1)", "explanation": "Like BFS by levels, without a queue."}
+realWorld:
+  - "Fewest relay hops to cross a coverage area"
+  - "Fewest flights when each airport has a different reach"
+  - "Fewest steps through a level with boost pads"
+followUps: ["Return the positions you jump to."]

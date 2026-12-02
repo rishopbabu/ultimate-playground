@@ -1,0 +1,42 @@
+id: partition-labels
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Partition Labels"
+difficulty: medium
+level: D3
+topics: ["greedy", "strings"]
+tier: 1
+patterns: ["last-occurrence"]
+statement: |
+  Split a string into as many pieces as possible so that each letter appears in at most one piece.
+  Return the sizes of the pieces, in order.
+constraints: ["1 <= s.length <= 500", "Lowercase letters only"]
+examples:
+  - { input: "s = \"ababcbacadefegdehijhklij\"", output: "[9,7,8]" }
+signature:
+  name: partitionLabels
+  params: [{"name": "s", "type": "string"}]
+  returns: "int[]"
+compareMode: exact
+tests:
+  - {"input": {"s": "ababcbacadefegdehijhklij"}, "expected": [9, 7, 8]}
+  - {"input": {"s": "eccbbbbdec"}, "expected": [10]}
+  - {"input": {"s": "a"}, "expected": [1]}
+  - {"input": {"s": "abc"}, "expected": [1, 1, 1]}
+  - {"input": {"s": "aaa"}, "expected": [3]}
+  - {"input": {"s": "abab"}, "expected": [4]}
+  - {"input": {"s": "caedbdedda"}, "expected": [1, 9]}
+  - {"input": {"s": "qiejxqfnqceocmy"}, "expected": [13, 1, 1]}
+hints:
+  - "Once you include a letter, the piece must reach its last occurrence."
+  - "First record where each letter appears last."
+  - "Scan left to right, extending the piece end to the last occurrence of every letter you see."
+  - "When your position reaches the piece end, close the piece and start a new one."
+approaches:
+  - {"name": "Last occurrence + scan", "time": "O(n)", "space": "O(1)", "explanation": "At most 26 letters are stored."}
+realWorld:
+  - "Cutting a log into the most independent segments"
+  - "Splitting a stream into sections with no shared keys"
+  - "Batching work so no resource is used in two batches"
+followUps: ["Return the pieces themselves."]

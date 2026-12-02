@@ -1,0 +1,51 @@
+lesson: dsa-greedy
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What defines a greedy algorithm?"
+    options:
+      - { id: a, text: "It takes the best-looking choice now and never undoes it", correct: true }
+      - { id: b, text: "It tries every possibility", why: "That is brute force or backtracking." }
+      - { id: c, text: "It stores answers to all sub-problems", why: "That is dynamic programming." }
+    explanation: "One committed choice at a time."
+  - id: q2
+    type: single
+    prompt: "Coins are 1, 3 and 4 and you need 6. What does largest-coin-first give?"
+    options:
+      - { id: a, text: "3 coins (4 + 1 + 1), but 2 coins (3 + 3) is possible", correct: true }
+      - { id: b, text: "2 coins, the optimum", why: "Greedy takes 4 first, which leads to 3 coins." }
+      - { id: c, text: "No answer", why: "1-coins make change always possible." }
+    explanation: "A counterexample like this is enough to rule out greedy for that coin system."
+  - id: q3
+    type: single
+    prompt: "To fit the most non-overlapping activities, which rule is optimal?"
+    options:
+      - { id: a, text: "Pick the one that finishes earliest", correct: true }
+      - { id: b, text: "Pick the one that starts earliest", why: "A very long early activity can block many short ones." }
+      - { id: c, text: "Pick the longest", why: "Long activities use up the most time." }
+    explanation: "Finishing earliest leaves the most room for the rest."
+  - id: q4
+    type: single
+    prompt: "What does an exchange argument show?"
+    options:
+      - { id: a, text: "Some optimal answer can be changed to start with the greedy choice without getting worse", correct: true }
+      - { id: b, text: "The algorithm runs in O(n)", why: "It is about correctness, not speed." }
+      - { id: c, text: "The input is already sorted", why: "It is unrelated to the input order." }
+    explanation: "That is the greedy-choice property, proven by swapping."
+  - id: q5
+    type: single
+    prompt: "Typical time cost of a sort-then-scan greedy solution?"
+    options:
+      - { id: a, text: "O(n log n)", correct: true }
+      - { id: b, text: "O(2ⁿ)", why: "That is exhaustive search." }
+      - { id: c, text: "O(n²) always", why: "The sort dominates at n log n." }
+    explanation: "The sort costs O(n log n), the pass O(n)."
+  - id: q6
+    type: single
+    prompt: "In Jump Game, what single value is enough to keep while scanning?"
+    options:
+      - { id: a, text: "The farthest position reachable so far", correct: true }
+      - { id: b, text: "The list of all visited positions", why: "That is more than needed." }
+      - { id: c, text: "The sum of all jump values", why: "That does not say where you can reach." }
+    explanation: "If you reach a position beyond it, you are stuck."

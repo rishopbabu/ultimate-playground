@@ -1,0 +1,44 @@
+id: jump-game
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Jump Game"
+difficulty: medium
+level: D3
+topics: ["greedy", "arrays"]
+tier: 1
+patterns: ["farthest-reach"]
+statement: |
+  You stand at the first position of a list. Each value tells you the farthest you can jump forward from that position (you may jump any shorter distance too).
+  Return true if you can reach the last position.
+constraints: ["1 <= n <= 10000", "0 <= value <= 100000"]
+examples:
+  - { input: "nums = [2,3,1,1,4]", output: "true" }
+  - { input: "nums = [3,2,1,0,4]", output: "false", note: "every route gets stuck on the 0" }
+signature:
+  name: canJump
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"nums": [2, 3, 1, 1, 4]}, "expected": true}
+  - {"input": {"nums": [3, 2, 1, 0, 4]}, "expected": false}
+  - {"input": {"nums": [0]}, "expected": true}
+  - {"input": {"nums": [1, 0]}, "expected": true}
+  - {"input": {"nums": [0, 1]}, "expected": false}
+  - {"input": {"nums": [2, 0, 0]}, "expected": true}
+  - {"input": {"nums": [1, 1, 1, 1, 1]}, "expected": true}
+  - {"input": {"nums": [5, 0, 0, 0, 0, 0]}, "expected": true}
+hints:
+  - "You do not need to know the exact route, only whether the end is reachable."
+  - "Track the farthest position you can reach so far."
+  - "Walk left to right and update the farthest reach from each position."
+  - "If you arrive at a position beyond the farthest reach, you are stuck: return false."
+approaches:
+  - {"name": "Track farthest reach (greedy)", "time": "O(n)", "space": "O(1)", "explanation": "One pass keeping a single number."}
+  - {"name": "DP from the end", "time": "O(n^2)", "space": "O(n)", "explanation": "Check every earlier position that could jump here."}
+realWorld:
+  - "Checking a game level is completable with limited jump lengths"
+  - "Hop planning across relay stations with different ranges"
+  - "Network hops where each router has a different range"
+followUps: ["Return the minimum number of jumps."]

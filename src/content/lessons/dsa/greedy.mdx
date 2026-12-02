@@ -1,0 +1,74 @@
+---
+id: dsa-greedy
+title: "Greedy Algorithms"
+track: dsa
+level: D3
+module: greedy
+order: 1
+estMinutes: 25
+prerequisites: [big-o-notation]
+tags: [greedy, intervals, scheduling, proof]
+runner: js
+status: preview
+visuals: [greedy]
+playables: [greedy]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A **greedy algorithm** builds an answer by always taking the choice that looks best *right now*, and never going back. There is no undo, no table of sub-answers, just one pass of "what is the best next step?".
+
+<Callout kind="concept">Packing a suitcase by always grabbing the most useful item that still fits. It is quick and often good, but it only gives the best packing if "most useful first" really is the right rule.</Callout>
+
+## Why do we need it?
+When a greedy rule is correct, it is the simplest and fastest solution: often a single pass, or a sort followed by a pass, O(n) or O(n log n), using almost no memory. That beats backtracking (exponential) and dynamic programming (a table). The catch is that greedy is **not always right**, so the skill is knowing when it is, and being able to say why.
+
+## How does it work?
+1. **Find a rule** for the best next choice: largest coin, earliest finish time, farthest reach.
+2. **Often sort first** so the rule is easy to apply in order.
+3. **Make the choice and commit.** Never revisit it.
+4. **Why it can work:** the *greedy-choice property* says some optimal answer starts with your choice, and *optimal substructure* says what remains is the same kind of problem.
+5. **Prove it with an exchange argument:** take any optimal answer, swap in the greedy choice, and show it is no worse.
+6. **Find a counterexample if you can.** One small input where the rule loses (coins 1, 3, 4 and amount 6) is enough to rule it out. Then switch to dynamic programming.
+7. **Typical costs:** sort O(n log n) plus one pass O(n).
+
+## See it
+<Visual id="greedy" />
+
+## Real-world examples
+- **Everyday:** a cashier giving change by handing out the biggest note or coin that fits, over and over. With normal currencies this gives the fewest coins.
+- **Mini code:** `intervals.sort((a, b) => a[1] - b[1]); for (const [s, e] of intervals) if (s >= end) { keep++; end = e; }` picks the most meetings by always taking the one that ends first.
+- **Production:** schedulers that pick the job finishing soonest, compression codes like Huffman coding that repeatedly merge the two rarest symbols, and routing steps that pick the closest unvisited node first (Dijkstra) are all greedy.
+
+## Play with it
+Under **Making change**, pick coins `1, 5, 10, 25` and slide the amount: greedy always matches the optimum. Now pick `1, 3, 4` and amount 6. What does greedy do, and what is better? Then try **Scheduling activities** and compare the three rules. Which one never loses, and can you find an input where another rule fails?
+
+## Try it
+This function picks the most activities but sorts by the wrong thing. Change the sort and compare the count.
+
+<WebPlayground client:visible id="dsa-greedy" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const acts = [[0, 9], [1, 3], [2, 5], [4, 7], [6, 10], [8, 11], [3, 8], [9, 12]];\nfunction pick(list) {\n  const sorted = [...list].sort((a, b) => a[0] - b[0]); // try sorting by END time: a[1] - b[1]\n  let end = -Infinity, count = 0;\n  for (const [s, e] of sorted) if (s >= end) { count++; end = e; }\n  return count;\n}\nconsole.log('activities picked:', pick(acts));",
+}} />
+
+## Common mistakes
+- Assuming greedy works because it feels natural. Test it against a small counterexample first.
+- Choosing the wrong greedy rule (earliest *start* instead of earliest *finish*).
+- Forgetting to sort, or sorting by the wrong key.
+- Using greedy on coin change with arbitrary coin values; that needs dynamic programming.
+- Not handling ties or the "impossible" case (for example no exact change).
+
+## Interview angle
+Explain the rule in one sentence, then justify it: "taking the earliest finish leaves the most room, and any optimal schedule can swap its first activity for this one without losing." Mention that you checked a counterexample. Interviewers often follow with "what if the rule fails here?" and expect dynamic programming. State the cost: usually O(n log n) for the sort.
+
+## Recap
+- Greedy takes the best-looking choice now and never undoes it.
+- It is fast and simple when the rule is provably correct.
+- Prove it with an exchange argument, or disprove it with a counterexample.
+- Sort first, then make one pass.
+- When greedy fails (coins 1, 3, 4), use dynamic programming.
+
+## Quiz

@@ -1,0 +1,42 @@
+id: gas-station
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Gas Station"
+difficulty: medium
+level: D3
+topics: ["greedy", "arrays"]
+tier: 1
+patterns: ["running-total-reset"]
+statement: |
+  Stations are arranged in a circle. Station i has gas[i] fuel to give you, and driving from station i to the next costs cost[i] fuel. You start with an empty tank.
+  Return the index of the station where you can start and drive all the way round, or -1 if that is impossible. If a solution exists it is unique.
+constraints: ["1 <= n <= 100000"]
+examples:
+  - { input: "gas = [1,2,3,4,5], cost = [3,4,5,1,2]", output: "3" }
+signature:
+  name: canCompleteCircuit
+  params: [{"name": "gas", "type": "int[]"}, {"name": "cost", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"gas": [1, 2, 3, 4, 5], "cost": [3, 4, 5, 1, 2]}, "expected": 3}
+  - {"input": {"gas": [2, 3, 4], "cost": [3, 4, 3]}, "expected": -1}
+  - {"input": {"gas": [5], "cost": [4]}, "expected": 0}
+  - {"input": {"gas": [3], "cost": [4]}, "expected": -1}
+  - {"input": {"gas": [5, 1, 2, 3, 4], "cost": [4, 4, 1, 5, 1]}, "expected": 4}
+  - {"input": {"gas": [2, 0, 0, 5], "cost": [1, 1, 1, 1]}, "expected": 3}
+  - {"input": {"gas": [1, 2], "cost": [2, 1]}, "expected": 1}
+hints:
+  - "If total gas is less than total cost, no start works."
+  - "Imagine driving from station 0. What happens if your tank goes negative at station i?"
+  - "Then no station between the start and i can be a start either."
+  - "Reset: make i + 1 the new start and the tank 0. If total gas is enough, the last candidate wins."
+approaches:
+  - {"name": "One pass with reset (greedy)", "time": "O(n)", "space": "O(1)", "explanation": "Track the tank and the candidate start."}
+  - {"name": "Try every start", "time": "O(n^2)", "space": "O(1)", "explanation": "Simulate a lap from each station."}
+realWorld:
+  - "Planning a charging route for an electric delivery van"
+  - "Choosing where a bus loop should begin"
+  - "Scheduling a round of tasks with running credit"
+followUps: ["Return every valid start if more than one could exist."]

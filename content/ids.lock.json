@@ -106,5 +106,11 @@
   "count-components": "/dsa/python/count-components",
   "graph-valid-tree": "/dsa/python/graph-valid-tree",
   "path-exists-in-graph": "/dsa/python/path-exists-in-graph",
-  "redundant-connection": "/dsa/python/redundant-connection"
+  "redundant-connection": "/dsa/python/redundant-connection",
+  "dsa-greedy": "/learn/dsa/dsa-greedy",
+  "gas-station": "/dsa/python/gas-station",
+  "jump-game-ii": "/dsa/python/jump-game-ii",
+  "jump-game": "/dsa/python/jump-game",
+  "non-overlapping-intervals": "/dsa/python/non-overlapping-intervals",
+  "partition-labels": "/dsa/python/partition-labels"
 }
