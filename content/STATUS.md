@@ -56,4 +56,5 @@ Tools ✅: capacity calculator · request journey · availability · scaling · 
 
 ## Platform
 Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ✅ · README/CONTRIBUTING/licences ✅ · 404 + footer + meta ✅ · Netlify headers ✅ · Mobile (375px) overflow check ✅
-Before public launch ⬜: human review → `status: stable`, connect Netlify
+Static a11y lint ✅ (`pnpm a11y` after `pnpm build`, also in CI: lang, title, h1, heading order, alt, names, labels, duplicate ids)
+Before public launch ⬜: manual keyboard + screen-reader pass, real-browser check of every visual, human review → `status: stable`, connect Netlify
