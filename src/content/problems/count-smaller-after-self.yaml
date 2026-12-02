@@ -1,0 +1,42 @@
+id: count-smaller-after-self
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Count of Smaller Numbers After Self"
+difficulty: hard
+level: D4
+topics: ["fenwick-tree", "merge-sort", "coordinate-compression"]
+tier: 1
+patterns: ["binary-indexed-tree", "offline-counting"]
+statement: |
+  Given a list of integers, return a list of the same length where each entry is the number of values to the right of that position that are strictly smaller than it.
+constraints: ["1 <= n <= 100000", "-10000 <= value <= 10000"]
+examples:
+  - { input: "nums = [5,2,6,1]", output: "[2,1,1,0]" }
+signature:
+  name: countSmaller
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int[]"
+compareMode: exact
+tests:
+  - {"input": {"nums": [5, 2, 6, 1]}, "expected": [2, 1, 1, 0]}
+  - {"input": {"nums": [-1]}, "expected": [0]}
+  - {"input": {"nums": [-1, -1]}, "expected": [0, 0]}
+  - {"input": {"nums": [1, 2, 3, 4]}, "expected": [0, 0, 0, 0]}
+  - {"input": {"nums": [4, 3, 2, 1]}, "expected": [3, 2, 1, 0]}
+  - {"input": {"nums": [2, 0, 1]}, "expected": [2, 0, 0]}
+  - {"input": {"nums": [26, 78, 27, 100, 33, 67, 90, 23, 66, 5, 38, 7, 35, 23, 52, 22, 83, 51, 98, 69, 81, 32, 78, 28, 94, 13, 2, 97, 3, 76, 99, 51, 9, 21, 84, 66, 65, 36, 100, 41]}, "expected": [10, 27, 10, 35, 12, 22, 28, 8, 19, 2, 12, 2, 9, 6, 12, 5, 17, 9, 19, 12, 14, 6, 12, 5, 12, 3, 0, 10, 0, 7, 8, 4, 0, 0, 4, 3, 2, 0, 1, 0]}
+  - {"input": {"nums": [3, 3, 3, 1, 1, 2]}, "expected": [3, 3, 3, 0, 0, 0]}
+hints:
+  - "Brute force compares every pair: O(n\u00b2). Can you count 'smaller values already seen' faster?"
+  - "Scan from the right, so every value you have seen is to the right of the current one."
+  - "Keep counts of values seen so far in a Fenwick tree indexed by value rank."
+  - "Compress values to ranks 1..m. For each x, answer = prefix count of ranks below x, then add x to the tree."
+approaches:
+  - {"name": "Brute force", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Compare every pair."}
+  - {"name": "Fenwick + coordinate compression", "time": "O(n log n)", "space": "O(n)", "explanation": "Count smaller values seen so far in log time."}
+realWorld:
+  - "Ranking how many later arrivals beat each earlier score"
+  - "Counting inversions to measure how unsorted a list is"
+  - "Showing 'how many people joined after you with a lower rank'"
+followUps: ["Count with a merge sort instead."]

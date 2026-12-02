@@ -8,7 +8,7 @@ export const TRACK_INFO: Record<string, { title: string; blurb: string; levels: 
   },
   dsa: {
     title: 'DSA', blurb: 'Big-O, data structures and the interview patterns, in Python and JavaScript.',
-    levels: { D0: 'Prerequisites', D1: 'Basics', D2: 'Core', D3: 'Intermediate' },
+    levels: { D0: 'Prerequisites', D1: 'Basics', D2: 'Core', D3: 'Intermediate', D4: 'Advanced' },
   },
   'system-design': {
     title: 'System Design', blurb: 'From "what is a server" to back-of-envelope estimates and building blocks.',

@@ -1,0 +1,42 @@
+id: reverse-pairs
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Reverse Pairs"
+difficulty: hard
+level: D4
+topics: ["fenwick-tree", "merge-sort", "coordinate-compression"]
+tier: 1
+patterns: ["binary-indexed-tree", "offline-counting"]
+statement: |
+  Given a list of integers, count the pairs of positions i < j where nums[i] is more than twice nums[j] (nums[i] > 2 * nums[j]).
+constraints: ["1 <= n <= 50000", "Values fit in 32-bit signed integers; take care with doubling"]
+examples:
+  - { input: "nums = [1,3,2,3,1]", output: "2", note: "(3,1) and (3,1)" }
+signature:
+  name: reversePairs
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [1, 3, 2, 3, 1]}, "expected": 2}
+  - {"input": {"nums": [2, 4, 3, 5, 1]}, "expected": 3}
+  - {"input": {"nums": [5]}, "expected": 0}
+  - {"input": {"nums": [1, 1, 1]}, "expected": 0}
+  - {"input": {"nums": [10, 4, 1]}, "expected": 3}
+  - {"input": {"nums": [-5, -5]}, "expected": 1}
+  - {"input": {"nums": [2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, -2147483647, -2147483647]}, "expected": 15}
+  - {"input": {"nums": [0, 0, 0, -1, -1, 5, 9]}, "expected": 7}
+hints:
+  - "Think of it like counting inversions, but with a factor of 2."
+  - "For each new value x, you want the number of earlier values greater than 2 * x."
+  - "Keep earlier values in a Fenwick tree by rank, over both the values and their doubles."
+  - "Add 'seen so far' minus 'earlier values <= 2x' to the answer, then insert x."
+approaches:
+  - {"name": "Brute force", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Check every pair."}
+  - {"name": "Fenwick tree with compression", "time": "O(n log n)", "space": "O(n)", "explanation": "Rank both x and 2x so comparisons are exact."}
+realWorld:
+  - "Measuring how far apart two rankings have drifted"
+  - "Spotting suspicious scores that jumped by more than double"
+  - "Counting order violations in a stream of timestamps"
+followUps: ["Solve it with merge sort."]

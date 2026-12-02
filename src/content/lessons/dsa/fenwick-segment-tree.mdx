@@ -1,0 +1,78 @@
+---
+id: dsa-fenwick-segment-tree
+title: "Fenwick Trees and Segment Trees"
+track: dsa
+level: D4
+module: advanced
+order: 1
+estMinutes: 25
+prerequisites: [dsa-trees, dsa-bit-manipulation]
+tags: [fenwick-tree, segment-tree, prefix-sums, range-queries]
+runner: js
+status: preview
+visuals: [fenwick]
+playables: [fenwick]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Both structures answer **range questions** (for example "what is the sum of items 3 to 6?") on a list whose values **change over time**, and both take **O(log n)** for each query and each update.
+
+- A **Fenwick tree** (binary indexed tree, BIT) is a clever array where node `i` stores the sum of a block of `lowbit(i)` items ending at `i`. It is tiny and fast, and does prefix sums and point updates.
+- A **segment tree** is an explicit binary tree where each node stores the answer (sum, minimum, maximum…) for a range of the list. It handles many more kinds of range query.
+
+<Callout kind="concept">Two ways to keep a running tally. A prefix-sum list is a notebook where changing one entry means rewriting every line below it. A Fenwick tree keeps chunked subtotals, so a change touches only a handful of chunk totals.</Callout>
+
+## Why do we need it?
+With a **prefix-sum array**, a range query is O(1) but one update costs O(n), because every later prefix changes. With a plain array, an update is O(1) but a range sum costs O(n). When there are many queries *and* many updates (leaderboards, spreadsheets, live analytics, counting problems), both extremes are too slow. These trees balance the two at **O(log n)** each.
+
+## How does it work?
+1. **Lowbit:** `lowbit(i) = i & -i` is the lowest set bit of `i` (6 → 2, 8 → 8). It tells us how big a block node `i` covers.
+2. **Node `i` of a Fenwick tree** stores the sum of items `i - lowbit(i) + 1 … i` (1-based indexes).
+3. **Prefix sum `prefix(i)`:** add `tree[i]`, then jump to `i -= lowbit(i)`, until `i` is 0. This visits at most log₂ n nodes (the 1-bits of `i`).
+4. **Point update (add `d` to item `i`):** add `d` to `tree[i]`, then jump to `i += lowbit(i)`, until `i > n`. These are exactly the nodes whose blocks contain item `i`.
+5. **Range sum `l … r`:** `prefix(r) - prefix(l - 1)`.
+6. **Build:** start with zeros and add each value, O(n log n) (or O(n) with a smarter loop).
+7. **Segment tree:** each node covers a range and stores a combined value of its two children. A query visits at most two nodes per level; an update rewrites one leaf-to-root path. It needs about 4n space and works for min, max, gcd, and for range updates with lazy propagation.
+8. **Counting trick:** a Fenwick tree indexed by *value rank* can count "how many earlier values are smaller than this one", which solves inversion-style problems in O(n log n). Compress values to ranks 1…m first.
+
+## See it
+<Visual id="fenwick" />
+
+## Real-world examples
+- **Everyday:** a stadium scoreboard that shows the total points of players ranked 10 to 20 and updates the instant any one score changes.
+- **Mini code:** `for (; i <= n; i += i & -i) tree[i] += delta;` is the whole update, and `for (; i > 0; i -= i & -i) sum += tree[i];` is the whole prefix query.
+- **Production:** analytics dashboards that total events over a time window as new events arrive, order-book depth in trading systems, and ranking features that count "how many users scored below you" all use Fenwick or segment trees.
+
+## Play with it
+Choose **Prefix / range query** and move *i*: which nodes light up for `i = 7`, and why those three? Then switch to **Point update** with `i = 3` and see the chain of nodes that must change. Try `i = 8` for both: why is a query for 8 a single node, while an update of item 1 touches four?
+
+## Try it
+Finish `update` so the tree stays correct. Then check that `range(2, 5)` equals the brute-force sum.
+
+<WebPlayground client:visible id="dsa-fenwick-segment-tree" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const vals = [3, 2, -1, 6, 5, 4, -3, 3];\nconst n = vals.length;\nconst tree = new Array(n + 1).fill(0);\nfunction update(i, delta) {\n  // TODO: for (; i <= n; i += i & -i) tree[i] += delta;\n}\nfunction prefix(i) {\n  let s = 0;\n  for (; i > 0; i -= i & -i) s += tree[i];\n  return s;\n}\nvals.forEach((v, k) => update(k + 1, v));\nconsole.log('range(2,5) =', prefix(5) - prefix(1), 'expected', vals.slice(1, 5).reduce((a, b) => a + b));",
+}} />
+
+## Common mistakes
+- Using 0-based indexes with a Fenwick tree. `lowbit(0)` is 0, so the loops never move. Shift to 1-based.
+- Updating with the **new value** instead of the **difference** from the old value.
+- Forgetting to compress values to small ranks before using them as Fenwick indexes.
+- Getting the range formula wrong: it is `prefix(r) - prefix(l - 1)`.
+- Building a segment tree too small. Allocate 4n entries for a recursive layout.
+
+## Interview angle
+Say why the simple options fail: prefix sums make updates O(n), a plain array makes queries O(n). Then name the tool: "Fenwick tree for sums with point updates, segment tree when I need min/max or range updates", and state O(log n) per operation, O(n) space. Typical problems: Range Sum Query Mutable, Count of Smaller Numbers After Self, Reverse Pairs, Range Sum Query 2D, The Skyline Problem. Always mention coordinate compression for counting problems.
+
+## Recap
+- Fenwick and segment trees give O(log n) range queries and point updates.
+- Fenwick node `i` covers `lowbit(i)` items ending at `i`; walk down with `i -= lowbit(i)`, up with `i += lowbit(i)`.
+- Range sum is `prefix(r) - prefix(l - 1)`; updates add the difference.
+- Segment trees store any combinable answer (min, max, gcd) per range.
+- Index a Fenwick tree by value rank to count smaller or larger earlier values.
+
+## Quiz

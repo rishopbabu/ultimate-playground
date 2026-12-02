@@ -1,0 +1,43 @@
+id: range-sum-query-mutable
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Range Sum Query (with Updates)"
+difficulty: medium
+level: D4
+topics: ["fenwick-tree", "segment-tree", "design"]
+tier: 1
+patterns: ["binary-indexed-tree"]
+statement: |
+  Build a class `NumArray` that holds a list of integers and supports two operations: `update(index, val)` sets the value at an index, and `sumRange(left, right)` returns the sum of the values from `left` to `right`, both included.
+  Both operations must be fast even with many calls, so adding up the range one item at a time is too slow.
+  Tests call it as a script of operations: the first entry creates the object (its argument is the starting list), the rest are method calls, and the expected list holds each call's result (null where nothing is returned).
+constraints: ["1 <= n <= 30000", "Up to 30000 operations"]
+examples:
+  - { input: "NumArray([1,3,5]), sumRange(0,2), update(1,2), sumRange(0,2)", output: "null, 9, null, 8" }
+signature:
+  name: NumArray
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["update(index, val)", "sumRange(left, right)"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["NumArray", "sumRange", "update", "sumRange"], "args": [[[1, 3, 5]], [0, 2], [1, 2], [0, 2]]}}, "expected": [null, 9, null, 8]}
+  - {"input": {"script": {"ops": ["NumArray", "sumRange", "sumRange"], "args": [[[7]], [0, 0], [0, 0]]}}, "expected": [null, 7, 7]}
+  - {"input": {"script": {"ops": ["NumArray", "update", "update", "sumRange", "sumRange"], "args": [[[-1, 2, -3, 4, -5]], [0, 10], [4, 5], [0, 4], [1, 3]]}}, "expected": [null, null, null, 18, 3]}
+  - {"input": {"script": {"ops": ["NumArray", "sumRange", "update", "sumRange", "update", "sumRange"], "args": [[[3, 2, -1, 6, 5, 4, -3, 3]], [2, 5], [3, 0], [2, 5], [7, 100], [0, 7]]}}, "expected": [null, 14, null, 8, null, 110]}
+  - {"input": {"script": {"ops": ["NumArray", "update", "sumRange", "sumRange"], "args": [[[1, 1, 1, 1]], [2, 1], [0, 3], [2, 2]]}}, "expected": [null, null, 4, 1]}
+  - {"input": {"script": {"ops": ["NumArray", "sumRange", "update", "sumRange"], "args": [[[5, 5]], [0, 1], [0, -5], [0, 1]]}}, "expected": [null, 10, null, 0]}
+hints:
+  - "A running prefix-sum array makes sumRange instant, but what does an update cost?"
+  - "Changing one value shifts every prefix after it: O(n) per update. You need a structure where both operations are cheap."
+  - "A Fenwick tree (or segment tree) stores partial sums over power-of-two sized blocks."
+  - "Update: add the difference to O(log n) nodes. Query: prefix(right + 1) - prefix(left), each prefix touching O(log n) nodes."
+approaches:
+  - {"name": "Prefix sums", "time": "O(1) query, O(n) update", "space": "O(n)", "explanation": "Fast reads, slow writes."}
+  - {"name": "Fenwick or segment tree", "time": "O(log n) for both", "space": "O(n)", "explanation": "Balanced cost for reads and writes."}
+realWorld:
+  - "A live leaderboard that totals scores over a range of ranks"
+  - "A spreadsheet total that updates as cells change"
+  - "Analytics counters summed over a time range as new data arrives"
+followUps: ["Support a 2D grid (sum of a rectangle)."]

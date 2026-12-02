@@ -123,5 +123,9 @@
   "word-dictionary": "/dsa/python/word-dictionary",
   "dsa-linked-lists": "/learn/dsa/dsa-linked-lists",
   "dsa-trees": "/learn/dsa/dsa-trees",
-  "dsa-two-pointers-sliding-window": "/learn/dsa/dsa-two-pointers-sliding-window"
+  "dsa-two-pointers-sliding-window": "/learn/dsa/dsa-two-pointers-sliding-window",
+  "dsa-fenwick-segment-tree": "/learn/dsa/dsa-fenwick-segment-tree",
+  "count-smaller-after-self": "/dsa/python/count-smaller-after-self",
+  "range-sum-query-mutable": "/dsa/python/range-sum-query-mutable",
+  "reverse-pairs": "/dsa/python/reverse-pairs"
 }

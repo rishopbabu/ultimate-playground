@@ -1,0 +1,59 @@
+lesson: dsa-fenwick-segment-tree
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does a prefix-sum array cost for a point update?"
+    options:
+      - { id: a, text: "O(n): every later prefix changes", correct: true }
+      - { id: b, text: "O(1)", why: "That is the query cost, not the update cost." }
+      - { id: c, text: "O(log n)", why: "That is what Fenwick and segment trees achieve." }
+    explanation: "That is why we need a tree when there are many updates and many queries."
+  - id: q2
+    type: single
+    prompt: "What is lowbit(12)?"
+    options:
+      - { id: a, text: "4", correct: true }
+      - { id: b, text: "12", why: "That is the number itself." }
+      - { id: c, text: "2", why: "12 is 1100 in binary; the lowest set bit is 4." }
+    explanation: "i & -i keeps only the lowest 1 bit."
+  - id: q3
+    type: single
+    prompt: "How does a Fenwick prefix query move from index i?"
+    options:
+      - { id: a, text: "i -= lowbit(i), until i is 0", correct: true }
+      - { id: b, text: "i += lowbit(i), until i exceeds n", why: "That is the update direction." }
+      - { id: c, text: "i -= 1, until i is 0", why: "That would visit O(n) nodes." }
+    explanation: "Each step strips the lowest set bit, so at most log n nodes are visited."
+  - id: q4
+    type: single
+    prompt: "To change item i by delta in a Fenwick tree, you…"
+    options:
+      - { id: a, text: "Add delta to tree[i], then to tree[i + lowbit(i)], and so on", correct: true }
+      - { id: b, text: "Set tree[i] to the new value", why: "Nodes hold block sums, not single values." }
+      - { id: c, text: "Rebuild the whole tree", why: "That would be O(n log n)." }
+    explanation: "Those nodes are the ones whose blocks contain item i."
+  - id: q5
+    type: single
+    prompt: "How do you compute the sum of items l to r?"
+    options:
+      - { id: a, text: "prefix(r) - prefix(l - 1)", correct: true }
+      - { id: b, text: "prefix(r) - prefix(l)", why: "That would leave out item l." }
+      - { id: c, text: "prefix(r) + prefix(l)", why: "Sums of prefixes do not give a range." }
+    explanation: "Subtract everything before l from everything up to r."
+  - id: q6
+    type: single
+    prompt: "When would you pick a segment tree over a Fenwick tree?"
+    options:
+      - { id: a, text: "When you need range minimum/maximum or range updates", correct: true }
+      - { id: b, text: "When you only need prefix sums", why: "A Fenwick tree is simpler and faster there." }
+      - { id: c, text: "When the list never changes", why: "Then prefix sums or a sparse table are enough." }
+    explanation: "Segment trees can store any combinable value per range."
+  - id: q7
+    type: single
+    prompt: "In Count of Smaller Numbers After Self, why compress the values to ranks first?"
+    options:
+      - { id: a, text: "So they can be used as small Fenwick indexes from 1 to the number of distinct values", correct: true }
+      - { id: b, text: "To sort the output", why: "The output keeps the original order." }
+      - { id: c, text: "To remove duplicates from the answer", why: "Duplicates still count as 'not smaller'." }
+    explanation: "Raw values can be negative or huge; ranks are compact and positive."
