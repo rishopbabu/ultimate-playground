@@ -38,7 +38,7 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
 
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
-Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table)
+Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking)
 Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, best-time-to-buy-sell-stock, valid-parentheses, binary-search, missing-number, majority-element (D1) · maximum-subarray, climbing-stairs (D2)
 Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
 Complexity Lab v1 ✅ (/labs + Big-O lesson; JS in a Worker, 3 challenges, log-log plot, fitted exponent)

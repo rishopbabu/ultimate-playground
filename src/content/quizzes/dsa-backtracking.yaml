@@ -1,0 +1,51 @@
+lesson: dsa-backtracking
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What are the three beats of backtracking?"
+    options:
+      - { id: a, text: "Choose, explore, undo", correct: true }
+      - { id: b, text: "Sort, search, return", why: "That is not the pattern." }
+      - { id: c, text: "Split, merge, sort", why: "That describes merge sort." }
+    explanation: "Make a choice, recurse, then remove the choice."
+  - id: q2
+    type: single
+    prompt: "Your saved subsets all end up identical. What is the likely bug?"
+    options:
+      - { id: a, text: "You saved the path itself instead of a copy", correct: true }
+      - { id: b, text: "The array was too short", why: "Length does not cause identical answers." }
+      - { id: c, text: "You used recursion", why: "Recursion is correct here." }
+    explanation: "The shared path keeps changing, so every saved reference shows its final state."
+  - id: q3
+    type: single
+    prompt: "How many subsets does a list of 5 distinct numbers have?"
+    options:
+      - { id: a, text: "32", correct: true }
+      - { id: b, text: "25", why: "That is 5 squared." }
+      - { id: c, text: "120", why: "That is 5 factorial, the number of permutations." }
+    explanation: "Each value is either in or out: 2⁵."
+  - id: q4
+    type: single
+    prompt: "What does pruning do?"
+    options:
+      - { id: a, text: "Abandons a branch as soon as it cannot lead to a valid answer", correct: true }
+      - { id: b, text: "Sorts the answers", why: "Pruning is about skipping work." }
+      - { id: c, text: "Removes duplicate answers after the search", why: "That is cleaning up, not pruning." }
+    explanation: "Skipping doomed branches saves most of the work."
+  - id: q5
+    type: single
+    prompt: "In Generate Parentheses, when may you add a closing bracket?"
+    options:
+      - { id: a, text: "Only when there are more opening than closing brackets so far", correct: true }
+      - { id: b, text: "Any time", why: "That would allow \")(\"." }
+      - { id: c, text: "Only at the end", why: "Closers are needed throughout the string." }
+    explanation: "Otherwise there is nothing for it to close."
+  - id: q6
+    type: single
+    prompt: "In Combination Sum, why do you recurse starting at the current index instead of 0?"
+    options:
+      - { id: a, text: "So the same combination is not produced again in a different order", correct: true }
+      - { id: b, text: "To make the code shorter", why: "It changes the answers, not just the length." }
+      - { id: c, text: "Because indexes cannot be reused", why: "Reuse is allowed in that problem." }
+    explanation: "Only moving forward means each combination appears once."

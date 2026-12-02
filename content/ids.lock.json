@@ -100,5 +100,6 @@
   "number-of-provinces": "/dsa/python/number-of-provinces",
   "partition-equal-subset-sum": "/dsa/python/partition-equal-subset-sum",
   "rotting-oranges": "/dsa/python/rotting-oranges",
-  "shortest-path-binary-matrix": "/dsa/python/shortest-path-binary-matrix"
+  "shortest-path-binary-matrix": "/dsa/python/shortest-path-binary-matrix",
+  "dsa-backtracking": "/learn/dsa/dsa-backtracking"
 }

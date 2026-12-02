@@ -1,0 +1,76 @@
+---
+id: dsa-backtracking
+title: "Backtracking"
+track: dsa
+level: D3
+module: backtracking
+order: 1
+estMinutes: 25
+prerequisites: [dsa-recursion]
+tags: [backtracking, recursion, subsets, permutations, pruning]
+runner: js
+status: preview
+visuals: [backtracking]
+playables: [backtracking]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Backtracking** builds an answer one choice at a time. After each choice it explores what comes next. When a path is finished, or cannot work, it **undoes** the last choice and tries the next one.
+
+Every backtracking solution follows the same three beats: **choose → explore → undo**.
+
+<Callout kind="concept">Exploring a maze with chalk. At each junction you pick a corridor and mark it. At a dead end you walk back, rub out your mark, and try the next corridor.</Callout>
+
+## Why do we need it?
+Some problems ask for *every* arrangement that fits some rules: all subsets, all orderings, all ways to make a target, all valid brackets. There is no formula, so we have to generate them. Backtracking does it without wasting effort: it **prunes** a branch the moment it is clearly doomed, instead of building every possibility and checking afterwards. That difference can turn an impossible search into a fast one.
+
+## How does it work?
+1. Keep a **path**: the choices made so far.
+2. **Base case:** if the path is a complete answer, save a *copy* of it.
+3. **Choose:** for each option that is allowed now, add it to the path.
+4. **Explore:** recurse to make the next choice.
+5. **Undo:** remove the option from the path (and from any "used" marker) so the next option starts from the same state.
+6. **Prune:** skip options that break a rule, such as a number that overshoots the target or a `)` with nothing to close.
+7. **Cost:** the number of answers times the work to build each one. Subsets: O(n · 2ⁿ). Permutations: O(n · n!). Pruning does not change the worst case, but it often removes most of the work.
+
+## See it
+<Visual id="backtracking" />
+
+## Real-world examples
+- **Everyday:** planning a holiday itinerary: choose a city, then the next, and when a choice leaves no time or money left, back up and swap one city out.
+- **Mini code:** `function go(path) { if (done(path)) return out.push([...path]); for (const x of options(path)) { path.push(x); go(path); path.pop(); } }` is the whole pattern.
+- **Production:** a sudoku solver places a digit, recurses, and removes it if the board becomes impossible. Route planners and configuration checkers use the same search with smarter pruning.
+
+## Play with it
+Pick **Subsets** and step through with n = 3. Watch the path grow when a value is chosen and shrink on *Undo*. Then pick **Balanced parentheses** with n = 3 and look for the *Prune* steps: which branches does the rule cut off? Count the saved answers and compare with `2ⁿ`, `n!` and 5.
+
+## Try it
+The function below should print all subsets of `[1, 2, 3]`, but every answer prints as the same list. Find the missing copy and the missing undo.
+
+<WebPlayground client:visible id="dsa-backtracking" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const nums = [1, 2, 3];\nconst out = [];\nconst path = [];\nfunction go(start) {\n  out.push(path);            // bug: this saves the SAME array every time\n  for (let i = start; i < nums.length; i++) {\n    path.push(nums[i]);\n    go(i + 1);\n    // bug: nothing undoes the choice here\n  }\n}\ngo(0);\nconsole.log(JSON.stringify(out));",
+}} />
+
+## Common mistakes
+- Saving the path itself instead of a **copy**, so every saved answer changes as the path changes.
+- Forgetting to undo, so later branches start from a dirty state.
+- Not undoing the "used" marker as well as the path in permutations.
+- Pruning too late: checking only at the end instead of as soon as a rule is broken.
+- Producing the same combination in different orders because the loop restarts from index 0 instead of the current index.
+
+## Interview angle
+When a question says "return all", "list every" or "generate", think backtracking. Say the choices, the rule that ends a branch, and the pruning rule out loud. State the cost as answers × work per answer. Interviewers love follow-ups: handle duplicate input values, use each item at most once, or count the answers without listing them (often a DP problem).
+
+## Recap
+- Backtracking is choose, explore, undo on a shared path.
+- Save a copy of the path when it is a complete answer.
+- Pruning cuts doomed branches early; it is where the speed comes from.
+- Subsets give 2ⁿ answers, permutations n!, balanced brackets a Catalan number.
+- Practise with Subsets, Permutations, Combination Sum and Generate Parentheses.
+
+## Quiz
