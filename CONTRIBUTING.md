@@ -8,7 +8,7 @@ Thanks for helping. The bar is **quality over quantity**: one excellent lesson b
 2. **Problem tests are append-only.** Add new tests and bump `revision`; never change or delete existing ones.
 3. **Original wording only.** Don't copy problem statements or explanations from LeetCode, books or vendor docs. Common problem names are fine.
 4. **Design tokens only.** No raw hex/rgb colours in components or lessons; use the tokens in `src/styles/tokens.css`. (Lesson text that *teaches* colour syntax can mark the line with `{/* design-ok */}`.)
-5. **New work ships as `status: preview`.** A maintainer promotes it to `stable` after review.
+5. **New work ships as `status: preview`.** A maintainer promotes it to `stable` after review: `pnpm review` writes a checklist to `content/REVIEW.md`; tick `[x]` the items you reviewed and run `pnpm promote` (or `pnpm promote lesson:<id> problem:<id>`; add `--dry` to preview).
 6. Run **`pnpm check`** before opening a PR.
 
 ## Adding a lesson

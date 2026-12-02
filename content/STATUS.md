@@ -60,4 +60,5 @@ Tools ✅: capacity calculator · request journey · availability · scaling · 
 Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ✅ · README/CONTRIBUTING/licences ✅ · 404 + footer + meta ✅ · Netlify headers ✅ · Mobile (375px) overflow check ✅
 Level exams ✅ (/dsa/exam/D1, D2, D3 and D4: mixed quiz + 3 timed problems + timer)
 Static a11y lint ✅ (`pnpm a11y` after `pnpm build`, also in CI: lang, title, h1, heading order, alt, names, labels, duplicate ids)
+Review tooling ✅ (`pnpm review` → tick items in content/REVIEW.md → `pnpm promote`)
 Before public launch ⬜: manual keyboard + screen-reader pass, real-browser check of every visual, human review → `status: stable`, connect Netlify

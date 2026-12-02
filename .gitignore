@@ -14,6 +14,9 @@ claude.md
 CLAUDE.local.md
 .claude/
 
+# Generated review checklist (rebuild with `pnpm review`)
+content/REVIEW.md
+
 # Environment & secrets
 .env
 .env.*

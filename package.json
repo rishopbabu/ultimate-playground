@@ -12,6 +12,8 @@
     "check": "pnpm typecheck && pnpm ids && pnpm design && pnpm content && pnpm solutions && pnpm test",
     "design": "node scripts/check-design.mjs",
     "a11y": "node scripts/check-a11y.mjs",
+    "review": "node scripts/review-report.mjs",
+    "promote": "node scripts/promote.mjs",
     "solutions": "node scripts/validate-solutions.ts",
     "content": "node scripts/lint-content.ts"
   },

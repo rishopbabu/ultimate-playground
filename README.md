@@ -27,6 +27,7 @@ Requires Node 22+ and pnpm. Python 3 is needed only for `pnpm check` (it verifie
 | `pnpm build` | Static site in `dist/` + Pagefind search index |
 | `pnpm preview` | Serve the production build (search works here, not in dev) |
 | `pnpm a11y` | Static accessibility lint of the built pages (run `pnpm build` first; also runs in CI) |
+| `pnpm review` / `pnpm promote` | Write a review checklist of all `preview` content; promote the items you ticked to `stable` |
 | `pnpm check` | Type check, ID lock, design tokens and contrast, lesson linter, solution validator and unit tests: **run before every commit** |
 
 ## How it's built
