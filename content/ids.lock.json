@@ -131,5 +131,9 @@
   "dsa-dijkstra-mst": "/learn/dsa/dsa-dijkstra-mst",
   "min-cost-connect-points": "/dsa/python/min-cost-connect-points",
   "network-delay-time": "/dsa/python/network-delay-time",
-  "path-minimum-effort": "/dsa/python/path-minimum-effort"
+  "path-minimum-effort": "/dsa/python/path-minimum-effort",
+  "dsa-kmp-string-search": "/learn/dsa/dsa-kmp-string-search",
+  "find-first-occurrence": "/dsa/python/find-first-occurrence",
+  "longest-happy-prefix": "/dsa/python/longest-happy-prefix",
+  "shortest-palindrome": "/dsa/python/shortest-palindrome"
 }

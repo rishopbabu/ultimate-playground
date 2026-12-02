@@ -1,0 +1,45 @@
+id: longest-happy-prefix
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Happy Prefix"
+difficulty: hard
+level: D4
+topics: ["strings", "kmp"]
+tier: 1
+patterns: ["kmp", "failure-table"]
+statement: |
+  A happy prefix is a non-empty prefix of a string that is also a suffix of it, and is shorter than the whole string.
+  Return the longest happy prefix of the given string, or an empty string if there is none.
+constraints: ["1 <= length <= 100000", "Lowercase letters"]
+examples:
+  - { input: "s = \"level\"", output: "\"l\"" }
+  - { input: "s = \"ababab\"", output: "\"abab\"" }
+signature:
+  name: longestPrefix
+  params: [{"name": "s", "type": "string"}]
+  returns: "string"
+compareMode: exact
+tests:
+  - {"input": {"s": "level"}, "expected": "l"}
+  - {"input": {"s": "ababab"}, "expected": "abab"}
+  - {"input": {"s": "a"}, "expected": ""}
+  - {"input": {"s": "abc"}, "expected": ""}
+  - {"input": {"s": "aaaa"}, "expected": "aaa"}
+  - {"input": {"s": "abcabcabc"}, "expected": "abcabc"}
+  - {"input": {"s": "abacaba"}, "expected": "aba"}
+  - {"input": {"s": "leetcodeleet"}, "expected": "leet"}
+  - {"input": {"s": "bba"}, "expected": ""}
+hints:
+  - "Look at the shortest cases: which prefixes of 'ababab' also end the string?"
+  - "The KMP failure table stores exactly this for every prefix."
+  - "The last entry of the table is the length of the longest prefix of the whole string that is also its suffix."
+  - "Build the table, then return the first table[last] characters."
+approaches:
+  - {"name": "Compare every length", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Check each prefix against the suffix."}
+  - {"name": "KMP failure table", "time": "O(n)", "space": "O(n)", "explanation": "The last table entry is the answer length."}
+realWorld:
+  - "Detecting repeating structure in a string"
+  - "Finding the period of a repeating signal"
+  - "Preprocessing for fast pattern matching"
+followUps: ["Find the shortest repeating unit of the string."]

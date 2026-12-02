@@ -1,0 +1,45 @@
+id: shortest-palindrome
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Shortest Palindrome"
+difficulty: hard
+level: D4
+topics: ["strings", "kmp", "palindrome"]
+tier: 1
+patterns: ["kmp", "failure-table"]
+statement: |
+  You may add characters only to the front of a string. Return the shortest palindrome you can make this way.
+constraints: ["0 <= length <= 50000"]
+examples:
+  - { input: "s = \"aacecaaa\"", output: "\"aaacecaaa\"" }
+  - { input: "s = \"abcd\"", output: "\"dcbabcd\"" }
+signature:
+  name: shortestPalindrome
+  params: [{"name": "s", "type": "string"}]
+  returns: "string"
+compareMode: exact
+tests:
+  - {"input": {"s": "aacecaaa"}, "expected": "aaacecaaa"}
+  - {"input": {"s": "abcd"}, "expected": "dcbabcd"}
+  - {"input": {"s": ""}, "expected": ""}
+  - {"input": {"s": "a"}, "expected": "a"}
+  - {"input": {"s": "aba"}, "expected": "aba"}
+  - {"input": {"s": "ab"}, "expected": "bab"}
+  - {"input": {"s": "abb"}, "expected": "bbabb"}
+  - {"input": {"s": "racecar"}, "expected": "racecar"}
+  - {"input": {"s": "aabba"}, "expected": "abbaabba"}
+  - {"input": {"s": "zazzaq"}, "expected": "qazzazzaq"}
+hints:
+  - "Find the longest prefix of s that is already a palindrome."
+  - "Everything after that prefix must be mirrored and put in front."
+  - "Finding the longest palindromic prefix quickly is the hard part. Try s + '#' + reverse(s)."
+  - "The last value of the KMP failure table of that combined string is the length of the longest palindromic prefix."
+approaches:
+  - {"name": "Check each prefix", "time": "O(n\u00b2)", "space": "O(1)", "explanation": "Test every prefix for being a palindrome."}
+  - {"name": "KMP on s + '#' + reverse(s)", "time": "O(n)", "space": "O(n)", "explanation": "The failure table finds the longest palindromic prefix."}
+realWorld:
+  - "Making a string symmetric for checksum or display"
+  - "Pattern analysis in text and DNA"
+  - "Teaching why preprocessing a pattern pays off"
+followUps: ["Add characters to the end instead of the front."]

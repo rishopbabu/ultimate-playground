@@ -1,0 +1,46 @@
+id: find-first-occurrence
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Find the First Occurrence of a String"
+difficulty: medium
+level: D4
+topics: ["strings", "kmp", "pattern-matching"]
+tier: 1
+patterns: ["kmp"]
+statement: |
+  Given two strings, return the index of the first place where the second string (the needle) appears inside the first (the haystack), or -1 if it never does.
+  An empty needle matches at index 0.
+  Aim for time proportional to the combined length of the two strings, not their product.
+constraints: ["0 <= length <= 100000"]
+examples:
+  - { input: "haystack = \"sadbutsad\", needle = \"sad\"", output: "0" }
+  - { input: "haystack = \"leetcode\", needle = \"leeto\"", output: "-1" }
+signature:
+  name: strStr
+  params: [{"name": "haystack", "type": "string"}, {"name": "needle", "type": "string"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"haystack": "sadbutsad", "needle": "sad"}, "expected": 0}
+  - {"input": {"haystack": "leetcode", "needle": "leeto"}, "expected": -1}
+  - {"input": {"haystack": "abc", "needle": ""}, "expected": 0}
+  - {"input": {"haystack": "", "needle": "a"}, "expected": -1}
+  - {"input": {"haystack": "aaaaab", "needle": "aaab"}, "expected": 2}
+  - {"input": {"haystack": "mississippi", "needle": "issip"}, "expected": 4}
+  - {"input": {"haystack": "abcabcabcabd", "needle": "abcabd"}, "expected": 6}
+  - {"input": {"haystack": "a", "needle": "a"}, "expected": 0}
+  - {"input": {"haystack": "abababac", "needle": "ababac"}, "expected": 2}
+hints:
+  - "Checking every start position works but can be slow when the text repeats itself."
+  - "After a mismatch, part of what you matched may still be useful."
+  - "Precompute, for each pattern prefix, the longest proper prefix that is also a suffix (the failure table)."
+  - "On a mismatch, move the pattern index back using the table instead of moving the text index back."
+approaches:
+  - {"name": "Check every start", "time": "O(n*m)", "space": "O(1)", "explanation": "Simple but slow on repetitive text."}
+  - {"name": "KMP", "time": "O(n+m)", "space": "O(m)", "explanation": "The text index never goes backwards."}
+realWorld:
+  - "Find in page and editor search"
+  - "Scanning logs for a signature"
+  - "Detecting a DNA motif in a long sequence"
+followUps: ["Return every match, including overlapping ones."]

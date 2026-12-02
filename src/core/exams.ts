@@ -4,4 +4,5 @@ export const EXAMS: Record<string, { title: string; minutes: number; problems: s
   D1: { title: 'D1 Basics exam', minutes: 40, problems: ['valid-anagram', 'binary-search', 'majority-element'] },
   D2: { title: 'D2 Core exam', minutes: 60, problems: ['reverse-linked-list', 'validate-bst', 'longest-substring-no-repeat'] },
   D3: { title: 'D3 Intermediate exam', minutes: 75, problems: ['number-of-islands', 'longest-increasing-subsequence', 'course-schedule'] },
+  D4: { title: 'D4 Advanced exam', minutes: 90, problems: ['count-smaller-after-self', 'network-delay-time', 'shortest-palindrome'] },
 };

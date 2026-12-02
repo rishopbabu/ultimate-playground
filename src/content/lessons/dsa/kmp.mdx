@@ -1,0 +1,75 @@
+---
+id: dsa-kmp-string-search
+title: "String Search: KMP"
+track: dsa
+level: D4
+module: advanced
+order: 3
+estMinutes: 25
+prerequisites: [big-o-notation, dsa-two-pointers-sliding-window]
+tags: [kmp, strings, pattern-matching, failure-table]
+runner: js
+status: preview
+visuals: [kmp]
+playables: [kmp]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**String search** asks: where does a short **pattern** appear inside a long **text**? The obvious method tries every start position and compares letter by letter. The **Knuth–Morris–Pratt (KMP)** algorithm does the same job in a single pass over the text, **O(n + m)**, by never throwing away what a failed attempt already taught it.
+
+KMP prepares a small **failure table** (also called the prefix function or LPS) for the pattern. `lps[i]` is the length of the longest proper prefix of `pattern[0..i]` that is also a suffix of it.
+
+<Callout kind="concept">Reading a book looking for a phrase. When you spot "abcab" and the next letter is wrong, you do not restart from the second letter: you know the last "ab" you just read could already be the start of the phrase, so you carry on from there.</Callout>
+
+## Why do we need it?
+The naive search can degrade to **O(n · m)**: searching for `aaaab` in a text of thousands of `a`s re-reads the same letters again and again. For long logs, DNA, or a search-as-you-type box, that is the difference between instant and painfully slow. The idea behind KMP, *preprocess the pattern so a mismatch tells you where to resume*, also appears in the Z-function, Aho–Corasick and many interview tricks.
+
+## How does it work?
+1. **Build the failure table.** Walk the pattern with `i` and a running length `k`. If `p[i] === p[k]`, extend: `k++`. If not, fall back with `k = table[k - 1]` until it matches or `k` is 0. Set `table[i] = k`. This is O(m).
+2. **Search the text.** Keep `i` (text) and `j` (pattern). If the letters match, advance both. If `j` reaches the pattern's length, you have a match at `i - j`; set `j = table[j - 1]` to allow overlapping matches.
+3. **On a mismatch** with `j > 0`: set `j = table[j - 1]` and compare the *same* text letter again. With `j = 0`, move `i` forward.
+4. **The text index never moves backwards.** Each step either advances `i` or shrinks `j`, and `j` can only shrink as often as it has grown, so the search is **O(n)**, and the whole algorithm **O(n + m)** time and **O(m)** space.
+5. **Reuse the table for other problems.** The last table value of a string is the length of its **longest happy prefix** (a prefix that is also a suffix). Running it on `s + "#" + reverse(s)` finds the **longest palindromic prefix**, which gives the shortest palindrome by adding letters at the front.
+6. **Rolling hash (Rabin–Karp)** is the other classic approach: slide a window and update a hash in O(1); equal hashes are then verified. It shines when searching for many patterns at once.
+
+## See it
+<Visual id="kmp" />
+
+## Real-world examples
+- **Everyday:** the "find on page" box in your browser, which must keep up as you type into a long document.
+- **Mini code:** `while (j && text[i] !== p[j]) j = table[j - 1];` is the whole KMP fallback: reuse the longest prefix that still fits.
+- **Production:** intrusion-detection systems scan network traffic for known byte signatures, bioinformatics tools search genomes for motifs, and editors and `grep`-style tools use KMP-family or similar linear-time matchers.
+
+## Play with it
+Keep the default text and pattern and step through. When does `j` fall back instead of the text moving back? Then try `aaaaab` as the text and `aaab` as the pattern, and compare the **KMP comparisons** with the **naive** count in the caption. Finally try a pattern with no repeats, like `abcd`: what does the failure table look like, and does KMP still help?
+
+## Try it
+Complete the failure-table builder and check it against the visual (the table for `ababaca` is `0 0 1 2 3 0 1`).
+
+<WebPlayground client:visible id="dsa-kmp-string-search" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function failureTable(p) {\n  const table = new Array(p.length).fill(0);\n  let k = 0;\n  for (let i = 1; i < p.length; i++) {\n    // TODO: while k > 0 and p[i] !== p[k], fall back: k = table[k - 1]\n    if (p[i] === p[k]) k++;\n    table[i] = k;\n  }\n  return table;\n}\nconsole.log(failureTable('ababaca').join(' '), '(expected: 0 0 1 2 3 0 1)');",
+}} />
+
+## Common mistakes
+- Moving the text index **backwards** after a mismatch, which throws away the whole point of KMP.
+- Falling back with `table[j]` instead of `table[j - 1]` (off by one).
+- Forgetting to fall back after a full match, which misses overlapping matches such as `aa` in `aaaa`.
+- Using a separator that can appear in the strings when combining them (`s + "#" + reverse(s)`).
+- Reaching for KMP when `indexOf` is fine: use the built-in unless you need the technique or the table.
+
+## Interview angle
+Start with the naive solution and its worst case, then explain that a mismatch should not discard what you learned. Define the failure table in one sentence ("longest proper prefix that is also a suffix"), state O(n + m) time and O(m) space, and be ready to trace a small example on a whiteboard. Typical problems: Find the Index of the First Occurrence in a String, Longest Happy Prefix, Shortest Palindrome, Repeated String Match.
+
+## Recap
+- KMP finds a pattern in a text in O(n + m) by never moving the text index backwards.
+- The failure table says how far the pattern index falls back after a mismatch.
+- Build the table by matching the pattern against itself.
+- The table's last value is the longest prefix that is also a suffix.
+- The same table solves Longest Happy Prefix and Shortest Palindrome.
+
+## Quiz

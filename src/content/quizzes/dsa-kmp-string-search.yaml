@@ -1,0 +1,59 @@
+lesson: dsa-kmp-string-search
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is the worst-case time of the naive substring search on a text of length n and a pattern of length m?"
+    options:
+      - { id: a, text: "O(n · m)", correct: true }
+      - { id: b, text: "O(n + m)", why: "That is KMP." }
+      - { id: c, text: "O(log n)", why: "Nothing is halved in the naive search." }
+    explanation: "On repetitive text it re-compares the same letters many times."
+  - id: q2
+    type: single
+    prompt: "What does lps[i] store?"
+    options:
+      - { id: a, text: "The length of the longest proper prefix of pattern[0..i] that is also a suffix of it", correct: true }
+      - { id: b, text: "The index of the previous equal letter", why: "It is a length, not a position of a letter." }
+      - { id: c, text: "The number of times the letter appears", why: "It is about prefixes and suffixes, not counts." }
+    explanation: "It tells KMP how much of the match can be reused."
+  - id: q3
+    type: single
+    prompt: "On a mismatch with j > 0, KMP sets j to…"
+    options:
+      - { id: a, text: "table[j - 1], and keeps the text index where it is", correct: true }
+      - { id: b, text: "0, and moves the text index back", why: "That is the naive method and loses the speed-up." }
+      - { id: c, text: "table[j], and moves the text index forward", why: "That is off by one." }
+    explanation: "The text index never moves backwards."
+  - id: q4
+    type: single
+    prompt: "Total time of KMP including building the table?"
+    options:
+      - { id: a, text: "O(n + m)", correct: true }
+      - { id: b, text: "O(n · m)", why: "That is the naive worst case." }
+      - { id: c, text: "O(m²)", why: "Building the table is linear too." }
+    explanation: "j can only shrink as often as it has grown, so both phases are linear."
+  - id: q5
+    type: single
+    prompt: "After a full match, why set j = table[j - 1] instead of j = 0?"
+    options:
+      - { id: a, text: "To still find overlapping matches", correct: true }
+      - { id: b, text: "To save memory", why: "Memory use is unchanged." }
+      - { id: c, text: "To stop the search", why: "The search continues." }
+    explanation: "'aa' occurs three times in 'aaaa' because matches can overlap."
+  - id: q6
+    type: single
+    prompt: "What does the last value of the failure table of a string give you?"
+    options:
+      - { id: a, text: "The length of its longest happy prefix (a prefix that is also a suffix)", correct: true }
+      - { id: b, text: "The number of letters in the string", why: "That is the string's length." }
+      - { id: c, text: "The first index of the pattern", why: "That belongs to the search, not the table." }
+    explanation: "It is the longest proper border of the whole string."
+  - id: q7
+    type: single
+    prompt: "To find the longest palindromic prefix of s with KMP, which string do you build the table for?"
+    options:
+      - { id: a, text: "s + \"#\" + reverse(s)", correct: true }
+      - { id: b, text: "reverse(s) only", why: "A table of the reverse alone does not compare it with s." }
+      - { id: c, text: "s + s", why: "That finds repeats, not palindromic prefixes." }
+    explanation: "A prefix of s that equals a suffix of reverse(s) is exactly a palindromic prefix."
