@@ -146,5 +146,9 @@
   "permutation-sequence": "/dsa/python/permutation-sequence",
   "dsa-amortized-analysis": "/learn/dsa/dsa-amortized-analysis",
   "max-frequency-stack": "/dsa/python/max-frequency-stack",
-  "queue-using-stacks": "/dsa/python/queue-using-stacks"
+  "queue-using-stacks": "/dsa/python/queue-using-stacks",
+  "dsa-hard-problems": "/learn/dsa/dsa-hard-problems",
+  "minimum-window-substring": "/dsa/python/minimum-window-substring",
+  "regular-expression-matching": "/dsa/python/regular-expression-matching",
+  "russian-doll-envelopes": "/dsa/python/russian-doll-envelopes"
 }

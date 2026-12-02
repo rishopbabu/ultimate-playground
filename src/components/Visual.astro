@@ -45,7 +45,8 @@ import Kmp from '../visuals/Kmp';
 import BitmaskDp from '../visuals/BitmaskDp';
 import NumberTheory from '../visuals/NumberTheory';
 import Amortized from '../visuals/Amortized';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import Hardness from '../visuals/Hardness';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -92,3 +93,4 @@ const { id, preset } = Astro.props;
 {id === 'bitmask-dp' && <BitmaskDp client:visible />}
 {id === 'number-theory' && <NumberTheory client:visible />}
 {id === 'amortized' && <Amortized client:visible />}
+{id === 'hardness' && <Hardness client:visible />}

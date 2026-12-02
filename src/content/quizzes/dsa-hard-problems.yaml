@@ -1,0 +1,51 @@
+lesson: dsa-hard-problems
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does it mean for a problem to be in NP?"
+    options:
+      - { id: a, text: "A proposed answer can be verified in polynomial time", correct: true }
+      - { id: b, text: "It cannot be solved in polynomial time", why: "Problems in P are also in NP, and P problems are solved in polynomial time." }
+      - { id: c, text: "It has no solution", why: "NP problems usually do have solutions." }
+    explanation: "NP is about checking answers, not about being impossible to solve."
+  - id: q2
+    type: single
+    prompt: "What is the relationship between P and NP?"
+    options:
+      - { id: a, text: "Every problem in P is also in NP; whether the reverse holds is the open P vs NP question", correct: true }
+      - { id: b, text: "P and NP have nothing in common", why: "P is contained in NP." }
+      - { id: c, text: "It has been proved that P ≠ NP", why: "It is still unproven." }
+    explanation: "If you can solve it quickly you can certainly check it quickly."
+  - id: q3
+    type: single
+    prompt: "A problem is NP-complete. If someone found a fast algorithm for it, what would follow?"
+    options:
+      - { id: a, text: "Fast algorithms for every problem in NP", correct: true }
+      - { id: b, text: "Nothing else would change", why: "NP-complete problems are all linked by reductions." }
+      - { id: c, text: "That problem would become unsolvable", why: "A fast algorithm makes it easier, not impossible." }
+    explanation: "Every NP problem can be reduced to an NP-complete one."
+  - id: q4
+    type: single
+    prompt: "Brute-force subset sum on n numbers examines up to how many subsets?"
+    options:
+      - { id: a, text: "2ⁿ", correct: true }
+      - { id: b, text: "n²", why: "That is the cost of checking, not searching." }
+      - { id: c, text: "n!", why: "That counts orderings, not subsets." }
+    explanation: "Each number is in or out of the subset."
+  - id: q5
+    type: single
+    prompt: "You meet an NP-hard problem with 10,000 inputs and a deadline. What is the sensible approach?"
+    options:
+      - { id: a, text: "Use a heuristic or approximation, and be honest that it is not guaranteed optimal", correct: true }
+      - { id: b, text: "Brute force every possibility", why: "The search space is astronomically large." }
+      - { id: c, text: "Claim it is impossible and give up", why: "Good approximate answers are usually possible." }
+    explanation: "Good enough, fast, with a stated trade-off."
+  - id: q6
+    type: single
+    prompt: "Greedy on [6, 5, 5] with target 10 takes 6 and stops. What does this show?"
+    options:
+      - { id: a, text: "A heuristic can miss the best answer (5 + 5 = 10)", correct: true }
+      - { id: b, text: "Greedy is always optimal", why: "This is a counterexample." }
+      - { id: c, text: "Subset sum has no solution", why: "5 + 5 reaches 10." }
+    explanation: "Fast rules come with no guarantee unless proven."

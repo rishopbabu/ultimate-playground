@@ -1,0 +1,43 @@
+id: russian-doll-envelopes
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Nesting Envelopes"
+difficulty: hard
+level: D5
+topics: ["dynamic-programming", "binary-search", "sorting"]
+tier: 1
+patterns: ["lis-after-sort"]
+statement: |
+  Each envelope is a pair [width, height]. One envelope fits inside another only if both its width and its height are strictly smaller. Envelopes cannot be rotated.
+  Return the largest number of envelopes that can be nested one inside the next.
+constraints: ["1 <= n <= 100000"]
+examples:
+  - { input: "envelopes = [[5,4],[6,4],[6,7],[2,3]]", output: "3", note: "[2,3] \u2192 [5,4] \u2192 [6,7]" }
+signature:
+  name: maxEnvelopes
+  params: [{"name": "envelopes", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"envelopes": [[5, 4], [6, 4], [6, 7], [2, 3]]}, "expected": 3}
+  - {"input": {"envelopes": [[1, 1], [1, 1], [1, 1]]}, "expected": 1}
+  - {"input": {"envelopes": [[1, 1]]}, "expected": 1}
+  - {"input": {"envelopes": [[1, 2], [2, 3], [3, 4], [4, 5]]}, "expected": 4}
+  - {"input": {"envelopes": [[4, 5], [4, 6], [6, 7], [2, 3], [1, 1]]}, "expected": 4}
+  - {"input": {"envelopes": [[1, 3], [3, 5], [6, 7], [6, 8], [8, 4], [9, 5]]}, "expected": 3}
+  - {"input": {"envelopes": [[2, 100], [3, 200], [4, 300], [5, 500], [5, 400], [5, 250], [6, 370], [6, 360], [7, 380]]}, "expected": 5}
+  - {"input": {"envelopes": [[10, 1], [9, 2], [8, 3]]}, "expected": 1}
+hints:
+  - "Sorting by width first removes one of the two conditions: now only the heights need to increase."
+  - "After sorting by width, the answer is the longest strictly increasing subsequence of the heights."
+  - "Careful with equal widths: they must not chain together. Sort equal widths by height descending."
+  - "Then run the O(n log n) LIS: keep a list of smallest tails and binary-search each height into it."
+approaches:
+  - {"name": "DP over pairs", "time": "O(n\u00b2)", "space": "O(n)", "explanation": "Best chain ending at each envelope."}
+  - {"name": "Sort + LIS with binary search", "time": "O(n log n)", "space": "O(n)", "explanation": "Reduce two dimensions to one."}
+realWorld:
+  - "Stacking nested boxes or packaging"
+  - "Ordering containers by two-dimensional size"
+  - "Chaining jobs that need more of two resources each time"
+followUps: ["Allow rotation of the envelopes."]

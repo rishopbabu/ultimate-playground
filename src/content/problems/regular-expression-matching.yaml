@@ -1,0 +1,47 @@
+id: regular-expression-matching
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Regular Expression Matching"
+difficulty: hard
+level: D5
+topics: ["dynamic-programming", "strings"]
+tier: 1
+patterns: ["dp-2d"]
+statement: |
+  Implement matching of a whole string s against a pattern p that supports two special characters: `.` matches any single character, and `*` means zero or more copies of the character before it.
+  The pattern must match the entire string, not just part of it.
+constraints: ["0 <= length <= 20", "Lowercase letters in s; lowercase letters, '.' and '*' in p", "'*' never starts the pattern and always follows a letter or '.'"]
+examples:
+  - { input: "s = \"aab\", p = \"c*a*b\"", output: "true", note: "c* matches nothing, a* matches aa" }
+  - { input: "s = \"mississippi\", p = \"mis*is*p*.\"", output: "false" }
+signature:
+  name: isMatch
+  params: [{"name": "s", "type": "string"}, {"name": "p", "type": "string"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"s": "aa", "p": "a"}, "expected": false}
+  - {"input": {"s": "aa", "p": "a*"}, "expected": true}
+  - {"input": {"s": "ab", "p": ".*"}, "expected": true}
+  - {"input": {"s": "aab", "p": "c*a*b"}, "expected": true}
+  - {"input": {"s": "mississippi", "p": "mis*is*p*."}, "expected": false}
+  - {"input": {"s": "", "p": "a*"}, "expected": true}
+  - {"input": {"s": "", "p": ""}, "expected": true}
+  - {"input": {"s": "abc", "p": "a.c"}, "expected": true}
+  - {"input": {"s": "aaa", "p": "a*a"}, "expected": true}
+  - {"input": {"s": "ab", "p": ".*c"}, "expected": false}
+  - {"input": {"s": "mississippi", "p": "mis*is*ip*."}, "expected": true}
+hints:
+  - "Think about matching prefixes: do the first i characters of s match the first j characters of p?"
+  - "If p[j] is an ordinary letter or '.', it must match one character and the rest must match."
+  - "If p[j] is '*', the letter before it can be used zero times (skip two pattern characters) or one more time (if it matches s[i], stay on the same pattern position)."
+  - "Fill a table ok[i][j]. Base: ok[0][0] is true, and a pattern like 'a*b*' can match the empty string."
+approaches:
+  - {"name": "Recursion with branching", "time": "exponential", "space": "O(m+n)", "explanation": "Tries both options at every '*'."}
+  - {"name": "2D DP table", "time": "O(m*n)", "space": "O(m*n)", "explanation": "Each prefix pair is solved once."}
+realWorld:
+  - "How search tools and editors match simple patterns"
+  - "Validating input formats"
+  - "The idea behind real regex engines"
+followUps: ["Add `+` (one or more)."]

@@ -1,0 +1,79 @@
+---
+id: dsa-hard-problems
+title: "Hard Problems: P, NP and Heuristics"
+track: dsa
+level: D5
+module: expert
+order: 1
+estMinutes: 20
+prerequisites: [big-o-notation, dsa-backtracking, dsa-greedy]
+tags: [complexity-theory, np-complete, heuristics, approximation]
+runner: js
+status: preview
+visuals: [hardness]
+playables: [hardness]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Some problems have fast algorithms (sorting, shortest paths). Others seem to need an enormous search, yet if someone **hands you an answer** you can check it quickly. Complexity theory sorts problems by how hard they are to *solve* versus how hard they are to *check*.
+
+- **P:** problems that can be **solved** in polynomial time (about n, n², n³ steps). Sorting, shortest paths, minimum spanning tree.
+- **NP:** problems whose answers can be **verified** in polynomial time. Every problem in P is also in NP.
+- **NP-complete:** the hardest problems in NP. If you found a fast algorithm for *one* of them, you would have one for *all* of them. Subset sum, the travelling salesman decision problem, graph colouring, and 3-SAT are NP-complete.
+- **P vs NP:** the famous open question: *is every problem that is easy to check also easy to solve?* Almost everyone believes the answer is no, but nobody has proved it.
+
+<Callout kind="concept">A jigsaw puzzle. Finding the arrangement can take ages, but if a friend shows you the finished picture you can see at a glance that it is right. NP is the club of problems that behave like that.</Callout>
+
+## Why do we need it?
+Knowing a problem is **NP-hard** changes what you do. Instead of burning a week hunting for a fast exact algorithm that almost certainly does not exist, you switch tactics: solve small inputs exactly, use a **heuristic** or **approximation** for big ones, or exploit a special structure in your data. In interviews and real engineering, spotting "this is secretly subset sum / TSP / scheduling" saves enormous time, and tells you when "good enough" is the honest answer.
+
+## How does it work?
+1. **Find versus check.** Subset sum asks: do some of these numbers add up to a target? Finding means trying subsets, up to **2ⁿ** of them. Checking a proposed subset is just adding it up: **O(n)**.
+2. **Exponential growth is brutal.** Every extra input doubles the search. At a billion checks a second, 30 numbers take about a second, 50 take about two weeks, 80 take about 38 million years, and 100 take roughly 40 trillion years, far longer than the age of the universe.
+3. **Reductions.** To show a problem is NP-hard, show that a known NP-hard problem can be turned into it quickly. That is how thousands of problems were connected to each other.
+4. **Exact methods still help on small inputs:** brute force, backtracking with pruning, and dynamic programming (subset sum has an O(n · target) DP, which is fast when the *numbers* are small, though not polynomial in the input *size*).
+5. **Heuristics:** fast rules that give good answers with no guarantee, such as "take the largest item that still fits". They can miss the best answer (take 6 from [6, 5, 5] with target 10 and you never reach 10).
+6. **Approximation algorithms:** fast methods with a *proven* bound on how far from the best they can be (for example, a minimum spanning tree gives a tour at most twice optimal for metric TSP).
+7. **Other escape routes:** restrict the problem (small n, special graphs), use randomised search, or use SAT/ILP solvers that are astonishingly fast on many real instances.
+
+## See it
+<Visual id="hardness" />
+
+## Real-world examples
+- **Everyday:** a seating plan where certain guests cannot sit together. Checking a plan takes a minute; finding a perfect one among all arrangements can be hopeless for a big wedding.
+- **Mini code:** `for (let mask = 0; mask < 1 << n; mask++) { /* sum the chosen items */ }` is the 2ⁿ brute force; adding up one proposed subset is the O(n) check.
+- **Production:** delivery routing, timetabling, chip layout and packing problems are NP-hard, so real systems use heuristics and solvers, accept "within a few percent of best", and set time limits instead of promising the perfect answer.
+
+## Play with it
+Drag **n** up from 8 to 18 and watch the subsets examined double each time while the check stays tiny. Tick **impossible target** to force a full search. Go past 18 and read the projected time. Then look at the greedy box: for which values of *n* does greedy reach the best possible sum, and when does it fall short?
+
+## Try it
+The function below checks a proposed answer. Write `search` as a brute force over all subsets, then compare how many subsets it examines with the single pass the checker needs.
+
+<WebPlayground client:visible id="dsa-hard-problems" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const nums = [3, 34, 4, 12, 5, 2];\nconst target = 9;\nconst verify = (subset) => subset.reduce((a, b) => a + b, 0) === target; // easy: one pass\nfunction search() {\n  let checks = 0;\n  for (let mask = 0; mask < 1 << nums.length; mask++) {\n    checks++;\n    const subset = nums.filter((_, i) => mask & (1 << i));\n    // TODO: if verify(subset) return { subset, checks }\n  }\n  return { subset: null, checks };\n}\nconsole.log(search());",
+}} />
+
+## Common mistakes
+- Saying "NP means not polynomial". It means *nondeterministic polynomial*: answers can be checked in polynomial time.
+- Assuming NP-hard means impossible. It means no known fast exact algorithm for the worst case; small or special inputs are often fine.
+- Claiming a greedy rule is optimal without a proof (see the greedy lesson's counterexample).
+- Mixing up "polynomial in the numbers' size" with "polynomial in the input size": the subset-sum DP is pseudo-polynomial.
+- Spending hours hunting for a clever exact algorithm to a problem that is a known NP-complete in disguise.
+
+## Interview angle
+If a problem sounds like "choose a subset", "visit every city", "pack the most", "colour with k colours", pause and ask: *is this NP-hard?* If so, say it and ask about input size. Offer the exact exponential or DP solution for small n, a greedy or heuristic for large n, and explain what you give up. Interviewers reward recognising hardness and choosing a sensible compromise over fighting it.
+
+## Recap
+- P: solved quickly. NP: answers checked quickly. NP-complete: the hardest in NP; one fast algorithm would solve them all.
+- Whether P equals NP is open; most believe not.
+- Searching grows exponentially (2ⁿ) while checking stays polynomial.
+- When a problem is NP-hard: exact for small inputs, heuristics or approximations for large ones, or exploit special structure.
+- Always test a heuristic against a counterexample and say what it does not guarantee.
+
+## Quiz

@@ -1,0 +1,44 @@
+id: minimum-window-substring
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Minimum Window Substring"
+difficulty: hard
+level: D5
+topics: ["strings", "sliding-window", "hash-map"]
+tier: 1
+patterns: ["sliding-window", "counts"]
+statement: |
+  Given two strings s and t, return the shortest substring of s that contains every character of t, counting repeats (if t has two 'a's, the window needs at least two 'a's).
+  If no such substring exists, return an empty string. If several windows tie for shortest, return the leftmost.
+constraints: ["1 <= length <= 100000", "Letters, upper and lower case"]
+examples:
+  - { input: "s = \"ADOBECODEBANC\", t = \"ABC\"", output: "\"BANC\"" }
+signature:
+  name: minWindow
+  params: [{"name": "s", "type": "string"}, {"name": "t", "type": "string"}]
+  returns: "string"
+compareMode: exact
+tests:
+  - {"input": {"s": "ADOBECODEBANC", "t": "ABC"}, "expected": "BANC"}
+  - {"input": {"s": "a", "t": "a"}, "expected": "a"}
+  - {"input": {"s": "a", "t": "aa"}, "expected": ""}
+  - {"input": {"s": "abc", "t": "cba"}, "expected": "abc"}
+  - {"input": {"s": "aaflslflsldkalskaaa", "t": "aaa"}, "expected": "aaa"}
+  - {"input": {"s": "xyz", "t": "abc"}, "expected": ""}
+  - {"input": {"s": "bba", "t": "ab"}, "expected": "ba"}
+  - {"input": {"s": "abcdebdde", "t": "bde"}, "expected": "deb"}
+  - {"input": {"s": "cabwefgewcwaefgcf", "t": "cae"}, "expected": "cwae"}
+hints:
+  - "A window is valid when it contains everything in t. Count what is still missing."
+  - "Grow the window on the right until it is valid."
+  - "Once valid, shrink from the left as long as it stays valid, and record the smallest window."
+  - "Keep a counter of needed letters and one number for how many are still missing; move on from the leftmost letter after recording a window."
+approaches:
+  - {"name": "Check every substring", "time": "O(n\u00b3)", "space": "O(1)", "explanation": "Far too slow."}
+  - {"name": "Sliding window with counts", "time": "O(n + m)", "space": "O(1)", "explanation": "Each pointer moves forward only."}
+realWorld:
+  - "Finding the shortest log excerpt that contains all required keywords"
+  - "Search result snippets that must show every query word"
+  - "Finding the shortest time span that covers all event types"
+followUps: ["Return the length only."]
