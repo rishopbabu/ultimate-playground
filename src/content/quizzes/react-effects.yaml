@@ -1,0 +1,59 @@
+lesson: react-effects
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "When does React run the setup function of useEffect?"
+    options:
+      - { id: a, text: "After rendering and updating the page", correct: true }
+      - { id: b, text: "Before the component renders", why: "Effects run after the screen is updated." }
+      - { id: c, text: "Only when the user clicks something", why: "Effects follow renders, not clicks." }
+    explanation: "Rendering stays a pure calculation; effects come afterwards."
+  - id: q2
+    type: single
+    prompt: "What does useEffect(fn, []) do?"
+    options:
+      - { id: a, text: "Runs fn once after the first render, and cleans up when the component is removed", correct: true }
+      - { id: b, text: "Runs fn after every render", why: "That is useEffect(fn) with no array." }
+      - { id: c, text: "Never runs fn", why: "It runs once on mount." }
+    explanation: "An empty array means 'no reactive values to watch'."
+  - id: q3
+    type: single
+    prompt: "An effect depends on [count]. The user changes other state. What happens to the effect?"
+    options:
+      - { id: a, text: "Nothing: it only re-runs when count changes", correct: true }
+      - { id: b, text: "It runs again", why: "Only listed dependencies trigger a re-run." }
+      - { id: c, text: "Its cleanup runs and it is deleted", why: "It stays in place; cleanup runs only before a re-run or on removal." }
+    explanation: "The component re-renders, but the effect is skipped."
+  - id: q4
+    type: single
+    prompt: "What is the cleanup function for?"
+    options:
+      - { id: a, text: "To undo what the setup started, such as clearing a timer or unsubscribing", correct: true }
+      - { id: b, text: "To reset all component state", why: "Cleanup only undoes the effect." }
+      - { id: c, text: "To make the effect run faster", why: "It is about correctness and avoiding leaks." }
+    explanation: "It runs before the effect runs again and when the component unmounts."
+  - id: q5
+    type: single
+    prompt: "Why does StrictMode run an effect twice on mount in development?"
+    options:
+      - { id: a, text: "To reveal missing or incorrect cleanup, because setup, cleanup, setup must leave things correct", correct: true }
+      - { id: b, text: "It is a bug in React", why: "It is deliberate and only happens in development." }
+      - { id: c, text: "Because the effect failed the first time", why: "It happens even when nothing fails." }
+    explanation: "If doing it twice breaks your app, the cleanup is wrong."
+  - id: q6
+    type: single
+    prompt: "A value can be calculated from props and state (for example a filtered list). Where should it be computed?"
+    options:
+      - { id: a, text: "During rendering, not in an effect", correct: true }
+      - { id: b, text: "In an effect that sets more state", why: "That causes an extra render and is easy to get wrong." }
+      - { id: c, text: "In a timer", why: "There is no need for a timer." }
+    explanation: "Effects are for syncing with outside systems, not for derived values."
+  - id: q7
+    type: single
+    prompt: "What goes wrong if the effect uses a value that is missing from the dependency array?"
+    options:
+      - { id: a, text: "The effect keeps using a stale value from an earlier render", correct: true }
+      - { id: b, text: "The page crashes immediately", why: "It usually fails silently with old data." }
+      - { id: c, text: "Nothing, React reads the latest value", why: "The effect closes over the value from the render it was created in." }
+    explanation: "List every reactive value the effect reads."

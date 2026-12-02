@@ -50,5 +50,6 @@ export const manifests: VisualManifest[] = [
   { id: 'avl', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Insert numbers into an AVL tree and a plain binary search tree side by side and watch rotations keep the AVL tree shallow.' },
   { id: 'invariant', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through binary search, a buggy binary search and insertion sort while an invariant badge shows whether the key claim still holds.' },
   { id: 'react-render', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Click to change state in a small component tree and see which components re-render, with and without memo and with state lifted to the top.' },
+  { id: 'effects', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Mount, change state and unmount a component and read a timeline of renders, effects and cleanups for different dependency arrays.' },
 ];
 manifests.forEach(registerVisual);

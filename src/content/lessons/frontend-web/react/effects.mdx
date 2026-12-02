@@ -1,0 +1,81 @@
+---
+id: react-effects
+title: "React: Effects, Dependencies and Cleanup"
+track: frontend-web
+level: L3
+module: react
+order: 2
+estMinutes: 25
+prerequisites: [react-components-state, js-async]
+tags: [react, useEffect, side-effects, cleanup, dependencies]
+runner: react
+status: preview
+visuals: [effects]
+playables: [effects]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+A component's job is to **describe the UI** for its props and state. But apps also need to do things *outside* that description: start a timer, subscribe to a chat connection, set the page title, fetch data, listen for window resizes. These are **side effects**, and React gives you `useEffect` to run them **after** the screen has been updated.
+
+`useEffect(setup, dependencies)` takes two things:
+- a **setup function** that does the work, and may **return a cleanup function** that undoes it;
+- a **dependency array** that tells React *when* to run the setup again.
+
+<Callout kind="concept">Moving into a flat and moving out. Setup is switching on the electricity and internet. Cleanup is switching them off when you leave. The dependency list is "do this again whenever the address changes".</Callout>
+
+## Why do we need it?
+Rendering must be a pure calculation: the same props and state always give the same output, with no surprises. If you start a timer or subscribe to a server *during* render, it would restart on every render and pile up. Effects give side effects a safe place to live: they run after rendering, you can say exactly when they re-run, and cleanup stops them leaking when the component changes or disappears. Forgotten cleanups cause some of the most common React bugs: duplicate timers, memory leaks and messages arriving for components that are gone.
+
+## How does it work?
+1. **Order of events:** React renders the component, updates the page, and *then* runs your effect.
+2. **The dependency array decides when it runs again:**
+   - **`useEffect(fn)`**: after *every* render.
+   - **`useEffect(fn, [])`**: once, after the first render (and cleanup once when the component is removed).
+   - **`useEffect(fn, [a, b])`**: after the first render, then again whenever `a` or `b` changed since the last render.
+3. **Cleanup:** if your setup returns a function, React runs it before the next run of the same effect and when the component is removed.
+4. **List every reactive value your effect uses** (props, state, values computed from them) in the array. Leaving one out makes the effect use stale values, which is a bug. The lint rule `react-hooks/exhaustive-deps` checks this for you.
+5. **StrictMode in development** deliberately runs setup, cleanup, setup on mount to expose missing cleanups. It does not happen in production.
+6. **You might not need an effect.** If a value can be *calculated* from props and state, calculate it while rendering. If it is a reaction to a click, do it in the event handler. Effects are for *synchronising with something outside React*.
+7. **Fetching data:** an effect can start a request and use cleanup (an `ignore` flag or `AbortController`) so an old response cannot overwrite a newer one. Many apps use a data library for this.
+
+## See it
+<Visual id="effects" />
+
+## Real-world examples
+- **Everyday:** a timer app that starts a countdown when you open a recipe step and cancels it when you move to the next step. Starting is setup, cancelling is cleanup.
+- **Mini code:** `useEffect(() => { const id = setInterval(tick, 1000); return () => clearInterval(id); }, []);` starts one interval and stops it on removal.
+- **Production:** chat apps subscribe to a room when you open it and unsubscribe when you leave, dashboards refetch when a filter changes, and pages set `document.title` to match the current screen.
+
+## Play with it
+Choose **depends on count** and press *Change count*, then *Change other state*. Which one re-runs the effect? Switch to **no array** and repeat. Then to **empty array**. Untick *effect returns a cleanup* and watch the leak counter. Finally tick *StrictMode*: why does the effect run twice on mount, and why is that useful?
+
+## Try it
+This component starts a timer when it appears. Run it and watch the seconds count up, then:
+
+1. Add the missing cleanup: make the effect return a function that calls `clearInterval(id)` and logs `'cleanup: stop timer'`.
+2. Add a `delay` constant (for example `1000`) above the effect and use it in `setInterval`. Which dependency does the effect now need, and why?
+3. Change the delay to `500`. Does the timer speed up? Does the console show the cleanup running before the new effect?
+
+<ReactPlayground client:visible id="react-effects" initial={"import { useEffect, useState } from 'react';\n\nfunction App() {\n  const [seconds, setSeconds] = useState(0);\n  useEffect(() => {\n    console.log('effect: start timer');\n    const id = setInterval(() => setSeconds((s) => s + 1), 1000);\n    // TODO: return a cleanup that stops the timer, and log it\n  }, []);\n  return <h2>Seconds: {seconds}</h2>;\n}"} />
+
+## Common mistakes
+- Forgetting the cleanup, so timers, listeners or subscriptions pile up.
+- Leaving a value out of the dependency array, so the effect uses stale data.
+- Putting an object or function created during render in the array, so the effect re-runs every render (move it inside the effect, or memoise it).
+- Using an effect to compute something that could be calculated during render, or to respond to a click.
+- Updating state inside an effect that depends on that same state, causing an endless loop.
+
+## Interview angle
+Say what effects are for ("synchronise with systems outside React") and what they are not for (derived values and event reactions). Explain the three dependency-array forms, the order of cleanup then setup, and why StrictMode runs effects twice in development. Typical questions: why is my effect running twice, how do you avoid race conditions when fetching, what is a stale closure, and when would you use `useLayoutEffect`.
+
+## Recap
+- `useEffect` runs side effects after React has updated the screen.
+- The dependency array controls when it re-runs: every render, once, or when listed values change.
+- Return a cleanup to undo setup; it runs before the next run and on removal.
+- List every reactive value the effect uses in the dependencies.
+- Prefer calculating during render or handling in events; use effects to sync with the outside world.
+
+## Quiz

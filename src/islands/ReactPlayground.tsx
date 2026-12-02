@@ -7,7 +7,7 @@ import { loadCore, reactDocument } from './react-sandbox';
 export default function ReactPlayground({ id, initial, css = '' }: { id: string; initial: string; css?: string }) {
   const key = `devladder.react.${id}`;
   const [code, setCode] = useState(initial);
-  const [doc, setDoc] = useState('');
+  const [doc, setDoc] = useState('<p style="font-family:system-ui,sans-serif;color:#555;margin:12px">Starting React…</p>'); // design-ok: shown inside the white sandboxed preview
   const [problem, setProblem] = useState('');
   const [logs, setLogs] = useState<{ kind: string; text: string }[]>([]);
   const [resetKey, setResetKey] = useState(0);
