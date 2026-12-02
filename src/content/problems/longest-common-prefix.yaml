@@ -1,0 +1,42 @@
+id: longest-common-prefix
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Longest Common Prefix"
+difficulty: easy
+level: D3
+topics: ["strings", "trie"]
+tier: 1
+patterns: ["shrink-prefix"]
+statement: |
+  Given a list of strings, return the longest prefix that every string starts with.
+  If they share no prefix, return the empty string.
+constraints: ["1 <= n <= 200", "Lowercase letters"]
+examples:
+  - { input: "strs = [\"flower\",\"flow\",\"flight\"]", output: "\"fl\"" }
+signature:
+  name: longestCommonPrefix
+  params: [{"name": "strs", "type": "string[]"}]
+  returns: "string"
+compareMode: exact
+tests:
+  - {"input": {"strs": ["flower", "flow", "flight"]}, "expected": "fl"}
+  - {"input": {"strs": ["dog", "racecar", "car"]}, "expected": ""}
+  - {"input": {"strs": ["single"]}, "expected": "single"}
+  - {"input": {"strs": ["same", "same", "same"]}, "expected": "same"}
+  - {"input": {"strs": ["ab", "a"]}, "expected": "a"}
+  - {"input": {"strs": ["interview", "internet", "interval", "internal"]}, "expected": "inter"}
+  - {"input": {"strs": ["", "abc"]}, "expected": ""}
+hints:
+  - "The answer can be no longer than the shortest string."
+  - "Start with the first string as the candidate prefix."
+  - "For each other string, shorten the candidate until the string starts with it."
+  - "Stop early if the candidate becomes empty."
+approaches:
+  - {"name": "Shrink the prefix", "time": "O(total letters)", "space": "O(1)", "explanation": "Compare each string with the current prefix."}
+  - {"name": "Trie", "time": "O(total letters)", "space": "O(total letters)", "explanation": "Walk down while a node has exactly one child and is not a word end."}
+realWorld:
+  - "Finding the shared folder path of a set of files"
+  - "Grouping URLs under a common base"
+  - "Compressing keys in a lookup table"
+followUps: ["Solve it with a trie."]

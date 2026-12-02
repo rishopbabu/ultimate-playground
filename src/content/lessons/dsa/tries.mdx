@@ -1,0 +1,74 @@
+---
+id: dsa-tries
+title: "Tries (Prefix Trees)"
+track: dsa
+level: D3
+module: tries
+order: 1
+estMinutes: 20
+prerequisites: [dsa-toolbox]
+tags: [trie, prefix-tree, autocomplete, strings]
+runner: js
+status: preview
+visuals: [trie]
+playables: [trie]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A **trie** (say "try", from re*trie*val) is a tree that stores words **one letter per step**. Starting at the root, each path of letters spells a prefix, and a marker on a node says "a word ends here". Words that start the same way share the same first nodes.
+
+<Callout kind="concept">A paper dictionary's thumb tabs. You do not scan every word: you jump to "C", then "CA", then "CAR", narrowing down with each letter.</Callout>
+
+## Why do we need it?
+A list or a set can tell you whether a whole word exists, but not quickly *"which words start with these letters?"* A trie answers prefix questions in time that depends only on the length of the prefix, not on how many words are stored. That is what powers autocomplete, spell check, and "does any word start with…?" puzzles. It also saves space when many words share beginnings.
+
+## How does it work?
+1. Each node holds its **children** (one per next letter) and an **end** flag.
+2. **Insert** a word: start at the root; for each letter, follow the child for that letter, creating it if missing. Mark the last node as a word end. **O(L)** for a word of length L.
+3. **Search** a word: follow the letters; if any child is missing, it is not stored. If you finish, check the end flag. **O(L)**.
+4. **Starts with** a prefix: follow the letters and only check that the path exists. **O(L)**.
+5. **Completions:** after the prefix node, walk everything below it to list all words.
+6. **Space:** one node per distinct prefix. Sharing means 17 letters across five words may need only 9 nodes (try it below).
+7. Children can be an array of 26 slots (fast, wasteful) or a map from letter to node (compact).
+
+## See it
+<Visual id="trie" />
+
+## Real-world examples
+- **Everyday:** typing "pi" into a phone's contact search and seeing only the names that start with those letters: Pia, Pierre, Piotr.
+- **Mini code:** `let node = root; for (const ch of word) node = node[ch] ??= {}; node.end = true;` inserts a word using plain objects as nodes.
+- **Production:** search-box autocomplete, spell-checkers, IP routing (longest matching prefix), and word games all use tries or close relatives.
+
+## Play with it
+Keep the default words and search `car`, then `ca`, then `cow`. What is the difference between "a word" and "a prefix only"? Add `cart` and watch how few new nodes appear. Try to find a word list where the trie has *more* nodes than you expect: words with nothing in common.
+
+## Try it
+This trie is built from plain objects. Add a function `startsWith(prefix)` that returns whether any word begins with it.
+
+<WebPlayground client:visible id="dsa-tries" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const root = {};\nfunction insert(word) {\n  let node = root;\n  for (const ch of word) node = node[ch] ??= {};\n  node.end = true;\n}\nfunction search(word) {\n  let node = root;\n  for (const ch of word) { node = node[ch]; if (!node) return false; }\n  return node.end === true;\n}\n['car', 'card', 'cat'].forEach(insert);\nconsole.log(search('car'), search('ca'), search('dog'));\n// TODO: write startsWith(prefix) and test startsWith('ca')",
+}} />
+
+## Common mistakes
+- Forgetting the **end flag**, so `search("app")` wrongly succeeds just because "apple" was stored.
+- Treating a prefix as a word, or the reverse.
+- Allocating 26 children for every node when most stay empty, wasting memory.
+- Using a trie when a plain hash set is enough (you only ever look up whole words).
+- Case and character-set surprises: normalise letters first.
+
+## Interview angle
+Say "this is a prefix problem, so a trie" and state the costs: insert, search and prefix-check are O(L), space is O(total letters). Mention the end flag before they ask, and the trade-off against a hash set (set: O(L) for whole-word lookup but no prefix queries). Common follow-ups: wildcard search with `.` (branch over every child), listing completions, and longest common prefix.
+
+## Recap
+- A trie stores words letter by letter; shared prefixes share nodes.
+- Insert, search and prefix checks all cost O(L).
+- An end flag distinguishes a word from a mere prefix.
+- Wildcards branch over children, completions walk the subtree.
+- Use it for autocomplete and prefix problems; a set is enough for whole-word lookup.
+
+## Quiz

@@ -1,0 +1,41 @@
+id: word-dictionary
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Add and Search Words"
+difficulty: medium
+level: D3
+topics: ["trie", "design", "backtracking"]
+tier: 1
+patterns: ["prefix-tree", "wildcard"]
+statement: |
+  Build a class `WordDictionary` with `addWord(word)` to store a word and `search(word)` to check whether a stored word matches.
+  In a search, the character `.` matches any single letter. Tests call it as a script of operations; the expected list holds each call's result (null where nothing is returned).
+constraints: ["Lowercase letters and '.' in searches", "Up to 1000 operations"]
+examples:
+  - { input: "addWord(\"bad\"), search(\"b.d\"), search(\"..\")", output: "null, true, false" }
+signature:
+  name: WordDictionary
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["addWord(word)", "search(word)"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"], "args": [[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]]}}, "expected": [null, null, null, null, false, true, true, true]}
+  - {"input": {"script": {"ops": ["WordDictionary", "search", "addWord", "search"], "args": [[], ["a"], ["a"], ["."]]}}, "expected": [null, false, null, true]}
+  - {"input": {"script": {"ops": ["WordDictionary", "addWord", "search", "search", "search"], "args": [[], ["hello"], ["h.llo"], ["hell"], ["....."]]}}, "expected": [null, null, true, false, true]}
+  - {"input": {"script": {"ops": ["WordDictionary", "addWord", "addWord", "search", "search"], "args": [[], ["at"], ["and"], ["a."], ["a.d"]]}}, "expected": [null, null, null, true, true]}
+  - {"input": {"script": {"ops": ["WordDictionary", "addWord", "search", "search"], "args": [[], ["abc"], [".."], ["...."]]}}, "expected": [null, null, false, false]}
+  - {"input": {"script": {"ops": ["WordDictionary", "addWord", "addWord", "search", "search", "search"], "args": [[], ["ab"], ["ac"], ["a."], [".c"], [".."]]}}, "expected": [null, null, null, true, true, true]}
+hints:
+  - "Start with an ordinary trie for storing words."
+  - "A normal letter follows one child. What should a '.' do?"
+  - "A '.' must try every child of the current node."
+  - "Search recursively by position: letter \u2192 one branch, dot \u2192 any branch; succeed at the end only if a word ends there."
+approaches:
+  - {"name": "Trie with recursive search", "time": "O(L) without dots, up to O(26^dots * L) with", "space": "O(total letters)", "explanation": "Dots branch over all children."}
+realWorld:
+  - "Crossword and word-game helpers"
+  - "Search boxes that support wildcards"
+  - "Pattern matching over a fixed vocabulary"
+followUps: ["Support `*` for any run of letters."]

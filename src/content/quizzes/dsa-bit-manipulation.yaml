@@ -1,0 +1,51 @@
+lesson: dsa-bit-manipulation
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is 12 ^ 12 (XOR of a number with itself)?"
+    options:
+      - { id: a, text: "0", correct: true }
+      - { id: b, text: "12", why: "XOR keeps only the differing bits." }
+      - { id: c, text: "24", why: "XOR is not addition." }
+    explanation: "Equal bits differ nowhere, so every bit becomes 0."
+  - id: q2
+    type: single
+    prompt: "Every number in a list appears twice except one. Which operation finds it with no extra memory?"
+    options:
+      - { id: a, text: "XOR everything together", correct: true }
+      - { id: b, text: "Add everything together", why: "Pairs do not cancel under addition." }
+      - { id: c, text: "AND everything together", why: "AND would zero out most bits." }
+    explanation: "Pairs cancel to 0 and the lone number remains."
+  - id: q3
+    type: single
+    prompt: "What does n & (n - 1) do?"
+    options:
+      - { id: a, text: "Clears the lowest set bit of n", correct: true }
+      - { id: b, text: "Doubles n", why: "That is n << 1." }
+      - { id: c, text: "Flips all bits", why: "That is ~n." }
+    explanation: "Subtracting 1 flips the lowest 1 and the zeros under it, and the AND removes them."
+  - id: q4
+    type: single
+    prompt: "Which test says n is a power of two?"
+    options:
+      - { id: a, text: "n > 0 && (n & (n - 1)) === 0", correct: true }
+      - { id: b, text: "n % 3 === 0", why: "That tests multiples of 3." }
+      - { id: c, text: "n ^ n === 0", why: "That is true for every n." }
+    explanation: "A power of two has exactly one set bit."
+  - id: q5
+    type: single
+    prompt: "What is 5 << 2?"
+    options:
+      - { id: a, text: "20", correct: true }
+      - { id: b, text: "10", why: "That is one shift." }
+      - { id: c, text: "7", why: "That is 5 + 2." }
+    explanation: "Each left shift multiplies by 2: 5 × 4."
+  - id: q6
+    type: single
+    prompt: "How do you compute the Hamming distance of x and y?"
+    options:
+      - { id: a, text: "Count the 1 bits in x ^ y", correct: true }
+      - { id: b, text: "Subtract y from x", why: "That gives a numeric difference, not bit differences." }
+      - { id: c, text: "Count the 1 bits in x & y", why: "That counts shared bits." }
+    explanation: "XOR is 1 exactly where the bits differ."

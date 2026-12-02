@@ -1,0 +1,42 @@
+id: single-number
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Single Number"
+difficulty: easy
+level: D3
+topics: ["bit-manipulation"]
+tier: 1
+patterns: ["xor-cancel"]
+statement: |
+  In a list of integers, every value appears exactly twice except one, which appears once. Return that value.
+  Try to use constant extra memory.
+constraints: ["1 <= n <= 30000, n is odd"]
+examples:
+  - { input: "nums = [4,1,2,1,2]", output: "4" }
+signature:
+  name: singleNumber
+  params: [{"name": "nums", "type": "int[]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"nums": [4, 1, 2, 1, 2]}, "expected": 4}
+  - {"input": {"nums": [2, 2, 1]}, "expected": 1}
+  - {"input": {"nums": [7]}, "expected": 7}
+  - {"input": {"nums": [0, 3, 0]}, "expected": 3}
+  - {"input": {"nums": [-1, 5, -1]}, "expected": 5}
+  - {"input": {"nums": [10, 20, 30, 20, 10]}, "expected": 30}
+  - {"input": {"nums": [1000, 999, 1000, 5, 5, 1, 999]}, "expected": 1}
+hints:
+  - "A hash map works, but uses extra memory. Is there an operation where equal values cancel?"
+  - "XOR of a number with itself is 0, and XOR with 0 leaves a number unchanged."
+  - "XOR is also order-independent, so the pairs cancel wherever they sit."
+  - "XOR every value together; what remains is the single number."
+approaches:
+  - {"name": "Hash set / counts", "time": "O(n)", "space": "O(n)", "explanation": "Count occurrences."}
+  - {"name": "XOR everything", "time": "O(n)", "space": "O(1)", "explanation": "Pairs cancel to 0."}
+realWorld:
+  - "Finding the one unmatched transaction in paired logs"
+  - "Spotting the lone unpaired sensor reading"
+  - "Checksums that detect a single changed value"
+followUps: ["Two values appear once; find both."]

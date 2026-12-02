@@ -35,5 +35,7 @@ export const manifests: VisualManifest[] = [
   { id: 'backtracking', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through choose, explore and undo for subsets, permutations and balanced parentheses and watch the path and saved answers.' },
   { id: 'union-find', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Connect items one pair at a time and watch disjoint sets merge, with union by size and optional path compression.' },
   { id: 'greedy', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare greedy choices with the optimal answer for making change and for scheduling non-overlapping activities.' },
+  { id: 'trie', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Type a word list and a search and see the prefix tree, the path the search follows and the completions.' },
+  { id: 'bits', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Flip bits of two 8-bit numbers and see the result of AND, OR, XOR, NOT and shifts.' },
 ];
 manifests.forEach(registerVisual);

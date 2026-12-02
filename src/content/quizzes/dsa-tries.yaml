@@ -1,0 +1,51 @@
+lesson: dsa-tries
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does a trie store along each step from the root?"
+    options:
+      - { id: a, text: "One letter of a word", correct: true }
+      - { id: b, text: "A whole word", why: "Words are spelled out by a path." }
+      - { id: c, text: "A number", why: "Tries here store letters." }
+    explanation: "Each path of letters spells a prefix."
+  - id: q2
+    type: single
+    prompt: "Time to check whether a word of length L is stored?"
+    options:
+      - { id: a, text: "O(L), regardless of how many words are stored", correct: true }
+      - { id: b, text: "O(number of words)", why: "A trie does not scan the other words." }
+      - { id: c, text: "O(L²)", why: "Each letter is one step." }
+    explanation: "You follow one child per letter."
+  - id: q3
+    type: single
+    prompt: "\"apple\" is stored. What do search(\"app\") and startsWith(\"app\") return?"
+    options:
+      - { id: a, text: "false and true", correct: true }
+      - { id: b, text: "true and true", why: "\"app\" was never stored as a word." }
+      - { id: c, text: "false and false", why: "\"app\" is a prefix of \"apple\"." }
+    explanation: "Only the end flag makes a path a stored word."
+  - id: q4
+    type: single
+    prompt: "Why is a trie good for autocomplete?"
+    options:
+      - { id: a, text: "After following the prefix, every word below that node is a completion", correct: true }
+      - { id: b, text: "It sorts the words by popularity", why: "It does not rank words." }
+      - { id: c, text: "It compresses each word to one bit", why: "That is not how it works." }
+    explanation: "The subtree under the prefix node holds exactly the matching words."
+  - id: q5
+    type: single
+    prompt: "How should search treat a '.' wildcard?"
+    options:
+      - { id: a, text: "Try every child of the current node", correct: true }
+      - { id: b, text: "Skip the letter without moving", why: "A dot still consumes one letter." }
+      - { id: c, text: "Fail immediately", why: "A dot matches any single letter." }
+    explanation: "Branch over all children and succeed if any branch matches."
+  - id: q6
+    type: single
+    prompt: "When is a plain hash set enough instead of a trie?"
+    options:
+      - { id: a, text: "When you only ever look up whole words, never prefixes", correct: true }
+      - { id: b, text: "When you need autocomplete", why: "That needs prefix queries." }
+      - { id: c, text: "When words are very long", why: "Length does not decide this." }
+    explanation: "A set cannot answer prefix queries quickly."

@@ -1,0 +1,44 @@
+id: power-of-two
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Power of Two"
+difficulty: easy
+level: D3
+topics: ["bit-manipulation", "math"]
+tier: 1
+patterns: ["clear-lowest-bit"]
+statement: |
+  Return true if the integer n is a power of two (1, 2, 4, 8, ...), and false otherwise.
+constraints: ["-2^30 <= n <= 2^30"]
+examples:
+  - { input: "n = 16", output: "true" }
+  - { input: "n = 12", output: "false" }
+signature:
+  name: isPowerOfTwo
+  params: [{"name": "n", "type": "int"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"n": 1}, "expected": true}
+  - {"input": {"n": 16}, "expected": true}
+  - {"input": {"n": 12}, "expected": false}
+  - {"input": {"n": 0}, "expected": false}
+  - {"input": {"n": -8}, "expected": false}
+  - {"input": {"n": 1024}, "expected": true}
+  - {"input": {"n": 1023}, "expected": false}
+  - {"input": {"n": 3}, "expected": false}
+  - {"input": {"n": 1073741824}, "expected": true}
+hints:
+  - "Write a few powers of two in binary. What do they have in common?"
+  - "Each has exactly one 1 bit."
+  - "Subtracting 1 flips that bit to 0 and all lower bits to 1."
+  - "n & (n - 1) clears the lowest 1 bit. For a power of two the result is 0; also reject n <= 0."
+approaches:
+  - {"name": "Divide by two repeatedly", "time": "O(log n)", "space": "O(1)", "explanation": "Keep halving while even."}
+  - {"name": "n & (n - 1)", "time": "O(1)", "space": "O(1)", "explanation": "One bit test."}
+realWorld:
+  - "Checking buffer sizes that must be powers of two"
+  - "Memory alignment checks"
+  - "Hash table capacities"
+followUps: ["Round up to the next power of two."]

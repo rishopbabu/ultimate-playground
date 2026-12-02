@@ -1,0 +1,84 @@
+---
+id: dsa-bit-manipulation
+title: "Bit Manipulation"
+track: dsa
+level: D3
+module: bits
+order: 1
+estMinutes: 20
+prerequisites: [dsa-memory]
+tags: [bits, xor, binary, bitmask]
+runner: js
+status: preview
+visuals: [bits]
+playables: [bits]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Every integer is stored as a row of **bits**: 0s and 1s, each worth a power of two (… 8, 4, 2, 1). **Bit manipulation** means working on those bits directly with a few operators:
+
+| Operator | Meaning |
+|---|---|
+| `a & b` | AND: 1 only where both have a 1 |
+| `a \| b` | OR: 1 where either has a 1 |
+| `a ^ b` | XOR: 1 where they differ |
+| `~a` | NOT: flip every bit |
+| `a << k` | shift left: multiply by 2ᵏ |
+| `a >> k` | shift right: divide by 2ᵏ, rounded down |
+
+<Callout kind="concept">A row of light switches. Each switch is one bit. AND, OR and XOR compare two rows switch by switch; a shift slides the whole row along.</Callout>
+
+## Why do we need it?
+Bit tricks are tiny and very fast, and they solve some puzzles with **no extra memory**: finding the one unpaired number, checking a power of two, counting differences between two values. They are also how real systems pack many yes/no flags into a single number (permissions, feature flags, graphics), and how hashes, compression and networking work.
+
+## How does it work?
+1. **Read a number in binary:** 13 is `1101` = 8 + 4 + 1.
+2. **XOR cancels equals:** `x ^ x = 0` and `x ^ 0 = x`. XOR every value in a list and every pair vanishes, leaving the number that has no partner.
+3. **Test a bit:** `(n >> i) & 1` is the i-th bit. **Set** it with `n | (1 << i)`, **clear** it with `n & ~(1 << i)`, **flip** it with `n ^ (1 << i)`.
+4. **Clear the lowest 1 bit:** `n & (n - 1)`. Subtracting 1 flips the lowest 1 to 0 and the zeros below it to 1s, so the AND wipes them out.
+5. **Powers of two** have exactly one 1 bit, so `n > 0 && (n & (n - 1)) === 0`.
+6. **Count the 1 bits** by repeating step 4 until the number is 0; the number of repeats is the count.
+7. **Shifts** double or halve: `x << 1` is `x * 2`, `x >> 1` is `Math.floor(x / 2)` for non-negative x.
+8. **Watch the width:** JavaScript bitwise operators work on **32-bit signed** integers, while Python integers have no fixed width.
+
+## See it
+<Visual id="bits" />
+
+## Real-world examples
+- **Everyday:** a row of 8 light switches in a hallway, where one number describes which are on. Flip one switch with XOR, check one with AND.
+- **Mini code:** `const canEdit = perms & 4; perms |= 2; perms &= ~1;` checks, grants and revokes permission flags stored in a single number.
+- **Production:** Unix file permissions (`rwx` as 4, 2, 1), network subnet masks, game-state bitboards and Bloom filters all rely on bit operations.
+
+## Play with it
+Choose **XOR** with a = 12 and b = 12: the result is 0. Change b and flip individual bits to see exactly which positions differ. Then pick **shift left** and watch the value double. Set a to 128 and shift once: where does the top bit go?
+
+## Try it
+Count the 1 bits in a number two ways and confirm they agree. Then use the same loop on `x ^ y` to get the Hamming distance.
+
+<WebPlayground client:visible id="dsa-bit-manipulation" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function countOnes(n) {\n  let count = 0;\n  while (n) { n &= n - 1; count++; } // clear the lowest 1 bit\n  return count;\n}\nconsole.log(countOnes(0b10110), (0b10110).toString(2).replace(/0/g, '').length);\nconsole.log('single number:', [4, 1, 2, 1, 2].reduce((a, b) => a ^ b));",
+}} />
+
+## Common mistakes
+- Mixing up `&` (bitwise) and `&&` (logical), or `^` (XOR) and `**` (power).
+- Forgetting operator precedence: write `(n & (n - 1)) === 0`, because `===` binds tighter than `&`.
+- Assuming unlimited width: in JavaScript, `1 << 31` is negative and `>>` keeps the sign.
+- Using bit tricks where clear code would do. Prefer readability unless speed or memory truly matters.
+- Not handling zero and negatives, for example in the power-of-two check.
+
+## Interview angle
+Expect "do it without extra space" or "faster than a loop". State the identity you use: `x ^ x = 0`, `n & (n - 1)` clears the lowest set bit, a power of two has one set bit. Mention the language's integer width. Common questions: Single Number, Power of Two, Number of 1 Bits, Hamming Distance, Missing Number, and subsets via bitmasks.
+
+## Recap
+- Integers are rows of bits; `& | ^ ~ << >>` work on them directly.
+- XOR cancels equal values, so it finds the odd one out in O(1) memory.
+- `n & (n - 1)` clears the lowest set bit: count bits, test powers of two.
+- Shifts multiply or divide by powers of two.
+- Beware precedence, signs and fixed width in JavaScript.
+
+## Quiz

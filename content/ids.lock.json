@@ -112,5 +112,13 @@
   "jump-game-ii": "/dsa/python/jump-game-ii",
   "jump-game": "/dsa/python/jump-game",
   "non-overlapping-intervals": "/dsa/python/non-overlapping-intervals",
-  "partition-labels": "/dsa/python/partition-labels"
+  "partition-labels": "/dsa/python/partition-labels",
+  "dsa-tries": "/learn/dsa/dsa-tries",
+  "dsa-bit-manipulation": "/learn/dsa/dsa-bit-manipulation",
+  "hamming-distance": "/dsa/python/hamming-distance",
+  "implement-trie": "/dsa/python/implement-trie",
+  "longest-common-prefix": "/dsa/python/longest-common-prefix",
+  "power-of-two": "/dsa/python/power-of-two",
+  "single-number": "/dsa/python/single-number",
+  "word-dictionary": "/dsa/python/word-dictionary"
 }

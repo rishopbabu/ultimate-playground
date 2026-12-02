@@ -1,0 +1,41 @@
+id: implement-trie
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Implement a Trie"
+difficulty: medium
+level: D3
+topics: ["trie", "design"]
+tier: 1
+patterns: ["prefix-tree"]
+statement: |
+  Build a prefix tree class `Trie` with three methods: `insert(word)` stores a word, `search(word)` returns true only if exactly that word was stored, and `startsWith(prefix)` returns true if any stored word begins with the prefix.
+  Tests call it as a script of operations: the first entry creates the trie, the rest are method calls, and the expected list holds each call's result (null where nothing is returned).
+constraints: ["Words and prefixes use lowercase letters", "Up to 1000 operations"]
+examples:
+  - { input: "insert(\"apple\"), search(\"apple\"), search(\"app\"), startsWith(\"app\")", output: "null, true, false, true" }
+signature:
+  name: Trie
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["insert(word)", "search(word)", "startsWith(prefix)"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["Trie", "insert", "search", "search", "startsWith", "insert", "search"], "args": [[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]}}, "expected": [null, null, true, false, true, null, true]}
+  - {"input": {"script": {"ops": ["Trie", "search", "startsWith"], "args": [[], ["a"], ["a"]]}}, "expected": [null, false, false]}
+  - {"input": {"script": {"ops": ["Trie", "insert", "insert", "startsWith", "search", "search"], "args": [[], ["car"], ["card"], ["car"], ["car"], ["cards"]]}}, "expected": [null, null, null, true, true, false]}
+  - {"input": {"script": {"ops": ["Trie", "insert", "startsWith", "startsWith", "search"], "args": [[], ["dog"], ["do"], ["dot"], ["do"]]}}, "expected": [null, null, true, false, false]}
+  - {"input": {"script": {"ops": ["Trie", "insert", "insert", "insert", "search", "search", "startsWith"], "args": [[], ["a"], ["ab"], ["abc"], ["ab"], ["abcd"], ["abc"]]}}, "expected": [null, null, null, null, true, false, true]}
+  - {"input": {"script": {"ops": ["Trie", "insert", "search", "startsWith"], "args": [[], ["x"], ["y"], ["xy"]]}}, "expected": [null, null, false, false]}
+hints:
+  - "Think of a tree where each step down is one letter."
+  - "Each node needs to know its children and whether a word ends there."
+  - "insert walks down letter by letter, creating missing nodes, then marks the last node as a word end."
+  - "search needs the end marker; startsWith only needs the path to exist."
+approaches:
+  - {"name": "Trie", "time": "O(L) per operation", "space": "O(total letters)", "explanation": "L is the length of the word or prefix; no scanning of other words."}
+realWorld:
+  - "Autocomplete in a search box"
+  - "Spell-check dictionaries"
+  - "Routing tables that match the longest prefix"
+followUps: ["Return all words that start with a prefix."]

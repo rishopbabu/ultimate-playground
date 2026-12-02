@@ -1,0 +1,41 @@
+id: hamming-distance
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Hamming Distance"
+difficulty: easy
+level: D3
+topics: ["bit-manipulation"]
+tier: 1
+patterns: ["xor-popcount"]
+statement: |
+  The Hamming distance of two integers is the number of bit positions where their binary forms differ.
+  Given x and y, return their Hamming distance.
+constraints: ["0 <= x, y < 2^31"]
+examples:
+  - { input: "x = 1, y = 4", output: "2", note: "001 and 100 differ in two places" }
+signature:
+  name: hammingDistance
+  params: [{"name": "x", "type": "int"}, {"name": "y", "type": "int"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"x": 1, "y": 4}, "expected": 2}
+  - {"input": {"x": 3, "y": 1}, "expected": 1}
+  - {"input": {"x": 0, "y": 0}, "expected": 0}
+  - {"input": {"x": 255, "y": 0}, "expected": 8}
+  - {"input": {"x": 7, "y": 7}, "expected": 0}
+  - {"input": {"x": 1073741823, "y": 0}, "expected": 30}
+  - {"input": {"x": 10, "y": 5}, "expected": 4}
+hints:
+  - "Which operation marks the positions where two bits differ?"
+  - "XOR gives 1 exactly where the bits differ."
+  - "So the answer is the number of 1 bits in x XOR y."
+  - "Count 1 bits by repeatedly clearing the lowest one with diff & (diff - 1)."
+approaches:
+  - {"name": "XOR + count bits", "time": "O(number of set bits)", "space": "O(1)", "explanation": "Kernighan's trick counts only the 1s."}
+realWorld:
+  - "Measuring how different two fingerprints or hashes are"
+  - "Error detection between sent and received data"
+  - "Comparing feature flags stored as bit fields"
+followUps: ["Total Hamming distance between all pairs in a list."]
