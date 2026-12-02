@@ -40,7 +40,7 @@ Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/proj
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
 Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking) · Union-Find (union-find) · Greedy (greedy) · Tries (trie) · Bit manipulation (bits)
 D4 advanced ✅: Fenwick & segment trees (fenwick) + range-sum-query-mutable, count-smaller-after-self, reverse-pairs · Weighted graphs: Dijkstra & MST (weighted-graph) + network-delay-time, min-cost-connect-points, path-minimum-effort · String search: KMP (kmp) + find-first-occurrence, longest-happy-prefix, shortest-palindrome · Advanced DP: bitmask & tree (bitmask-dp) + partition-k-subsets, shortest-path-visiting-all-nodes, house-robber-iii · Number theory (number-theory) + count-primes, modular-power, permutation-sequence · Amortized analysis (amortized) + queue-using-stacks (D3), max-frequency-stack
-D5 expert ✅: Hard problems: P, NP & heuristics (hardness) + russian-doll-envelopes, minimum-window-substring, regular-expression-matching · Balanced trees: AVL (avl) + recover-bst, kth-ancestor (D5 exam needs ≥3 D5 lessons)
+D5 expert ✅: Hard problems: P, NP & heuristics (hardness) + russian-doll-envelopes, minimum-window-substring, regular-expression-matching · Balanced trees: AVL (avl) + recover-bst, kth-ancestor · Correctness & invariants (invariant). D5 exam ✅
 D2 core ✅: Linked lists (linked-list) · Trees & BSTs (tree) · Two pointers & sliding window (sliding-window)
 Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, best-time-to-buy-sell-stock, valid-parentheses, binary-search, missing-number, majority-element (D1) · maximum-subarray, climbing-stairs (D2)
 Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
@@ -59,7 +59,7 @@ Tools ✅: capacity calculator · request journey · availability · scaling · 
 
 ## Platform
 Track pages ✅ · Home dashboard ✅ · Pagefind search ✅ · Landing page ✅ · README/CONTRIBUTING/licences ✅ · 404 + footer + meta ✅ · Netlify headers ✅ · Mobile (375px) overflow check ✅
-Level exams ✅ (/dsa/exam/D1, D2, D3 and D4: mixed quiz + 3 timed problems + timer)
+Level exams ✅ (/dsa/exam/D1–D5: mixed quiz + 3 timed problems + timer)
 Static a11y lint ✅ (`pnpm a11y` after `pnpm build`, also in CI: lang, title, h1, heading order, alt, names, labels, duplicate ids)
 Review tooling ✅ (`pnpm review` → tick items in content/REVIEW.md → `pnpm promote`)
 Before public launch ⬜: manual keyboard + screen-reader pass, real-browser check of every visual, human review → `status: stable`, connect Netlify

@@ -153,5 +153,6 @@
   "russian-doll-envelopes": "/dsa/python/russian-doll-envelopes",
   "dsa-balanced-trees": "/learn/dsa/dsa-balanced-trees",
   "kth-ancestor": "/dsa/python/kth-ancestor",
-  "recover-bst": "/dsa/python/recover-bst"
+  "recover-bst": "/dsa/python/recover-bst",
+  "dsa-correctness-proofs": "/learn/dsa/dsa-correctness-proofs"
 }

@@ -48,5 +48,6 @@ export const manifests: VisualManifest[] = [
   { id: 'amortized', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Plot the cost of each push into a dynamic array and its running average for doubling, fixed and one-slot growth rules.' },
   { id: 'hardness', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare brute-force search over all subsets with checking one proposed answer, see projected running times, and test a greedy heuristic.' },
   { id: 'avl', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Insert numbers into an AVL tree and a plain binary search tree side by side and watch rotations keep the AVL tree shallow.' },
+  { id: 'invariant', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through binary search, a buggy binary search and insertion sort while an invariant badge shows whether the key claim still holds.' },
 ];
 manifests.forEach(registerVisual);

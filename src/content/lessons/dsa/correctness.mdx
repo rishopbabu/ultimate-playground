@@ -1,0 +1,79 @@
+---
+id: dsa-correctness-proofs
+title: "Proving Algorithms Correct: Invariants"
+track: dsa
+level: D5
+module: expert
+order: 3
+estMinutes: 20
+prerequisites: [dsa-greedy, dsa-dynamic-programming]
+tags: [correctness, invariant, induction, exchange-argument, proofs]
+runner: js
+status: preview
+visuals: [invariant]
+playables: [invariant]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Testing shows an algorithm works on the inputs you tried. A **proof of correctness** shows it works on **all** inputs. You do not need heavy mathematics: three simple habits cover most of what you will ever need.
+
+- **Loop invariant:** a statement that is true **before the loop starts, after every iteration, and after the loop ends**. If it is true at the end, and the loop's exit condition holds, the invariant tells you the result is right.
+- **Induction:** show the first case is true, and that if the n-th case is true then the (n+1)-th is too. Recursion and dynamic programming rest on exactly this.
+- **Exchange argument:** take any best answer, swap one piece for the greedy choice, and show the answer does not get worse. This is how greedy algorithms are justified.
+
+<Callout kind="concept">A staircase. Show you can stand on the first step (the base), and that from any step you can reach the next (the inductive step). Then you can reach every step, without climbing them all.</Callout>
+
+## Why do we need it?
+Bugs in tricky code (binary search, partitioning, two pointers, greedy rules) hide behind inputs you did not think to test. A good invariant gives you three things at once: a way to **write** the loop correctly, a way to **debug** it (find the first step where the claim becomes false), and a way to **explain** it in an interview. Famously, the standard binary search sat in textbooks for years with a hidden overflow bug that a careful invariant check would have caught.
+
+## How does it work?
+1. **State the claim in plain words.** For binary search: "if the target is in the array, its index is between `lo` and `hi`."
+2. **Initialisation:** show the claim is true before the first iteration. At the start, `lo = 0` and `hi = n − 1` cover the whole array, so it is true.
+3. **Maintenance:** assume the claim at the top of an iteration, then show each branch of the loop body keeps it true. If `arr[mid] < target`, the target cannot be at `mid` or to its left, so moving `lo` to `mid + 1` keeps the claim true.
+4. **Termination:** show the loop ends (the range gets strictly smaller each time), and combine the invariant with the exit condition. When `lo > hi` the range is empty, so by the invariant the target is not present.
+5. **Insertion sort's invariant:** "the first `i` items are sorted and are the original first `i` items." Each iteration inserts one more item in place, so the claim extends from `i` to `i + 1`. When `i = n`, the whole array is sorted.
+6. **Induction for recursion:** assume the function is correct for smaller inputs, then show that combining those answers is correct for the current input (merge sort, tree recursion, DP transitions).
+7. **Exchange argument for greedy:** take an optimal schedule that does not start with the earliest-finishing activity; replace its first activity with that one. It cannot clash with anything and is no worse, so a greedy-first optimal answer exists.
+8. **Check it by running it.** Writing the invariant as an `assert` inside the loop turns a proof sketch into a test that catches bugs on any input you try.
+
+## See it
+<Visual id="invariant" />
+
+## Real-world examples
+- **Everyday:** a bank teller who balances the till after each customer. "Cash in drawer = starting cash + receipts − payouts" is an invariant, and the first transaction that breaks it points straight at the mistake.
+- **Mini code:** `console.assert(pos === -1 || (pos >= lo && pos <= hi))` inside a binary-search loop checks the invariant on every iteration.
+- **Production:** database engines and operating systems state invariants about their data structures (for example "every B-tree node is at least half full") and check them in debug builds. Safety-critical software proves invariants formally.
+
+## Play with it
+Run **Binary search** with the default array and a few targets, including ones that are not in it, and watch the badge: the invariant never breaks. Now switch to **Binary search with an off-by-one bug** and use target 12. At which step does the badge turn red? Then try target 5 with the bug: the answer is right, but is the algorithm? Finally watch **Insertion sort** keep its sorted prefix growing step by step.
+
+## Try it
+The loop below almost implements binary search. Add the assertion for the invariant inside the loop, then run it with and without the bug on `target = 12` and see where it fires.
+
+<WebPlayground client:visible id="dsa-correctness-proofs" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const arr = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];\nfunction search(target, buggy) {\n  const pos = arr.indexOf(target); // only used by the assertion, never by the algorithm\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    // TODO: assert the invariant: if the target is present, pos is within [lo, hi]\n    const mid = (lo + hi) >> 1;\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) lo = mid + 1;\n    else hi = buggy ? mid - 2 : mid - 1;\n  }\n  return -1;\n}\nconsole.log('correct:', search(12, false));\nconsole.log('buggy  :', search(12, true));",
+}} />
+
+## Common mistakes
+- Stating an invariant that is too weak to prove anything, or too strong to be true at the start.
+- Checking maintenance for only one branch of the loop body.
+- Forgetting termination: a loop that is "correct if it ends" but may never end.
+- Believing passing tests is a proof: the buggy search above passes some tests and still fails others.
+- Using induction without a base case.
+
+## Interview angle
+When you finish a tricky loop, say its invariant aloud: "at the top of each iteration, the answer, if it exists, is inside `[lo, hi]`." Then walk through initialisation, maintenance and termination in three sentences. For recursion say "assume it works for smaller inputs", and for greedy say "an exchange argument shows the first choice is safe". Interviewers rarely want a formal proof; they want to see that you know *why* it works and can find the broken step when it does not.
+
+## Recap
+- A loop invariant is true before the loop, after each iteration, and after the loop.
+- Prove it with initialisation, maintenance and termination.
+- Induction proves recursive and DP solutions; exchange arguments prove greedy rules.
+- A buggy loop often breaks its invariant before it gives a wrong answer.
+- Turn the invariant into an `assert` to debug and to explain your code.
+
+## Quiz

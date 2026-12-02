@@ -1,0 +1,59 @@
+lesson: dsa-correctness-proofs
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is a loop invariant?"
+    options:
+      - { id: a, text: "A statement that is true before the loop, after every iteration and after the loop", correct: true }
+      - { id: b, text: "A variable that never changes", why: "Variables in a loop usually do change; the claim about them stays true." }
+      - { id: c, text: "The loop's exit condition", why: "The exit condition says when to stop; the invariant says what stays true." }
+    explanation: "Combined with the exit condition, it proves the result is right."
+  - id: q2
+    type: single
+    prompt: "What are the three parts of an invariant argument?"
+    options:
+      - { id: a, text: "Initialisation, maintenance and termination", correct: true }
+      - { id: b, text: "Input, output and runtime", why: "Those describe the algorithm, not the proof." }
+      - { id: c, text: "Sorting, searching and hashing", why: "Those are categories of algorithms." }
+    explanation: "True at the start, kept true by each iteration, and useful when the loop ends."
+  - id: q3
+    type: single
+    prompt: "In binary search, what is the invariant?"
+    options:
+      - { id: a, text: "If the target is in the array, its index lies within [lo, hi]", correct: true }
+      - { id: b, text: "lo is always less than hi", why: "That is not enough to prove correctness, and it fails at the end." }
+      - { id: c, text: "mid is always the target's index", why: "mid is only a guess that is checked." }
+    explanation: "Every move of lo or hi must preserve this claim."
+  - id: q4
+    type: single
+    prompt: "The buggy search sets hi = mid - 2. What does that risk?"
+    options:
+      - { id: a, text: "It can skip over the target, breaking the invariant and giving a wrong answer", correct: true }
+      - { id: b, text: "It makes the search faster with no downside", why: "Skipping an index can discard the answer." }
+      - { id: c, text: "Nothing: it is equivalent to mid - 1", why: "It removes one more index than is safe." }
+    explanation: "Every index discarded must be one that cannot hold the target."
+  - id: q5
+    type: single
+    prompt: "How do you prove a recursive algorithm correct?"
+    options:
+      - { id: a, text: "Induction: it works for the smallest case, and if it works for smaller inputs it works for this one", correct: true }
+      - { id: b, text: "Run it on ten random inputs", why: "Tests do not prove all inputs." }
+      - { id: c, text: "Show it runs in polynomial time", why: "Speed is not correctness." }
+    explanation: "Base case plus inductive step."
+  - id: q6
+    type: single
+    prompt: "What does an exchange argument show about a greedy choice?"
+    options:
+      - { id: a, text: "Some optimal answer can be changed to start with that choice without getting worse", correct: true }
+      - { id: b, text: "The greedy choice is the cheapest one", why: "Cheapest now is not the same as part of an optimal answer." }
+      - { id: c, text: "The algorithm is O(n)", why: "It is about correctness, not running time." }
+    explanation: "Swap a piece of an optimal answer for the greedy piece and show it is no worse."
+  - id: q7
+    type: single
+    prompt: "How can an invariant help you debug?"
+    options:
+      - { id: a, text: "Assert it inside the loop; the first iteration where it fails points at the bug", correct: true }
+      - { id: b, text: "It makes the code run faster", why: "An assertion adds a little work." }
+      - { id: c, text: "It removes the need for tests", why: "Invariants and tests complement each other." }
+    explanation: "A broken invariant is usually visible long before the final wrong answer."
