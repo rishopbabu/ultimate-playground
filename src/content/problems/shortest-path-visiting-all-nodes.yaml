@@ -1,0 +1,43 @@
+id: shortest-path-visiting-all-nodes
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Shortest Path Visiting All Nodes"
+difficulty: hard
+level: D4
+topics: ["graphs", "bfs", "bitmask"]
+tier: 1
+patterns: ["bitmask-dp", "state-bfs"]
+statement: |
+  You are given a connected, undirected graph as an adjacency list: graph[i] lists the nodes next to node i.
+  Return the length (number of edges) of the shortest walk that visits every node. You may start at any node, and you may revisit nodes and reuse edges.
+constraints: ["1 <= n <= 12"]
+examples:
+  - { input: "graph = [[1,2,3],[0],[0],[0]]", output: "4", note: "for example 1 \u2192 0 \u2192 2 \u2192 0 \u2192 3" }
+signature:
+  name: shortestPathLength
+  params: [{"name": "graph", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"graph": [[1, 2, 3], [0], [0], [0]]}, "expected": 4}
+  - {"input": {"graph": [[1], [0, 2, 4], [1, 3, 4], [2], [1, 2]]}, "expected": 4}
+  - {"input": {"graph": [[]]}, "expected": 0}
+  - {"input": {"graph": [[1], [0]]}, "expected": 1}
+  - {"input": {"graph": [[1, 2], [0, 2], [0, 1]]}, "expected": 2}
+  - {"input": {"graph": [[1], [0, 2], [1, 3], [2]]}, "expected": 3}
+  - {"input": {"graph": [[1, 2, 3, 4], [0], [0], [0], [0]]}, "expected": 6}
+  - {"input": {"graph": [[1, 3], [0, 2], [1, 3], [0, 2]]}, "expected": 3}
+  - {"input": {"graph": [[2, 3, 4], [2], [0, 1], [0], [0]]}, "expected": 5}
+hints:
+  - "Revisiting nodes is allowed, so a plain DFS over nodes is not enough: where you have been matters."
+  - "A state is (current node, set of nodes visited so far)."
+  - "With n <= 12 the visited set fits in a bitmask: n * 2^n states in total."
+  - "Run BFS over these states starting from every node at once; the first time the mask is all ones, the number of steps is the answer."
+approaches:
+  - {"name": "BFS over (node, visited mask)", "time": "O(n^2 * 2^n)", "space": "O(n * 2^n)", "explanation": "Each state is processed once."}
+realWorld:
+  - "Planning a delivery round that must touch every stop"
+  - "A robot inspecting every room in a building"
+  - "Visiting all stations of a network with minimum travel"
+followUps: ["Make every edge have a cost."]

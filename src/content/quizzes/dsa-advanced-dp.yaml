@@ -1,0 +1,59 @@
+lesson: dsa-advanced-dp
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "In bitmask DP, what does a mask represent?"
+    options:
+      - { id: a, text: "The set of items used so far, one bit per item", correct: true }
+      - { id: b, text: "The cost of the best solution", why: "Costs are stored in the table, not in the mask." }
+      - { id: c, text: "The size of the input", why: "The mask has one bit per item." }
+    explanation: "Bit k is on when item k has been used."
+  - id: q2
+    type: single
+    prompt: "How many subsets does a set of 10 items have, and so how many masks?"
+    options:
+      - { id: a, text: "1024", correct: true }
+      - { id: b, text: "100", why: "That is 10 squared." }
+      - { id: c, text: "3,628,800", why: "That is 10 factorial, the number of orderings." }
+    explanation: "Each item is in or out: 2¹⁰."
+  - id: q3
+    type: single
+    prompt: "Why is bitmask DP for the travelling salesman much faster than trying every order?"
+    options:
+      - { id: a, text: "Many orders reach the same (visited set, last city) state, and only the best one is kept", correct: true }
+      - { id: b, text: "It skips some cities", why: "Every city is still visited." }
+      - { id: c, text: "It sorts the distances first", why: "Sorting is not the source of the saving." }
+    explanation: "O(2ⁿ · n²) instead of O(n!)."
+  - id: q4
+    type: single
+    prompt: "In what order should you fill dp[mask][...]?"
+    options:
+      - { id: a, text: "Increasing mask", correct: true }
+      - { id: b, text: "Decreasing mask", why: "Larger masks depend on smaller ones, which would not be ready." }
+      - { id: c, text: "Any order", why: "Dependencies must be computed first." }
+    explanation: "A set only depends on its own subsets, which are numerically smaller."
+  - id: q5
+    type: single
+    prompt: "Which expression correctly tests whether item k is in mask?"
+    options:
+      - { id: a, text: "mask & (1 << k)", correct: true }
+      - { id: b, text: "mask & 1 << k", why: "Precedence makes this parse differently than intended in many languages." }
+      - { id: c, text: "mask | (1 << k)", why: "That sets the bit instead of testing it." }
+    explanation: "Parenthesise the shift."
+  - id: q6
+    type: single
+    prompt: "In House Robber III, what two values does each tree node return?"
+    options:
+      - { id: a, text: "The best total if this node is taken, and the best if it is skipped", correct: true }
+      - { id: b, text: "The node's value and its depth", why: "Neither is enough to decide the best choice." }
+      - { id: c, text: "The left and right child values", why: "The parent needs summaries of the whole subtrees." }
+    explanation: "Take = value + both children's skip; skip = the best of each child's options."
+  - id: q7
+    type: single
+    prompt: "Roughly how large can n be for a bitmask DP over n items?"
+    options:
+      - { id: a, text: "About 20 to 25", correct: true }
+      - { id: b, text: "Up to 100,000", why: "2ⁿ states would be astronomically many." }
+      - { id: c, text: "Only up to 5", why: "It is feasible well beyond that." }
+    explanation: "2²⁰ is about a million states, 2⁴⁰ is out of reach."

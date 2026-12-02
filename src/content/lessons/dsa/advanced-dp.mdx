@@ -1,0 +1,80 @@
+---
+id: dsa-advanced-dp
+title: "Advanced DP: Bitmasks and Trees"
+track: dsa
+level: D4
+module: advanced
+order: 4
+estMinutes: 25
+prerequisites: [dsa-dynamic-programming, dsa-bit-manipulation, dsa-trees]
+tags: [dynamic-programming, bitmask, tree-dp, tsp]
+runner: js
+status: preview
+visuals: [bitmask-dp]
+playables: [bitmask-dp]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+Basic dynamic programming remembers a number or two per position. **Advanced DP** uses richer **states**:
+- **Bitmask DP:** the state includes the **set of items already used**, stored as the bits of an integer (bit *k* on = item *k* used). It suits problems over a small number of items (about 20 or fewer).
+- **Tree DP:** the state is a node, and each node returns a small summary of its subtree (for example "best if I take this node" and "best if I skip it"), combined from its children.
+
+The method is the same as before: define the state, write the transition, fix the base cases, choose the order. Only the *state* is bigger.
+
+<Callout kind="concept">Packing a trip. A basic DP asks "how good is my best plan using the first k items?" A bitmask DP asks "how good is my best plan using exactly *this particular set* of items?", because which items you have used matters, not just how many.</Callout>
+
+## Why do we need it?
+Some problems need to know *which* items are used, not just how many: visit every city once, split numbers into equal groups, cover every node. Trying every order costs n! (20 cities means 2.4 × 10¹⁸ tours). Bitmask DP shrinks that to about **2ⁿ · n²** by noticing that many orders reach the same *(set visited, last city)* state, and only the best of them matters. Tree DP turns "choose nodes with a rule between parent and child" into one linear pass.
+
+## How does it work?
+1. **Encode the set as an integer.** Item *k* is `1 << k`. Test with `mask & (1 << k)`, add with `mask | (1 << k)`, remove with `mask ^ (1 << k)`. All subsets of n items are the numbers `0 … 2ⁿ − 1`.
+2. **State:** for the travelling salesman, `dp[mask][last]` = the cheapest route that starts at city A, visits exactly the cities in `mask`, and ends at `last`.
+3. **Transition:** `dp[mask][last] = min over p in mask \ {last} of dp[mask without last][p] + dist(p, last)`.
+4. **Base case:** `dp[{c}][c] = dist(A, c)`.
+5. **Order:** increasing `mask`, since a set only depends on smaller subsets.
+6. **Answer:** `min over last of dp[all][last] + dist(last, A)`.
+7. **Cost:** 2ⁿ · n states, n work each: **O(2ⁿ · n²)** time, **O(2ⁿ · n)** space. Practical up to roughly n = 20.
+8. **BFS over states** is the same idea for shortest walks: the state `(node, visited mask)` turns "visit every node" into an ordinary shortest-path search.
+9. **Tree DP:** write a post-order recursion that returns a tuple per node, for instance `(take, skip)`. Combine the children's tuples in O(1), so the whole tree costs **O(n)**.
+
+## See it
+<Visual id="bitmask-dp" />
+
+## Real-world examples
+- **Everyday:** planning one errand run that must stop at five shops and return home. Many orders share the same "already visited these shops, now at shop X" situation, so you keep only the cheapest.
+- **Mini code:** `for (let mask = 0; mask < 1 << n; mask++) for (let i = 0; i < n; i++) if (!(mask & (1 << i))) best[mask | (1 << i)] = Math.min(...)` is the skeleton of nearly every bitmask DP.
+- **Production:** delivery and logistics solvers use these ideas for small routing problems, schedulers use them to assign tasks to workers, and tree DP appears in org-chart planning, dependency pruning and syntax-tree optimisation.
+
+## Play with it
+Step through the table and watch each cell reuse earlier ones: why must a row with more cities wait for rows with fewer? How many cells are there in total, and how many orders would brute force try? At the end, follow the highlighted cells back to read the best tour. Which single distance would you change to make the tour different?
+
+## Try it
+Fill in the transition so the function computes the cheapest tour of these four cities. The answer should be 19. (The visual's five-city tour costs 29, so you can also check your idea against it.)
+
+<WebPlayground client:visible id="dsa-advanced-dp" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const d = [[0, 3, 4, 9], [3, 0, 2, 7], [4, 2, 0, 5], [9, 7, 5, 0]];\nconst n = d.length, full = (1 << (n - 1)) - 1;\n// dp[mask][last]: start at 0, visited cities in mask (bit c-1 for city c), now at last\nconst dp = Array.from({ length: full + 1 }, () => new Array(n).fill(Infinity));\nfor (let c = 1; c < n; c++) dp[1 << (c - 1)][c] = d[0][c];\nfor (let mask = 1; mask <= full; mask++)\n  for (let last = 1; last < n; last++) {\n    if (!(mask & (1 << (last - 1)))) continue;\n    const rest = mask ^ (1 << (last - 1));\n    // TODO: for each p in rest, dp[mask][last] = min(dp[mask][last], dp[rest][p] + d[p][last])\n  }\nlet best = Infinity;\nfor (let c = 1; c < n; c++) best = Math.min(best, dp[full][c] + d[c][0]);\nconsole.log('best tour:', best);",
+}} />
+
+## Common mistakes
+- Using bitmask DP when n is large: 2ⁿ states stops being feasible beyond about 20 to 25 items.
+- Operator precedence: `mask & 1 << k` is wrong. Write `mask & (1 << k)`.
+- Computing a state before the smaller states it depends on (iterate masks in increasing order).
+- Forgetting the base cases or the trip back to the start.
+- In tree DP, returning one number when the parent needs to know both the "take" and "skip" cases.
+
+## Interview angle
+Say the constraint first: "n is at most 16, so a bitmask over the items is possible". Then define the state in words, give the transition and the cost O(2ⁿ · n) or O(2ⁿ · n²), and note why plain recursion would be factorial or exponential. Typical problems: Partition to K Equal Sum Subsets, Shortest Path Visiting All Nodes, Travelling Salesman variants, Maximum Compatibility Score Sum, House Robber III and other tree DPs.
+
+## Recap
+- Bitmask DP stores the set of used items as an integer so the state can say *which* items, not just how many.
+- Typical cost is O(2ⁿ · n) states times the work per state; feasible up to about n = 20.
+- Iterate masks in increasing order so dependencies are ready.
+- State `(node, visited mask)` turns "visit everything" into BFS.
+- Tree DP returns a small tuple per node and combines children in O(1): O(n) overall.
+
+## Quiz

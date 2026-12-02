@@ -42,7 +42,8 @@ import SlidingWindow from '../visuals/SlidingWindow';
 import Fenwick from '../visuals/Fenwick';
 import WeightedGraph from '../visuals/WeightedGraph';
 import Kmp from '../visuals/Kmp';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import BitmaskDp from '../visuals/BitmaskDp';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -86,3 +87,4 @@ const { id, preset } = Astro.props;
 {id === 'fenwick' && <Fenwick client:visible />}
 {id === 'weighted-graph' && <WeightedGraph client:visible />}
 {id === 'kmp' && <Kmp client:visible />}
+{id === 'bitmask-dp' && <BitmaskDp client:visible />}

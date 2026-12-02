@@ -43,5 +43,6 @@ export const manifests: VisualManifest[] = [
   { id: 'fenwick', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'See which Fenwick tree nodes a prefix query or a point update touches on an 8-item list.' },
   { id: 'weighted-graph', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through Dijkstra shortest paths or Kruskal minimum spanning tree on a small weighted graph.' },
   { id: 'kmp', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through KMP string search with the pattern aligned under the text, the failure table and a comparison count against naive search.' },
+  { id: 'bitmask-dp', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through a bitmask dynamic-programming table for a five-city travelling salesman problem and read off the best tour.' },
 ];
 manifests.forEach(registerVisual);

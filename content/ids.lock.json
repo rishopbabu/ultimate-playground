@@ -135,5 +135,9 @@
   "dsa-kmp-string-search": "/learn/dsa/dsa-kmp-string-search",
   "find-first-occurrence": "/dsa/python/find-first-occurrence",
   "longest-happy-prefix": "/dsa/python/longest-happy-prefix",
-  "shortest-palindrome": "/dsa/python/shortest-palindrome"
+  "shortest-palindrome": "/dsa/python/shortest-palindrome",
+  "dsa-advanced-dp": "/learn/dsa/dsa-advanced-dp",
+  "house-robber-iii": "/dsa/python/house-robber-iii",
+  "partition-k-subsets": "/dsa/python/partition-k-subsets",
+  "shortest-path-visiting-all-nodes": "/dsa/python/shortest-path-visiting-all-nodes"
 }

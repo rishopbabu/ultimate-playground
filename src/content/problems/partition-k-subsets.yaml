@@ -1,0 +1,43 @@
+id: partition-k-subsets
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Partition to K Equal Sum Subsets"
+difficulty: medium
+level: D4
+topics: ["dynamic-programming", "bitmask"]
+tier: 1
+patterns: ["bitmask-dp"]
+statement: |
+  Given a list of positive integers and a number k, return true if the list can be split into k groups that all have the same sum. Every number must be used in exactly one group.
+constraints: ["1 <= k <= n <= 16"]
+examples:
+  - { input: "nums = [4,3,2,3,5,2,1], k = 4", output: "true", note: "groups (5), (1,4), (2,3), (2,3)" }
+signature:
+  name: canPartitionKSubsets
+  params: [{"name": "nums", "type": "int[]"}, {"name": "k", "type": "int"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"nums": [4, 3, 2, 3, 5, 2, 1], "k": 4}, "expected": true}
+  - {"input": {"nums": [1, 2, 3, 4], "k": 3}, "expected": false}
+  - {"input": {"nums": [2, 2, 2, 2, 3, 4, 5], "k": 4}, "expected": false}
+  - {"input": {"nums": [1], "k": 1}, "expected": true}
+  - {"input": {"nums": [1, 1, 1, 1], "k": 2}, "expected": true}
+  - {"input": {"nums": [10, 10, 10, 7, 7, 7, 7, 7, 7, 6, 6, 6], "k": 3}, "expected": true}
+  - {"input": {"nums": [3, 3, 3, 3], "k": 3}, "expected": false}
+  - {"input": {"nums": [1, 1, 2, 2, 2], "k": 2}, "expected": true}
+  - {"input": {"nums": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3], "k": 4}, "expected": true}
+hints:
+  - "First rule out the easy cases: the total must divide evenly by k, and no number may exceed the target."
+  - "Think of filling one bucket at a time, using each number at most once."
+  - "The set of numbers already used can be a bitmask of n bits: at most 2^16 states."
+  - "Let best[mask] be the sum of the unfinished bucket after using the numbers in mask (modulo the target); try adding each unused number that still fits."
+approaches:
+  - {"name": "Backtracking", "time": "exponential", "space": "O(n)", "explanation": "Try placing numbers into buckets, pruning when a bucket overfills."}
+  - {"name": "Bitmask DP", "time": "O(n * 2^n)", "space": "O(2^n)", "explanation": "Each subset of used numbers is visited once."}
+realWorld:
+  - "Splitting jobs between k identical workers so each does equal work"
+  - "Dividing a set of items into equal-value packages"
+  - "Balancing test suites across parallel runners"
+followUps: ["Return the groups themselves."]
