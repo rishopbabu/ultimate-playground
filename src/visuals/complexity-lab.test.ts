@@ -25,12 +25,17 @@ test('classification and growth projection', () => {
   expect(growthFactor(-1, 10)).toBe(1);
 });
 
-test('timeCall uses the injected clock and returns the median', () => {
-  let t = 0; const durations = [5, 1, 3, 9, 2]; let i = 0;
-  const now = () => t;
-  const fn = () => { t += durations[i++ % durations.length]; };
-  // now() is read before and after fn; the clock only advances inside fn.
-  expect(timeCall(fn, () => [], now, 0, 5)).toBe(3);
+test('timeCall batches calls so a coarse clock still measures fast code', () => {
+  let t = 0;
+  const now = () => Math.floor(t / 0.1) * 0.1; // clock that only ticks every 0.1 ms
+  const fn = () => { t += 0.002; };              // each call really takes 0.002 ms
+  const ms = timeCall(fn, () => [], now, 2);
+  expect(ms).toBeGreaterThan(0.0015);
+  expect(ms).toBeLessThan(0.0025);
+});
+test('timeCall returns immediately for a slow call', () => {
+  let t = 0; const now = () => t; const fn = () => { t += 300; };
+  expect(timeCall(fn, () => [], now)).toBe(300);
 });
 
 test('presets: both solutions define solve and agree on a truthy/falsy answer', () => {

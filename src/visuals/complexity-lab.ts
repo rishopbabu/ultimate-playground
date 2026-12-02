@@ -57,18 +57,18 @@ export function sizes(start: number, max: number): number[] {
   return out;
 }
 
-/** Median per-call ms of `fn(input)`; repeats until `minMs` of work has been timed so tiny calls aren't lost in clock noise. */
-export function timeCall(fn: (a: number[]) => unknown, make: () => number[], now: () => number, minMs = 4, maxReps = 200): number {
-  const samples: number[] = [];
-  let spent = 0;
-  for (let i = 0; i < maxReps && (i < 3 || spent < minMs); i++) {
-    const input = make();
-    const t0 = now(); fn(input); const dt = now() - t0;
-    samples.push(dt); spent += dt;
-    if (dt > 250) break; // one slow call is enough
-  }
-  samples.sort((a, b) => a - b);
-  return samples[Math.floor(samples.length / 2)];
+/**
+ * Median per-call ms of `fn(input)`. Browser clocks are coarse (0.1 ms or worse), so fast calls are timed in batches:
+ * the batch size doubles until one batch takes at least `minMs`, then the per-call time is batch time / batch size.
+ */
+export function timeCall(fn: (a: number[]) => unknown, make: () => number[], now: () => number, minMs = 2, maxBatch = 1 << 16): number {
+  const input = make();
+  const batch = (k: number) => { const t0 = now(); for (let i = 0; i < k; i++) fn(input); return now() - t0; };
+  let k = 1, dt = batch(1);
+  if (dt > 250) return dt; // one slow call is enough
+  while (dt < minMs && k < maxBatch) { k *= dt === 0 ? 16 : 2; dt = batch(k); }
+  const samples = [dt / k, batch(k) / k, batch(k) / k].sort((x, y) => x - y);
+  return samples[1];
 }
 
 export interface Preset { id: string; title: string; blurb: string; a: { name: string; code: string }; b: { name: string; code: string }; shape: Shape }
