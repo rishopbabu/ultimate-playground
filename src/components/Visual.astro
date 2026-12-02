@@ -29,7 +29,9 @@ import RecursionTree from '../visuals/RecursionTree';
 import MemoryLayout from '../visuals/MemoryLayout';
 import DsToolbox from '../visuals/DsToolbox';
 import ComplexityLab from '../visuals/ComplexityLab';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import GraphTraversal from '../visuals/GraphTraversal';
+import DpTable from '../visuals/DpTable';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -60,3 +62,5 @@ const { id, preset } = Astro.props;
 {id === 'memory-layout' && <MemoryLayout client:visible />}
 {id === 'ds-toolbox' && <DsToolbox client:visible />}
 {id === 'complexity-lab' && <ComplexityLab client:visible />}
+{id === 'graph-traversal' && <GraphTraversal client:visible />}
+{id === 'dp-table' && <DpTable client:visible />}

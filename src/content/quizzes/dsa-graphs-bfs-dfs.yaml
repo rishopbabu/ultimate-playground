@@ -1,0 +1,51 @@
+lesson: dsa-graphs-bfs-dfs
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which data structure drives BFS?"
+    options:
+      - { id: a, text: "A queue", correct: true }
+      - { id: b, text: "A stack", why: "A stack gives depth-first order." }
+      - { id: c, text: "A heap", why: "Heaps are for priority order, as in Dijkstra." }
+    explanation: "First in, first out visits nodes ring by ring."
+  - id: q2
+    type: single
+    prompt: "Time complexity of BFS or DFS on a graph with V nodes and E edges?"
+    options:
+      - { id: a, text: "O(V + E)", correct: true }
+      - { id: b, text: "O(V²) always", why: "Only true for dense graphs stored as matrices." }
+      - { id: c, text: "O(log V)", why: "Every node and edge is looked at." }
+    explanation: "Each node is visited once and each edge is examined a constant number of times."
+  - id: q3
+    type: single
+    prompt: "You need the fewest hops between two users in a social network. Which do you reach for?"
+    options:
+      - { id: a, text: "BFS", correct: true }
+      - { id: b, text: "DFS", why: "DFS may find a very long path first." }
+      - { id: c, text: "Sorting the users", why: "Sorting does not use the connections." }
+    explanation: "BFS reaches nodes in order of distance when every edge counts the same."
+  - id: q4
+    type: single
+    prompt: "What goes wrong if you skip the visited set on a graph with a cycle?"
+    options:
+      - { id: a, text: "The traversal never ends", correct: true }
+      - { id: b, text: "It returns the wrong start node", why: "The start is fine." }
+      - { id: c, text: "Nothing, it just uses more memory", why: "It loops forever, not just slowly." }
+    explanation: "You keep walking around the loop."
+  - id: q5
+    type: single
+    prompt: "In Number of Islands, what are the graph's nodes and edges?"
+    options:
+      - { id: a, text: "Land cells, joined to neighbouring land cells up, down, left and right", correct: true }
+      - { id: b, text: "Rows and columns", why: "Rows and columns are not the things being connected." }
+      - { id: c, text: "Water cells only", why: "Islands are made of land." }
+    explanation: "Each flood fill covers one connected group of land cells."
+  - id: q6
+    type: single
+    prompt: "In Course Schedule, what does it mean if some courses can never be taken?"
+    options:
+      - { id: a, text: "There is a cycle in the prerequisites", correct: true }
+      - { id: b, text: "The graph has too many edges", why: "Many edges are fine if they do not loop." }
+      - { id: c, text: "BFS was chosen instead of DFS", why: "Either can detect it." }
+    explanation: "Courses in a loop each wait on another and never become free."

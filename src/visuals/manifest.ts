@@ -30,5 +30,7 @@ export const manifests: VisualManifest[] = [
   { id: 'memory-layout', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare how an array and a linked list sit in memory and how many steps common operations take.' },
   { id: 'ds-toolbox', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Pick a task and a language to see which built-in data structure to use, with code and Big-O.' },
   { id: 'complexity-lab', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Time two solutions on growing inputs, plot both on log-log axes and read off each one\'s measured growth exponent.' },
+  { id: 'graph-traversal', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through breadth-first and depth-first search on a small graph and watch the queue or stack and visit order.' },
+  { id: 'dp-table', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Fill an edit-distance or unique-paths table cell by cell and see which earlier cells each answer is built from.' },
 ];
 manifests.forEach(registerVisual);

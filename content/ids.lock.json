@@ -88,5 +88,7 @@
   "permutations": "/dsa/python/permutations",
   "subsets": "/dsa/python/subsets",
   "unique-paths": "/dsa/python/unique-paths",
-  "word-break": "/dsa/python/word-break"
+  "word-break": "/dsa/python/word-break",
+  "dsa-graphs-bfs-dfs": "/learn/dsa/dsa-graphs-bfs-dfs",
+  "dsa-dynamic-programming": "/learn/dsa/dsa-dynamic-programming"
 }

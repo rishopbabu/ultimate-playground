@@ -1,0 +1,78 @@
+---
+id: dsa-graphs-bfs-dfs
+title: "Graphs: BFS and DFS"
+track: dsa
+level: D3
+module: graphs
+order: 1
+estMinutes: 25
+prerequisites: [dsa-recursion, dsa-toolbox]
+tags: [graphs, bfs, dfs, queue, stack, topological-sort]
+runner: js
+status: preview
+visuals: [graph-traversal]
+playables: [graph-traversal]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A **graph** is a set of **nodes** (things) joined by **edges** (connections). **Traversal** means visiting every node you can reach from a starting node, each exactly once.
+
+Two classic ways to do it:
+- **BFS (breadth-first search):** visit everything one step away, then everything two steps away, and so on. It uses a **queue**.
+- **DFS (depth-first search):** follow one path as far as it goes, then back up and try another. It uses a **stack** (or recursion).
+
+<Callout kind="concept">BFS is a ripple spreading from a dropped pebble. DFS is exploring a maze by always taking the next unexplored turning, and backing up at dead ends.</Callout>
+
+## Why do we need it?
+Many problems are really graphs in disguise: maps, friend networks, web links, grids of land and water, course prerequisites, package dependencies. Traversal answers the questions that matter: *Is X reachable from Y? How many separate groups are there? What is the fewest number of hops? Is there a loop?* BFS gives shortest paths when every edge counts the same. DFS is the base for cycle detection, topological ordering and backtracking.
+
+## How does it work?
+1. Keep a **visited** set so you never process a node twice. Graphs can have loops, and without this you would run forever.
+2. Keep a **frontier**: the nodes waiting to be visited. BFS takes from the **front** of a queue; DFS takes from the **top** of a stack.
+3. Take a node, visit it, and add its unvisited neighbours to the frontier.
+4. Repeat until the frontier is empty.
+5. **Cost:** every node and every edge is looked at a constant number of times: **O(V + E)** time, and O(V) space for the visited set and frontier.
+6. **Grids** are graphs too: each cell's neighbours are the cells up, down, left and right. That is how *Number of Islands* works.
+7. **Topological sort** (*Course Schedule*) repeatedly takes nodes with no remaining prerequisites. If some nodes never become free, there is a cycle.
+
+## See it
+<Visual id="graph-traversal" />
+
+## Real-world examples
+- **Everyday:** finding the fewest changes between two stations on a metro map is BFS: try every station one hop away, then two hops, until you reach the destination.
+- **Mini code:** `const queue = [start]; const seen = new Set([start]); while (queue.length) { const n = queue.shift(); for (const m of graph[n]) if (!seen.has(m)) { seen.add(m); queue.push(m); } }` is a complete BFS.
+- **Production:** a package manager builds a dependency graph and uses topological ordering to install libraries before the libraries that need them, and reports a cycle error if two packages need each other.
+
+## Play with it
+Run **BFS** from A and watch the queue: nodes leave in the order they arrived, and the *dist* labels grow by one with each ring. Now switch to **DFS** and compare the visit order. Which nodes does DFS reach last? Change the start node and predict the order before you press play.
+
+## Try it
+Count the connected groups in a small graph by starting a DFS from every node that hasn't been seen yet.
+
+<WebPlayground client:visible id="dsa-graphs-bfs-dfs" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const graph = { a: ['b'], b: ['a', 'c'], c: ['b'], d: ['e'], e: ['d'], f: [] };\nconst seen = new Set();\nlet groups = 0;\nfunction dfs(n) {\n  if (seen.has(n)) return;\n  seen.add(n);\n  graph[n].forEach(dfs);\n}\nfor (const n of Object.keys(graph)) {\n  if (!seen.has(n)) { groups++; dfs(n); }\n}\nconsole.log('connected groups:', groups);",
+}} />
+
+## Common mistakes
+- Forgetting the visited set, which loops forever on any graph with a cycle.
+- Marking BFS nodes visited when you *take* them instead of when you *add* them, which adds duplicates to the queue.
+- Using `array.shift()` as a queue on huge inputs: it is O(n) per call. Use an index pointer or a real deque.
+- Assuming BFS finds shortest paths on graphs where edges have different weights. It only works when every edge costs the same.
+- Recursing with DFS on a very deep graph and overflowing the stack.
+
+## Interview angle
+Interviewers listen for "this is a graph problem" in grids, dependencies and word-ladder style questions. Say what the nodes and edges are, pick BFS for "fewest steps" and DFS for "does a path exist, how many groups, any cycle", state O(V + E), and mention the visited set before they ask. Follow-ups: detect a cycle, return a valid order, handle disconnected graphs.
+
+## Recap
+- A graph is nodes plus edges; traversal visits each reachable node once.
+- BFS uses a queue and spreads outward in rings, giving fewest-hop distances.
+- DFS uses a stack or recursion and dives deep before backing up.
+- Always keep a visited set. Time is O(V + E).
+- Grids and dependency lists are graphs: practise with Number of Islands and Course Schedule.
+
+## Quiz

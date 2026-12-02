@@ -1,0 +1,51 @@
+lesson: dsa-dynamic-programming
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "When is dynamic programming a good fit?"
+    options:
+      - { id: a, text: "When sub-problems repeat and the answer is built from smaller answers", correct: true }
+      - { id: b, text: "Whenever a problem uses an array", why: "Many array problems need only a loop." }
+      - { id: c, text: "Only for string problems", why: "DP works on numbers, grids, graphs and more." }
+    explanation: "Overlapping sub-problems plus optimal substructure."
+  - id: q2
+    type: single
+    prompt: "What is the difference between memoization and tabulation?"
+    options:
+      - { id: a, text: "Memoization caches a recursion top-down; tabulation fills a table bottom-up", correct: true }
+      - { id: b, text: "Memoization is faster by a whole complexity class", why: "They usually have the same Big-O." }
+      - { id: c, text: "Tabulation needs recursion", why: "Tabulation uses loops." }
+    explanation: "Same idea, different direction."
+  - id: q3
+    type: single
+    prompt: "A grid DP has 40 rows and 50 columns and O(1) work per cell. Time complexity?"
+    options:
+      - { id: a, text: "O(rows × columns)", correct: true }
+      - { id: b, text: "O(rows + columns)", why: "Every cell is filled." }
+      - { id: c, text: "O(2^(rows × columns))", why: "That is the cost without caching." }
+    explanation: "States × work per state."
+  - id: q4
+    type: single
+    prompt: "In edit distance, what do you do when the two current letters are equal?"
+    options:
+      - { id: a, text: "Copy the diagonal cell: no new edit is needed", correct: true }
+      - { id: b, text: "Add 1 to the diagonal", why: "Matching letters cost nothing." }
+      - { id: c, text: "Start the table again", why: "Nothing needs restarting." }
+    explanation: "A match leaves the smaller problem unchanged."
+  - id: q5
+    type: single
+    prompt: "In Unique Paths, which cells does cell (r, c) depend on?"
+    options:
+      - { id: a, text: "The cell above and the cell to the left", correct: true }
+      - { id: b, text: "Every cell in the grid", why: "Only two neighbours matter." }
+      - { id: c, text: "Only the diagonal", why: "The robot cannot move diagonally." }
+    explanation: "You arrive from one of those two cells."
+  - id: q6
+    type: single
+    prompt: "A table row depends only on the previous row. How can you save memory?"
+    options:
+      - { id: a, text: "Keep just the previous row and the current one", correct: true }
+      - { id: b, text: "Use recursion instead", why: "That adds stack space." }
+      - { id: c, text: "You cannot", why: "Rolling rows is a standard trick." }
+    explanation: "Space drops from O(rows × columns) to O(columns)."

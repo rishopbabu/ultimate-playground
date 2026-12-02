@@ -1,0 +1,76 @@
+---
+id: dsa-dynamic-programming
+title: "Dynamic Programming"
+track: dsa
+level: D3
+module: dynamic-programming
+order: 1
+estMinutes: 25
+prerequisites: [dsa-recursion]
+tags: [dynamic-programming, memoization, tabulation]
+runner: js
+status: preview
+visuals: [dp-table]
+playables: [dp-table]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Dynamic programming (DP)** solves a big problem by solving smaller **overlapping** sub-problems once and reusing their answers. It works when two things are true:
+1. **Overlapping sub-problems:** the same small question is asked again and again.
+2. **Optimal substructure:** the best answer to the big problem is built from best answers to smaller ones.
+
+<Callout kind="concept">Counting a stack of coins out loud. If someone adds one coin, you do not recount from zero: you remember the last total and add one. DP is remembering the totals.</Callout>
+
+## Why do we need it?
+Plain recursion on these problems repeats work exponentially: naive `fib(40)` makes over 300 million calls. DP stores each answer the first time, so the work drops to the number of *different* sub-problems, often from O(2ⁿ) to O(n) or O(n²). DP shows up everywhere: spell checkers, diff tools, route counting, scheduling, and most "count the ways" or "find the best" interview questions.
+
+## How does it work?
+1. **State:** decide what a sub-problem is. For edit distance it is "the cost to turn the first i letters of A into the first j letters of B", written `d[i][j]`.
+2. **Transition:** write how a state is built from smaller ones. If the letters match, copy the diagonal. Otherwise take 1 + the smallest of replace, delete and insert.
+3. **Base cases:** the states you know directly, such as the first row and column.
+4. **Order:** fill states so every dependency is ready first. That is **tabulation** (bottom-up). Or write the recursion and cache results: **memoization** (top-down).
+5. **Answer:** read the state that represents the whole problem.
+6. **Cost:** number of states × work per state. A table of n × m cells with O(1) work per cell is O(n·m).
+7. **Save space:** if a row only needs the previous row, keep two rows instead of the whole table.
+
+## See it
+<Visual id="dp-table" />
+
+## Real-world examples
+- **Everyday:** counting routes through a city of one-way blocks. The ways to reach a corner is the ways to reach the block before it plus the ways to reach the block beside it.
+- **Mini code:** `const memo = {}; const fib = (n) => n < 2 ? n : (memo[n] ??= fib(n - 1) + fib(n - 2));` turns exponential fib into linear.
+- **Production:** version-control diffs and spell-check suggestions are edit distance: the table finds the smallest set of changes between two texts.
+
+## Play with it
+Choose **Edit distance** with `horse` → `ros` and press play. Watch each cell light up with the earlier cells it uses ringed. Why is the cell for a matching letter just a copy of its diagonal? Then switch to **Unique paths** and change the grid size: can you predict the bottom-right number before you reach it?
+
+## Try it
+The recursive version below repeats work. Run it, then add a `memo` object so each `(i, j)` is solved once, and compare the call counts.
+
+<WebPlayground client:visible id="dsa-dynamic-programming" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "let calls = 0;\nfunction paths(r, c) {\n  calls++;\n  if (r === 0 || c === 0) return 1;\n  return paths(r - 1, c) + paths(r, c - 1);\n}\nconsole.log('paths(10, 10) =', paths(10, 10), 'calls:', calls);",
+}} />
+
+## Common mistakes
+- Choosing a state that leaves out something the answer depends on, so different situations get mixed together.
+- Filling the table in an order where a cell is used before it is computed.
+- Forgetting the base cases (empty string, zero amount, first row).
+- Off-by-one errors between table indexes and string or array indexes.
+- Reaching for DP when a greedy approach or a simple loop already works.
+
+## Interview angle
+Say it out loud in this order: the **state**, the **transition**, the **base cases**, the **order**, then the complexity. Start with the plain recursion, spot the repeated calls, then memoize. Interviewers often ask for the space optimisation (keep one row) and for reconstructing the actual answer, not just its value.
+
+## Recap
+- DP reuses answers to overlapping sub-problems.
+- Define the state, the transition and the base cases.
+- Top-down memoization and bottom-up tabulation do the same job.
+- Time is the number of states times the work per state.
+- Keep only the rows you still need to save space.
+
+## Quiz
