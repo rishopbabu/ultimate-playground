@@ -1,0 +1,75 @@
+---
+id: react-lists-keys
+title: "React: Lists and Keys"
+track: frontend-web
+level: L3
+module: react
+order: 3
+estMinutes: 20
+prerequisites: [react-components-state, js-higher-order]
+tags: [react, lists, keys, map, reconciliation]
+runner: react
+status: preview
+visuals: [keys]
+playables: [keys]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+Most screens show **lists**: messages, products, tasks, comments. In React you build a list by using `.map()` on an array and returning one element for each item. Every element in a list also needs a **`key`**: a stable, unique label that tells React *which item is which* from one render to the next.
+
+```jsx
+{todos.map((todo) => <li key={todo.id}>{todo.text}</li>)}
+```
+
+<Callout kind="concept">Name tags at a conference. If people shuffle around, you still recognise each person by their tag. Without tags, you would guess by where they are standing, and could mistake one person for another.</Callout>
+
+## Why do we need it?
+When a list changes (an item is added, removed or moved), React compares the old and new lists and updates only what changed. To do that it must match old items to new ones. The **key** is how it matches them. With good keys, React moves or removes exactly the right elements and keeps each one's **state** (what the user typed, which checkbox is ticked, whether a menu is open) attached to the right item. With bad keys, state sticks to the wrong item. That is one of the most confusing bugs a beginner meets, because the data looks right while the typed-in values are mixed up.
+
+## How does it work?
+1. **Render a list with `.map()`:** return an element per item, and put `key` on the element returned from the map.
+2. **A good key is stable and unique among siblings:** a database id, a slug, or an id you create when the item is added. It must not change between renders.
+3. **Keys are not passed to your component.** They are only for React. If a component needs the id, pass it as a separate prop.
+4. **Do not use the array index** as the key if the list can be reordered, filtered, inserted into or removed from. The index describes a *position*, not an *item*, so after any such change React matches items to the wrong old ones and their state is mixed up.
+5. **Never generate keys during render** with `Math.random()`: the key changes every render, so React destroys and recreates every element each time, and state is lost.
+6. **Index as a key is fine only** when the list is static: it is never reordered, filtered, added to or removed from, and the items have no state.
+7. **Keys must be unique among siblings only**, not across the whole app.
+8. **Changing a key on purpose resets a component:** giving a component a new `key` makes React treat it as a new component with fresh state. This is a handy way to reset a form.
+
+## See it
+<Visual id="keys" />
+
+## Real-world examples
+- **Everyday:** a shared to-do list on a wall where each task has a sticky note with a personal reminder written on it. If you reorder the tasks but the reminders stay in their original positions, every task ends up with someone else's reminder.
+- **Mini code:** `{messages.map((m) => <Message key={m.id} text={m.text} />)}` is the standard pattern for any list from data.
+- **Production:** chat apps, shopping carts, inboxes and data tables all rely on stable keys so that draft text, selected rows and expanded details stay with the right row when new items arrive at the top.
+
+## Play with it
+With **key = index**, click *Remove the first item*. Which note does each row show now? Click *Start again*, then *Reverse the list*. Why is the middle row not wrong in that case? Now switch to **key = item.id** and repeat both: what changes? Finally try *Add an item at the top* with each key type.
+
+## Try it
+The list below has an input in every row. Type something into the first row, then click *Remove first*: the text jumps to the wrong row, because the key is the index. Change the key to `item.id` and try again.
+
+<ReactPlayground client:visible id="react-lists-keys" initial={"import { useState } from 'react';\n\nfunction Row({ name }) {\n  const [note, setNote] = useState('');\n  return (\n    <li>\n      {name}: <input value={note} onChange={(e) => setNote(e.target.value)} placeholder=\"your note\" />\n    </li>\n  );\n}\n\nfunction App() {\n  const [items, setItems] = useState([\n    { id: 1, name: 'Apples' },\n    { id: 2, name: 'Bread' },\n    { id: 3, name: 'Cheese' },\n  ]);\n  return (\n    <div>\n      <button onClick={() => setItems(items.slice(1))}>Remove first</button>\n      <ul>\n        {items.map((item, index) => (\n          <Row key={index} name={item.name} />\n        ))}\n      </ul>\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Using the array index as the key in a list that can change order, shrink or grow.
+- Using `Math.random()` or `Date.now()` as a key, which makes every element look new on every render.
+- Forgetting the key, which gives a warning in the console and falls back to using the index.
+- Putting the key on an inner element instead of the element returned from `.map()`.
+- Using a key that is not unique among siblings (two items with the same id).
+
+## Interview angle
+Be ready to explain what a key is for ("so React can match items between renders, keeping state with the right item"), why index keys are risky for dynamic lists, and why random keys are wrong. A strong answer gives the concrete symptom (typed text appearing in the wrong row) and the fix (a stable id). A follow-up is how a new `key` can reset a component's state on purpose.
+
+## Recap
+- Render lists with `.map()` and give each element a `key`.
+- A key must be stable and unique among siblings, such as a database id.
+- Index keys cause mixed-up state when a list is reordered, filtered, inserted into or removed from.
+- Random keys force React to recreate everything on every render.
+- A new key makes React treat a component as brand new, which resets its state.
+
+## Quiz

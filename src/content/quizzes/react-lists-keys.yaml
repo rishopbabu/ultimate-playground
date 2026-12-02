@@ -1,0 +1,51 @@
+lesson: react-lists-keys
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is a key used for in a React list?"
+    options:
+      - { id: a, text: "To let React match items between renders so each item's state stays with it", correct: true }
+      - { id: b, text: "To style each item differently", why: "Keys have nothing to do with styling." }
+      - { id: c, text: "To pass an id to the component as a prop", why: "Keys are not passed to the component." }
+    explanation: "Keys give each item an identity across renders."
+  - id: q2
+    type: single
+    prompt: "Which is the best key for items loaded from a database?"
+    options:
+      - { id: a, text: "The item's own id", correct: true }
+      - { id: b, text: "The array index", why: "The index changes when the list changes." }
+      - { id: c, text: "Math.random()", why: "A new random key on every render defeats the purpose." }
+    explanation: "Stable and unique among siblings."
+  - id: q3
+    type: single
+    prompt: "A list uses index keys. The first item is removed. What typically goes wrong?"
+    options:
+      - { id: a, text: "The remaining items inherit the state (such as typed text) of the items that used to be at their positions", correct: true }
+      - { id: b, text: "Nothing: React always matches items correctly", why: "With index keys React matches by position." }
+      - { id: c, text: "The page reloads", why: "No reload happens; the state is simply attached to the wrong rows." }
+    explanation: "State follows the key, and the key is just the position."
+  - id: q4
+    type: single
+    prompt: "When is using the array index as a key acceptable?"
+    options:
+      - { id: a, text: "When the list is static: never reordered, filtered, added to or removed from, and its items have no state", correct: true }
+      - { id: b, text: "Always", why: "It breaks for dynamic lists." }
+      - { id: c, text: "Never", why: "It is fine for truly static lists." }
+    explanation: "Positions and items never get out of step in a static list."
+  - id: q5
+    type: single
+    prompt: "What happens if you use Math.random() as a key?"
+    options:
+      - { id: a, text: "Every render creates new keys, so React recreates every element and loses their state", correct: true }
+      - { id: b, text: "React caches the random value", why: "A new value is generated on every render." }
+      - { id: c, text: "It makes the list render faster", why: "It makes it slower and breaks state." }
+    explanation: "A key must stay the same for the same item across renders."
+  - id: q6
+    type: single
+    prompt: "How can you deliberately reset a component's state?"
+    options:
+      - { id: a, text: "Give it a different key", correct: true }
+      - { id: b, text: "Call setState with the same value", why: "That does not reset anything." }
+      - { id: c, text: "Reload the page", why: "A key change achieves it without a reload." }
+    explanation: "A new key means React treats it as a brand new component."

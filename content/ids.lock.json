@@ -156,5 +156,6 @@
   "recover-bst": "/dsa/python/recover-bst",
   "dsa-correctness-proofs": "/learn/dsa/dsa-correctness-proofs",
   "react-components-state": "/learn/frontend-web/react-components-state",
-  "react-effects": "/learn/frontend-web/react-effects"
+  "react-effects": "/learn/frontend-web/react-effects",
+  "react-lists-keys": "/learn/frontend-web/react-lists-keys"
 }

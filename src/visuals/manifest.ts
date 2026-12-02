@@ -51,5 +51,6 @@ export const manifests: VisualManifest[] = [
   { id: 'invariant', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through binary search, a buggy binary search and insertion sort while an invariant badge shows whether the key claim still holds.' },
   { id: 'react-render', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Click to change state in a small component tree and see which components re-render, with and without memo and with state lifted to the top.' },
   { id: 'effects', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Mount, change state and unmount a component and read a timeline of renders, effects and cleanups for different dependency arrays.' },
+  { id: 'keys', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Remove, reverse and add list items with index keys or stable id keys and see which row keeps which note.' },
 ];
 manifests.forEach(registerVisual);
