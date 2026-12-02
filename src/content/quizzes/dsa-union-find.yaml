@@ -1,0 +1,67 @@
+lesson: dsa-union-find
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does find(x) return?"
+    options:
+      - { id: a, text: "The root of the group that x belongs to", correct: true }
+      - { id: b, text: "The size of x's group", why: "Size is stored separately." }
+      - { id: c, text: "x's direct neighbours", why: "Union-Find does not store neighbours." }
+    explanation: "Two items are in the same group when their roots match."
+  - id: q2
+    type: single
+    prompt: "When you union a and b and find(a) === find(b), what does that tell you?"
+    options:
+      - { id: a, text: "They are already connected, so this edge would form a cycle", correct: true }
+      - { id: b, text: "The groups must now be merged", why: "They are already one group." }
+      - { id: c, text: "One of the items is invalid", why: "Both are valid." }
+    explanation: "That edge adds nothing new, which is how redundant connections are found."
+  - id: q3
+    type: single
+    prompt: "Why use union by size?"
+    options:
+      - { id: a, text: "It keeps the trees shallow so find stays fast", correct: true }
+      - { id: b, text: "It sorts the items", why: "It does not sort anything." }
+      - { id: c, text: "It stores the answers", why: "It only chooses which root goes under which." }
+    explanation: "Attaching the smaller tree under the larger one limits depth to about log n."
+  - id: q4
+    type: single
+    prompt: "A graph has 10 nodes and 4 successful unions. How many groups remain?"
+    options:
+      - { id: a, text: "6", correct: true }
+      - { id: b, text: "4", why: "That is the number of merges, not groups." }
+      - { id: c, text: "14", why: "Groups cannot increase." }
+    explanation: "Start with 10 groups and subtract one per merge."
+  - id: q5
+    type: single
+    prompt: "A valid tree on n nodes must have how many edges, and what else?"
+    options:
+      - { id: a, text: "Exactly n - 1 edges and no cycle", correct: true }
+      - { id: b, text: "n edges and one cycle", why: "That is a graph with a cycle." }
+      - { id: c, text: "At least 2n edges", why: "That is far too many." }
+    explanation: "With n - 1 edges and no cycle, everything is connected."
+  - id: q6
+    type: single
+    prompt: "When is plain BFS or DFS a better choice than Union-Find?"
+    options:
+      - { id: a, text: "When you need the actual path between two nodes", correct: true }
+      - { id: b, text: "When connections arrive one at a time", why: "That is where Union-Find shines." }
+      - { id: c, text: "Never", why: "Union-Find only says whether two nodes are connected." }
+    explanation: "Union-Find tracks membership, not routes."
+  - id: q7
+    type: single
+    prompt: "What does path compression do inside find?"
+    options:
+      - { id: a, text: "Points visited items straight at the root to shorten later finds", correct: true }
+      - { id: b, text: "Deletes the parent array", why: "The array is still needed." }
+      - { id: c, text: "Merges two groups", why: "That is union." }
+    explanation: "Future lookups from those items take a single step."
+  - id: q8
+    type: single
+    prompt: "The cost per Union-Find operation with both optimisations is best described as…"
+    options:
+      - { id: a, text: "Effectively constant, O(α(n))", correct: true }
+      - { id: b, text: "O(n)", why: "That is without the optimisations in the worst case." }
+      - { id: c, text: "O(n²)", why: "Far too pessimistic." }
+    explanation: "α grows so slowly it stays below 5 for any real input."

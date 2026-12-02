@@ -38,12 +38,13 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
 
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
-Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking)
+Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking) · Union-Find (union-find)
 Batch 1 ✅ (11): two-sum, contains-duplicate, valid-anagram, valid-palindrome, best-time-to-buy-sell-stock, valid-parentheses, binary-search, missing-number, majority-element (D1) · maximum-subarray, climbing-stairs (D2)
 Batch 2 ✅ (23): group-anagrams, top-k-frequent, product-except-self, longest-consecutive, three-sum, container-most-water, longest-substring-no-repeat, search-rotated-array, find-min-rotated, reverse-linked-list, merge-two-lists, middle-of-linked-list, invert-tree, max-depth-tree, level-order, validate-bst, kth-largest, merge-intervals, insert-interval, number-of-1-bits, counting-bits, house-robber, coin-change
 Complexity Lab v1 ✅ (/labs + Big-O lesson; JS in a Worker, 3 challenges, log-log plot, fitted exponent)
 Batch 3 (D3) ✅ (10): number-of-islands, subsets, permutations, combination-sum, generate-parentheses, longest-increasing-subsequence, unique-paths, edit-distance, word-break, course-schedule
 Batch 4 (D3) ✅ (10): longest-common-subsequence, decode-ways, partition-equal-subset-sum, house-robber-ii, min-path-sum, rotting-oranges, flood-fill, number-of-provinces, shortest-path-binary-matrix, is-graph-bipartite
+Batch 5 (D3) ✅ (4): redundant-connection, graph-valid-tree, count-components, path-exists-in-graph
 linked-list-cycle ✅ (new CycleList test type: {values, pos})
 min-stack ✅ (new `Ops` class-design test type: script of method calls)
 

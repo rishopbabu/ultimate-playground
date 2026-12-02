@@ -1,0 +1,40 @@
+id: path-exists-in-graph
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Path Exists in Graph"
+difficulty: easy
+level: D3
+topics: ["graphs", "union-find"]
+tier: 1
+patterns: ["union-find", "connected-components"]
+statement: |
+  You have n nodes numbered 0 to n-1 and a list of undirected edges. Return true if there is a path from the source node to the destination node.
+constraints: ["1 <= n <= 2000"]
+examples:
+  - { input: "n = 3, edges = [[0,1],[1,2]], source = 0, destination = 2", output: "true" }
+signature:
+  name: validPath
+  params: [{"name": "n", "type": "int"}, {"name": "edges", "type": "int[][]"}, {"name": "source", "type": "int"}, {"name": "destination", "type": "int"}]
+  returns: "boolean"
+compareMode: exact
+tests:
+  - {"input": {"n": 3, "edges": [[0, 1], [1, 2]], "source": 0, "destination": 2}, "expected": true}
+  - {"input": {"n": 6, "edges": [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], "source": 0, "destination": 5}, "expected": false}
+  - {"input": {"n": 1, "edges": [], "source": 0, "destination": 0}, "expected": true}
+  - {"input": {"n": 4, "edges": [[0, 1], [2, 3]], "source": 1, "destination": 2}, "expected": false}
+  - {"input": {"n": 5, "edges": [[0, 4], [4, 3], [3, 1]], "source": 0, "destination": 1}, "expected": true}
+  - {"input": {"n": 2, "edges": [], "source": 0, "destination": 1}, "expected": false}
+hints:
+  - "A path exists exactly when the two nodes are in the same connected group."
+  - "Group nodes by merging the endpoints of every edge."
+  - "Union-find answers 'are these two in the same group?' directly."
+  - "After all unions, compare find(source) and find(destination)."
+approaches:
+  - {"name": "Union-Find", "time": "O(n * \u03b1(n))", "space": "O(n)", "explanation": "Union every edge, then compare two roots."}
+  - {"name": "BFS/DFS", "time": "O(n + e)", "space": "O(n + e)", "explanation": "Search from the source until the destination is found."}
+realWorld:
+  - "Can two servers reach each other on a network?"
+  - "Are two accounts linked through shared contacts?"
+  - "Is a destination reachable in a road map?"
+followUps: ["Return the path itself."]

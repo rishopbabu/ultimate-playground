@@ -1,0 +1,78 @@
+---
+id: dsa-union-find
+title: "Union-Find"
+track: dsa
+level: D3
+module: graphs
+order: 2
+estMinutes: 20
+prerequisites: [dsa-graphs-bfs-dfs]
+tags: [union-find, disjoint-set, connected-components, graphs]
+runner: js
+status: preview
+visuals: [union-find]
+playables: [union-find]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Union-Find** (also called a **disjoint-set union**) keeps track of items split into groups, and answers two questions very fast:
+- **find(x):** which group is x in?
+- **union(a, b):** merge the group of a with the group of b.
+
+Each group is a small tree. Every item points to a **parent**, and the item that points to itself is the group's **root**, which names the group. Two items are in the same group exactly when `find` gives them the same root.
+
+<Callout kind="concept">Friend groups at a party. When two people meet, their whole groups become one. To check whether two people are in the same group, ask each group "who is your spokesperson?" and see if the answers match.</Callout>
+
+## Why do we need it?
+BFS and DFS can tell you whether two nodes are connected, but they must search the graph each time. When connections arrive **one at a time**, Union-Find answers "connected yet?" in almost constant time, without searching. It also spots the exact connection that would create a **cycle**: an edge whose two ends already share a root. That makes it perfect for counting groups, finding a redundant edge, and checking a graph is a tree.
+
+## How does it work?
+1. Start with every item as its own parent: n groups.
+2. **find(x):** follow parents until you reach a root.
+3. **union(a, b):** find both roots. If they are the same, nothing changes (and it would be a cycle). Otherwise point one root at the other and reduce the group count by one.
+4. **Union by size:** attach the smaller tree under the larger one, which keeps trees shallow.
+5. **Path compression:** while running `find`, point every item you pass directly at the root, so later finds are shorter.
+6. With both tricks the cost per operation is **O(α(n))**, where α grows so slowly it is below 5 for any input you will ever meet. Treat it as constant.
+7. Space is O(n): one parent entry per item.
+
+## See it
+<Visual id="union-find" />
+
+## Real-world examples
+- **Everyday:** merging contact cards. When you discover two cards belong to the same person, their phone numbers and emails all join one card.
+- **Mini code:** `const find = (x) => { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; };` is path compression in one line.
+- **Production:** network tools use it to count separate sub-networks as links appear, image tools label connected regions of pixels, and Kruskal's algorithm uses it to build a cheapest spanning network without loops.
+
+## Play with it
+Choose **Contains a cycle** and step forward. Which connection is flagged *redundant*, and why? Then choose **One long chain** with path compression off and on, and compare how many items sit deep in the tree. Watch the *sets* counter: it drops by one for every successful union.
+
+## Try it
+Count the groups after a list of connections. Then change it to print the first connection that closes a cycle.
+
+<WebPlayground client:visible id="dsa-union-find" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "const n = 6;\nconst edges = [[0, 1], [1, 2], [3, 4], [2, 0]];\nconst parent = Array.from({ length: n }, (_, i) => i);\nconst find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\nlet groups = n;\nfor (const [a, b] of edges) {\n  const ra = find(a), rb = find(b);\n  if (ra === rb) { console.log('cycle at', a, b); continue; }\n  parent[ra] = rb;\n  groups--;\n}\nconsole.log('groups:', groups);",
+}} />
+
+## Common mistakes
+- Comparing items instead of their **roots**: `parent[a] === parent[b]` is not the same as `find(a) === find(b)`.
+- Forgetting to call `find` on both items before attaching, which corrupts the trees.
+- Skipping union by size or path compression and getting long chains with slow finds.
+- Using Union-Find for problems that need the actual path between nodes: it only says *whether* nodes are connected.
+- Off-by-one with 1-based node numbers: allocate n + 1 entries.
+
+## Interview angle
+Reach for Union-Find when the question is about **groups that merge** or "is there a cycle" in an undirected graph given as an edge list. Name the two operations and the two optimisations, and quote O(α(n)) per operation, "effectively constant". Be ready for: count components, find the redundant edge, check a valid tree, and group accounts. For a one-off connectivity question BFS or DFS is just as good; say so.
+
+## Recap
+- Union-Find tracks groups with parent pointers; the root names the group.
+- find walks to the root; union merges two roots.
+- Union by size and path compression make it almost O(1) per operation.
+- An edge whose ends share a root closes a cycle.
+- Use it for components, redundant edges and valid-tree checks.
+
+## Quiz

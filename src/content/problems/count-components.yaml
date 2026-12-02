@@ -1,0 +1,39 @@
+id: count-components
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Connected Components"
+difficulty: medium
+level: D3
+topics: ["graphs", "union-find"]
+tier: 1
+patterns: ["union-find"]
+statement: |
+  You have n nodes numbered 0 to n-1 and a list of undirected edges. Return the number of connected components: groups of nodes joined by paths.
+constraints: ["1 <= n <= 2000"]
+examples:
+  - { input: "n = 5, edges = [[0,1],[1,2],[3,4]]", output: "2" }
+signature:
+  name: countComponents
+  params: [{"name": "n", "type": "int"}, {"name": "edges", "type": "int[][]"}]
+  returns: "int"
+compareMode: exact
+tests:
+  - {"input": {"n": 5, "edges": [[0, 1], [1, 2], [3, 4]]}, "expected": 2}
+  - {"input": {"n": 5, "edges": [[0, 1], [1, 2], [2, 3], [3, 4]]}, "expected": 1}
+  - {"input": {"n": 4, "edges": []}, "expected": 4}
+  - {"input": {"n": 1, "edges": []}, "expected": 1}
+  - {"input": {"n": 6, "edges": [[0, 1], [2, 3], [4, 5], [1, 2]]}, "expected": 2}
+  - {"input": {"n": 3, "edges": [[0, 1], [1, 2], [2, 0]]}, "expected": 1}
+hints:
+  - "Start by assuming every node is its own component."
+  - "Each edge that joins two different components merges them."
+  - "Use union-find and count successful merges."
+  - "Answer = n minus the number of merges."
+approaches:
+  - {"name": "Union-Find", "time": "O(n * \u03b1(n))", "space": "O(n)", "explanation": "Count how many unions succeed."}
+realWorld:
+  - "How many separate sub-networks does a data centre have?"
+  - "Counting disconnected friend groups"
+  - "Finding isolated regions in a mesh"
+followUps: ["Return the sizes of the components."]

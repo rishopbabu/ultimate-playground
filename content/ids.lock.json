@@ -101,5 +101,10 @@
   "partition-equal-subset-sum": "/dsa/python/partition-equal-subset-sum",
   "rotting-oranges": "/dsa/python/rotting-oranges",
   "shortest-path-binary-matrix": "/dsa/python/shortest-path-binary-matrix",
-  "dsa-backtracking": "/learn/dsa/dsa-backtracking"
+  "dsa-backtracking": "/learn/dsa/dsa-backtracking",
+  "dsa-union-find": "/learn/dsa/dsa-union-find",
+  "count-components": "/dsa/python/count-components",
+  "graph-valid-tree": "/dsa/python/graph-valid-tree",
+  "path-exists-in-graph": "/dsa/python/path-exists-in-graph",
+  "redundant-connection": "/dsa/python/redundant-connection"
 }
