@@ -1,0 +1,77 @@
+---
+id: dsa-trees
+title: "Trees and Binary Search Trees"
+track: dsa
+level: D2
+module: core
+order: 11
+estMinutes: 25
+prerequisites: [dsa-recursion]
+tags: [tree, bst, traversal, dfs, bfs, recursion]
+runner: js
+status: preview
+visuals: [tree]
+playables: [tree]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A **tree** is a **root** node with child nodes, each of which can have children, and so on. In a **binary tree** every node has at most two children: **left** and **right**. A **binary search tree (BST)** adds one rule: everything in a node's left subtree is **smaller** than the node, everything in its right subtree is **larger**.
+
+<Callout kind="concept">A family tree or a company org chart, where each person has at most two direct reports. The BST rule is a sorting rule on top: smaller values always hang to the left.</Callout>
+
+## Why do we need it?
+Trees model anything hierarchical: folders, the HTML DOM, comments, menus, decision trees. A BST also gives fast searching: at each node you throw away half the remaining tree, so a balanced BST finds, inserts and deletes in **O(log n)**. And because a tree is a node plus two smaller trees, it is the natural home of **recursion**.
+
+## How does it work?
+1. **Node:** `{ val, left, right }`. A tree is just its root; `null` means "no child".
+2. **Four traversals** visit every node once, in O(n):
+   - **Pre-order:** node, left, right (copy a tree).
+   - **In-order:** left, node, right. On a BST this visits values in **sorted order**.
+   - **Post-order:** left, right, node (delete or sum a tree).
+   - **Level-order:** row by row, using a **queue** (BFS).
+3. **Recursion shape:** `visit(node)`: if `null` return; do the work; recurse on `left` and `right`.
+4. **BST search:** compare with the node, go left if smaller, right if larger, stop at a match or `null`. O(height).
+5. **Height** is the longest root-to-leaf path. A balanced tree has height about log₂ n; a tree built from sorted input degenerates into a list with height n and O(n) operations.
+6. **Space:** recursion uses O(height) stack; level-order uses O(width) for the queue.
+
+## See it
+<Visual id="tree" />
+
+## Real-world examples
+- **Everyday:** a tournament bracket: each match has two entrants and one winner moving up, and the champion is at the root.
+- **Mini code:** `const depth = (n) => n ? 1 + Math.max(depth(n.left), depth(n.right)) : 0;` is the whole algorithm for tree height.
+- **Production:** database indexes use balanced trees (B-trees), the browser builds the DOM tree from your HTML, and compilers represent code as syntax trees.
+
+## Play with it
+Step through **In-order**: do the numbers come out sorted? Switch to **Pre-order** and **Post-order** and compare. Then try **Level-order**. In the search box, look for 7, then 5: how many nodes does each search touch, and how does that compare with scanning all nine?
+
+## Try it
+Write `inorder(root)` so it returns the values in sorted order, then try inserting values in ascending order and look at the tree's height.
+
+<WebPlayground client:visible id="dsa-trees" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function insert(n, v) {\n  if (!n) return { val: v, left: null, right: null };\n  if (v < n.val) n.left = insert(n.left, v); else n.right = insert(n.right, v);\n  return n;\n}\nconst height = (n) => n ? 1 + Math.max(height(n.left), height(n.right)) : 0;\nfunction inorder(n, out = []) {\n  // TODO: left, then this node, then right\n  return out;\n}\nlet root = null;\n[8, 3, 10, 1, 6, 14].forEach((v) => root = insert(root, v));\nconsole.log(inorder(root), 'height', height(root));\nlet skew = null;\n[1, 2, 3, 4, 5, 6].forEach((v) => skew = insert(skew, v));\nconsole.log('sorted input height', height(skew));",
+}} />
+
+## Common mistakes
+- Forgetting the base case `if (!node) return`, so recursion crashes on `null`.
+- Mixing up the traversal orders; remember where the *node* goes: pre = first, in = middle, post = last.
+- Checking only a node's direct children when validating a BST, instead of the whole allowed range.
+- Assuming BST operations are always O(log n): an unbalanced tree can be O(n).
+- Using recursion on a very deep tree without thinking about stack depth.
+
+## Interview angle
+Trees are the most common interview topic after arrays. Name the traversal you need, say whether recursion or a queue fits, and state time O(n) and space O(height). For BSTs, mention in-order gives sorted order and that you validate with min/max bounds. Typical questions: Maximum Depth, Invert Binary Tree, Level Order Traversal, Validate BST, Lowest Common Ancestor.
+
+## Recap
+- A binary tree has at most two children per node; a BST keeps smaller values on the left.
+- Pre-, in- and post-order are depth-first; level-order is breadth-first with a queue.
+- In-order on a BST is sorted.
+- BST search follows one branch: O(height), O(log n) when balanced.
+- Most tree code is a base case plus two recursive calls.
+
+## Quiz

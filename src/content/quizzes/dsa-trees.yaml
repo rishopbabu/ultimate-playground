@@ -1,0 +1,51 @@
+lesson: dsa-trees
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What rule makes a binary tree a binary SEARCH tree?"
+    options:
+      - { id: a, text: "Smaller values are in the left subtree, larger in the right", correct: true }
+      - { id: b, text: "Every node has exactly two children", why: "Nodes can have 0, 1 or 2 children." }
+      - { id: c, text: "The tree is perfectly balanced", why: "BSTs can be unbalanced." }
+    explanation: "This ordering lets search discard half the tree at each step."
+  - id: q2
+    type: single
+    prompt: "Which traversal of a BST visits the values in sorted order?"
+    options:
+      - { id: a, text: "In-order (left, node, right)", correct: true }
+      - { id: b, text: "Pre-order", why: "Pre-order visits the node first." }
+      - { id: c, text: "Post-order", why: "Post-order visits the node last." }
+    explanation: "Smaller values are on the left, so left-first gives ascending order."
+  - id: q3
+    type: single
+    prompt: "Which data structure drives a level-order traversal?"
+    options:
+      - { id: a, text: "A queue", correct: true }
+      - { id: b, text: "A stack", why: "A stack gives depth-first order." }
+      - { id: c, text: "A hash set", why: "A set does not keep an order." }
+    explanation: "First in, first out visits row by row."
+  - id: q4
+    type: single
+    prompt: "A BST is built by inserting 1, 2, 3, 4, 5 in that order. What happens to searching?"
+    options:
+      - { id: a, text: "The tree becomes a chain, so search is O(n)", correct: true }
+      - { id: b, text: "It stays O(log n)", why: "Only a balanced tree guarantees that." }
+      - { id: c, text: "It becomes O(1)", why: "Searching still follows the chain." }
+    explanation: "Each value goes right, so the height equals n."
+  - id: q5
+    type: single
+    prompt: "Space used by a recursive depth-first traversal of a tree of height h?"
+    options:
+      - { id: a, text: "O(h) for the call stack", correct: true }
+      - { id: b, text: "O(1)", why: "Each pending call takes a frame." }
+      - { id: c, text: "O(n²)", why: "Only one root-to-leaf path is on the stack." }
+    explanation: "The stack holds the current path."
+  - id: q6
+    type: single
+    prompt: "What is the usual way to check that a binary tree is a valid BST?"
+    options:
+      - { id: a, text: "Pass down the allowed minimum and maximum for each node", correct: true }
+      - { id: b, text: "Compare each node only with its two children", why: "That misses violations deeper in the tree." }
+      - { id: c, text: "Count the nodes", why: "The count says nothing about order." }
+    explanation: "Every node must lie within the range set by all its ancestors."

@@ -120,5 +120,8 @@
   "longest-common-prefix": "/dsa/python/longest-common-prefix",
   "power-of-two": "/dsa/python/power-of-two",
   "single-number": "/dsa/python/single-number",
-  "word-dictionary": "/dsa/python/word-dictionary"
+  "word-dictionary": "/dsa/python/word-dictionary",
+  "dsa-linked-lists": "/learn/dsa/dsa-linked-lists",
+  "dsa-trees": "/learn/dsa/dsa-trees",
+  "dsa-two-pointers-sliding-window": "/learn/dsa/dsa-two-pointers-sliding-window"
 }

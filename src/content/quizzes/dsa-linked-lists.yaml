@@ -1,0 +1,51 @@
+lesson: dsa-linked-lists
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does each node of a singly linked list hold?"
+    options:
+      - { id: a, text: "A value and a pointer to the next node", correct: true }
+      - { id: b, text: "A value and its index", why: "Linked lists have no indexes." }
+      - { id: c, text: "Only a value", why: "Without a pointer nothing links the nodes." }
+    explanation: "The next pointer is what makes it a chain."
+  - id: q2
+    type: single
+    prompt: "Cost of reading the 100th item of a linked list?"
+    options:
+      - { id: a, text: "O(n): you must follow the pointers from the head", correct: true }
+      - { id: b, text: "O(1)", why: "That is array access." }
+      - { id: c, text: "O(log n)", why: "There is no halving here." }
+    explanation: "There is no direct jump."
+  - id: q3
+    type: single
+    prompt: "While reversing, why must you save curr.next first?"
+    options:
+      - { id: a, text: "Pointing curr backwards would otherwise lose the rest of the list", correct: true }
+      - { id: b, text: "To make the loop shorter", why: "It is about correctness." }
+      - { id: c, text: "To count the nodes", why: "Counting is not needed." }
+    explanation: "After curr.next = prev, the old next is unreachable unless remembered."
+  - id: q4
+    type: single
+    prompt: "When fast (2 steps) reaches the end, where is slow (1 step)?"
+    options:
+      - { id: a, text: "At the middle", correct: true }
+      - { id: b, text: "At the head", why: "It has moved." }
+      - { id: c, text: "At the end", why: "It moved half as far as fast." }
+    explanation: "slow covers half the distance fast covered."
+  - id: q5
+    type: single
+    prompt: "How does fast and slow detect a cycle?"
+    options:
+      - { id: a, text: "If there is a cycle, fast eventually catches up with slow", correct: true }
+      - { id: b, text: "slow reaches null first", why: "In a cycle nobody reaches null." }
+      - { id: c, text: "It counts the nodes twice", why: "It does not count." }
+    explanation: "Inside a loop, fast gains one step on slow each round."
+  - id: q6
+    type: single
+    prompt: "Extra space used by reversing a list in place?"
+    options:
+      - { id: a, text: "O(1)", correct: true }
+      - { id: b, text: "O(n)", why: "Only three pointers are kept." }
+      - { id: c, text: "O(n²)", why: "Far too much." }
+    explanation: "Just prev, curr and next."

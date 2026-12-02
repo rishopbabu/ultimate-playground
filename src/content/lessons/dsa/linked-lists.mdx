@@ -1,0 +1,75 @@
+---
+id: dsa-linked-lists
+title: "Linked Lists"
+track: dsa
+level: D2
+module: core
+order: 10
+estMinutes: 25
+prerequisites: [dsa-memory]
+tags: [linked-list, pointers, fast-slow, reverse]
+runner: js
+status: preview
+visuals: [linked-list]
+playables: [linked-list]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A **linked list** stores items as separate **nodes**. Each node holds a value and a **next** pointer to the following node; the last node's `next` is `null`. You keep hold of the **head** (the first node) and reach everything else by following pointers.
+
+<Callout kind="concept">A scavenger hunt: each clue tells you where the next clue is. You can only find clue 5 by following clues 1 to 4, but swapping the order of two clues just means rewriting where they point.</Callout>
+
+## Why do we need it?
+Arrays keep items side by side, so inserting at the front means shifting everything. A linked list inserts or removes at a known node by changing a couple of pointers: O(1), with no shifting. The cost is that there is no jumping to item *i*: you walk there in O(i). Linked lists are the clearest place to learn **pointer manipulation**, which interviewers love and which underlies trees, graphs and many real data structures.
+
+## How does it work?
+1. **Node:** `{ val, next }`. The list is just the head node.
+2. **Walk:** `for (let n = head; n; n = n.next)`. Always check for `null`.
+3. **Insert after a node:** `new.next = node.next; node.next = new`. Order matters: save the old link before overwriting it.
+4. **Delete the node after `n`:** `n.next = n.next.next`.
+5. **Reverse in place:** keep `prev`, `curr`, `next`. Save `next`, point `curr` back at `prev`, move both forward. O(n) time, O(1) space.
+6. **Fast and slow pointers:** `slow` moves 1 step, `fast` moves 2. When `fast` reaches the end, `slow` is at the **middle**. If the list has a cycle, `fast` eventually laps `slow` and they meet.
+7. **Dummy head:** a fake node before the real head removes special cases when the head itself may change.
+8. **Costs:** access O(n), insert/delete at a known node O(1), search O(n).
+
+## See it
+<Visual id="linked-list" />
+
+## Real-world examples
+- **Everyday:** a train: each carriage is coupled to the next. Adding a carriage in the middle only changes two couplings.
+- **Mini code:** `let slow = head, fast = head; while (fast && fast.next) { slow = slow.next; fast = fast.next.next; }` finds the middle in one pass.
+- **Production:** browser history (back and forward chains), undo stacks, and the buckets of many hash tables are linked lists.
+
+## Play with it
+Run **Reverse the list** and watch which `next` arrow flips on each step. Why must `next` be saved *before* pointing `curr` backwards? Then run **Find the middle** with 5 and 6 nodes, and **Detect a cycle** with the tail linked to different nodes. Does `fast` always catch `slow`?
+
+## Try it
+Fill in the missing line so the function reverses the list. Then print the values.
+
+<WebPlayground client:visible id="dsa-linked-lists" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function build(vals) { let head = null; for (let i = vals.length - 1; i >= 0; i--) head = { val: vals[i], next: head }; return head; }\nfunction toArray(n) { const out = []; for (; n; n = n.next) out.push(n.val); return out; }\nfunction reverse(head) {\n  let prev = null, curr = head;\n  while (curr) {\n    const next = curr.next;\n    // TODO: point curr back at prev\n    prev = curr;\n    curr = next;\n  }\n  return prev;\n}\nconsole.log(toArray(reverse(build([1, 2, 3, 4]))));",
+}} />
+
+## Common mistakes
+- Overwriting `next` before saving it, which loses the rest of the list.
+- Forgetting the `null` checks: `fast.next.next` crashes when `fast.next` is null.
+- Returning the old head after a reverse instead of `prev`.
+- Not handling an empty list or a single node.
+- Walking a list that has a cycle without a stop condition.
+
+## Interview angle
+Say the pointers out loud and draw the list. Mention O(1) extra space for reversal and fast/slow. Use a dummy head when the head may change. Classic questions: Reverse Linked List, Middle of the Linked List, Linked List Cycle, Merge Two Sorted Lists. Expect "do it iteratively and recursively".
+
+## Recap
+- A linked list is nodes joined by `next` pointers; you hold the head.
+- Insert and delete at a known node are O(1); access and search are O(n).
+- Reverse with `prev`, `curr`, `next`, saving `next` first.
+- Fast and slow pointers find the middle and detect cycles.
+- Always guard against `null`, empty lists and cycles.
+
+## Quiz

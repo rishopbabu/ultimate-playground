@@ -1,0 +1,51 @@
+lesson: dsa-two-pointers-sliding-window
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "A sorted array, you need two values that add to a target. Which approach is O(n)?"
+    options:
+      - { id: a, text: "Pointers at both ends moving inward based on the sum", correct: true }
+      - { id: b, text: "Check every pair", why: "That is O(n²)." }
+      - { id: c, text: "Sort it again", why: "It is already sorted, and sorting is O(n log n)." }
+    explanation: "Each step discards one value that cannot belong to an answer."
+  - id: q2
+    type: single
+    prompt: "In the pair-sum two-pointer method, the sum is too small. What do you do?"
+    options:
+      - { id: a, text: "Move the left pointer up", correct: true }
+      - { id: b, text: "Move the right pointer down", why: "That would make the sum even smaller." }
+      - { id: c, text: "Stop", why: "A pair may still exist." }
+    explanation: "A larger left value is the only way to raise the sum."
+  - id: q3
+    type: single
+    prompt: "Why is a sliding window with a nested while loop still O(n)?"
+    options:
+      - { id: a, text: "left and right each move forward at most n times in total", correct: true }
+      - { id: b, text: "The inner loop never runs", why: "It does run when the window is invalid." }
+      - { id: c, text: "Because n is small", why: "It holds for any n." }
+    explanation: "Neither edge ever moves backwards."
+  - id: q4
+    type: single
+    prompt: "Window length from indexes left and right is…"
+    options:
+      - { id: a, text: "right - left + 1", correct: true }
+      - { id: b, text: "right - left", why: "That misses one item." }
+      - { id: c, text: "right + left", why: "That is not a length." }
+    explanation: "Both ends are included."
+  - id: q5
+    type: single
+    prompt: "Which problem is NOT a good fit for a sliding window?"
+    options:
+      - { id: a, text: "Picking any items, in any positions, to reach a total", correct: true }
+      - { id: b, text: "Longest substring without repeating letters", why: "That is the classic window problem." }
+      - { id: c, text: "Best average of every 3 consecutive items", why: "A fixed window fits perfectly." }
+    explanation: "Windows need contiguous ranges."
+  - id: q6
+    type: single
+    prompt: "While scanning with a window, a repeated letter enters on the right. What happens on the left?"
+    options:
+      - { id: a, text: "The left edge moves forward until the repeat is gone", correct: true }
+      - { id: b, text: "The window restarts at index 0", why: "That would make it O(n²)." }
+      - { id: c, text: "Nothing, the window just grows", why: "The window would contain a repeat." }
+    explanation: "Shrink from the left while the rule is broken."

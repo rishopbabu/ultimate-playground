@@ -37,5 +37,8 @@ export const manifests: VisualManifest[] = [
   { id: 'greedy', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare greedy choices with the optimal answer for making change and for scheduling non-overlapping activities.' },
   { id: 'trie', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Type a word list and a search and see the prefix tree, the path the search follows and the completions.' },
   { id: 'bits', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Flip bits of two 8-bit numbers and see the result of AND, OR, XOR, NOT and shifts.' },
+  { id: 'linked-list', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through reversing a linked list, finding its middle and detecting a cycle, with the pointer variables shown on the nodes.' },
+  { id: 'tree', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through pre-order, in-order, post-order and level-order traversals of a binary search tree and follow a search path.' },
+  { id: 'sliding-window', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through a sliding window over a string or two pointers over a sorted list and watch the edges move.' },
 ];
 manifests.forEach(registerVisual);
