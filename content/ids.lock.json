@@ -150,5 +150,8 @@
   "dsa-hard-problems": "/learn/dsa/dsa-hard-problems",
   "minimum-window-substring": "/dsa/python/minimum-window-substring",
   "regular-expression-matching": "/dsa/python/regular-expression-matching",
-  "russian-doll-envelopes": "/dsa/python/russian-doll-envelopes"
+  "russian-doll-envelopes": "/dsa/python/russian-doll-envelopes",
+  "dsa-balanced-trees": "/learn/dsa/dsa-balanced-trees",
+  "kth-ancestor": "/dsa/python/kth-ancestor",
+  "recover-bst": "/dsa/python/recover-bst"
 }

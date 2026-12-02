@@ -1,0 +1,81 @@
+---
+id: dsa-balanced-trees
+title: "Balanced Trees: AVL Rotations"
+track: dsa
+level: D5
+module: expert
+order: 2
+estMinutes: 25
+prerequisites: [dsa-trees, dsa-amortized-analysis]
+tags: [avl, balanced-tree, rotation, bst, binary-lifting]
+runner: js
+status: preview
+visuals: [avl]
+playables: [avl]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+A plain binary search tree (BST) is only fast when it is **balanced**. Insert already-sorted numbers and it collapses into a chain, so searches become O(n). A **self-balancing tree** repairs itself after every insert or delete so its height always stays about **log₂ n**.
+
+The **AVL tree** is the classic example. It keeps one rule at every node: the heights of the left and right subtrees differ by **at most 1**. When an insert breaks the rule, the tree fixes itself with a few pointer changes called **rotations**.
+
+<Callout kind="concept">A tall stack of books leaning to one side. You do not rebuild the stack: you lift one book and pivot a couple of others so the weight balances again. A rotation is that pivot.</Callout>
+
+## Why do we need it?
+Search, insert and delete in a BST cost O(height). With bad luck or sorted input that is O(n), no better than a list. AVL trees guarantee **O(log n) in the worst case**, which is why balanced trees (AVL, red-black, B-trees) sit under ordered maps and sets, database indexes and file systems. The idea also teaches a key skill: restoring an invariant locally, with a small bounded amount of work.
+
+## How does it work?
+1. **Height and balance factor.** Store each node's height. Its balance factor is `height(left) − height(right)`; AVL requires every balance factor to be −1, 0 or +1.
+2. **Insert like a normal BST,** then walk back up recomputing heights. The first node with a balance factor of +2 or −2 is the one to fix.
+3. **Four cases**, named by where the new key went:
+   - **Left-left:** one **right rotation** at the unbalanced node.
+   - **Right-right:** one **left rotation**.
+   - **Left-right:** left rotation at the left child, then a right rotation at the node.
+   - **Right-left:** right rotation at the right child, then a left rotation at the node.
+4. **A rotation** swaps a parent with a child and moves one subtree across. It keeps the in-order order (the tree stays a valid BST) and changes only a handful of pointers: **O(1)**.
+5. **One fix is enough** on insert: after the first rotation the subtree is as short as before the insert, so nodes above are fine.
+6. **Height bound:** an AVL tree with n nodes has height at most about **1.44 · log₂(n + 2)**, so every operation is **O(log n)**, even for sorted input.
+7. **Other balanced trees** use the same idea differently: **red-black trees** allow looser balance for cheaper updates; **B-trees** keep many keys per node so a disk read fetches a whole node, which is why databases use them.
+8. **Binary lifting** (Kth Ancestor) is a related trick: precompute jumps of 1, 2, 4, 8… steps so any climb takes O(log n).
+
+## See it
+<Visual id="avl" />
+
+## Real-world examples
+- **Everyday:** a tournament that is reseeded whenever one side gets too long, so nobody ever needs more than a few rounds to reach the final.
+- **Mini code:** `if (balance > 1 && key < node.left.key) return rotateRight(node);` is the left-left fix in one line.
+- **Production:** `std::map` in many C++ libraries and Java's `TreeMap` use red-black trees; databases and file systems use B-trees; and the Linux kernel uses red-black trees to schedule tasks and manage memory regions.
+
+## Play with it
+Press **Sorted (worst case)** and step through: watch the plain BST become a chain while the AVL tree rotates and stays shallow. Which insert triggers the first rotation, and which of the four cases is it? Then try **Zig-zag** and look for a double rotation (left-right or right-left). What is the final height of each tree for 1 to 7 inserted in order?
+
+## Try it
+Insert the keys 1 to 7 in order into a plain BST and measure the height, then decide how many rotations an AVL tree would need.
+
+<WebPlayground client:visible id="dsa-balanced-trees" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function insert(node, key) {\n  if (!node) return { key, left: null, right: null };\n  if (key < node.key) node.left = insert(node.left, key); else node.right = insert(node.right, key);\n  return node;\n}\nconst height = (n) => (n ? 1 + Math.max(height(n.left), height(n.right)) : 0);\nlet plain = null;\nfor (let k = 1; k <= 7; k++) plain = insert(plain, k);\nconsole.log('plain BST height:', height(plain)); // a chain: 7\nconsole.log('a perfectly balanced tree of 7 nodes has height', Math.ceil(Math.log2(7 + 1)));\n// TODO: write rotateLeft(node) and rebuild the tree so its height is 3",
+}} />
+
+## Common mistakes
+- Forgetting to update the heights after a rotation (children first, then the new root of the subtree).
+- Choosing the wrong case: the sign of the balance factor *and* of the child's balance factor both matter.
+- Rotating at the wrong node: fix the lowest unbalanced node on the path back up.
+- Breaking the BST order while re-linking pointers: in-order must stay sorted.
+- Assuming a balanced tree is always faster for small n: for tiny inputs a sorted array can be quicker.
+
+## Interview angle
+Say why balance matters (worst case O(n) vs O(log n)), name the invariant (heights differ by at most 1), list the four rotation cases, and give the cost: O(log n) search, insert and delete, with O(1) rotations per fix. Compare briefly with red-black trees (fewer rotations, looser balance) and B-trees (disk-friendly). You rarely have to code a full AVL tree, but you should be able to describe one rotation precisely. Related problems: Recover a Binary Search Tree, Kth Ancestor of a Tree Node, Convert Sorted Array to a Balanced BST.
+
+## Recap
+- A BST is only fast when balanced; sorted input turns it into a chain.
+- AVL keeps every node's subtree heights within 1, repairing with rotations.
+- Four cases (left-left, right-right, left-right, right-left); rotations are O(1) and preserve order.
+- Height stays about 1.44 · log₂ n, so every operation is O(log n).
+- Red-black trees and B-trees are cousins with different trade-offs.
+
+## Quiz

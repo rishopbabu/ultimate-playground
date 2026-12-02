@@ -1,0 +1,43 @@
+id: recover-bst
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Recover a Binary Search Tree"
+difficulty: medium
+level: D5
+topics: ["trees", "bst", "inorder"]
+tier: 1
+patterns: ["inorder-violations"]
+statement: |
+  Exactly two nodes of a binary search tree had their values swapped by mistake, so the tree no longer satisfies the search-tree rule.
+  Restore the tree by swapping those two values back, without changing the shape of the tree, and return the tree.
+constraints: ["2 <= nodes <= 1000", "All values are distinct"]
+examples:
+  - { input: "root = [3,1,4,null,null,2]", output: "[2,1,4,null,null,3]" }
+signature:
+  name: recoverTree
+  params: [{"name": "root", "type": "TreeNode"}]
+  returns: "TreeNode"
+compareMode: exact
+tests:
+  - {"input": {"root": [1, 2, 3]}, "expected": [2, 1, 3]}
+  - {"input": {"root": [4, 6, 2, 1, 3, 5, 7]}, "expected": [4, 2, 6, 1, 3, 5, 7]}
+  - {"input": {"root": [14, 4, 12, 2, 6, 10, 8, 1, 3, 5, 7, 9, 11, 13, 15]}, "expected": [8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15]}
+  - {"input": {"root": [5, 3, 8, 7, 4, 2, 9]}, "expected": [5, 3, 8, 2, 4, 7, 9]}
+  - {"input": {"root": [10, 5, 7, 2, 15, 12, 20]}, "expected": [10, 5, 15, 2, 7, 12, 20]}
+  - {"input": {"root": [1, 3, 9, 6, 4, 8, 12]}, "expected": [6, 3, 9, 1, 4, 8, 12]}
+  - {"input": {"root": [2, 1, 4, null, 3]}, "expected": [3, 1, 4, null, 2]}
+  - {"input": {"root": [7, 3, 10, 1, 2, 9, 12, 0, 5, 4, 6]}, "expected": [7, 3, 10, 1, 5, 9, 12, 0, 2, 4, 6]}
+hints:
+  - "Remember what an in-order walk of a valid BST looks like: strictly increasing."
+  - "If two values are swapped, the in-order list has one or two places where a value is bigger than the next one."
+  - "Walk the tree in order, remembering the previous node. The first time prev > current, prev is the first wrong node; the last time, current is the second wrong node."
+  - "Swap the two values at the end. An iterative in-order walk uses O(h) space."
+approaches:
+  - {"name": "Collect in-order values, sort, rewrite", "time": "O(n log n)", "space": "O(n)", "explanation": "Simple but uses extra space."}
+  - {"name": "Single in-order pass tracking violations", "time": "O(n)", "space": "O(h)", "explanation": "Find the two out-of-order nodes while walking."}
+realWorld:
+  - "Repairing a corrupted sorted index"
+  - "Fixing a search tree after a data error"
+  - "Detecting where a sorted structure was damaged"
+followUps: ["Do it with O(1) extra space (Morris traversal)."]

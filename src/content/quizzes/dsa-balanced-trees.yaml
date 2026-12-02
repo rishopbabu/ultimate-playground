@@ -1,0 +1,59 @@
+lesson: dsa-balanced-trees
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What happens to a plain BST if you insert 1, 2, 3, 4, 5 in order?"
+    options:
+      - { id: a, text: "It becomes a chain, so search is O(n)", correct: true }
+      - { id: b, text: "It stays balanced", why: "Each key goes to the right, so the tree leans completely one way." }
+      - { id: c, text: "It sorts itself into a perfect tree", why: "A plain BST never rebalances." }
+    explanation: "Self-balancing trees exist to fix exactly this."
+  - id: q2
+    type: single
+    prompt: "What is the AVL rule at every node?"
+    options:
+      - { id: a, text: "The heights of the left and right subtrees differ by at most 1", correct: true }
+      - { id: b, text: "Both subtrees have the same number of nodes", why: "AVL balances heights, not node counts." }
+      - { id: c, text: "The tree has no more than two levels", why: "Height grows like log n." }
+    explanation: "A balance factor outside −1, 0, +1 triggers a rotation."
+  - id: q3
+    type: single
+    prompt: "A new key goes into the left subtree of the left child and unbalances a node. Which fix applies?"
+    options:
+      - { id: a, text: "One right rotation at that node", correct: true }
+      - { id: b, text: "One left rotation", why: "That would lean it further." }
+      - { id: c, text: "A left rotation at the child, then a right rotation", why: "That is the left-right case." }
+    explanation: "Left-left needs a single right rotation."
+  - id: q4
+    type: single
+    prompt: "What does a rotation preserve?"
+    options:
+      - { id: a, text: "The in-order order of the keys, so the tree stays a valid BST", correct: true }
+      - { id: b, text: "The height of every node", why: "Heights change; that is the point." }
+      - { id: c, text: "The root", why: "The root usually changes." }
+    explanation: "Only a few pointers move, and the sorted order is unchanged."
+  - id: q5
+    type: single
+    prompt: "What is the worst-case time for search, insert and delete in an AVL tree with n nodes?"
+    options:
+      - { id: a, text: "O(log n)", correct: true }
+      - { id: b, text: "O(n)", why: "That is the plain BST worst case." }
+      - { id: c, text: "O(1)", why: "Searching still follows a root-to-leaf path." }
+    explanation: "The height is at most about 1.44 · log₂(n + 2)."
+  - id: q6
+    type: single
+    prompt: "Why do databases favour B-trees over binary trees?"
+    options:
+      - { id: a, text: "Each node holds many keys, so one disk read narrows the search a lot", correct: true }
+      - { id: b, text: "They never need to rebalance", why: "B-trees do rebalance by splitting and merging nodes." }
+      - { id: c, text: "They use less code", why: "The reason is disk access cost." }
+    explanation: "Fewer, bigger nodes means fewer slow disk reads."
+  - id: q7
+    type: single
+    prompt: "How does binary lifting answer 'the k-th ancestor' quickly?"
+    options:
+      - { id: a, text: "It precomputes jumps of 1, 2, 4, 8… steps and combines them using the bits of k", correct: true }
+      - { id: b, text: "It walks up k parents each time", why: "That costs O(k) per query." }
+      - { id: c, text: "It sorts the nodes", why: "Sorting does not help here." }
+    explanation: "Any k is a sum of powers of two, so O(log n) jumps suffice."

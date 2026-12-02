@@ -47,5 +47,6 @@ export const manifests: VisualManifest[] = [
   { id: 'number-theory', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through the sieve of Eratosthenes for numbers up to 100, trace Euclid gcd, and see square-and-multiply modular powers.' },
   { id: 'amortized', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Plot the cost of each push into a dynamic array and its running average for doubling, fixed and one-slot growth rules.' },
   { id: 'hardness', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Compare brute-force search over all subsets with checking one proposed answer, see projected running times, and test a greedy heuristic.' },
+  { id: 'avl', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Insert numbers into an AVL tree and a plain binary search tree side by side and watch rotations keep the AVL tree shallow.' },
 ];
 manifests.forEach(registerVisual);
