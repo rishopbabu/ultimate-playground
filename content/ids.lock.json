@@ -143,5 +143,8 @@
   "dsa-number-theory": "/learn/dsa/dsa-number-theory",
   "count-primes": "/dsa/python/count-primes",
   "modular-power": "/dsa/python/modular-power",
-  "permutation-sequence": "/dsa/python/permutation-sequence"
+  "permutation-sequence": "/dsa/python/permutation-sequence",
+  "dsa-amortized-analysis": "/learn/dsa/dsa-amortized-analysis",
+  "max-frequency-stack": "/dsa/python/max-frequency-stack",
+  "queue-using-stacks": "/dsa/python/queue-using-stacks"
 }

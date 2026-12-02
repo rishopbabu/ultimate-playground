@@ -1,0 +1,43 @@
+id: queue-using-stacks
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Queue Using Two Stacks"
+difficulty: easy
+level: D3
+topics: ["stack", "queue", "design", "amortized"]
+tier: 1
+patterns: ["two-stacks", "amortized"]
+statement: |
+  Build a first-in, first-out queue class `MyQueue` using only two stacks (lists where you may only add and remove at the end).
+  It needs `push(x)` to add to the back, `pop()` to remove and return the front, `peek()` to return the front, and `empty()` to say whether it is empty.
+  Every operation should be fast on average. Tests call it as a script of operations; the expected list holds each call's result (null where nothing is returned).
+constraints: ["pop and peek are only called on a non-empty queue", "Up to 100 operations"]
+examples:
+  - { input: "push(1), push(2), peek(), pop(), empty()", output: "null, null, 1, 1, false" }
+signature:
+  name: MyQueue
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["push(x)", "pop()", "peek()", "empty()"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["MyQueue", "push", "push", "peek", "pop", "empty"], "args": [[], [1], [2], [], [], []]}}, "expected": [null, null, null, 1, 1, false]}
+  - {"input": {"script": {"ops": ["MyQueue", "empty", "push", "empty", "pop", "empty"], "args": [[], [], [7], [], [], []]}}, "expected": [null, true, null, false, 7, true]}
+  - {"input": {"script": {"ops": ["MyQueue", "push", "push", "push", "pop", "push", "pop", "pop", "pop"], "args": [[], [1], [2], [3], [], [4], [], [], []]}}, "expected": [null, null, null, null, 1, null, 2, 3, 4]}
+  - {"input": {"script": {"ops": ["MyQueue", "push", "peek", "push", "peek", "pop", "peek"], "args": [[], [5], [], [6], [], [], []]}}, "expected": [null, null, 5, null, 5, 5, 6]}
+  - {"input": {"script": {"ops": ["MyQueue", "push", "pop", "push", "pop", "empty"], "args": [[], [9], [], [8], [], []]}}, "expected": [null, null, 9, null, 8, true]}
+  - {"input": {"script": {"ops": ["MyQueue", "push", "push", "pop", "push", "push", "pop", "peek", "pop", "pop", "empty"], "args": [[], [1], [2], [], [3], [4], [], [], [], [], []]}}, "expected": [null, null, null, 1, null, null, 2, 3, 3, 4, true]}
+hints:
+  - "A stack reverses order. What happens if you move items from one stack onto another?"
+  - "Move everything from the first stack to the second, and the oldest item ends up on top."
+  - "Keep an 'inbox' stack for pushes and an 'outbox' stack for pops."
+  - "Only when the outbox is empty, pour the whole inbox into it. Each item is moved at most once, so pop is O(1) amortized."
+approaches:
+  - {"name": "Move all items on every pop", "time": "O(n) per pop", "space": "O(n)", "explanation": "Simple but slow."}
+  - {"name": "Inbox/outbox, lazy transfer", "time": "O(1) amortized", "space": "O(n)", "explanation": "Each item moves between stacks at most once."}
+realWorld:
+  - "Message queues built on simple stack-like storage"
+  - "Undo/redo systems where order must flip"
+  - "Print job systems restricted to stack primitives"
+followUps: ["Build a stack using two queues."]

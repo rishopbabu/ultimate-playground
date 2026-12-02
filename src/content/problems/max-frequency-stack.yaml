@@ -1,0 +1,43 @@
+id: max-frequency-stack
+schemaVersion: 2
+revision: 1
+status: preview
+title: "Maximum Frequency Stack"
+difficulty: hard
+level: D4
+topics: ["stack", "design", "hash-map"]
+tier: 1
+patterns: ["frequency-buckets"]
+statement: |
+  Build a stack class `FreqStack` where `push(val)` adds a value, and `pop()` removes and returns the value that currently appears most often in the stack.
+  If several values tie for most frequent, remove the one that was pushed most recently among them.
+  Tests call it as a script of operations; the expected list holds each call's result (null where nothing is returned).
+constraints: ["pop is only called on a non-empty stack", "Up to 20000 operations"]
+examples:
+  - { input: "push 5,7,5,7,4,5 then pop,pop,pop,pop", output: "5, 7, 5, 4" }
+signature:
+  name: FreqStack
+  params: [{"name": "script", "type": "Ops"}]
+  returns: "Ops"
+  methods: ["push(val)", "pop()"]
+compareMode: exact
+tests:
+  - {"input": {"script": {"ops": ["FreqStack", "push", "push", "push", "push", "push", "push", "pop", "pop", "pop", "pop"], "args": [[], [5], [7], [5], [7], [4], [5], [], [], [], []]}}, "expected": [null, null, null, null, null, null, null, 5, 7, 5, 4]}
+  - {"input": {"script": {"ops": ["FreqStack", "push", "pop"], "args": [[], [1], []]}}, "expected": [null, null, 1]}
+  - {"input": {"script": {"ops": ["FreqStack", "push", "push", "push", "pop", "pop", "pop"], "args": [[], [1], [2], [3], [], [], []]}}, "expected": [null, null, null, null, 3, 2, 1]}
+  - {"input": {"script": {"ops": ["FreqStack", "push", "push", "push", "pop", "push", "pop", "pop", "pop"], "args": [[], [2], [2], [3], [], [3], [], [], []]}}, "expected": [null, null, null, null, 2, null, 3, 3, 2]}
+  - {"input": {"script": {"ops": ["FreqStack", "push", "push", "pop", "push", "push", "pop", "pop", "pop"], "args": [[], [4], [4], [], [6], [6], [], [], []]}}, "expected": [null, null, null, 4, null, null, 6, 6, 4]}
+  - {"input": {"script": {"ops": ["FreqStack", "push", "push", "push", "push", "pop", "pop", "push", "pop", "pop", "pop"], "args": [[], [1], [1], [2], [2], [], [], [3], [], [], []]}}, "expected": [null, null, null, null, null, 2, 1, null, 3, 2, 1]}
+hints:
+  - "A normal stack pops the most recent value. What extra information decides who goes first here?"
+  - "How often each value appears, and among ties, who arrived last."
+  - "Group values by the frequency they reached: group 1 has everything pushed once, group 2 has values pushed a second time, and so on."
+  - "Keep one stack per frequency plus a counter per value and the current top frequency. Push adds to the stack of its new frequency; pop takes from the top frequency's stack."
+approaches:
+  - {"name": "Scan all values on pop", "time": "O(n) per pop", "space": "O(n)", "explanation": "Count and compare each time."}
+  - {"name": "Frequency buckets (stack per frequency)", "time": "O(1) per operation", "space": "O(n)", "explanation": "The top bucket always holds the next answer."}
+realWorld:
+  - "Caches that evict by popularity then recency"
+  - "Showing 'trending' items that were added most often recently"
+  - "Undo systems that prefer the most repeated action"
+followUps: ["Support removing a specific value."]

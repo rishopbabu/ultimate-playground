@@ -45,5 +45,6 @@ export const manifests: VisualManifest[] = [
   { id: 'kmp', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through KMP string search with the pattern aligned under the text, the failure table and a comparison count against naive search.' },
   { id: 'bitmask-dp', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through a bitmask dynamic-programming table for a five-city travelling salesman problem and read off the best tour.' },
   { id: 'number-theory', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Step through the sieve of Eratosthenes for numbers up to 100, trace Euclid gcd, and see square-and-multiply modular powers.' },
+  { id: 'amortized', version: '1.0.0', tracks: ['dsa'], a11yDescription: 'Plot the cost of each push into a dynamic array and its running average for doubling, fixed and one-slot growth rules.' },
 ];
 manifests.forEach(registerVisual);

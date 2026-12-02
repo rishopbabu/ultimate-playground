@@ -1,0 +1,51 @@
+lesson: dsa-amortized-analysis
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is the amortized cost of push on a dynamic array that doubles its capacity?"
+    options:
+      - { id: a, text: "O(1)", correct: true }
+      - { id: b, text: "O(n)", why: "That is the cost of the occasional resize call, not the average." }
+      - { id: c, text: "O(log n)", why: "Doubling gives a constant average." }
+    explanation: "Total copying across n pushes is under n, so each push averages a constant."
+  - id: q2
+    type: single
+    prompt: "How is amortized analysis different from average-case analysis?"
+    options:
+      - { id: a, text: "It guarantees the total cost of any sequence of operations; it assumes no random inputs", correct: true }
+      - { id: b, text: "They are the same thing", why: "Average-case depends on assumptions about random inputs." }
+      - { id: c, text: "It only looks at the cheapest operations", why: "It includes the expensive ones." }
+    explanation: "Amortized bounds hold for the worst possible sequence."
+  - id: q3
+    type: single
+    prompt: "A dynamic array grows by a fixed 8 slots each time it is full. What is the amortized cost of push?"
+    options:
+      - { id: a, text: "O(n)", correct: true }
+      - { id: b, text: "O(1)", why: "Only geometric growth gives that." }
+      - { id: c, text: "O(1) because 8 is a constant", why: "The copies add up to about n²/16 across n pushes." }
+    explanation: "Resizes happen every 8 pushes but each copies everything, so the average grows with n."
+  - id: q4
+    type: single
+    prompt: "In the aggregate method, how do you get the amortized cost?"
+    options:
+      - { id: a, text: "Total cost of n operations divided by n", correct: true }
+      - { id: b, text: "The cost of the most expensive operation", why: "That is the worst case." }
+      - { id: c, text: "The cost of the cheapest operation", why: "That ignores the rare expensive calls." }
+    explanation: "Spread the total over all operations."
+  - id: q5
+    type: single
+    prompt: "In the two-stack queue, why is pop O(1) amortized?"
+    options:
+      - { id: a, text: "Each item is moved from the inbox to the outbox at most once", correct: true }
+      - { id: b, text: "The outbox is always empty", why: "It fills when needed." }
+      - { id: c, text: "Pop never moves anything", why: "A pop on an empty outbox moves the whole inbox." }
+    explanation: "A single pop can cost O(n), but over n operations the total transfer work is at most n."
+  - id: q6
+    type: single
+    prompt: "When is an amortized O(1) operation NOT good enough?"
+    options:
+      - { id: a, text: "When every single call has a strict time limit, such as a game frame", correct: true }
+      - { id: b, text: "When you do many operations in a row", why: "That is where amortized bounds shine." }
+      - { id: c, text: "When the array is small", why: "Small arrays are fine either way." }
+    explanation: "One call can still be slow; amortized only bounds the total."

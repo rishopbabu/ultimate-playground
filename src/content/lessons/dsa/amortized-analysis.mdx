@@ -1,0 +1,77 @@
+---
+id: dsa-amortized-analysis
+title: "Amortized Analysis"
+track: dsa
+level: D4
+module: advanced
+order: 6
+estMinutes: 20
+prerequisites: [big-o-notation, dsa-memory]
+tags: [amortized, dynamic-array, complexity, analysis]
+runner: js
+status: preview
+visuals: [amortized]
+playables: [amortized]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import WebPlayground from '../../../islands/WebPlayground';
+
+## What is it?
+**Amortized analysis** measures the cost of an operation **averaged over a whole sequence** of operations, instead of looking only at the single worst call. An operation can be *occasionally* expensive and still be cheap **on average**, and that average is its **amortized cost**.
+
+The classic example: `push` on a dynamic array (a JavaScript array, a Python list, a Java `ArrayList`). Most pushes just write one slot, but when the array is full, one push has to allocate a bigger block and **copy every item**. That single push is O(n), yet pushes are **O(1) amortized**.
+
+<Callout kind="concept">Paying rent once a year versus monthly. The annual bill looks huge, but spread across twelve months it is a small steady cost. Amortized analysis spreads a rare big bill across the many cheap operations that earn it.</Callout>
+
+## Why do we need it?
+Worst-case analysis of a single call can be misleadingly pessimistic. If you said "push is O(n)", you would avoid arrays for no good reason. Amortized analysis explains why growing arrays, hash tables, and many other structures are fast in practice, and it tells you *how* the growth rule matters: doubling gives O(1) amortized, but growing by a fixed amount does not.
+
+It is **not** the same as average-case analysis. Average-case assumes random inputs. Amortized gives a **guarantee for any sequence** of operations: n operations cost at most n × (amortized cost) in total, even for the worst possible sequence.
+
+## How does it work?
+1. **Aggregate method:** add up the *total* cost of n operations, then divide by n. For doubling, copies happen at sizes 1, 2, 4, 8, … so the total copying is `1 + 2 + 4 + … + n/2 < n`. Total work is under `n` writes + `n` copies = `2n`, so each push costs **O(1) amortized**.
+2. **Growing by a fixed amount k** (or by 1) copies about `n²/(2k)` items in total, so the average cost per push grows with n: **O(n) amortized**. The growth rule is what matters.
+3. **Accounting (banker's) method:** charge each cheap operation a little extra and store it as "credit"; spend the credit when an expensive operation comes. With doubling, charge 3 per push: 1 for writing, 2 saved to pay for copying this item and one older item at the next resize.
+4. **Potential method:** define a "potential" (stored work) that grows on cheap operations and drops on expensive ones. The amortized cost is the actual cost plus the change in potential.
+5. **Where it appears:** dynamic arrays, hash table resizing, a queue built from two stacks (each item moves between stacks at most once), union-find with path compression, and a binary counter that flips a few bits per increment on average.
+6. **Beware real-time systems:** an amortized O(1) operation can still have one slow call. If every single call must be fast (a game frame, an audio callback), you need a worst-case guarantee instead.
+
+## See it
+<Visual id="amortized" />
+
+## Real-world examples
+- **Everyday:** an airport shuttle that waits until it is full before driving. Some passengers wait a long time, but the cost per passenger of each trip stays small.
+- **Mini code:** `if (size === capacity) { capacity *= 2; copyAll(); } data[size++] = x;` is a dynamic-array push with doubling: occasionally O(n), amortized O(1).
+- **Production:** every language's resizable list and hash map doubles (or grows by a constant factor like 1.5×) for exactly this reason, and the two-stack queue in queue libraries and interviews relies on the same argument.
+
+## Play with it
+Choose **Double the capacity** and slide *n* up to 512: the colored spikes get rarer, and the black average line stays flat at about 2 (never above 3). Now switch to **Grow by a fixed 8 slots** and then **Grow by 1 slot**. What happens to the average line as n grows? How many times does the array have to grow in each case?
+
+## Try it
+Add the missing line so the array doubles its capacity, then compare the total number of copies with a version that only grows by 1.
+
+<WebPlayground client:visible id="dsa-amortized-analysis" initial={{
+  html: '<p>See the console.</p>',
+  css: '',
+  js: "function totalCopies(n, grow) {\n  let cap = 1, size = 0, copies = 0;\n  for (let i = 0; i < n; i++) {\n    if (size === cap) {\n      cap = grow(cap);\n      copies += size; // every existing item is copied\n    }\n    size++;\n  }\n  return copies;\n}\nconst n = 100000;\nconsole.log('grow by 1 :', totalCopies(n, (c) => c + 1));\nconsole.log('grow by 8 :', totalCopies(n, (c) => c + 8));\n// TODO: add a doubling rule and compare\nconsole.log('doubling  :', totalCopies(n, (c) => c));",
+}} />
+
+## Common mistakes
+- Confusing **amortized** with **average case**: amortized needs no randomness and holds for any sequence.
+- Saying "push is O(n)" because of the occasional resize, or "it is always O(1)" and ignoring the rare slow call.
+- Growing by a constant amount and still claiming O(1) amortized: only geometric growth (×2, ×1.5) gives that.
+- Forgetting that amortized bounds cover a whole sequence, not each individual call.
+- Using an amortized structure where each call has a strict deadline.
+
+## Interview angle
+When you say a structure is "O(1) amortized", be ready to show *why* in one line: "resizing costs n but happens only after n cheap pushes, so the cost per push is constant." Name the method (aggregate or accounting), and contrast it with a worst-case bound. Classic follow-ups: why double instead of adding 1, Implement Queue using Stacks, Min Stack, and why hash table resizing is amortized O(1).
+
+## Recap
+- Amortized cost is the average cost per operation over any sequence of operations.
+- Dynamic-array push is O(n) in the worst single call but O(1) amortized with geometric growth.
+- Aggregate method: total cost of n operations divided by n. Accounting method: store credit on cheap operations to pay for expensive ones.
+- Growing by a fixed amount (or by 1) gives O(n) amortized: the growth rule matters.
+- Amortized is a guarantee for sequences, not average-case luck, and not a per-call limit.
+
+## Quiz
