@@ -15,7 +15,7 @@ const lessons = defineCollection({
     estMinutes: z.number().int().max(25),
     prerequisites: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
-    runner: z.enum(['html', 'js', 'pyodide', 'react', 'none']).default('none'),
+    runner: z.enum(['html', 'js', 'pyodide', 'react', 'fastapi', 'none']).default('none'),
     schemaVersion: z.literal(2).default(2),
     status: z.enum(['draft', 'preview', 'stable', 'deprecated']).default('draft'),
     visuals: z.array(z.string()).default([]),

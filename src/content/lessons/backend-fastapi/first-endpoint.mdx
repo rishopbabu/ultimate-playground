@@ -1,0 +1,83 @@
+---
+id: fastapi-first-endpoint
+title: "FastAPI: Your First Endpoint"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 1
+estMinutes: 25
+prerequisites: [sd-client-server-apis, js-fetch]
+tags: [fastapi, python, http, routes, api, validation]
+runner: fastapi
+status: preview
+visuals: [request-journey]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+A **web API** is a program that answers requests from other programs. A phone app asks "give me this user's profile"; the API looks it up and replies with data, usually **JSON**. **FastAPI** is a popular Python library for writing such APIs. You describe each **route** (a method plus a URL path) as a normal Python function, and FastAPI handles the rest: reading the request, checking the data, and turning your return value into a response.
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/hello/{name}")
+def hello(name: str):
+    return {"message": f"Hello {name}"}
+```
+
+<Callout kind="concept">A restaurant. The route is the item on the menu, the request is the customer's order, your function is the kitchen, and the response is the plate that comes back. FastAPI is the waiter: it takes the order, checks it makes sense, and carries the plate back.</Callout>
+
+## Why do we need it?
+Almost every app talks to a server: a shop's front end asks for products, a mobile app sends a login. Someone has to write the server side. FastAPI is popular because it is **small to start with** (a few lines give you a working API), **checks inputs for you** using Python type hints, and **documents itself**: it generates a machine-readable description (OpenAPI) of every route. It also teaches the real shape of backend work: requests, status codes, validation and errors.
+
+## How does it work?
+1. **`app = FastAPI()`** creates the application. Every route is registered on it.
+2. **A route** is a decorator plus a function: `@app.get("/hello/{name}")`. The decorator says which HTTP **method** (GET, POST, …) and **path** it answers.
+3. **Path parameters** are parts of the URL in braces: `/hello/{name}` passes `name` to your function. Add a type hint (`item_id: int`) and FastAPI converts and checks it.
+4. **Query parameters** are function arguments that are *not* in the path: `def hello(name: str, shout: bool = False)` reads `?shout=true`. A default value makes it optional.
+5. **The return value** (a dict, list or Pydantic model) becomes a **JSON** response with status **200**. Set another success code with `status_code=201`.
+6. **Validation:** if the data does not match your type hints, FastAPI replies **422 Unprocessable Content** with a clear list of what is wrong. Your function never runs.
+7. **Errors:** `raise HTTPException(status_code=404, detail="Not found")` sends an error response. An unknown path is a **404** automatically.
+8. **Status codes** tell the client what happened: 2xx success, 4xx the client made a mistake, 5xx the server broke.
+9. **Docs for free:** FastAPI builds an OpenAPI description at `/openapi.json` and an interactive page at `/docs` (in the playground below, the **API Explorer** plays that role).
+10. **`def` or `async def`:** both work. Use `async def` when your function waits on something slow (a database or another API); plain `def` is fine for simple code. This playground runs everything in your browser, so your endpoints share one thread.
+
+## See it
+<Visual id="request-journey" />
+
+## Real-world examples
+- **Everyday:** a weather app on your phone asks `GET /forecast?city=Lagos` and receives JSON with temperatures. The app draws it; the API only supplies the data.
+- **Mini code:** `@app.get("/items/{item_id}") def read(item_id: int): ...` is a complete route that rejects `/items/banana` with a 422 before your code runs.
+- **Production:** online shops, banks and social apps run hundreds of such routes. FastAPI is used for machine-learning model servers, internal tools and the backends of mobile apps.
+
+## Play with it
+Press **Run app**. The first time, your browser downloads Python and FastAPI (about 10 MB); after that it is quick. Click the route `GET /hello/{name}` in the explorer and send the request. Then try the query string `shout=true`. Next, call `GET /items/1` and then `GET /items/banana`: what changes, and which status code is it? Finally call a path that does not exist.
+
+## Try it
+The app below has three routes. Run it and explore them. Then add your own: a `GET /square/{n}` route that returns `{"n": n, "square": n * n}`, with `n` typed as an `int`. Restart the app and call `/square/7`, and then `/square/seven` to see the validation error.
+
+<FastApiPlayground client:visible id="fastapi-first-endpoint" initial={"from fastapi import FastAPI, HTTPException\n\napp = FastAPI(title=\"First API\")\n\nITEMS = {1: \"tea\", 2: \"coffee\", 3: \"cocoa\"}\n\n\n@app.get(\"/hello/{name}\")\ndef hello(name: str, shout: bool = False):\n    message = f\"Hello {name}\"\n    return {\"message\": message.upper() if shout else message}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int):\n    if item_id not in ITEMS:\n        raise HTTPException(status_code=404, detail=\"No such item\")\n    return {\"id\": item_id, \"name\": ITEMS[item_id]}\n\n\n# TODO: add GET /square/{n} that returns {\"n\": n, \"square\": n * n}\n"} presets={[{"label":"hello with shout","method":"GET","path":"/hello/ana","query":"shout=true"},{"label":"item that exists","method":"GET","path":"/items/2"},{"label":"item with bad id","method":"GET","path":"/items/banana"},{"label":"unknown path","method":"GET","path":"/nope"}]} />
+
+## Common mistakes
+- Forgetting the type hint on a path parameter, so `"7"` stays a string instead of becoming `7`.
+- Putting a parameter in the function but not in the path and expecting it to be required: it is a **query** parameter instead.
+- Returning something that is not JSON-friendly (like a set) and getting a 500 error.
+- Using the wrong HTTP method for the job (reading data with POST, or changing data with GET).
+- Treating a 422 as a server crash: it means the client sent data that does not match your declared types.
+
+## Interview angle
+Be ready to explain the request lifecycle in a sentence ("the client sends a method and a path, FastAPI matches a route, validates the input from type hints, runs the function, and serialises the return value to JSON with a status code"). Know the difference between path and query parameters, what 200, 201, 404 and 422 mean, and why FastAPI is quick to build with (type hints plus automatic validation and docs). Common follow-ups: `def` versus `async def`, how to return errors, and how Pydantic models validate request bodies.
+
+## Recap
+- FastAPI turns Python functions into HTTP routes with a decorator.
+- Path parameters live in the URL; other function arguments are query parameters.
+- Type hints give you automatic conversion and validation, with 422 errors for bad input.
+- Return a dict or model for JSON; raise `HTTPException` for errors; unknown paths are 404.
+- FastAPI describes your API automatically (OpenAPI), which the API Explorer uses.
+
+## Quiz

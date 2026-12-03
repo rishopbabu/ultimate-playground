@@ -79,6 +79,7 @@
 [data-track='react-native']  { --track-fill: var(--track-react-native);  --on-track-fill: var(--on-track-react-native); }
 [data-track='flutter']       { --track-fill: var(--track-flutter);       --on-track-fill: var(--on-track-flutter); }
 [data-track='backend']       { --track-fill: var(--track-backend);       --on-track-fill: var(--on-track-backend); }
+[data-track='backend-fastapi'] { --track-fill: var(--track-backend);     --on-track-fill: var(--on-track-backend); }
 [data-track='dsa']           { --track-fill: var(--track-dsa);           --on-track-fill: var(--on-track-dsa); }
 [data-track='system-design'] { --track-fill: var(--track-system-design); --on-track-fill: var(--on-track-system-design); }
 

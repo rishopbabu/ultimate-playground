@@ -63,7 +63,10 @@ With this, every check above passed. The cost is that a blocking `def` endpoint 
 - The runner is a new, separate piece (a "FastAPI app" runner alongside the existing function-test runner), with its own timeout, error display and request/response model.
 - Content for L2 (routing, Pydantic validation, dependency injection, error handling) can be written and verified against real FastAPI behaviour. SQL and migrations lessons need their own spike.
 
-## Next steps (not started)
+## Follow-up (done 2026-12-03)
+The runner (`src/runners/fastapi.worker.ts`, `fastapi-shim.ts`), the API Explorer (`src/islands/FastApiPlayground.tsx`) and the first lesson now exist, with versions pinned and the threads workaround tested in CI. Checked in the browser: sync and async endpoints, 422 and 404 responses, a crashing endpoint (shown as a 500 plus the real exception), `print()` output, Python syntax errors, a missing `app`, and an infinite loop (the panel gives up after 15 seconds). Still open: cold-start measurement, offline wheels, other browsers.
+
+## Next steps
 1. Build the in-browser FastAPI runner (worker, workaround, pinned versions, timeout) and the API Explorer panel.
 2. Write one complete lesson end to end ("Your first endpoint") to prove the experience before committing to the whole track.
 3. Evaluate self-hosting the wheels for offline use.

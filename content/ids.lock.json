@@ -164,5 +164,6 @@
   "react-task-board": "/projects/react-task-board",
   "react-performance": "/learn/frontend-web/react-performance",
   "react-accessibility": "/learn/frontend-web/react-accessibility",
-  "react-recipe-finder": "/projects/react-recipe-finder"
+  "react-recipe-finder": "/projects/react-recipe-finder",
+  "fastapi-first-endpoint": "/learn/backend-fastapi/fastapi-first-endpoint"
 }

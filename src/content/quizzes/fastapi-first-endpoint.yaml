@@ -1,0 +1,51 @@
+lesson: fastapi-first-endpoint
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does @app.get(\"/hello/{name}\") register?"
+    options:
+      - { id: a, text: "A route that answers GET requests to /hello/<something> and passes the part in braces to the function", correct: true }
+      - { id: b, text: "A function that runs once when the app starts", why: "A route runs once per matching request." }
+      - { id: c, text: "A database table called hello", why: "A route has nothing to do with a database by itself." }
+    explanation: "The decorator pairs an HTTP method and a path with your function."
+  - id: q2
+    type: single
+    prompt: "The route is /items/{item_id} with item_id: int. What does a request to /items/banana return?"
+    options:
+      - { id: a, text: "422, because 'banana' is not a valid integer; the function never runs", correct: true }
+      - { id: b, text: "200 with the item named banana", why: "The type hint makes FastAPI reject non-integers." }
+      - { id: c, text: "500, because the server crashed", why: "A validation failure is the client's mistake, not a crash." }
+    explanation: "422 means the data did not match the declared types."
+  - id: q3
+    type: single
+    prompt: "In def hello(name: str, shout: bool = False) with the route /hello/{name}, how is shout provided?"
+    options:
+      - { id: a, text: "As an optional query parameter, for example ?shout=true", correct: true }
+      - { id: b, text: "As part of the path", why: "Only names in braces in the path are path parameters." }
+      - { id: c, text: "It cannot be provided", why: "Arguments not in the path become query parameters." }
+    explanation: "A default value makes a query parameter optional."
+  - id: q4
+    type: single
+    prompt: "How do you send a 404 response from your own code?"
+    options:
+      - { id: a, text: "raise HTTPException(status_code=404, detail=\"No such item\")", correct: true }
+      - { id: b, text: "return 404", why: "Returning a number produces a 200 response containing 404." }
+      - { id: c, text: "print(\"404\")", why: "Printing writes to the console, not to the client." }
+    explanation: "HTTPException turns into an error response with that status."
+  - id: q5
+    type: single
+    prompt: "What kind of status code is 4xx?"
+    options:
+      - { id: a, text: "A client error: the request was wrong in some way", correct: true }
+      - { id: b, text: "A server error", why: "That is 5xx." }
+      - { id: c, text: "A success", why: "That is 2xx." }
+    explanation: "2xx success, 4xx client mistake, 5xx server problem."
+  - id: q6
+    type: single
+    prompt: "What is the OpenAPI description FastAPI generates for?"
+    options:
+      - { id: a, text: "A machine-readable description of every route that tools and docs pages can use", correct: true }
+      - { id: b, text: "Encrypting requests", why: "OpenAPI describes the API; it does not secure it." }
+      - { id: c, text: "Speeding up the server", why: "It is documentation, not an optimisation." }
+    explanation: "It powers the interactive docs and client generators."

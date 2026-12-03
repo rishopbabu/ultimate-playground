@@ -6,6 +6,7 @@
 |---|---|---|
 | Frontend Web | L0–L3 | 30 lessons on HTML, CSS, JavaScript, async and the event loop, with a live HTML/CSS/JS playground, plus the start of the **React** track (a live in-browser React editor and a re-render visual) |
 | DSA | D0–D3 | 14 lessons (Big-O, memory, recursion, linked lists, trees, two pointers, graphs, DP, backtracking, union-find, greedy, tries, bits) + 71 problems, each solvable in **Python** (Pyodide) or **JavaScript** with instant tests and a 4-step hint ladder. Level exams for D1–D3 and a Complexity Lab that times your own code |
+| Backend: FastAPI | L2 (started) | 1 lesson so far: write a real FastAPI app and send it requests in an in-browser API Explorer (Python runs in your browser via Pyodide; nothing leaves the page) |
 | System Design | S0–S1 | 8 lessons with a capacity estimator, request-journey waterfall, availability, scaling and cache simulators |
 
 38 interactive visuals live at `/labs`. Each one encodes its settings in the URL, so any configuration can be shared as a link.

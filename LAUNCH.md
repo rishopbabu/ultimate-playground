@@ -5,7 +5,7 @@ Where the project stands and what is left before a public launch. Everything her
 ## Contents today
 | Area | Count |
 |---|---|
-| Lessons | 69: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8 |
+| Lessons | 70: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 1 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 4 (portfolio page, habit tracker, React task board, React recipe finder) |
 | Interactive visuals | 55, each with a tested model where it computes something |
@@ -54,4 +54,4 @@ Verified during development in the desktop app's built-in browser (Chromium-base
 - The `status: preview` banner/labels should stay until each item is reviewed.
 
 ## 6. After launch
-- The Backend track is technically feasible: a spike confirmed FastAPI runs in the browser with Pyodide (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`), but no runner or lessons exist yet. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
+- The Backend track has started: a runner, the API Explorer and one lesson exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
