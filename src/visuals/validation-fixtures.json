@@ -1,0 +1,379 @@
+{
+ "generatedFrom": "real FastAPI 0.136.1 + Pydantic 2.12.5 running in Pyodide in a browser, 2026-12-03; schema: SCHEMA_CODE in validation-model.ts",
+ "cases": [
+  {
+   "body": "{\"name\":\"Tea\",\"price\":3.5}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 3.5,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":\"3.5\"}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 3.5,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":3}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 3,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{}",
+   "status": 422,
+   "result": [
+    {
+     "type": "missing",
+     "loc": [
+      "body",
+      "name"
+     ],
+     "msg": "Field required"
+    },
+    {
+     "type": "missing",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Field required"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"T\",\"price\":-1}",
+   "status": 422,
+   "result": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "name"
+     ],
+     "msg": "String should have at least 2 characters"
+    },
+    {
+     "type": "greater_than",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be greater than 0"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":42,\"price\":1}",
+   "status": 422,
+   "result": [
+    {
+     "type": "string_type",
+     "loc": [
+      "body",
+      "name"
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":\"cheap\"}",
+   "status": 422,
+   "result": [
+    {
+     "type": "float_parsing",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be a valid number, unable to parse string as a number"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":null}",
+   "status": 422,
+   "result": [
+    {
+     "type": "float_type",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be a valid number"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":[1]}",
+   "status": 422,
+   "result": [
+    {
+     "type": "float_type",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be a valid number"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"in_stock\":\"yes\"}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 1,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"in_stock\":\"maybe\"}",
+   "status": 422,
+   "result": [
+    {
+     "type": "bool_parsing",
+     "loc": [
+      "body",
+      "in_stock"
+     ],
+     "msg": "Input should be a valid boolean, unable to interpret input"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"in_stock\":1}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 1,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"in_stock\":2}",
+   "status": 422,
+   "result": [
+    {
+     "type": "bool_parsing",
+     "loc": [
+      "body",
+      "in_stock"
+     ],
+     "msg": "Input should be a valid boolean, unable to interpret input"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"in_stock\":null}",
+   "status": 422,
+   "result": [
+    {
+     "type": "bool_type",
+     "loc": [
+      "body",
+      "in_stock"
+     ],
+     "msg": "Input should be a valid boolean"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"tags\":[\"a\",\"b\"]}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 1,
+    "in_stock": true,
+    "tags": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"tags\":[\"a\",2]}",
+   "status": 422,
+   "result": [
+    {
+     "type": "string_type",
+     "loc": [
+      "body",
+      "tags",
+      1
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"tags\":\"a\"}",
+   "status": 422,
+   "result": [
+    {
+     "type": "list_type",
+     "loc": [
+      "body",
+      "tags"
+     ],
+     "msg": "Input should be a valid list"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":0}",
+   "status": 422,
+   "result": [
+    {
+     "type": "greater_than",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be greater than 0"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"  \",\"price\":1}",
+   "status": 201,
+   "result": {
+    "name": "  ",
+    "price": 1,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":true}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 1,
+    "in_stock": true,
+    "tags": []
+   }
+  },
+  {
+   "body": "[1,2]",
+   "status": 422,
+   "result": [
+    {
+     "type": "model_attributes_type",
+     "loc": [
+      "body"
+     ],
+     "msg": "Input should be a valid dictionary or object to extract fields from"
+    }
+   ]
+  },
+  {
+   "body": "\"text\"",
+   "status": 422,
+   "result": [
+    {
+     "type": "model_attributes_type",
+     "loc": [
+      "body"
+     ],
+     "msg": "Input should be a valid dictionary or object to extract fields from"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\"}",
+   "status": 422,
+   "result": [
+    {
+     "type": "missing",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Field required"
+    }
+   ]
+  },
+  {
+   "body": "{\"price\":5}",
+   "status": 422,
+   "result": [
+    {
+     "type": "missing",
+     "loc": [
+      "body",
+      "name"
+     ],
+     "msg": "Field required"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":\"\"}",
+   "status": 422,
+   "result": [
+    {
+     "type": "float_parsing",
+     "loc": [
+      "body",
+      "price"
+     ],
+     "msg": "Input should be a valid number, unable to parse string as a number"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":null,\"price\":1}",
+   "status": 422,
+   "result": [
+    {
+     "type": "string_type",
+     "loc": [
+      "body",
+      "name"
+     ],
+     "msg": "Input should be a valid string"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"tags\":null}",
+   "status": 422,
+   "result": [
+    {
+     "type": "list_type",
+     "loc": [
+      "body",
+      "tags"
+     ],
+     "msg": "Input should be a valid list"
+    }
+   ]
+  },
+  {
+   "body": "{\"name\":\"Tea\",\"price\":1,\"extra\":1}",
+   "status": 201,
+   "result": {
+    "name": "Tea",
+    "price": 1,
+    "in_stock": true,
+    "tags": []
+   }
+  }
+ ]
+}

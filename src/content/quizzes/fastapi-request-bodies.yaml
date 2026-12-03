@@ -1,0 +1,59 @@
+lesson: fastapi-request-bodies
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "How does FastAPI know that a function parameter should be read from the JSON body?"
+    options:
+      - { id: a, text: "Its type is a Pydantic model (a class inheriting from BaseModel)", correct: true }
+      - { id: b, text: "Its name is body", why: "The name does not matter; the type does." }
+      - { id: c, text: "It is the last parameter", why: "Position is irrelevant." }
+    explanation: "Simple types become path or query parameters; model types come from the body."
+  - id: q2
+    type: single
+    prompt: "The model has price: float = Field(gt=0). What does a body with price 0 produce?"
+    options:
+      - { id: a, text: "A 422 error, 'Input should be greater than 0'; the function never runs", correct: true }
+      - { id: b, text: "The function runs with price 0", why: "The constraint is checked before your code." }
+      - { id: c, text: "A 500 error", why: "Bad input is a client error (4xx), not a server failure." }
+    explanation: "gt means strictly greater than."
+  - id: q3
+    type: single
+    prompt: "The body has price as the text \"3.5\". What happens?"
+    options:
+      - { id: a, text: "It is accepted and converted to the float 3.5", correct: true }
+      - { id: b, text: "It is rejected with 422", why: "Pydantic converts safely convertible text to numbers." }
+      - { id: c, text: "It is stored as the text \"3.5\"", why: "The field is declared as float, so it becomes a float." }
+    explanation: "Pydantic is lenient where conversion is unambiguous."
+  - id: q4
+    type: single
+    prompt: "The body has price as the text \"cheap\". What happens?"
+    options:
+      - { id: a, text: "A 422 error: the text cannot be parsed as a number", correct: true }
+      - { id: b, text: "It is converted to 0", why: "Pydantic never guesses a number for arbitrary text." }
+      - { id: c, text: "It is accepted as is", why: "The type is float." }
+    explanation: "The error type is float_parsing."
+  - id: q5
+    type: single
+    prompt: "A body breaks two rules at once. How many errors does the 422 response list?"
+    options:
+      - { id: a, text: "Both: one entry per problem in the detail list", correct: true }
+      - { id: b, text: "Only the first", why: "Errors are collected, not stopped at the first." }
+      - { id: c, text: "None; it just says Bad Request", why: "FastAPI lists exactly what failed and where." }
+    explanation: "Each entry has a type, a loc and a msg."
+  - id: q6
+    type: single
+    prompt: "What does loc [\"body\", \"price\"] tell you?"
+    options:
+      - { id: a, text: "The problem is in the price field of the request body", correct: true }
+      - { id: b, text: "The problem is in a query parameter named body", why: "The first item says where the data came from: the body." }
+      - { id: c, text: "The problem is on line 3 of your code", why: "loc points into the request data, not your source file." }
+    explanation: "It is a path into the incoming data."
+  - id: q7
+    type: single
+    prompt: "A client sends a field that is not in the model. What happens by default?"
+    options:
+      - { id: a, text: "It is ignored", correct: true }
+      - { id: b, text: "422 error for the unknown field", why: "Extra fields are dropped unless you configure the model to forbid them." }
+      - { id: c, text: "It is added to the model", why: "The model only has its declared fields." }
+    explanation: "Unknown keys are silently dropped by default."

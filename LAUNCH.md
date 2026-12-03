@@ -5,7 +5,7 @@ Where the project stands and what is left before a public launch. Everything her
 ## Contents today
 | Area | Count |
 |---|---|
-| Lessons | 70: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 1 |
+| Lessons | 71: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 2 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 4 (portfolio page, habit tracker, React task board, React recipe finder) |
 | Interactive visuals | 55, each with a tested model where it computes something |

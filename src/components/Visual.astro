@@ -56,7 +56,8 @@ import HookSlots from '../visuals/HookSlots';
 import Reconcile from '../visuals/Reconcile';
 import Performance from '../visuals/Performance';
 import A11yLab from '../visuals/A11yLab';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile' | 'perf' | 'a11y-lab'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import BodyValidation from '../visuals/BodyValidation';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile' | 'perf' | 'a11y-lab' | 'body-validation'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -114,3 +115,4 @@ const { id, preset } = Astro.props;
 {id === 'reconcile' && <Reconcile client:visible />}
 {id === 'perf' && <Performance client:visible />}
 {id === 'a11y-lab' && <A11yLab client:visible />}
+{id === 'body-validation' && <BodyValidation client:visible />}

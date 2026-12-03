@@ -70,8 +70,8 @@ Review tooling ✅ (`pnpm review` → tick items in content/REVIEW.md → `pnpm 
 Before public launch ⬜: manual keyboard + screen-reader pass, real-browser check of every visual, human review → `status: stable`, connect Netlify
 
 ## Backend: FastAPI (started)
-Runner ✅ (worker + pinned FastAPI, API Explorer; shim tested with real Python in CI) · Lesson 1 ✅ Your first endpoint (/learn/backend-fastapi/fastapi-first-endpoint)
-Next ⬜: request bodies and Pydantic models, errors and status codes, dependency injection, a CRUD capstone, SQL basics (needs its own spike)
+Runner ✅ (worker + pinned FastAPI, API Explorer; shim tested with real Python in CI) · Lesson 1 ✅ Your first endpoint (/learn/backend-fastapi/fastapi-first-endpoint) · Lesson 2 ✅ Request bodies and validation (body-validation visual, model checked against 28 real FastAPI responses in validation-fixtures.json)
+Next ⬜: errors and status codes, dependency injection, a CRUD capstone, SQL basics (needs its own spike)
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

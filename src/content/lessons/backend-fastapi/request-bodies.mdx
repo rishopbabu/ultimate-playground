@@ -1,0 +1,88 @@
+---
+id: fastapi-request-bodies
+title: "FastAPI: Request Bodies and Validation"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 2
+estMinutes: 25
+prerequisites: [fastapi-first-endpoint]
+tags: [fastapi, pydantic, validation, json, post, "422"]
+runner: fastapi
+status: preview
+visuals: [body-validation]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+Reading data from a URL is only half of an API. To **create** something (a new order, a new user) the client sends a **request body**: a chunk of JSON in a `POST` (or `PUT` or `PATCH`) request. In FastAPI you describe the shape of that JSON with a **Pydantic model**, a Python class with typed fields, and then simply take it as a function argument:
+
+```python
+from pydantic import BaseModel, Field
+
+class Item(BaseModel):
+    name: str = Field(min_length=2)
+    price: float = Field(gt=0)
+    in_stock: bool = True
+
+@app.post("/items", status_code=201)
+def create_item(item: Item):
+    return item
+```
+
+FastAPI reads the JSON, **validates every field**, builds an `Item` object and passes it to your function. If anything is wrong your function never runs, and the client gets a clear **422** explaining each problem.
+
+<Callout kind="concept">A customs desk at an airport. Pydantic checks every item in the bag against the declared list: wrong type, missing item, or something over the limit. Only a fully valid bag passes through to the other side (your function), and a rejected one comes back with a note of exactly what failed.</Callout>
+
+## Why do we need it?
+Never trust data from outside. Without validation, a missing field becomes a confusing crash deep in your code, a negative price silently reaches the database, and a wrong type corrupts a report. Pydantic puts the rules in one readable place (the model), checks them before your code runs, and produces error messages that front-end developers can show directly. The same model also documents the API automatically and gives your editor autocomplete.
+
+## How does it work?
+1. **Define a model:** a class that inherits `BaseModel`, with typed fields. `name: str` means "required string"; `in_stock: bool = True` means "optional, default `True`".
+2. **Take it as an argument:** a parameter whose type is a Pydantic model is read from the **JSON body**. (Simple types like `int` and `str` stay path or query parameters.)
+3. **Constraints** go in `Field(...)`: `min_length`, `max_length`, `gt` (greater than), `ge` (at least), `lt`, `le`, `pattern`. They are checked with the type.
+4. **Validation is lenient where it is safe:** the text `"3.5"` becomes the float `3.5`, and `"yes"` or `1` becomes `True` for a `bool`. It is strict where conversion would guess: a number is not a string, and `"cheap"` is not a number.
+5. **Errors are collected, not stopped at the first:** the 422 response has a `detail` list with one entry per problem. Each has a `type` (for example `missing`, `string_too_short`, `greater_than`, `float_parsing`), a `loc` showing where (`["body", "price"]`) and a human `msg`.
+6. **Malformed JSON** (a missing quote or bracket) is also a 422, reported before any field is checked, with the character position of the problem in `loc` (for example `["body", 16]`). A completely **empty body** is reported as a missing body.
+7. **Extra fields are ignored** by default: sending an unknown key does not cause an error, it is simply dropped.
+8. **Status codes:** use `status_code=201` on a route that creates something. Return the model (or a dict) and FastAPI converts it to JSON.
+9. **Optional fields** can be `None`: `note: str | None = None`. A required field has no default.
+10. **A second model for the response** (hiding things like passwords) is done with `response_model=...`, which you will meet when building a full CRUD API.
+
+## See it
+<Visual id="body-validation" />
+
+## Real-world examples
+- **Everyday:** a sign-up form online. The server checks that the email field exists and looks like an email, that the password is long enough, and replies with exactly which boxes to fix.
+- **Mini code:** `price: float = Field(gt=0)` rejects `0` and `-5` before the function body runs, so you never need an `if price <= 0` check inside it.
+- **Production:** payment APIs, booking systems and mobile app backends validate every incoming payload this way, so bad data is stopped at the door and the rest of the code can assume it is clean.
+
+## Play with it
+Go through the example bodies in order and watch each field. Why does `"3.5"` pass but `"cheap"` fail? Which bodies give two errors at once? Edit the JSON yourself: remove the closing brace, then put a number where `name` expects a string. Notice where `loc` points for the bad list item.
+
+## Try it
+Run the app and send the preset requests. The `Item` model is too relaxed: add `Field(min_length=2)` to `name` and `Field(gt=0)` to `price`, and an optional `in_stock: bool = True`. Restart the app, then send `{"name": "T", "price": -1}` and read the two errors. Finally `POST` a valid item and `GET /items` to see it stored (the list lives in memory while the app runs).
+
+<FastApiPlayground client:visible id="fastapi-request-bodies" initial={"from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI(title=\"Items API\")\n\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    # TODO: require name to be at least 2 characters:  name: str = Field(min_length=2)\n    # TODO: require price to be greater than 0:        price: float = Field(gt=0)\n    # TODO: add an optional field:                      in_stock: bool = True\n\n\nITEMS = []\n\n\n@app.post(\"/items\", status_code=201)\ndef create_item(item: Item):\n    ITEMS.append(item)\n    return item\n\n\n@app.get(\"/items\")\ndef list_items():\n    return ITEMS\n"} presets={[{"label":"POST a valid item","method":"POST","path":"/items","body":"{\"name\": \"Tea\", \"price\": 3.5}"},{"label":"POST a short name and negative price","method":"POST","path":"/items","body":"{\"name\": \"T\", \"price\": -1}"},{"label":"POST price as a word","method":"POST","path":"/items","body":"{\"name\": \"Tea\", \"price\": \"cheap\"}"},{"label":"POST missing price","method":"POST","path":"/items","body":"{\"name\": \"Tea\"}"},{"label":"GET all items","method":"GET","path":"/items"}]} />
+
+## Common mistakes
+- Forgetting to import `Field` (or `BaseModel`) from `pydantic`.
+- Expecting a missing optional field to be `None` when you gave it a different default, or expecting a field with no default to be optional.
+- Mutating the received model as if it were a dict: use `item.name`, or `item.model_dump()` to get a dict.
+- Treating a 422 as a bug in your server. It is the correct answer to bad input.
+- Trusting the client for rules that matter (price, permissions) without validation or checking on the server.
+
+## Interview angle
+Explain the flow in order: the client sends JSON, FastAPI parses it, Pydantic validates and coerces each field, errors are collected into a 422 `detail` list, and only a valid object reaches your function. Know the difference between lenient coercion and strict type errors, what `Field` constraints do, and why `loc`, `type` and `msg` make errors easy to show in a UI. Common follow-ups: how to make a field optional, how nested models work, how to validate with a custom rule, and `response_model` versus the request model.
+
+## Recap
+- A parameter typed as a Pydantic model is read from the JSON body and validated before your function runs.
+- `Field(...)` adds constraints such as `min_length` and `gt`.
+- Bad data gives a 422 with one `detail` entry (`type`, `loc`, `msg`) per problem; malformed JSON is also a 422.
+- Pydantic converts what is safely convertible (`"3.5"` to `3.5`) and rejects the rest.
+- Use `status_code=201` for creation, and keep validation rules in the model, not scattered through your code.
+
+## Quiz
