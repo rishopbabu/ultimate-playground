@@ -68,3 +68,6 @@ Level exams ✅ (/dsa/exam/D1–D5: mixed quiz + 3 timed problems + timer)
 Static a11y lint ✅ (`pnpm a11y` after `pnpm build`, also in CI: lang, title, h1, heading order, alt, names, labels, duplicate ids)
 Review tooling ✅ (`pnpm review` → tick items in content/REVIEW.md → `pnpm promote`)
 Before public launch ⬜: manual keyboard + screen-reader pass, real-browser check of every visual, human review → `status: stable`, connect Netlify
+
+## Spikes
+Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

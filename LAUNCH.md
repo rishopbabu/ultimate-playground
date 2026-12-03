@@ -54,4 +54,4 @@ Verified during development in the desktop app's built-in browser (Chromium-base
 - The `status: preview` banner/labels should stay until each item is reviewed.
 
 ## 6. After launch
-- Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
+- The Backend track is technically feasible: a spike confirmed FastAPI runs in the browser with Pyodide (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`), but no runner or lessons exist yet. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
