@@ -5,7 +5,13 @@ import { transform } from 'sucrase';
 // Convention for lesson code: define `function App()` (optionally `export default`). The harness mounts <App /> into #root.
 
 const consoleShim = `<script>
-for (const k of ['log','warn','error']) { const o = console[k]; console[k] = (...a) => { parent.postMessage({ devladder: k, text: a.map(x => typeof x === 'string' ? x : x instanceof Error ? x.message : JSON.stringify(x)).join(' ') }, '*'); o(...a); }; }
+// React reports problems printf-style (console.error('...%s', detail)), so expand %s/%d/%o placeholders before showing them.
+const show = (a) => {
+  let [first, ...rest] = a;
+  if (typeof first === 'string' && /%[sdifoOc]/.test(first)) first = first.replace(/%[sdifoOc]/g, (m) => (m === '%c' ? (rest.shift(), '') : rest.length ? String(rest.shift()) : m));
+  return [first, ...rest].map((x) => (typeof x === 'string' ? x : x instanceof Error ? x.message : JSON.stringify(x))).join(' ').trim();
+};
+for (const k of ['log','warn','error']) { const o = console[k]; console[k] = (...a) => { parent.postMessage({ devladder: k, text: show(a) }, '*'); o(...a); }; }
 addEventListener('error', e => parent.postMessage({ devladder: 'error', text: e.message || ('Could not load ' + (e.target && (e.target.src || e.target.href) || 'a resource')) }, '*'), true);
 addEventListener('unhandledrejection', e => parent.postMessage({ devladder: 'error', text: String(e.reason) }, '*'));
 </` + 'script>';

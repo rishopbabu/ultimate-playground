@@ -1,0 +1,75 @@
+---
+id: react-hooks-custom
+title: "React: Hooks, Their Rules and Custom Hooks"
+track: frontend-web
+level: L3
+module: react
+order: 5
+estMinutes: 25
+prerequisites: [react-components-state, react-effects]
+tags: [react, hooks, rules-of-hooks, useRef, custom-hooks]
+runner: react
+status: preview
+visuals: [hook-slots]
+playables: [hook-slots]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+**Hooks** are special functions that start with `use` and let a component "hook into" React features: `useState` to remember a value, `useEffect` to run side effects, `useRef` to keep a mutable value that does not trigger a re-render, `useMemo` and `useCallback` to remember a calculation or a function between renders, and `useContext` to read shared data.
+
+Two things follow from that:
+- **The rules of hooks:** call hooks only at the **top level** of a component (never inside `if`, loops or nested functions) and only from React components or other hooks.
+- **Custom hooks:** you can write your own function whose name starts with `use` and that calls other hooks, to reuse stateful logic between components.
+
+<Callout kind="concept">A row of numbered lockers. Each time your component runs, React hands out lockers in the order you ask for them: first call gets locker 0, second gets locker 1. It does not know what you put in each, only the order. If you skip a request one time, every later request gets someone else's locker.</Callout>
+
+## Why do we need it?
+Hooks let function components have state and effects without classes, and let you **share logic**, not just UI. A custom hook like `useLocalStorage` or `useOnlineStatus` packages state plus effects once, and any component can use it. The rules exist because of how React finds your state: it has no way to look hooks up by name, so it relies on the **order of calls** being exactly the same on every render. Breaking the order gives errors or, worse, silently wrong values.
+
+## How does it work?
+1. **State lives in slots.** On the first render React creates a slot for each hook call, in order. On later renders it gives each call the slot at the same position.
+2. **So the order must never change:** no hooks inside `if` statements, loops, early-return branches, `try/catch`, or event handlers. Put the condition *inside* the hook (or inside the effect) instead.
+3. **React tells you** when the number of hooks differs between renders: "Rendered fewer hooks than expected" or "Rendered more hooks than during the previous render". A linter rule (`react-hooks/rules-of-hooks`) catches it before you run the code.
+4. **`useRef`** returns `{ current: value }` that survives re-renders. Changing `.current` does **not** cause a re-render. Use it for DOM elements (`ref={inputRef}`), timers' ids, or the previous value of something.
+5. **`useMemo(() => compute(a), [a])`** remembers a calculated value until `a` changes. **`useCallback(fn, [a])`** remembers a function. They are performance tools for expensive work or stable props to `memo` components; they are not needed everywhere.
+6. **A custom hook is just a function** that calls hooks and returns something: `function useToggle(initial) { const [on, setOn] = useState(initial); const toggle = () => setOn((v) => !v); return [on, toggle]; }`.
+7. **Each call to a custom hook gets its own state.** Two components (or two calls in one component) using `useToggle` do **not** share the value; they each have separate slots.
+8. **Name them `useSomething`** so tools and readers know the rules apply.
+
+## See it
+<Visual id="hook-slots" />
+
+## Real-world examples
+- **Everyday:** a coat-check with numbered tickets. If the attendant hands out tickets by the order people arrive, and one person is skipped on one day, everyone after them gets the wrong coat.
+- **Mini code:** `const [isOpen, toggleOpen] = useToggle(false);` replaces three lines of state and a handler in every component that needs an open/closed switch.
+- **Production:** teams build custom hooks such as `useFetch`, `useDebounce`, `useMediaQuery`, `useLocalStorage` and `useAuth`, so that components stay short and the tricky logic (with its cleanups) is written and tested once.
+
+## Play with it
+With **hooks always called**, press the two re-render buttons in any order: does any hook ever read the wrong slot? Switch to **one hook inside an if** and re-render with `showExtra = false` after a `true` render. Which hook now reads the wrong value, and what does React say? Try `false` first and then `true`: why is that also an error?
+
+## Try it
+This component calls a hook inside an `if`. Press the button to flip `showExtra` and read React's real error in the console. Then move the condition so the hook is always called, and write the `useToggle` custom hook so the component uses it instead of repeating state code.
+
+<ReactPlayground client:visible id="react-hooks-custom" initial={"import { useState } from 'react';\n\nfunction App() {\n  const [showExtra, setShowExtra] = useState(true);\n  const [name] = useState('Ana');\n  if (showExtra) {\n    const [extra] = useState('extra'); // breaks the rules of hooks\n  }\n  const [age] = useState(30);\n  return (\n    <div>\n      <p>{name} is {age}</p>\n      <button onClick={() => setShowExtra(!showExtra)}>Toggle extra ({String(showExtra)})</button>\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Calling a hook inside an `if`, a loop, or after an early `return`.
+- Calling hooks from ordinary functions or event handlers instead of components or other hooks.
+- Expecting two components that use the same custom hook to share state: each call gets its own.
+- Changing `ref.current` and expecting the screen to update: refs do not trigger renders.
+- Wrapping everything in `useMemo` and `useCallback` "just in case", which adds noise and rarely helps.
+
+## Interview angle
+Explain the rules of hooks *and* the reason: React identifies hooks by call order, so the order must not change between renders. Be able to write a small custom hook (`useToggle`, `useDebounce`, `useLocalStorage`) and say that state is not shared between callers. Common questions: difference between `useRef` and `useState`, when `useMemo` or `useCallback` helps, why a hook cannot be called conditionally, and how a custom hook differs from a component.
+
+## Recap
+- Hooks are functions starting with `use` that give components state, effects, refs and more.
+- React tracks them by call order, so call them at the top level, in the same order, every render.
+- Put conditions inside hooks, not around them.
+- `useRef` holds a mutable value without re-rendering; `useMemo` and `useCallback` are optimisations.
+- Custom hooks reuse stateful logic, and each caller gets its own state.
+
+## Quiz

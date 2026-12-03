@@ -1,0 +1,59 @@
+lesson: react-hooks-custom
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "How does React know which stored value belongs to which hook call?"
+    options:
+      - { id: a, text: "By the order in which hooks are called on each render", correct: true }
+      - { id: b, text: "By the variable name you chose", why: "React never sees your variable names." }
+      - { id: c, text: "By a hidden unique id inside each hook", why: "It relies on call order, not ids." }
+    explanation: "That is why the order must be identical on every render."
+  - id: q2
+    type: single
+    prompt: "A component has `if (show) { const [x] = useState(0); }`. What is wrong?"
+    options:
+      - { id: a, text: "The hook is called conditionally, so the order of hooks can change between renders", correct: true }
+      - { id: b, text: "useState cannot be used inside braces", why: "The problem is the condition." }
+      - { id: c, text: "x is an invalid variable name", why: "The name is fine." }
+    explanation: "Hooks must be called at the top level, in the same order, every time."
+  - id: q3
+    type: single
+    prompt: "What is the right fix when you only sometimes need a hook's result?"
+    options:
+      - { id: a, text: "Always call the hook, and put the condition inside it or where you use the result", correct: true }
+      - { id: b, text: "Wrap it in a try/catch", why: "That still breaks the rules." }
+      - { id: c, text: "Call it from an event handler", why: "Hooks cannot be called from event handlers." }
+    explanation: "Keep the call order constant; vary behaviour inside."
+  - id: q4
+    type: single
+    prompt: "What does changing ref.current from useRef do?"
+    options:
+      - { id: a, text: "It updates the stored value without causing a re-render", correct: true }
+      - { id: b, text: "It re-renders the component", why: "That is what setState does." }
+      - { id: c, text: "It resets the ref", why: "The value persists until you change it." }
+    explanation: "Refs are a mutable box that survives renders."
+  - id: q5
+    type: single
+    prompt: "Two components both call the custom hook useToggle(false). Do they share one value?"
+    options:
+      - { id: a, text: "No: each call gets its own state", correct: true }
+      - { id: b, text: "Yes: a custom hook is a shared global", why: "Hooks share logic, not state." }
+      - { id: c, text: "Only if they are siblings", why: "Position in the tree does not matter." }
+    explanation: "Each call creates new slots inside its own component."
+  - id: q6
+    type: single
+    prompt: "Why should custom hooks be named useSomething?"
+    options:
+      - { id: a, text: "So tools and people know the rules of hooks apply to it", correct: true }
+      - { id: b, text: "React only runs functions with names starting with use", why: "React does not check names; linters and readers do." }
+      - { id: c, text: "It makes them faster", why: "Naming has no effect on speed." }
+    explanation: "The linter enforces the rules on anything named use…"
+  - id: q7
+    type: single
+    prompt: "When is useMemo worth adding?"
+    options:
+      - { id: a, text: "When a calculation is genuinely expensive or a stable value helps a memoized child", correct: true }
+      - { id: b, text: "Around every variable", why: "That adds noise and cost for no gain." }
+      - { id: c, text: "Instead of useState", why: "They do different jobs." }
+    explanation: "Measure first; use it where it helps."

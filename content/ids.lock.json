@@ -158,5 +158,6 @@
   "react-components-state": "/learn/frontend-web/react-components-state",
   "react-effects": "/learn/frontend-web/react-effects",
   "react-lists-keys": "/learn/frontend-web/react-lists-keys",
-  "react-forms": "/learn/frontend-web/react-forms"
+  "react-forms": "/learn/frontend-web/react-forms",
+  "react-hooks-custom": "/learn/frontend-web/react-hooks-custom"
 }
