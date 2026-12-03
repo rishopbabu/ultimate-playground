@@ -1,0 +1,78 @@
+---
+id: react-performance
+title: "React: Performance and When Not to Optimise"
+track: frontend-web
+level: L3
+module: react
+order: 7
+estMinutes: 25
+prerequisites: [react-reconciliation, react-hooks-custom]
+tags: [react, performance, memo, useMemo, useCallback, profiling]
+runner: react
+status: preview
+visuals: [perf]
+playables: [perf]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+Most React apps are fast without any tricks. Performance work is about the few cases where an update does **far more work than it needs to**: a click on something small makes a huge, unrelated part of the screen render again. React gives you tools for those cases:
+
+- **Moving state down** (colocation): keep state in the smallest component that needs it.
+- **`memo(Component)`:** skip re-rendering a component when its props are equal to last time.
+- **`useCallback(fn, deps)`:** keep the same function between renders, so a memoised child sees an unchanged prop.
+- **`useMemo(() => compute(), deps)`:** remember the result of an expensive calculation until its dependencies change.
+- **The Profiler** in React DevTools: shows what rendered and how long it took, so you optimise what is actually slow.
+
+<Callout kind="concept">Fixing a leaky tap versus rebuilding the plumbing. First find which tap is leaking (measure), then fix that one. Wrapping every pipe in tape "just in case" costs time and can make leaks harder to find.</Callout>
+
+## Why do we need it?
+A re-render re-runs your component functions. For a handful of components this takes a fraction of a millisecond. But a list of thousands of rows, a big table or a chart can take long enough for typing or scrolling to feel sluggish. The common cause is simple: **state that changes often is stored high in the tree**, so every change re-renders everything below it. Knowing a few cheap fixes (and the one trap that defeats `memo`) lets you cure the real problem without cluttering the code.
+
+## How does it work?
+1. **Measure first.** Open the React DevTools Profiler, record the slow interaction, and look at which components render and how long they take. Do not optimise by guesswork.
+2. **Prefer moving state down.** If only `ThemeToggle` needs `theme`, keep `theme` inside it. The rest of the page never re-renders, and no `memo` is needed.
+3. **`memo` skips a component only if every prop is equal** (compared with `Object.is`). Strings and numbers compare by value; objects, arrays and functions compare by **identity**.
+4. **The trap:** passing a new function, object or array on every render (`onSelect={() => ...}`, `style={{ color: 'red' }}`) makes the props "different" every time, so `memo` never skips. Stabilise them with `useCallback`, `useMemo`, or by defining them outside the component.
+5. **`useMemo`** caches a calculation: `const sorted = useMemo(() => sortItems(items), [items])`. It is worth it for genuinely expensive work or to keep a stable object for a memoised child, not for cheap arithmetic.
+6. **`useCallback`** is `useMemo` for functions. It matters mainly when the function is a prop of a memoised child, or a dependency of an effect.
+7. **Memoisation has a cost:** storing and comparing values on every render. Used everywhere it can make code slower and harder to read.
+8. **Other big wins:** render only what is visible in very long lists (virtualisation, for example with a windowing library), split large screens into lazily loaded chunks, and avoid doing heavy work in render.
+9. **Production builds are much faster than development builds** (which add extra checks and warnings). Always judge performance on a production build.
+
+## See it
+<Visual id="perf" />
+
+## Real-world examples
+- **Everyday:** a dashboard with a "dark mode" switch at the top and a table of 500 rows below. Flipping the switch should not make the table redo its work.
+- **Mini code:** `const onSelect = useCallback((id) => setSelected(id), []);` together with `const List = memo(function List(...) {...})` lets the list skip renders caused by unrelated state.
+- **Production:** big feeds, spreadsheets and admin tables keep typing smooth by keeping fast-changing state close to the input, memoising row components, and virtualising long lists so only the visible rows exist.
+
+## Play with it
+Start with **No optimisation** and press the toggle button: how many components re-render per click for 200 items? Switch to **memo, but onSelect is a new function**: why is nothing saved? Try **memo + useCallback**, then **move the theme state down**. Which fix was simplest? Slide the item count to 1000: how does the saving change? Finally tick the **useMemo** box and click several times: how many times does the sort run?
+
+## Try it
+The list below logs `List rendered` on every render. Click **Toggle theme** and watch the console: it renders every time even though the list does not use the theme. Fix it two ways: first by moving the theme state into its own component, then (undo that) by wrapping `List` in `memo` and stabilising `onSelect` with `useCallback`.
+
+<ReactPlayground client:visible id="react-performance" initial={"import { useState, memo, useCallback } from 'react';\n\nfunction List({ items, onSelect }) {\n  console.log('List rendered');\n  return (\n    <ul>\n      {items.map((item) => (\n        <li key={item} onClick={() => onSelect(item)}>{item}</li>\n      ))}\n    </ul>\n  );\n}\n\nconst items = ['Apples', 'Bread', 'Cheese', 'Dates'];\n\nfunction App() {\n  const [dark, setDark] = useState(false);\n  const [picked, setPicked] = useState('none');\n  const onSelect = (item) => setPicked(item);\n  return (\n    <div style={{ background: dark ? 'dimgray' : 'gainsboro', color: dark ? 'white' : 'black', padding: 8 }}>\n      <button onClick={() => setDark(!dark)}>Toggle theme</button>\n      <p>Picked: {picked}</p>\n      <List items={items} onSelect={onSelect} />\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Optimising before measuring: adding `memo`, `useMemo` and `useCallback` everywhere "just in case".
+- Wrapping a component in `memo` but passing it a new function, object or array every render, so it never skips.
+- Memoising a cheap calculation, where the comparison costs more than the work saved.
+- Forgetting the dependency array of `useMemo` or `useCallback`, or listing the wrong values, which returns stale results.
+- Judging speed on a development build, which is deliberately slower.
+
+## Interview angle
+Say "I would measure first with the Profiler" and then give the order of fixes: colocate state, then `memo` for pure components, with `useCallback` and `useMemo` to keep props stable, then virtualise long lists. Be ready to explain *why* an inline arrow function defeats `memo` (props compared by identity) and why memoisation is not free. Common questions: difference between `useMemo` and `useCallback`, when `memo` helps, how to render a list of 10,000 items, and what the Profiler shows.
+
+## Recap
+- Measure with the Profiler before optimising.
+- The best fix is usually moving state down to where it is used.
+- `memo` skips a component only when all its props are equal by identity or value.
+- New functions, objects or arrays in props defeat `memo`; stabilise them with `useCallback` or `useMemo`.
+- Memoisation costs something: use it only where it helps, and judge it on a production build.
+
+## Quiz

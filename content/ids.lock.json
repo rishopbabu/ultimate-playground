@@ -161,5 +161,6 @@
   "react-forms": "/learn/frontend-web/react-forms",
   "react-hooks-custom": "/learn/frontend-web/react-hooks-custom",
   "react-reconciliation": "/learn/frontend-web/react-reconciliation",
-  "react-task-board": "/projects/react-task-board"
+  "react-task-board": "/projects/react-task-board",
+  "react-performance": "/learn/frontend-web/react-performance"
 }

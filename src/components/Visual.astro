@@ -54,7 +54,8 @@ import Keys from '../visuals/Keys';
 import Forms from '../visuals/Forms';
 import HookSlots from '../visuals/HookSlots';
 import Reconcile from '../visuals/Reconcile';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import Performance from '../visuals/Performance';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile' | 'perf'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -110,3 +111,4 @@ const { id, preset } = Astro.props;
 {id === 'forms' && <Forms client:visible />}
 {id === 'hook-slots' && <HookSlots client:visible />}
 {id === 'reconcile' && <Reconcile client:visible />}
+{id === 'perf' && <Performance client:visible />}

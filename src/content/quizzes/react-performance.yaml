@@ -1,0 +1,51 @@
+lesson: react-performance
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What should you do before adding memo or useMemo?"
+    options:
+      - { id: a, text: "Measure with the Profiler to find what is actually slow", correct: true }
+      - { id: b, text: "Wrap every component in memo", why: "That adds cost and clutter without evidence." }
+      - { id: c, text: "Rewrite the app without React", why: "Almost never necessary." }
+    explanation: "Optimise the real bottleneck, not a guess."
+  - id: q2
+    type: single
+    prompt: "An unrelated toggle in App re-renders a huge list. What is usually the simplest fix?"
+    options:
+      - { id: a, text: "Move the toggle's state into a small component of its own", correct: true }
+      - { id: b, text: "Add useMemo around the whole page", why: "That is heavier and does not target the cause." }
+      - { id: c, text: "Delay the click with a timer", why: "A timer only postpones the same work." }
+    explanation: "If the list is never asked to render, it costs nothing."
+  - id: q3
+    type: single
+    prompt: "A list is wrapped in memo but still re-renders. Its props are items (a stable array) and onSelect={() => ...}. Why?"
+    options:
+      - { id: a, text: "The inline arrow function is a new function every render, so the props are never equal", correct: true }
+      - { id: b, text: "memo only works on class components", why: "memo is for function components." }
+      - { id: c, text: "Arrays cannot be props", why: "Arrays can be props." }
+    explanation: "Functions compare by identity; useCallback keeps the identity stable."
+  - id: q4
+    type: single
+    prompt: "What does useCallback(fn, []) give you?"
+    options:
+      - { id: a, text: "The same function object on every render", correct: true }
+      - { id: b, text: "A function that runs faster", why: "Speed of the function itself is unchanged." }
+      - { id: c, text: "A function that runs once", why: "It returns the function; it does not call it." }
+    explanation: "Stable identity matters for memoised children and effect dependencies."
+  - id: q5
+    type: single
+    prompt: "When is useMemo most worthwhile?"
+    options:
+      - { id: a, text: "For a genuinely expensive calculation that depends on few values", correct: true }
+      - { id: b, text: "For adding two numbers", why: "The overhead exceeds the saving." }
+      - { id: c, text: "For every variable in a component", why: "That clutters code and adds work." }
+    explanation: "It trades a little memory and comparison time for skipping heavy work."
+  - id: q6
+    type: single
+    prompt: "Why should you judge performance on a production build?"
+    options:
+      - { id: a, text: "Development builds add extra checks and warnings, so they are deliberately slower", correct: true }
+      - { id: b, text: "Production builds hide all the bugs", why: "They run the same logic without the extra checks." }
+      - { id: c, text: "There is no difference", why: "The difference can be large." }
+    explanation: "Profiling a development build can mislead you."
