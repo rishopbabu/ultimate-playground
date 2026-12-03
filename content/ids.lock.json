@@ -163,5 +163,6 @@
   "react-reconciliation": "/learn/frontend-web/react-reconciliation",
   "react-task-board": "/projects/react-task-board",
   "react-performance": "/learn/frontend-web/react-performance",
-  "react-accessibility": "/learn/frontend-web/react-accessibility"
+  "react-accessibility": "/learn/frontend-web/react-accessibility",
+  "react-recipe-finder": "/projects/react-recipe-finder"
 }

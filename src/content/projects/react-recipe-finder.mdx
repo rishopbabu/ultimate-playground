@@ -1,0 +1,112 @@
+---
+id: react-recipe-finder
+title: "Recipe Finder (Async Data in React)"
+track: frontend-web
+level: L3
+difficulty: advanced
+estHours: 6
+status: preview
+summary: "Build a search box that talks to a (pretend) server: show loading and error states, handle empty results, and fix the classic race condition where a slow old answer overwrites a newer one."
+prerequisites: [react-components-state, react-effects, react-forms, react-lists-keys]
+requirements:
+  - "A controlled search input with a real <label>; the results update as the user types"
+  - "An effect calls fetchRecipes(query) whenever the query changes, with the query in the dependency array"
+  - "A loading message appears while a request is running, and disappears when it finishes"
+  - "If the request fails (type the word error), a clear error message appears instead of results, and the app recovers when you type something else"
+  - "An empty state says 'No recipes match' when the search finds nothing, and the list is not shown"
+  - "Results are rendered with .map() and stable keys (the recipe id)"
+  - "Out-of-date responses are ignored: typing 'so' and then quickly 'sou' always ends up showing the results for 'sou' (use a cleanup function)"
+  - "Loading, error and results are separate pieces of state or one status value; none of them is derived inside an effect from the others"
+stretch:
+  - "Debounce the search so a request is only sent after the user stops typing for 300 ms (a useDebounce custom hook)"
+  - "Extract the whole fetching logic into a custom hook, useRecipes(query), that returns { recipes, loading, error }"
+  - "Add a Retry button to the error message"
+  - "Highlight the matching part of each recipe name"
+rubric:
+  - "Typing 'so' then immediately 'sou' leaves exactly the results for 'sou' on screen once everything has finished loading (no stale results)"
+  - "The word 'error' shows the error message, and typing a normal word afterwards clears it"
+  - "A query with no matches shows the empty state, and an empty query shows all recipes"
+  - "The effect has a cleanup function, and its dependency array lists every value it uses"
+  - "No React warnings appear in the console during normal use (no missing keys, no value without onChange)"
+  - "There is no useEffect whose only job is to copy one piece of state into another"
+  - "Status changes are announced to screen readers (for example with aria-live on the loading and error text), and the input has an accessible name"
+starter:
+  css: |
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 30rem; margin: 1rem auto; padding: 0 1rem; }
+    label { display: block; font-weight: 600; }
+    input { width: 100%; padding: .4rem; box-sizing: border-box; }
+    ul { padding-left: 1.2rem; }
+    .status { color: dimgray; min-height: 1.5rem; }
+    .error { color: darkred; }
+  jsx: |
+    import { useEffect, useState } from 'react';
+
+    // ---- A pretend server. Do not change it: it is the thing your component talks to.
+    const RECIPES = [
+      { id: 1, name: 'Tomato soup' },
+      { id: 2, name: 'Mushroom soup' },
+      { id: 3, name: 'Pancakes' },
+      { id: 4, name: 'Pad thai' },
+      { id: 5, name: 'Pasta salad' },
+      { id: 6, name: 'Pizza' },
+      { id: 7, name: 'Soba noodles' },
+      { id: 8, name: 'Spinach curry' },
+    ];
+    function fetchRecipes(query) {
+      return new Promise((resolve, reject) => {
+        // Answers to even-length queries are slow (900 ms) and odd-length ones are fast (300 ms),
+        // so an old slow answer can arrive AFTER a newer fast one. Real networks do this too.
+        const delay = query.length % 2 === 0 ? 900 : 300;
+        setTimeout(() => {
+          if (query.toLowerCase() === 'error') reject(new Error('The server had a problem. Try another search.'));
+          else resolve(RECIPES.filter((r) => r.name.toLowerCase().includes(query.toLowerCase())));
+        }, delay);
+      });
+    }
+
+    // ---- Your component
+    function App() {
+      const [query, setQuery] = useState('');
+      // TODO: state for the results, for loading, and for an error message
+
+      // TODO: an effect that calls fetchRecipes(query) whenever query changes.
+      //   - set loading true and clear the old error before the request
+      //   - on success store the results, on failure store the error message, then set loading false
+      //   - add a cleanup so an OLD response can never overwrite a newer one (hint: a flag set in the cleanup)
+
+      return (
+        <main>
+          <h1>Recipe finder</h1>
+          <label htmlFor="q">Search recipes</label>
+          <input id="q" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try: so, sou, pa, error" />
+          <p className="status" aria-live="polite">{/* TODO: Loading... or the error message */}</p>
+          <ul>
+            {/* TODO: one <li key={recipe.id}> per recipe */}
+          </ul>
+          {/* TODO: an empty state when there are no matches */}
+        </main>
+      );
+    }
+---
+
+## The brief
+Almost every real app asks a server for data, and the interesting part is not the happy path. It is what the user sees **while waiting**, **when it fails**, **when nothing matches**, and **when two answers arrive in the wrong order**. In this project you build a small recipe search that handles all four, against a pretend server that is deliberately a little unreliable.
+
+## What you'll practise
+`useEffect` with dependencies and cleanup, loading, error and empty states, controlled inputs, lists with keys, and **avoiding race conditions** (an older, slower response overwriting a newer one).
+
+## Milestones
+1. **Show everything (30 min):** keep a `recipes` state, call `fetchRecipes('')` in an effect when the page opens, and render the list.
+2. **Search as you type (30 min):** put `query` in the dependency array and refetch on every change. Watch the console and the screen.
+3. **Loading and error (45 min):** add `loading` and `error` state. Show "Loading..." while waiting; type the word `error` to see the failure message and make sure typing again recovers.
+4. **Empty state (15 min):** show "No recipes match" instead of an empty list.
+5. **Fix the race (60 min):** type `so` then immediately `sou`. If you see three results (the answer to `so`) after the page has finished loading, an old response overwrote the new one. Add a cleanup to your effect so a stale response is ignored.
+6. **Polish (60 min):** accessibility check (`aria-live`, labels), keyboard only, a clean console, then a stretch goal.
+
+## Tips
+- **The cleanup flag pattern:** inside the effect write `let ignore = false;`, check `if (!ignore)` before setting state in the `.then`, and `return () => { ignore = true; };`.
+- Set `loading` to `true` at the **start** of the effect and to `false` when the request **finishes** (success or failure), including in a `.catch`/`finally`.
+- When a request **fails**, clear the old results as well (`setRecipes([])`), otherwise the error message appears above results that belong to a different search.
+- Keep one source of truth: do not store `isEmpty` in state; calculate it from `recipes.length` and `loading` while rendering.
+- Use the console: React warns about missing keys and uncontrolled inputs, and your own `console.log` inside the effect is a quick way to see how often it runs.
+- The preview is a sandbox. A real project would call `fetch('/api/recipes?q=...')`; the pattern, including the cleanup, is exactly the same.
