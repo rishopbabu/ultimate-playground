@@ -54,5 +54,6 @@ export const manifests: VisualManifest[] = [
   { id: 'keys', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Remove, reverse and add list items with index keys or stable id keys and see which row keeps which note.' },
   { id: 'forms', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Step through typing into a controlled input, an input missing its onChange, and an uncontrolled input, and compare what the user sees with what React knows.' },
   { id: 'hook-slots', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Re-render a component with hooks always called or with one hook inside an if, and see which slot each hook reads and when React reports an error.' },
+  { id: 'reconcile', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare a before and after element tree for several scenarios and see which changes React makes: update, move, create, remove or replace.' },
 ];
 manifests.forEach(registerVisual);

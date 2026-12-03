@@ -1,0 +1,51 @@
+lesson: react-reconciliation
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does React do after a state change?"
+    options:
+      - { id: a, text: "Calls the component again, compares the new element tree with the old one, and changes only the differences in the DOM", correct: true }
+      - { id: b, text: "Rebuilds the whole page from scratch", why: "That would be slow and lose state." }
+      - { id: c, text: "Does nothing until the page is reloaded", why: "Updates are applied immediately." }
+    explanation: "That comparison is reconciliation."
+  - id: q2
+    type: single
+    prompt: "A <div> wrapping a component becomes a <section>. What happens to the component's state?"
+    options:
+      - { id: a, text: "It is lost: a different type at that position means the subtree is rebuilt", correct: true }
+      - { id: b, text: "It is kept: React only looks at the inner component", why: "The type change happens above it and replaces everything inside." }
+      - { id: c, text: "It is copied to the new element", why: "State belongs to the old instance, which is discarded." }
+    explanation: "Same type keeps state; different type resets it."
+  - id: q3
+    type: single
+    prompt: "Why does inserting an item at the START of an unkeyed list cause many changes?"
+    options:
+      - { id: a, text: "Items are compared by position, so every existing item now looks different", correct: true }
+      - { id: b, text: "React cannot insert items", why: "It can; the cost comes from the matching rule." }
+      - { id: c, text: "Lists must be sorted", why: "Order does not matter to React; identity does." }
+    explanation: "Keys let React recognise the same items after the insert."
+  - id: q4
+    type: single
+    prompt: "With stable keys, you reverse a list. What does React do?"
+    options:
+      - { id: a, text: "Moves the existing elements, keeping their state", correct: true }
+      - { id: b, text: "Destroys and recreates every item", why: "That is what happens with unstable keys." }
+      - { id: c, text: "Does nothing", why: "The DOM order must still change." }
+    explanation: "Keys give each element an identity that survives reordering."
+  - id: q5
+    type: single
+    prompt: "Why is defining a component function inside another component a bug waiting to happen?"
+    options:
+      - { id: a, text: "A new function is created every render, so React sees a different component type and remounts it, losing state", correct: true }
+      - { id: b, text: "It makes the code longer", why: "The problem is correctness, not length." }
+      - { id: c, text: "React forbids it with an error", why: "It runs, but misbehaves." }
+    explanation: "Different type each render means reset each render."
+  - id: q6
+    type: single
+    prompt: "Does a re-render always change the real DOM?"
+    options:
+      - { id: a, text: "No: if the new tree matches the old one, React changes nothing on the page", correct: true }
+      - { id: b, text: "Yes: every render rewrites the DOM", why: "React compares first and updates only differences." }
+      - { id: c, text: "Only if the component uses state", why: "The comparison decides, not the presence of state." }
+    explanation: "Re-running your function is cheap; touching the DOM is what React avoids."

@@ -1,0 +1,77 @@
+---
+id: react-reconciliation
+title: "React: How Updates Work"
+track: frontend-web
+level: L3
+module: react
+order: 6
+estMinutes: 20
+prerequisites: [react-lists-keys, react-effects]
+tags: [react, reconciliation, virtual-dom, state, performance]
+runner: react
+status: preview
+visuals: [reconcile]
+playables: [reconcile]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+When state changes, React calls your component again and gets a **new description** of the UI (a tree of elements). It does not throw the page away and rebuild it. It **compares** the new description with the previous one and changes only the parts of the real page (the DOM) that differ. That comparison is called **reconciliation**.
+
+React follows a few simple rules:
+- **Same element type at the same position:** keep the real element and its state, and update only what changed (text, attributes).
+- **Different element type at that position** (for example `<div>` became `<section>`, or `<Counter>` became `<Profile>`): throw the old subtree away, **including all the state inside it**, and build a new one.
+- **Lists:** match children by **`key`** if there are keys, otherwise by **position**.
+
+<Callout kind="concept">Renovating a house from a blueprint. If the new plan only changes a paint colour, you repaint. If it swaps a bedroom for a kitchen, you demolish and rebuild that room, and whatever was in the old room is gone.</Callout>
+
+## Why do we need it?
+Changing the real DOM is the slow, error-prone part of UI work; computing a new tree of plain objects is cheap. Reconciliation lets you write your UI as "what should it look like now?" while React works out the *minimal* set of changes. Understanding the rules explains real bugs: why a form field loses its text, why a counter resets, why a long list gets sluggish on insert, and why keys matter so much.
+
+## How does it work?
+1. **Render phase:** React calls your component functions to build the new element tree. This is just calculation. **Commit phase:** React applies the differences to the real DOM and then runs effects.
+2. **Compare top-down, one level at a time**, using the type at each position.
+3. **Same type:** reuse the existing instance (for a component, that keeps its state), update its props, then compare its children the same way.
+4. **Different type:** unmount the old subtree and mount a new one. Every component state and DOM node inside is lost.
+5. **Lists without keys** are compared **by position**: insert one item at the start and every following item looks "changed", so each is updated, instead of one item being inserted.
+6. **Lists with keys** are matched by key: React knows `b` and `c` are the same items as before, creates only the new one, and moves items that changed order without rebuilding them.
+7. **Do not define components inside other components.** A new function is created on every render, so React sees a *different type* each time and remounts it, losing its state.
+8. **Reset on purpose** by changing a component's `key`; **avoid it by accident** by keeping the element type stable between renders.
+9. **A re-render is not a DOM update.** A component can re-run its function and produce an identical tree: React then changes nothing on the page.
+
+## See it
+<Visual id="reconcile" />
+
+## Real-world examples
+- **Everyday:** a restaurant order board. If the kitchen only changes a dish's note, the cook edits that line. If the whole ticket is replaced with a different kind of ticket, the old one is binned with everything written on it.
+- **Mini code:** `{isEditing ? <input /> : <p />}` swaps element types, so the input's typed text is gone when you switch back and forth.
+- **Production:** inbox lists, chat feeds and tables with thousands of rows stay responsive because stable keys let React insert, move and update only what changed, and because components are kept at a stable position and type so their state survives.
+
+## Play with it
+Run through the scenarios in order. For *Add an item at the END*, how many changes? For *Add an item at the START (no keys)*, why more? Switch to the keyed version: what is different? Finally open *A wrapper changes from div to section*: what happens to the `Counter` inside it, even though its own code is unchanged?
+
+## Try it
+Click **Add one** a few times, then click **Change wrapper**. The count resets to zero, because the wrapper's element type changed. Fix it so the count survives a wrapper change (hint: keep the same element type and change only an attribute or class instead).
+
+<ReactPlayground client:visible id="react-reconciliation" initial={"import { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>Add one ({count})</button>;\n}\n\nfunction App() {\n  const [fancy, setFancy] = useState(false);\n  const Wrapper = fancy ? 'section' : 'div';\n  return (\n    <div>\n      <Wrapper>\n        <Counter />\n      </Wrapper>\n      <button onClick={() => setFancy(!fancy)}>Change wrapper</button>\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Defining a component inside another component, so it is remounted (and its state lost) on every render.
+- Switching element types around state (`isEditing ? <input /> : <p />`) and being surprised that typed text disappears.
+- Using the array index or random values as keys, which make React match the wrong items.
+- Thinking a re-render always updates the DOM. It only changes what differs.
+- Reaching for `memo` before understanding that the real problem is state in the wrong place.
+
+## Interview angle
+Describe the two phases (render, commit), the two core rules (same type keeps state, different type remounts), and how keys change list matching. Be able to explain why defining components inside components is a bug, what "re-render" does and does not mean, and how a changed `key` resets state. Common questions: what is the virtual DOM, how does React decide what to update, and why do lists need keys.
+
+## Recap
+- React compares the new element tree with the old and changes only the differences.
+- Same type in the same place keeps its instance and state; a different type is rebuilt from scratch.
+- Lists match by key if present, otherwise by position.
+- A new key or a new component type resets state, so keep both stable.
+- Re-rendering a component does not necessarily change the DOM.
+
+## Quiz

@@ -159,5 +159,6 @@
   "react-effects": "/learn/frontend-web/react-effects",
   "react-lists-keys": "/learn/frontend-web/react-lists-keys",
   "react-forms": "/learn/frontend-web/react-forms",
-  "react-hooks-custom": "/learn/frontend-web/react-hooks-custom"
+  "react-hooks-custom": "/learn/frontend-web/react-hooks-custom",
+  "react-reconciliation": "/learn/frontend-web/react-reconciliation"
 }
