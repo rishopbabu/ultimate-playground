@@ -1,0 +1,75 @@
+---
+id: react-accessibility
+title: "React: Accessibility"
+track: frontend-web
+level: L3
+module: react
+order: 8
+estMinutes: 25
+prerequisites: [react-forms, react-lists-keys, html-accessibility]
+tags: [react, accessibility, a11y, semantic-html, aria, keyboard, focus]
+runner: react
+status: preview
+visuals: [a11y-lab]
+playables: [a11y-lab]
+---
+import Visual from '../../../../components/Visual.astro';
+import Callout from '../../../../components/Callout.astro';
+import ReactPlayground from '../../../../islands/ReactPlayground';
+
+## What is it?
+**Accessibility** (often written **a11y**) means that people with different abilities and tools can use your app: someone who cannot use a mouse, someone using a **screen reader**, someone who needs larger text or strong contrast, someone with a temporary injury or a slow connection. React does not make an app accessible or inaccessible by itself. What you render does.
+
+The most important habit is simple: **use the right HTML element**. A `<button>` is focusable, announced as a button, and works with Enter and Space, for free. A `<div onClick>` has none of that.
+
+<Callout kind="concept">A building with ramps, lifts and signs in large print. A staircase alone works for many visitors, but not for everyone. Accessibility is building the ramp from the start, which is far cheaper than adding it after the building is finished.</Callout>
+
+## Why do we need it?
+Roughly one person in six lives with some form of disability, and everyone benefits from keyboard support, clear labels and good contrast at some point (holding a baby, bright sunshine, a broken trackpad). In many places accessibility is also a **legal requirement** for public and commercial sites. In React there is an extra reason: with components it is easy to build a custom control out of `div`s and then forget everything the browser would have given you. Getting it right once in a shared component fixes it everywhere.
+
+## How does it work?
+1. **Semantic elements first.** `<button>` for actions, `<a href>` for navigation, `<nav>`, `<main>`, `<header>`, `<ul>` for lists, headings `<h1>`–`<h6>` in order. Screen readers use them to describe and navigate the page.
+2. **Everything interactive must work with the keyboard:** reachable with **Tab**, usable with **Enter** or **Space**, with a **visible focus** outline (never remove it without a replacement).
+3. **Label every form field** with a real `<label htmlFor="id">` connected to `id` on the input. In JSX it is `htmlFor`, not `for`. A placeholder is a hint, not a label.
+4. **Images:** give meaningful images `alt="what it shows or says"`, and decorative ones `alt=""` so they are skipped.
+5. **ARIA is a last resort.** `role`, `aria-label`, `aria-expanded` and friends add information, but **no behaviour**. `<div role="button">` is not focusable and does not respond to Enter. The first rule of ARIA: if a native element does the job, use it.
+6. **Announce changes that happen without a page load** with a live region: `<p aria-live="polite">3 items left</p>`, so a screen reader speaks the update.
+7. **Manage focus** when the UI changes: after opening a dialog, move focus into it; after closing it, return focus to the button that opened it; after deleting an item, put focus somewhere sensible. In React you do this with a `ref` and `ref.current.focus()`, often in an effect.
+8. **Colour is not enough:** do not use colour alone to show errors or selection (add text or an icon), and keep contrast high (4.5:1 for normal text). This site's checks use the same ratios.
+9. **Test it:** use only the keyboard, try a screen reader (VoiceOver, NVDA), run a linter (`eslint-plugin-jsx-a11y` catches missing `alt` and clickable `div`s), and use browser audit tools. Automated tools find only part of the problems.
+
+## See it
+<Visual id="a11y-lab" />
+
+## Real-world examples
+- **Everyday:** a ticket-machine with a touchscreen only. Someone who cannot see or reach the screen is locked out. A machine with buttons, audio and a screen works for far more people.
+- **Mini code:** `<label htmlFor="email">Email</label><input id="email" type="email" />` makes the field announced as "Email, edit text" and makes clicking the label focus the field.
+- **Production:** good design systems ship a tested `Button`, `Dialog`, `Menu` and `Tabs` that handle focus, keys and ARIA once, so product teams get accessibility by using the component.
+
+## Play with it
+In **Something you click**, step through the four ways of writing a button. Which ones can you Tab to? Which respond to Enter and Space? Why does adding `role="button"` fix only part of the problem? Then look at **A text field** and **An image**: which versions would a screen reader announce usefully, and what is the correct way to mark a decorative image?
+
+## Try it
+This "button" is a `div`. Click it and it works with a mouse, but press Tab and try Enter: nothing happens. Change it to a real `<button>` and try the keyboard again. Then give the input a proper `<label>` connected with `htmlFor`.
+
+<ReactPlayground client:visible id="react-accessibility" initial={"import { useState } from 'react';\n\nfunction App() {\n  const [count, setCount] = useState(0);\n  const [name, setName] = useState('');\n  return (\n    <div>\n      <div onClick={() => setCount(count + 1)} style={{ border: '1px solid gray', padding: 6, display: 'inline-block', cursor: 'pointer' }}>\n        Add one ({count})\n      </div>\n      <p>\n        <input value={name} onChange={(e) => setName(e.target.value)} placeholder=\"Your name\" />\n      </p>\n      <p aria-live=\"polite\">Hello, {name || 'stranger'}</p>\n    </div>\n  );\n}"} />
+
+## Common mistakes
+- Using a `div` or `span` with `onClick` instead of a `button` (or a link, for navigation).
+- Removing the focus outline (`outline: none`) without providing another clear focus style.
+- Using a placeholder instead of a label, or forgetting `htmlFor` and `id`.
+- Missing or useless `alt` text ("image", "photo") or giving decorative images descriptions.
+- Using `aria-*` attributes to paper over bad markup instead of fixing the markup, or using them wrongly (which is worse than none).
+- Moving or hiding content (dialogs, menus) without managing focus.
+
+## Interview angle
+Lead with "semantic HTML first": name the element you would use and why. Mention keyboard access, labels, focus management and live regions, and the rule that ARIA adds meaning but not behaviour. Be able to explain how you would make a custom dropdown or modal accessible, and how you test (keyboard, screen reader, linter, automated checks). Common questions: difference between `aria-label` and `<label>`, what `alt=""` means, and how focus should move when a dialog opens.
+
+## Recap
+- Use the right element: a `<button>` gives you focus, role, name and keyboard support for free.
+- Everything interactive needs keyboard access and a visible focus style.
+- Label every field with `<label htmlFor>`; give images the right `alt`.
+- ARIA adds information, not behaviour; use it only when native elements cannot do the job.
+- Announce updates with live regions, manage focus in dialogs, and test with keyboard, a screen reader and a linter.
+
+## Quiz

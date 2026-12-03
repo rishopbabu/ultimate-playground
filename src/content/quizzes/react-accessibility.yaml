@@ -1,0 +1,59 @@
+lesson: react-accessibility
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is the best way to make a clickable action accessible in React?"
+    options:
+      - { id: a, text: "Use a native <button>", correct: true }
+      - { id: b, text: "Use a <div onClick> and add a class", why: "A div is not focusable and has no role." }
+      - { id: c, text: "Use a <span> with onClick and cursor: pointer", why: "The pointer cursor is only visual." }
+    explanation: "A button gives focus, role, name and Enter/Space support for free."
+  - id: q2
+    type: single
+    prompt: "A <div role=\"button\" onClick={...}> is used instead of a button. What is still missing?"
+    options:
+      - { id: a, text: "Keyboard focus and Enter/Space activation", correct: true }
+      - { id: b, text: "Nothing: the role makes it a button", why: "A role changes how it is announced, not how it behaves." }
+      - { id: c, text: "Only the colour", why: "The problem is behaviour, not colour." }
+    explanation: "ARIA adds meaning, not behaviour."
+  - id: q3
+    type: single
+    prompt: "How do you correctly connect a label to an input in JSX?"
+    options:
+      - { id: a, text: "<label htmlFor=\"email\"> with id=\"email\" on the input", correct: true }
+      - { id: b, text: "<label for=\"email\">", why: "In JSX the attribute is htmlFor." }
+      - { id: c, text: "Add a placeholder to the input", why: "A placeholder is not a label." }
+    explanation: "A connected label gives the field its accessible name and makes clicking the label focus it."
+  - id: q4
+    type: single
+    prompt: "What should the alt attribute of a purely decorative image be?"
+    options:
+      - { id: a, text: "An empty string: alt=\"\"", correct: true }
+      - { id: b, text: "\"image\"", why: "That announces noise." }
+      - { id: c, text: "Left out entirely", why: "A missing alt may make screen readers read the file name." }
+    explanation: "An empty alt tells assistive technology to skip it."
+  - id: q5
+    type: single
+    prompt: "A task count changes from \"3 left\" to \"2 left\" without a page load. How do you make a screen reader announce it?"
+    options:
+      - { id: a, text: "Put it in a live region, such as <p aria-live=\"polite\">", correct: true }
+      - { id: b, text: "Make the text bold", why: "Styling does not announce anything." }
+      - { id: c, text: "Reload the page", why: "That would lose the user's place." }
+    explanation: "Live regions speak changes to their content."
+  - id: q6
+    type: single
+    prompt: "A dialog closes. Where should keyboard focus go?"
+    options:
+      - { id: a, text: "Back to the button that opened it", correct: true }
+      - { id: b, text: "To the top of the page", why: "That loses the user's place." }
+      - { id: c, text: "Nowhere: it disappears", why: "Focus would be lost and keyboard users have to start over." }
+    explanation: "Return focus to where the user was."
+  - id: q7
+    type: single
+    prompt: "Which statement about automated accessibility tools is true?"
+    options:
+      - { id: a, text: "They find only some problems, so you still need keyboard and screen-reader testing", correct: true }
+      - { id: b, text: "If the tool reports zero issues, the page is fully accessible", why: "Many problems cannot be detected automatically." }
+      - { id: c, text: "They replace the need to use semantic HTML", why: "They only check what you built." }
+    explanation: "Combine linting, automated checks and manual testing."

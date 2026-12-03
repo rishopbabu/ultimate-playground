@@ -56,5 +56,6 @@ export const manifests: VisualManifest[] = [
   { id: 'hook-slots', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Re-render a component with hooks always called or with one hook inside an if, and see which slot each hook reads and when React reports an error.' },
   { id: 'reconcile', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare a before and after element tree for several scenarios and see which changes React makes: update, move, create, remove or replace.' },
   { id: 'perf', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Click an unrelated toggle and compare how much work React does with no optimisation, memo with an unstable prop, memo with useCallback, and state moved down, plus the effect of useMemo.' },
+  { id: 'a11y-lab', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare different ways to write a clickable element, a text field and an image and see the role, name, keyboard behaviour and screen reader announcement for each.' },
 ];
 manifests.forEach(registerVisual);
