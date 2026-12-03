@@ -51,7 +51,7 @@ content/STATUS.md       ← what's done / todo
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: one lesson or problem per PR, `pnpm check` must pass, and problem statements must be **original wording**.
+Launch status and what is left to do: [LAUNCH.md](LAUNCH.md). See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: one lesson or problem per PR, `pnpm check` must pass, and problem statements must be **original wording**.
 
 ## Licence
 
