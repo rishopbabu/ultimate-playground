@@ -35,11 +35,12 @@ Legend: ✅ published (preview) · 🟡 drafted · ⬜ todo. Every item must pas
 | 28 | The event loop | event-loop | ✅ |
 | 29 | fetch & JSON | request-journey | ✅ |
 | 30 | Web storage | storage | ✅ |
-Capstones ✅: portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
+Capstones ✅: react-task-board (React) · portfolio page (/projects/portfolio-page) · habit tracker (/projects/habit-tracker)
 
 ## Phase 3: React (started)
 Runner ✅ (sucrase compiles JSX in the page; React is bundled by `pnpm vendor` and inlined into a sandboxed iframe via an import map, no network or CORS needed) · Lesson 1 ✅ React: components, props and state (react-render visual) · Lesson 2 ✅ Effects, dependencies and cleanup (effects visual) · Lesson 3 ✅ Lists and keys (keys visual) · Lesson 4 ✅ Forms and controlled inputs (forms visual) · Lesson 5 ✅ Hooks, rules and custom hooks (hook-slots visual) · Lesson 6 ✅ How updates work / reconciliation (reconcile visual)
-Next ⬜: performance/a11y labs, React capstones
+Capstone 1 ✅ Task board in React (/projects/react-task-board)
+Next ⬜: performance/a11y labs, more React capstones
 
 ## DSA D0–D2, Python + JavaScript (target ≈ 35 problems)
 Foundations ✅: Big-O · How computers store data · Recursion · DS toolbox · D3: Graphs BFS/DFS (graph-traversal) · Dynamic programming (dp-table) · Backtracking (backtracking) · Union-Find (union-find) · Greedy (greedy) · Tries (trie) · Bit manipulation (bits)

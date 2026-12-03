@@ -86,7 +86,8 @@ const projects = defineCollection({
     requirements: z.array(z.string()).min(5),
     stretch: z.array(z.string()).default([]),
     rubric: z.array(z.string()).min(5),
-    starter: z.object({ html: z.string(), css: z.string(), js: z.string() }),
+    // A web project starts from html/css/js files; a React project starts from one JSX file (additive: old projects stay valid)
+    starter: z.union([z.object({ html: z.string(), css: z.string(), js: z.string() }), z.object({ jsx: z.string(), css: z.string().default('') })]),
   }),
 });
 

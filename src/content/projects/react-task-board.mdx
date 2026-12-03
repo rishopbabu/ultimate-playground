@@ -1,0 +1,120 @@
+---
+id: react-task-board
+title: "Task Board in React"
+track: frontend-web
+level: L3
+difficulty: intermediate
+estHours: 5
+status: preview
+summary: "Build a small task manager in React: add tasks, tick them off, filter by status and see how many are left, using components, state, lists with keys and a controlled form."
+prerequisites: [react-components-state, react-lists-keys, react-forms, react-hooks-custom]
+requirements:
+  - "A controlled form (a real <label>, value + onChange) adds a task; empty or whitespace-only text is rejected"
+  - "All tasks live in ONE array in state; every change copies the array (no mutating state)"
+  - "The list is rendered with .map() and each item has a stable key (the task id, not the index)"
+  - "Each task has a checkbox to mark it done and a Delete button, handled by props passed to a TaskItem component"
+  - "Filter buttons (All / Active / Done) show the matching tasks; the filter is state, and the visible list is derived while rendering, not stored"
+  - "A live count shows how many tasks are left (not done), also derived from state"
+  - "An empty state message appears when there is nothing to show for the current filter"
+  - "Works with the keyboard alone, and the filter buttons say which one is selected (aria-pressed)"
+stretch:
+  - "Edit a task's text by double-clicking it (a controlled input swapped in for the text)"
+  - "A 'Clear done' button that removes every completed task at once"
+  - "Persist tasks with localStorage in a custom hook such as useLocalStorage (works once the code runs in a real project)"
+  - "Drag or button-based reordering, with keys keeping each task's state attached to it"
+rubric:
+  - "Typing in the input updates it on every keystroke, and the form clears after adding (it is a controlled input)"
+  - "Adding two tasks, ticking the first and deleting it leaves the second task unchanged and still correctly ticked or unticked (keys are stable)"
+  - "The task count and the visible list are never stored in state: no useEffect is used to compute them"
+  - "No React warnings appear in the console during normal use (no missing keys, no value without onChange)"
+  - "The component structure is clean: App owns the state, TaskItem is small and receives its data and callbacks as props"
+  - "Every control can be reached and used with the keyboard, and each input and button has an accessible name"
+  - "Updating a task never mutates the old array or object (you used map, filter or spread)"
+starter:
+  css: |
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 30rem; margin: 1rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; }
+    label { width: 100%; font-weight: 600; }
+    input[type=text] { flex: 1; padding: .4rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: .5rem; align-items: center; padding: .4rem 0; border-bottom: 1px solid gainsboro; }
+    li label { flex: 1; font-weight: 400; width: auto; }
+    .done { text-decoration: line-through; color: gray; }
+    .filters { display: flex; gap: .5rem; margin: .5rem 0; }
+    .filters [aria-pressed=true] { font-weight: 700; text-decoration: underline; }
+  jsx: |
+    import { useState } from 'react';
+
+    // task = { id: number, text: string, done: boolean }
+    function TaskItem({ task, onToggle, onDelete }) {
+      // TODO: a checkbox bound to task.done (with a label that holds the text) and a Delete button
+      return <li>{task.text}</li>;
+    }
+
+    function App() {
+      const [tasks, setTasks] = useState([
+        { id: 1, text: 'Read the React lessons', done: true },
+        { id: 2, text: 'Build the task board', done: false },
+      ]);
+      const [text, setText] = useState('');
+      const [filter, setFilter] = useState('all'); // 'all' | 'active' | 'done'
+
+      // TODO: derive `visible` (filtered tasks) and `left` (how many are not done) from state. Do not store them.
+      const visible = tasks;
+      const left = 0;
+
+      function addTask(e) {
+        e.preventDefault();
+        // TODO: ignore empty text, add { id: Date.now(), text, done: false } to a COPY of the array, then clear the input
+      }
+
+      function toggleTask(id) {
+        // TODO: setTasks with a new array where the matching task has done flipped
+      }
+
+      function deleteTask(id) {
+        // TODO: setTasks with a new array without that task
+      }
+
+      return (
+        <main>
+          <h1>Task board</h1>
+          <form onSubmit={addTask}>
+            <label htmlFor="new-task">New task</label>
+            <input id="new-task" type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="e.g. Write a custom hook" />
+            <button type="submit">Add</button>
+          </form>
+          <div className="filters" role="group" aria-label="Filter tasks">
+            {/* TODO: three buttons (All, Active, Done) that call setFilter and set aria-pressed */}
+          </div>
+          <p aria-live="polite">{left} left</p>
+          <ul>
+            {visible.map((task) => (
+              <TaskItem key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
+            ))}
+          </ul>
+          {/* TODO: show a friendly message when visible is empty */}
+        </main>
+      );
+    }
+---
+
+## The brief
+Make a task board you'd actually use: type a task, press Enter, tick it off, delete it, and filter between what is left and what is finished. It is small, but it exercises the ideas that make up almost every React app: **state, props, lists with keys, controlled forms, and values derived from state**.
+
+## What you'll practise
+Components and props, `useState`, a controlled form with `onSubmit`, rendering lists with stable keys, updating arrays immutably with `map`, `filter` and spread, and deriving values while rendering instead of storing them.
+
+## Milestones
+1. **Render (30 min):** build `TaskItem` so each task shows a checkbox, its text and a Delete button. Make sure the list uses `key={task.id}`.
+2. **Add (30 min):** finish `addTask`. Reject empty text, add a new task to a **copy** of the array, and clear the input.
+3. **Toggle and delete (45 min):** write `toggleTask` with `map` and `deleteTask` with `filter`. Check the list in both orders and with several items.
+4. **Filter and count (45 min):** add the three filter buttons with `aria-pressed`. Compute `visible` and `left` from state while rendering. Watch for the empty state.
+5. **Polish (45 min):** keyboard check, accessible names, console clean, then a stretch goal.
+
+## Tips
+- **Update arrays by copying:** `setTasks([...tasks, newTask])`, `tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t))`, `tasks.filter((t) => t.id !== id)`.
+- **Derive, don't store:** `const left = tasks.filter((t) => !t.done).length` is one line and can never be out of date.
+- **Test your keys:** tick the first task and delete it. If the second task changes, a key is wrong.
+- **Use the console:** React warns about missing keys and uncontrolled inputs. A clean console is part of the rubric.
+- The preview is a sandbox, so `localStorage` is not available there. Persistence belongs in your stretch goal, once the code runs in a real project.

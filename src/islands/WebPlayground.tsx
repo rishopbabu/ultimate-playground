@@ -60,7 +60,7 @@ export default function WebPlayground({ id, initial, filename }: { id: string; i
       </div>
       <div className="flex flex-col gap-2">
         <p className="m-0 text-xs font-bold text-muted">Preview (live)</p>
-        <iframe ref={frame} title="Live preview" sandbox="allow-scripts allow-modals" srcDoc={doc} className="h-80 w-full rounded-md border border-line bg-surface" />
+        <iframe ref={frame} title="Live preview" sandbox="allow-scripts allow-modals allow-forms" srcDoc={doc} className="h-80 w-full rounded-md border border-line bg-surface" />
         <p className="m-0 text-xs font-bold text-muted">Console</p>
         <pre aria-live="polite" className="m-0 h-28 overflow-auto rounded-md border border-line bg-surface p-2 text-xs">
           {logs.length ? logs.map((l, i) => <div key={i} className={l.kind === 'error' ? 'text-danger' : l.kind === 'warn' ? 'text-warning' : ''}>{l.text}</div>) : <span className="text-muted">console.log output appears here</span>}
