@@ -1,0 +1,90 @@
+---
+id: sql-aggregates-group-by
+title: "SQL: Summaries with COUNT, SUM and GROUP BY"
+track: backend-sql
+level: L2
+module: sql
+order: 2
+estMinutes: 20
+prerequisites: [sql-select-where]
+tags: [sql, sqlite, aggregate, group-by, having, count, sum, avg, "null"]
+runner: sql
+status: preview
+visuals: [group-builder]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { SALES_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+So far every query returned rows from the table. Often you want a **summary** instead: how many orders, the total units sold, the average price. An **aggregate function** collapses many rows into one value: `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. And `GROUP BY` lets you do that once per group, for example once per region:
+
+```sql
+SELECT region, SUM(units) AS total_units
+FROM sales
+GROUP BY region
+HAVING SUM(units) > 20
+ORDER BY region;
+```
+
+*For each region, add up the units, keep only regions with more than 20, and sort by region.*
+
+<Callout kind="concept">Sorting a pile of receipts into one stack per region (GROUP BY), then writing a single total on top of each stack (the aggregate). HAVING is throwing away whole stacks whose total is too small.</Callout>
+
+## Why do we need it?
+Dashboards, reports and "top sellers" lists are all summaries. Doing the counting in the database means only the few summary rows travel to your app, instead of thousands of raw rows. The same `GROUP BY` idea appears in every SQL database, and in pandas, spreadsheets' pivot tables and many analytics tools.
+
+## How does it work?
+1. **Aggregates over the whole table:** `SELECT COUNT(*), SUM(units) FROM sales;` returns one row. In the sample data that is 12 rows and 83 units.
+2. **`COUNT(*)` counts rows. `COUNT(column)` counts rows where that column is not NULL.** `COUNT(*)` is 12 but `COUNT(discount)` is 5, because only 5 sales have a discount.
+3. **Aggregates skip NULL.** `AVG(discount)` is about 0.12, the average of the five known discounts. Treating missing discounts as 0 would give about 0.05, a different answer. Decide which one you mean (`AVG(COALESCE(discount, 0))` is the second). The playground shows `0.12000000000000002` and `0.05000000000000001`: computers store decimals in binary, so tiny rounding noise appears. Wrap the result in `ROUND(..., 2)` for a clean number.
+4. **`GROUP BY column`** makes one group per distinct value, and the aggregate is computed per group. By region: East 23 units, North 20, South 30, West 10.
+5. **Every selected column must be either in `GROUP BY` or inside an aggregate.** `SELECT region, product, SUM(units) ... GROUP BY region` is ambiguous (which product?). Group by both, or aggregate it.
+6. **`WHERE` filters rows before grouping; `HAVING` filters groups after.** `WHERE product = 'Widget'` shrinks the rows first. `HAVING COUNT(*) >= 3` can only be decided once a group has been counted, so it removes West (2 rows) and keeps the other three.
+7. **Give results a name with `AS`:** `SUM(units) AS total_units`. Without it the column is named after the whole expression.
+8. **Expressions work inside aggregates:** `SUM(units * unit_price)` is the total revenue (538.8 for the sample data).
+9. **Order of clauses:** `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT`.
+10. **Group order is not guaranteed** unless you add `ORDER BY`.
+
+## See it
+<Visual id="group-builder" />
+
+## Real-world examples
+- **Everyday:** a supermarket receipt total is a `SUM` over the items; "items per aisle" is a `COUNT` grouped by aisle.
+- **Mini code:** `SELECT product, SUM(units) FROM sales GROUP BY product;` gives Gadget 18, Gizmo 6, Widget 59.
+- **Production:** daily active users (`COUNT` grouped by day), revenue per country, error counts per endpoint, average delivery time per driver.
+
+## Play with it
+Run the examples. Compare `COUNT(*)` and `COUNT(discount)`, then the two rounded averages. Add a `WHERE` to the grouped query and see how the totals change. What happens if you select `product` but group only by `region`? (SQLite quietly picks one, which is exactly the trap in point 5.)
+
+<SqlPlayground client:visible id="sql-agg-see" setup={SALES_SETUP} initial={"SELECT region, SUM(units) AS total_units\nFROM sales\nGROUP BY region\nORDER BY region;"} presets={[{"label":"Whole table","sql":"SELECT COUNT(*), COUNT(discount), SUM(units), MAX(units)\nFROM sales;"},{"label":"Average discount","sql":"SELECT ROUND(AVG(discount), 2) AS skip_null,\n       ROUND(AVG(COALESCE(discount, 0)), 2) AS null_as_zero\nFROM sales;"},{"label":"Units per region","sql":"SELECT region, SUM(units) AS total_units\nFROM sales\nGROUP BY region\nORDER BY region;"},{"label":"Big regions only","sql":"SELECT region, COUNT(*) AS n\nFROM sales\nGROUP BY region\nHAVING COUNT(*) >= 3\nORDER BY region;"},{"label":"Revenue per product","sql":"SELECT product, SUM(units * unit_price) AS revenue\nFROM sales\nGROUP BY product\nORDER BY product;"}]} />
+
+## Try it
+Write a query for each question.
+
+1. How many sales rows are there for each product?
+2. The total units of Widgets sold in each region (filter first, then group).
+3. Regions whose total revenue (`units * unit_price`) is above 100.
+
+<SqlPlayground client:visible id="sql-agg-try" setup={SALES_SETUP} initial={"-- 1. Sales rows per product\n\n-- 2. Total Widget units per region\n\n-- 3. Regions with total revenue above 100\n"} />
+
+## Common mistakes
+- Using `WHERE SUM(units) > 20`. Aggregates are not allowed in `WHERE`; use `HAVING`.
+- Selecting a column that is neither grouped nor aggregated.
+- Assuming `COUNT(column)` counts every row. It skips NULLs; `COUNT(*)` does not.
+- Forgetting that `AVG` ignores NULL, so the average may not mean what you think.
+- Expecting groups in a particular order without `ORDER BY`.
+
+## Interview angle
+Explain `WHERE` versus `HAVING` by the order of evaluation: rows are filtered, then grouped, then groups are filtered. Know `COUNT(*)` versus `COUNT(col)` versus `COUNT(DISTINCT col)`, how NULL affects `AVG`, and the rule that every non-aggregated selected column must be in `GROUP BY`. Typical questions: "top 3 customers by spend", "customers with more than 5 orders", "average order value per month".
+
+## Recap
+- Aggregates (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) turn many rows into one value.
+- `GROUP BY` computes the aggregate once per group.
+- `WHERE` filters rows before grouping; `HAVING` filters groups after.
+- `COUNT(*)` counts rows; aggregates over a column skip NULL.
+- Every selected column must be grouped or aggregated, and use `ORDER BY` for a stable order.
+
+## Quiz

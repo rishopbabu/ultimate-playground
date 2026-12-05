@@ -62,6 +62,7 @@ export const manifests: VisualManifest[] = [
   { id: 'status-codes', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick a situation, such as a missing book or a crash, and see the status code FastAPI sends, the code that causes it and the real reply.' },
   { id: 'dependencies', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick a request to a FastAPI app with dependencies and see which functions ran in what order, and the reply.' },
   { id: 'select-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose columns, a filter, a sort order and a limit for a SELECT on a books table, and see the SQL and the rows it returns.' },
+  { id: 'group-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose how to group a sales table and which summary to compute, and see each group, its rows and its value, plus which groups HAVING removes.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

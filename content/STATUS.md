@@ -76,7 +76,8 @@ Done ✅: dependencies (call orders recorded from real FastAPI; fixture src/visu
 Done ✅: CRUD capstone /projects/fastapi-library-api (reference solution in content/solutions/ was run against every rubric item on real FastAPI).
 Spike ✅: SQL runs in the browser via Python's built-in sqlite3 inside Pyodide (docs/decisions/ADR-0002-sql-in-pyodide.md).
 Done ✅: SQL track started (track backend-sql): in-browser SQL runner (src/runners/sql-*.ts, tested against real sqlite3), lesson sql-select-where, SELECT visual whose model matches real SQLite on every filter/sort/limit combination.
-Next ⬜: SQL lessons on aggregates/GROUP BY, joins, INSERT/UPDATE/DELETE, indexes (test EXPLAIN QUERY PLAN first); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: sql-aggregates-group-by (COUNT/SUM/AVG, GROUP BY, HAVING, NULL; group visual model matches real SQLite on every combination; the lesson notes the real floating-point noise seen in the browser).
+Next ⬜: SQL lessons on joins, INSERT/UPDATE/DELETE, indexes (test EXPLAIN QUERY PLAN first); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

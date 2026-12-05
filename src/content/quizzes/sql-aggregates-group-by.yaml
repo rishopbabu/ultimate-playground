@@ -1,0 +1,51 @@
+lesson: sql-aggregates-group-by
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which query counts the sales rows in each region?"
+    options:
+      - { id: a, text: "SELECT region, COUNT(*) FROM sales GROUP BY region;", correct: true }
+      - { id: b, text: "SELECT region, COUNT(*) FROM sales;", why: "Without GROUP BY the count covers the whole table, not each region." }
+      - { id: c, text: "SELECT COUNT(region) FROM sales WHERE region;", why: "That is not a valid filter and gives no per-region counts." }
+    explanation: "GROUP BY makes one group per region, and COUNT(*) is computed for each."
+  - id: q2
+    type: single
+    prompt: "In the sample data COUNT(*) is 12 and COUNT(discount) is 5. Why?"
+    options:
+      - { id: a, text: "COUNT(discount) skips the 7 rows where discount is NULL", correct: true }
+      - { id: b, text: "COUNT(discount) only counts discounts above 0", why: "It skips NULL, not small values." }
+      - { id: c, text: "Five rows were deleted", why: "Nothing was deleted; the rows just have no discount." }
+    explanation: "COUNT(*) counts rows; COUNT(column) counts non-NULL values."
+  - id: q3
+    type: single
+    prompt: "You want regions with a total of more than 20 units. Which is right?"
+    options:
+      - { id: a, text: "GROUP BY region HAVING SUM(units) > 20", correct: true }
+      - { id: b, text: "WHERE SUM(units) > 20 GROUP BY region", why: "Aggregates are not allowed in WHERE: the groups do not exist yet." }
+      - { id: c, text: "GROUP BY region WHERE SUM(units) > 20", why: "WHERE cannot come after GROUP BY, and cannot use an aggregate." }
+    explanation: "HAVING filters groups after they are formed."
+  - id: q4
+    type: single
+    prompt: "ROUND(AVG(discount), 2) is 0.12 but ROUND(AVG(COALESCE(discount, 0)), 2) is 0.05. What explains the difference?"
+    options:
+      - { id: a, text: "The first ignores NULL discounts; the second counts them as 0 and divides by all 12 rows", correct: true }
+      - { id: b, text: "COALESCE rounds the numbers", why: "COALESCE replaces NULL with another value; it does not round." }
+      - { id: c, text: "One of them is a bug", why: "Both are correct answers to different questions." }
+    explanation: "Whether missing means unknown or zero changes the average."
+  - id: q5
+    type: single
+    prompt: "SELECT region, product, SUM(units) FROM sales GROUP BY region; is a problem because:"
+    options:
+      - { id: a, text: "product is neither grouped nor aggregated, so it is ambiguous which product to show", correct: true }
+      - { id: b, text: "SUM cannot be used with GROUP BY", why: "SUM is exactly what GROUP BY is for." }
+      - { id: c, text: "region must come after product", why: "Column order does not matter here." }
+    explanation: "Group by product too, or aggregate it."
+  - id: q6
+    type: single
+    prompt: "What is the difference between WHERE and HAVING?"
+    options:
+      - { id: a, text: "WHERE filters rows before grouping; HAVING filters groups after", correct: true }
+      - { id: b, text: "They are the same", why: "They run at different stages." }
+      - { id: c, text: "HAVING filters rows before grouping", why: "That is WHERE." }
+    explanation: "Rows are filtered, then grouped, then groups are filtered."
