@@ -1,0 +1,90 @@
+---
+id: sql-select-where
+title: "SQL: Reading Data with SELECT"
+track: backend-sql
+level: L2
+module: sql
+order: 1
+estMinutes: 20
+prerequisites: []
+tags: [sql, sqlite, select, where, order-by, limit, "null"]
+runner: sql
+status: preview
+visuals: [select-builder]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { LIBRARY_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+A **database** keeps data in **tables**: a table is a grid where each **row** is one thing (a book) and each **column** is one fact about it (title, year). **SQL** is the language you use to ask a database questions. The question you will ask most is a `SELECT`:
+
+```sql
+SELECT title, year
+FROM books
+WHERE year < 1900
+ORDER BY year
+LIMIT 3;
+```
+
+Read it like English: *get the title and year, from the books table, only where the year is before 1900, sorted by year, at most 3 rows.* Each clause is optional except `FROM`, and they always appear in this order.
+
+<Callout kind="concept">A very organised spreadsheet that you query instead of scrolling. `FROM` picks the sheet, `WHERE` hides rows, `ORDER BY` sorts what is left, `LIMIT` keeps the first few, and `SELECT` picks which columns to show.</Callout>
+
+## Why do we need it?
+Almost every app keeps its data in a database: accounts, orders, messages. SQL lets you ask for exactly the rows and columns you need instead of loading everything and filtering it in code. The database does the filtering, which is far faster, and the same few clauses work in SQLite, PostgreSQL and MySQL. This is the base for the API work in the FastAPI lessons.
+
+## How does it work?
+1. **`SELECT columns FROM table`** returns those columns for every row. `SELECT *` means all columns.
+2. **`WHERE condition`** keeps only the rows where the condition is true. Compare with `=`, `<`, `>`, `<=`, `>=` and `<>` (not equal). Join conditions with `AND` and `OR`.
+3. **Text goes in single quotes:** `author = 'Jane Austen'`. Double quotes are for names of tables and columns.
+4. **`ORDER BY column`** sorts the result; add `DESC` for largest first. Without `ORDER BY` the database may return rows in any order, so never rely on it.
+5. **`LIMIT n`** keeps only the first n rows. Together with `ORDER BY` it answers "the 3 longest books".
+6. **`NULL` means "no value known".** A missing rating is `NULL`, not 0. You test for it with `IS NULL` (never `= NULL`).
+7. **NULL is skipped by comparisons.** `WHERE rating < 4` does **not** return books with no rating, because "unknown is less than 4" is neither true nor false. In the sample data it keeps 3 books, not 5.
+8. **Where NULLs sort:** in SQLite, NULL counts as the smallest value, so it comes first with `ASC` and last with `DESC`.
+9. **The clauses run in a fixed order:** `FROM` first, then `WHERE`, then `ORDER BY`, then `LIMIT`, and the `SELECT` columns are picked last. Watch the row counts fall as you add clauses.
+10. **End a statement with a semicolon.** You can run several in one go.
+
+## See it
+<Visual id="select-builder" />
+
+## Real-world examples
+- **Everyday:** a library catalogue search. "Books by this author, newest first, first 20 results" is a `WHERE`, an `ORDER BY` and a `LIMIT`.
+- **Mini code:** `SELECT title FROM books WHERE rating IS NULL;` finds the unrated books.
+- **Production:** an online shop's "orders from the last 30 days, biggest first" page and a dashboard's "top 10 customers" list are both a `SELECT` with `WHERE`, `ORDER BY` and `LIMIT`.
+
+## Play with it
+Run the example queries below. Then change them: what happens to `rating < 4` compared with `rating >= 4`? Add up the counts. Why do they not make 10? Try `ORDER BY rating DESC` and see where the unrated books land.
+
+<SqlPlayground client:visible id="sql-select-see" setup={LIBRARY_SETUP} initial={"SELECT title, year\nFROM books\nWHERE year < 1900\nORDER BY year;"} presets={[{"label":"Old books","sql":"SELECT title, year\nFROM books\nWHERE year < 1900\nORDER BY year;"},{"label":"Rating < 4","sql":"SELECT title, rating\nFROM books\nWHERE rating < 4;"},{"label":"Unrated","sql":"SELECT title, rating\nFROM books\nWHERE rating IS NULL;"},{"label":"Longest 3","sql":"SELECT title, pages\nFROM books\nORDER BY pages DESC\nLIMIT 3;"},{"label":"A mistake","sql":"SELECT titel FROM books;"}]} />
+
+## Try it
+Write a query for each question, replacing the comments. Press Run SQL after each one.
+
+1. Titles and authors of books by Jane Austen.
+2. Titles of books with more than 450 pages, longest first.
+3. The title and rating of the single best-rated book. (Tip: keep unrated books out of the way.)
+
+<SqlPlayground client:visible id="sql-select-try" setup={LIBRARY_SETUP} initial={"-- 1. Titles and authors of books by Jane Austen\n\n-- 2. Titles of books with more than 450 pages, longest first\n\n-- 3. The title and rating of the best-rated book\n"} />
+
+## Common mistakes
+- Writing `WHERE rating = NULL`. It never matches anything; use `IS NULL`.
+- Using double quotes for text (`"Jane Austen"`). Use single quotes.
+- Forgetting that `ORDER BY` goes after `WHERE`, and `LIMIT` goes last.
+- Expecting `WHERE rating < 4` to include unrated rows.
+- Relying on row order without `ORDER BY`.
+
+## Interview angle
+Be able to write a `SELECT` with `WHERE`, `ORDER BY` and `LIMIT` from a plain-English question, and explain the order the clauses are evaluated in (FROM, WHERE, then sorting and LIMIT, and SELECT picking the columns). Know what NULL is and why `= NULL` is wrong. Follow-ups: the difference between `WHERE` and `HAVING`, how `LIMIT` combines with `ORDER BY`, and why `SELECT *` is discouraged in production code.
+
+## Recap
+- A table has rows (things) and columns (facts); `SELECT ... FROM ...` reads it.
+- `WHERE` filters rows, `ORDER BY` sorts, `LIMIT` keeps the first few.
+- Text uses single quotes; test for missing values with `IS NULL`.
+- Comparisons skip NULL rows, so `rating < 4` and `rating >= 4` do not add up to all rows.
+- Without `ORDER BY`, row order is not guaranteed.
+
+## Quiz

@@ -14,6 +14,10 @@ export const TRACK_INFO: Record<string, { title: string; blurb: string; levels: 
     title: 'Backend: FastAPI', blurb: 'Build real Python web APIs that run in your browser: routes, validation, errors and the request lifecycle.',
     levels: { L2: 'Builder' },
   },
+  'backend-sql': {
+    title: 'Backend: SQL', blurb: 'Ask real questions of real data with SQL, running SQLite in your browser: SELECT, filtering, sorting, joins and more.',
+    levels: { L2: 'Builder' },
+  },
   'system-design': {
     title: 'System Design', blurb: 'From "what is a server" to back-of-envelope estimates and building blocks.',
     levels: { S0: 'How the web works', S1: 'Foundations' },

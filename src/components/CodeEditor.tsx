@@ -5,7 +5,8 @@ import { python } from '@codemirror/lang-python';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 
-const langs = { javascript, python, html, css, jsx: () => javascript({ jsx: true }) };
+// sql has no highlighting yet: a SQL language package would be a new dependency (see ADR-0002)
+const langs = { javascript, python, html, css, jsx: () => javascript({ jsx: true }), sql: () => [] };
 export type Lang = keyof typeof langs;
 
 const theme = EditorView.theme({

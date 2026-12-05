@@ -1,0 +1,51 @@
+lesson: sql-select-where
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which query returns only the titles of books published before 1900?"
+    options:
+      - { id: a, text: "SELECT title FROM books WHERE year < 1900;", correct: true }
+      - { id: b, text: "SELECT title FROM books HAVING year < 1900;", why: "HAVING is for groups; row filtering uses WHERE." }
+      - { id: c, text: "SELECT year < 1900 FROM books;", why: "That returns true/false for each row, not the matching titles." }
+    explanation: "WHERE keeps only the rows where the condition is true."
+  - id: q2
+    type: single
+    prompt: "How do you find books with no rating?"
+    options:
+      - { id: a, text: "WHERE rating IS NULL", correct: true }
+      - { id: b, text: "WHERE rating = NULL", why: "Nothing is ever equal to NULL, so this matches no rows." }
+      - { id: c, text: "WHERE rating = 0", why: "A missing rating is NULL, not 0." }
+    explanation: "NULL means no known value, and you test for it with IS NULL."
+  - id: q3
+    type: single
+    prompt: "In the sample data 3 books have rating < 4 and 5 have rating >= 4. Why do they not add up to the 10 books?"
+    options:
+      - { id: a, text: "Two books have a NULL rating, and comparisons with NULL are neither true nor false", correct: true }
+      - { id: b, text: "LIMIT removes two", why: "No LIMIT was used." }
+      - { id: c, text: "The database lost two rows", why: "No rows are lost; NULL rows just match neither condition." }
+    explanation: "Two unrated books match neither test."
+  - id: q4
+    type: single
+    prompt: "Which clause order is valid?"
+    options:
+      - { id: a, text: "SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT ...", correct: true }
+      - { id: b, text: "SELECT ... FROM ... ORDER BY ... WHERE ... LIMIT ...", why: "WHERE must come before ORDER BY." }
+      - { id: c, text: "SELECT ... LIMIT ... FROM ...", why: "LIMIT is the last clause." }
+    explanation: "The clauses always appear in this order."
+  - id: q5
+    type: single
+    prompt: "You want the 3 longest books. What do you write after FROM books?"
+    options:
+      - { id: a, text: "ORDER BY pages DESC LIMIT 3", correct: true }
+      - { id: b, text: "LIMIT 3 ORDER BY pages DESC", why: "LIMIT comes last." }
+      - { id: c, text: "ORDER BY pages LIMIT 3", why: "That gives the 3 shortest, because the default order is ascending." }
+    explanation: "Sort largest first, then keep the first 3."
+  - id: q6
+    type: single
+    prompt: "How is the text Jane Austen written correctly in a condition?"
+    options:
+      - { id: a, text: "author = 'Jane Austen'", correct: true }
+      - { id: b, text: "author = \"Jane Austen\"", why: "Double quotes are for names of columns and tables." }
+      - { id: c, text: "author = Jane Austen", why: "Text must be quoted." }
+    explanation: "Text values use single quotes."
