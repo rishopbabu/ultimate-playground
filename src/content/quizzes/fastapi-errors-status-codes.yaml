@@ -1,0 +1,59 @@
+lesson: fastapi-errors-status-codes
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "A client asks for /books/9 and there is no such book. What should your route do?"
+    options:
+      - { id: a, text: "raise HTTPException(status_code=404, detail=\"Book not found\")", correct: true }
+      - { id: b, text: "return {\"error\": \"not found\"} with the default status", why: "That sends 200, which says everything went fine." }
+      - { id: c, text: "return HTTPException(404)", why: "Returning it sends nothing special; you must raise it." }
+    explanation: "raise stops the function and FastAPI sends 404 with {\"detail\": ...}."
+  - id: q2
+    type: single
+    prompt: "What does the first digit of a status code tell you?"
+    options:
+      - { id: a, text: "The family: 2 success, 4 client mistake, 5 server failure", correct: true }
+      - { id: b, text: "How many times to retry", why: "It is about what happened, not retries." }
+      - { id: c, text: "The size of the body", why: "Size is unrelated." }
+    explanation: "The family also tells you where to look first."
+  - id: q3
+    type: single
+    prompt: "Your code divides by zero and nothing catches it. What does the client receive?"
+    options:
+      - { id: a, text: "A 500 reply with the plain text Internal Server Error", correct: true }
+      - { id: b, text: "A 422 with the error list", why: "422 is for invalid request data." }
+      - { id: c, text: "A 200 with the exception message", why: "Uncaught errors never become success." }
+    explanation: "Details stay in your logs so internals do not leak."
+  - id: q4
+    type: single
+    prompt: "The client sends PUT to a URL that only has GET and DELETE routes. FastAPI replies:"
+    options:
+      - { id: a, text: "405 Method Not Allowed, with no code from you", correct: true }
+      - { id: b, text: "404 Not Found", why: "The URL exists; it is the verb that is wrong." }
+      - { id: c, text: "500", why: "This is a client mistake." }
+    explanation: "FastAPI answers unknown routes (404) and wrong verbs (405) itself."
+  - id: q5
+    type: single
+    prompt: "A user tries to register a username that is already taken. The best code is:"
+    options:
+      - { id: a, text: "409 Conflict", correct: true }
+      - { id: b, text: "500", why: "The server did not fail." }
+      - { id: c, text: "201", why: "Nothing was created." }
+    explanation: "409 means the request clashes with the current state."
+  - id: q6
+    type: single
+    prompt: "What is the usual difference between 401 and 403?"
+    options:
+      - { id: a, text: "401: not identified (log in); 403: identified but not allowed", correct: true }
+      - { id: b, text: "They are the same", why: "They answer different questions." }
+      - { id: c, text: "401 is a server error, 403 a client error", why: "Both are 4xx client-side codes." }
+    explanation: "Who are you, versus you may not do this."
+  - id: q7
+    type: single
+    prompt: "A delete succeeds and there is nothing to send back. Which route setting fits?"
+    options:
+      - { id: a, text: "status_code=204", correct: true }
+      - { id: b, text: "status_code=404", why: "That says it was not found." }
+      - { id: c, text: "status_code=500", why: "That says the server failed." }
+    explanation: "204 means success with an empty body."

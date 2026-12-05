@@ -59,5 +59,6 @@ export const manifests: VisualManifest[] = [
   { id: 'a11y-lab', version: '1.0.0', tracks: ['frontend-web'], a11yDescription: 'Compare different ways to write a clickable element, a text field and an image and see the role, name, keyboard behaviour and screen reader announcement for each.' },
   { id: 'api-explorer', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Write a FastAPI app, run it in the browser, pick one of its routes and send it requests to see the status code, headers and JSON response.' },
   { id: 'body-validation', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick or edit a JSON request body and see, field by field, what Pydantic accepts or rejects and the 422 error FastAPI would return.' },
+  { id: 'status-codes', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick a situation, such as a missing book or a crash, and see the status code FastAPI sends, the code that causes it and the real reply.' },
 ];
 manifests.forEach(registerVisual);

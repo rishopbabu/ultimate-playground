@@ -1,0 +1,16 @@
+{
+  "source": "FastAPI 0.136.1 + Starlette 1.0.0 running in Pyodide (Python 3.14), captured in Chrome via the in-page API Explorer",
+  "cases": [
+    { "id": "ok", "request": "GET /books/1", "status": 200, "body": { "id": 1, "title": "Dune" } },
+    { "id": "created", "request": "POST /books (new title)", "status": 201, "body": { "title": "Hamlet" } },
+    { "id": "no-content", "request": "DELETE /books/1", "status": 204, "body": null },
+    { "id": "not-found", "request": "GET /books/9", "status": 404, "body": { "detail": "Book not found" } },
+    { "id": "unknown-route", "request": "GET /nope", "status": 404, "body": { "detail": "Not Found" } },
+    { "id": "wrong-method", "request": "PUT /books/1", "status": 405, "body": { "detail": "Method Not Allowed" } },
+    { "id": "unauthorized", "request": "GET /locked", "status": 401, "body": { "detail": { "code": "no_token" } } },
+    { "id": "conflict", "request": "POST /books (existing title)", "status": 409, "body": { "detail": "Already exists" } },
+    { "id": "bad-path", "request": "GET /books/abc", "status": 422, "body": { "detail": [{ "type": "int_parsing", "loc": ["path", "book_id"], "msg": "Input should be a valid integer, unable to parse string as an integer", "input": "abc" }] } },
+    { "id": "custom-handler", "request": "GET /tea", "status": 418, "body": { "error": "teapot" } },
+    { "id": "crash", "request": "GET /crash", "status": 500, "body": "Internal Server Error" }
+  ]
+}

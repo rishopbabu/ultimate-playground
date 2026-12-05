@@ -1,0 +1,84 @@
+---
+id: fastapi-errors-status-codes
+title: "FastAPI: Errors and Status Codes"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 3
+estMinutes: 20
+prerequisites: [fastapi-request-bodies]
+tags: [fastapi, http, status-codes, errors, httpexception, "404", "500"]
+runner: fastapi
+status: preview
+visuals: [status-codes]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+Every HTTP reply starts with a three-digit **status code** that tells the client what happened before it reads any body. The first digit is the family: **2xx** success, **4xx** the client made a mistake, **5xx** the server failed. In FastAPI you choose a code with `status_code=...` on a route, and you report a problem by raising an `HTTPException`:
+
+```python
+from fastapi import FastAPI, HTTPException
+
+@app.get("/books/{book_id}")
+def get_book(book_id: int):
+    if book_id not in BOOKS:
+        raise HTTPException(status_code=404, detail="Book not found")
+    return BOOKS[book_id]
+```
+
+Raising stops your function at once and FastAPI sends `404` with the JSON `{"detail": "Book not found"}`.
+
+<Callout kind="concept">A restaurant. "We have no such dish" (404) and "you need a reservation" (401) are the customer's side to fix. "The kitchen caught fire" (500) is the restaurant's problem, and the customer should not be given the details.</Callout>
+
+## Why do we need it?
+Clients (apps, scripts, other servers) decide what to do from the status code: retry, show a form error, ask for a login, or give up. Saying `200` with an error message inside hides the problem from every tool that understands HTTP, such as caches, monitors and browsers. The right code also tells you where to look: 4xx means check the request, 5xx means check your server.
+
+## How does it work?
+1. **Success codes:** `200` is the default. Use `201` when a request creates something and `204` when there is nothing to send back (a delete).
+2. **`raise HTTPException(status_code, detail)`** ends the function and sends that code. `detail` can be text or any JSON (a dict, for example).
+3. **Extra headers** go in `headers=...`. A `401` normally carries `WWW-Authenticate`.
+4. **FastAPI answers some things itself:** an unknown URL gives `404` with `{"detail": "Not Found"}`; the wrong verb on a known URL gives `405` `Method Not Allowed`; bad data gives `422` with the error list you saw in the last lesson (for example a path id that is not an integer).
+5. **Pick the code that blames the right side:** `404` the thing is not there, `409` the request clashes with the current state (a duplicate), `401` not logged in, `403` logged in but not allowed.
+6. **Uncaught exceptions are `500`.** If your code crashes (say, dividing by zero) the client gets a plain `Internal Server Error` with no details. The real error stays in your server logs, which is intentional: details can leak secrets.
+7. **Your own exception types:** register `@app.exception_handler(MyError)` and return a `JSONResponse` with the status and body you want. Every place that raises `MyError` then replies the same way.
+8. **Use `return` for normal results and `raise` for problems:** do not return an error dict with a `200`.
+9. **Keep `detail` stable.** Front-ends often show it or switch on it, so a machine-readable shape such as `{"code": "no_token"}` ages better than a sentence.
+
+## See it
+<Visual id="status-codes" />
+
+## Real-world examples
+- **Everyday:** a website says "page not found" for a mistyped address. That is a 404, and the site is fine.
+- **Mini code:** `raise HTTPException(status_code=409, detail="Already exists")` when someone registers a username that is taken.
+- **Production:** monitoring tools count 5xx replies to measure server health and mostly ignore 4xx, because those are the callers' mistakes. A wrong code makes dashboards lie.
+
+## Play with it
+Click each situation and read the code that causes it. Which codes need no code from you at all? Which one hides its details from the client, and why? Which of the 4xx cases would a client fix by changing its request?
+
+## Try it
+Run the app and send the preset requests. Then add your own route: `GET /books/{book_id}/price` that returns `404` for an unknown id and `409` if the price is not set yet. Restart and try both. Finally make a route crash on purpose and note what the client sees compared with what the explorer shows you as a developer.
+
+<FastApiPlayground client:visible id="fastapi-errors-status-codes" initial={"from fastapi import FastAPI, HTTPException\n\napp = FastAPI()\nBOOKS = {1: \"Dune\", 2: \"Emma\"}\n\n\n@app.get(\"/books/{book_id}\")\ndef get_book(book_id: int):\n    if book_id not in BOOKS:\n        raise HTTPException(status_code=404, detail=\"Book not found\")\n    return {\"id\": book_id, \"title\": BOOKS[book_id]}\n\n\n@app.post(\"/books\", status_code=201)\ndef add_book(title: str):\n    if title in BOOKS.values():\n        raise HTTPException(status_code=409, detail=\"Already exists\")\n    new_id = max(BOOKS) + 1\n    BOOKS[new_id] = title\n    return {\"id\": new_id, \"title\": title}\n\n\n@app.delete(\"/books/{book_id}\", status_code=204)\ndef delete_book(book_id: int):\n    BOOKS.pop(book_id, None)\n\n\n@app.get(\"/crash\")\ndef crash():\n    return 1 / 0\n"} presets={[{"label":"GET a book that exists","method":"GET","path":"/books/1"},{"label":"GET a missing book","method":"GET","path":"/books/9"},{"label":"GET an id that is not a number","method":"GET","path":"/books/abc"},{"label":"DELETE a book","method":"DELETE","path":"/books/1"},{"label":"GET /crash","method":"GET","path":"/crash"}]} />
+
+## Common mistakes
+- Returning `200` with `{"error": ...}` instead of raising `HTTPException`.
+- Using `return HTTPException(...)` instead of `raise`: nothing is sent as an error.
+- Using `500` for bad input. If the client can fix it, it is a 4xx.
+- Showing exception text or stack traces to clients, which leaks internals.
+- Confusing `401` (who are you?) with `403` (you may not do this).
+
+## Interview angle
+Explain the families, then give the common codes with an example each (200, 201, 204, 400/422, 401, 403, 404, 409, 500). Describe how FastAPI maps `raise HTTPException` and custom exception handlers to replies, why uncaught errors become a bare 500, and why correct codes matter for clients, caches and monitoring. Follow-ups: 401 vs 403, 400 vs 422, idempotency of DELETE, and what to log versus what to return.
+
+## Recap
+- The first digit of the status code says who is at fault: 2xx fine, 4xx the client, 5xx the server.
+- `raise HTTPException(status_code, detail)` stops the function and sends that reply; `status_code=` on the route sets the success code.
+- FastAPI itself answers unknown URLs (404), wrong verbs (405) and bad data (422).
+- A crash becomes a plain 500 with no details; handle expected problems with exceptions or handlers.
+- Never say 200 with an error inside.
+
+## Quiz
