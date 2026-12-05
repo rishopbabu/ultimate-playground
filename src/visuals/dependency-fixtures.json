@@ -1,0 +1,11 @@
+{
+  "source": "FastAPI 0.136.1 + Starlette 1.0.0 running in Pyodide (Python 3.14), captured in Chrome; calls are the print() order inside the app",
+  "cases": [
+    { "id": "items", "request": "GET /items", "status": 200, "body": { "page": { "skip": 0, "limit": 10 }, "db": "conn" }, "calls": ["pagination", "open db", "handler", "close db"] },
+    { "id": "items-bad", "request": "GET /items (skip=x)", "status": 422, "body": { "detail": [{ "type": "int_parsing", "loc": ["query", "skip"], "msg": "Input should be a valid integer, unable to parse string as an integer", "input": "x" }] }, "calls": ["open db", "close db"] },
+    { "id": "me-no-token", "request": "GET /me", "status": 401, "body": { "detail": "Bad token" }, "calls": ["current_user"] },
+    { "id": "me-ok", "request": "GET /me (token=secret)", "status": 200, "body": { "user": "ana" }, "calls": ["current_user", "handler"] },
+    { "id": "admin-ok", "request": "GET /admin (token=secret)", "status": 200, "body": { "admin": "ana", "user": "ana" }, "calls": ["current_user", "admin", "handler"] },
+    { "id": "admin-no-token", "request": "GET /admin", "status": 401, "body": { "detail": "Bad token" }, "calls": ["current_user"] }
+  ]
+}

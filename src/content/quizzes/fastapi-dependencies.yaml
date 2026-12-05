@@ -1,0 +1,51 @@
+lesson: fastapi-dependencies
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does user: str = Depends(current_user) do?"
+    options:
+      - { id: a, text: "FastAPI calls current_user first and passes its result in as user", correct: true }
+      - { id: b, text: "It reads user from the JSON body", why: "That is what a Pydantic model parameter does." }
+      - { id: c, text: "It runs current_user after the route finishes", why: "Dependencies run before the route (cleanup after yield is the only later part)." }
+    explanation: "Depends hands the route the dependency's finished result."
+  - id: q2
+    type: single
+    prompt: "A dependency raises HTTPException(401). What happens to the route function?"
+    options:
+      - { id: a, text: "It never runs; the client gets the 401", correct: true }
+      - { id: b, text: "It runs with user set to None", why: "The exception stops the request." }
+      - { id: c, text: "It runs and the 401 is ignored", why: "A raised exception is not ignored." }
+    explanation: "In the real run, the handler never appeared among the calls."
+  - id: q3
+    type: single
+    prompt: "A route and a dependency admin both need current_user. How many times does current_user run for one request?"
+    options:
+      - { id: a, text: "Once; FastAPI reuses the result within the request", correct: true }
+      - { id: b, text: "Twice", why: "The result is shared within one request." }
+      - { id: c, text: "Once per second", why: "Caching is per request, not per time." }
+    explanation: "The real GET /admin printed current_user once."
+  - id: q4
+    type: single
+    prompt: "In a dependency that uses yield, where does the cleanup code go?"
+    options:
+      - { id: a, text: "After the yield, usually in a finally block", correct: true }
+      - { id: b, text: "Before the yield", why: "That is setup." }
+      - { id: c, text: "In the route function", why: "The dependency owns its own cleanup." }
+    explanation: "Code after yield runs once the request has been handled."
+  - id: q5
+    type: single
+    prompt: "Which is correct?"
+    options:
+      - { id: a, text: "Depends(pagination)", correct: true }
+      - { id: b, text: "Depends(pagination())", why: "That calls it yourself and passes the result, not the function." }
+      - { id: c, text: "Depends[pagination]", why: "Depends is called, not indexed." }
+    explanation: "Pass the function itself so FastAPI can call it with the right arguments."
+  - id: q6
+    type: single
+    prompt: "Why put the token check in a dependency instead of copying it into each route?"
+    options:
+      - { id: a, text: "One place for the rule, and a route that forgets is visible in its signature", correct: true }
+      - { id: b, text: "Dependencies are faster", why: "Speed is not the reason." }
+      - { id: c, text: "FastAPI forbids repeated code", why: "It does not; it is about maintainability." }
+    explanation: "Shared rules live in one function and routes declare what they need."

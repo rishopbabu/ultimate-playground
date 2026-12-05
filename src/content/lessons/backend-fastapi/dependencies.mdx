@@ -1,0 +1,83 @@
+---
+id: fastapi-dependencies
+title: "FastAPI: Dependencies"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 4
+estMinutes: 20
+prerequisites: [fastapi-errors-status-codes]
+tags: [fastapi, dependency-injection, depends, yield, auth]
+runner: fastapi
+status: preview
+visuals: [dependencies]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+Many routes need the same preparation: read paging options, check who is calling, open a database connection. A **dependency** is an ordinary function that does that preparation, and `Depends(...)` tells FastAPI to run it before your route and hand over its result:
+
+```python
+def pagination(skip: int = 0, limit: int = 10):
+    return {"skip": skip, "limit": limit}
+
+@app.get("/items")
+def items(page: dict = Depends(pagination)):
+    return page
+```
+
+The dependency's own parameters (`skip`, `limit`) are read from the request and validated exactly like a route's. Your route just receives the finished `page`.
+
+<Callout kind="concept">A kitchen where a prep cook does the chopping before the chef starts. The chef (your route) never repeats the prep, and if the prep cook finds the ingredients are off (a bad token), the dish is never started.</Callout>
+
+## Why do we need it?
+Without dependencies, the same five lines of "check the token" get pasted into every route, and one route inevitably forgets. With a dependency the rule lives in one function, each route says in its signature what it needs, and tests can swap a dependency for a fake. It is also how FastAPI shares database sessions, settings and the current user.
+
+## How does it work?
+1. **Write a function** that takes whatever it needs (query values, other dependencies) and returns something useful.
+2. **Declare it** in a route's signature: `user: str = Depends(current_user)`. FastAPI calls `current_user` first and passes the result in as `user`.
+3. **A dependency can fail.** `raise HTTPException(401, ...)` inside it stops the request: the route never runs, and the client gets that reply.
+4. **Dependencies can use dependencies.** `admin` can depend on `current_user`. FastAPI works out the order for you.
+5. **One request, one call:** if the same dependency is needed twice (by the route and by `admin`), FastAPI runs it **once** and reuses the result for that request. In the real run, `current_user` printed once for `GET /admin`.
+6. **Setup and cleanup with `yield`:** a dependency that `yield`s a value runs the code before the `yield` first and the code after it (in `finally`) when the request is finished. The real order for `GET /items` was: pagination, open db, handler, close db.
+7. **Validation applies to dependencies too.** In the real run, `GET /items?skip=x` gave a 422 for `skip`, the handler never ran, and (surprisingly) the database dependency still opened and closed. Cleanup is run even when the request is rejected.
+8. **Keep them small and single-purpose.** One dependency, one job, with a name that reads well in a signature.
+9. **Dependencies are a way to share code, not state.** Anything that must persist across requests (like a connection pool) is created once elsewhere; the dependency hands out access to it.
+
+## See it
+<Visual id="dependencies" />
+
+## Real-world examples
+- **Everyday:** a security guard at a building door. Every room behind it can assume the person was already checked.
+- **Mini code:** `def me(user: str = Depends(current_user))` is all a route needs to be "login required".
+- **Production:** web APIs use dependencies for the current user, database sessions, rate limits, feature flags and per-request settings, and replace them with fakes in tests.
+
+## Play with it
+Click each request and compare the order of calls. Which requests never reach the handler, and why? Why does `current_user` appear once for `/admin` when two things ask for it? Which step is "cleanup", and when does it run?
+
+## Try it
+Run the app and send the presets, then add your own dependency: `def require_admin(user: str = Depends(current_user))` that raises a 403 unless the user is `"ana"`, and a route `GET /secret` that uses it. Restart and try it with and without `token=secret` in the query string. Watch the print output to see what ran.
+
+<FastApiPlayground client:visible id="fastapi-dependencies" initial={"from fastapi import FastAPI, Depends, HTTPException\n\napp = FastAPI()\n\n\ndef pagination(skip: int = 0, limit: int = 10):\n    print(\"pagination\")\n    return {\"skip\": skip, \"limit\": limit}\n\n\ndef current_user(token: str | None = None):\n    print(\"current_user\")\n    if token != \"secret\":\n        raise HTTPException(status_code=401, detail=\"Bad token\")\n    return \"ana\"\n\n\ndef get_db():\n    print(\"open db\")\n    try:\n        yield \"conn\"\n    finally:\n        print(\"close db\")\n\n\n@app.get(\"/items\")\ndef items(page: dict = Depends(pagination), db: str = Depends(get_db)):\n    print(\"handler\")\n    return {\"page\": page, \"db\": db}\n\n\n@app.get(\"/me\")\ndef me(user: str = Depends(current_user)):\n    print(\"handler\")\n    return {\"user\": user}\n\n\n# TODO: add require_admin(user = Depends(current_user)) that raises HTTPException(403) unless user == \"ana\",\n# then a GET /secret route that depends on it.\n"} presets={[{"label":"GET /items","method":"GET","path":"/items"},{"label":"GET /items with a bad skip","method":"GET","path":"/items","query":"skip=x"},{"label":"GET /me without a token","method":"GET","path":"/me"},{"label":"GET /me with the token","method":"GET","path":"/me","query":"token=secret"}]} />
+
+## Common mistakes
+- Calling the dependency yourself, `Depends(pagination())`, instead of passing the function.
+- Forgetting that a dependency that raises stops the route: the route never runs.
+- Putting cleanup after a `return` instead of using `yield` with `finally`.
+- Making one giant dependency that does everything.
+- Storing per-request data in a global instead of returning it from a dependency.
+
+## Interview angle
+Explain `Depends` as dependency injection: the framework builds what a function needs and passes it in. Cover sub-dependencies, one call per request, `yield` for setup and cleanup, raising `HTTPException` for auth, and overriding dependencies in tests. Follow-ups: how it differs from middleware, class-based dependencies, and applying a dependency to a whole router.
+
+## Recap
+- A dependency is a function; `Depends(fn)` makes FastAPI run it first and pass the result in.
+- Its parameters are read and validated from the request like a route's.
+- A dependency that raises stops the request, so the route never runs.
+- Dependencies can need other dependencies; each runs once per request.
+- `yield` gives setup before and cleanup after the request.
+
+## Quiz
