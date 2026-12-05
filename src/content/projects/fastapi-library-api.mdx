@@ -1,0 +1,100 @@
+---
+id: fastapi-library-api
+title: "Library API (CRUD with FastAPI)"
+track: backend-fastapi
+level: L2
+difficulty: intermediate
+estHours: 4
+status: preview
+summary: "Build a small book-library API: create, read, update and delete books with validation, correct status codes, a paging dependency and a simple key check on the write routes."
+prerequisites: [fastapi-first-endpoint, fastapi-request-bodies, fastapi-errors-status-codes, fastapi-dependencies]
+requirements:
+  - "A Book model with a required title (at least 1 character), a required author, and a year that is a whole number of 0 or more; invalid data gives a 422"
+  - "POST /books creates a book, assigns it an id, stores it and replies 201 with the stored book (including its id)"
+  - "GET /books lists all books; the optional author query value keeps only books by that author"
+  - "GET /books/{book_id} returns one book, or 404 with detail 'Book not found' when the id does not exist"
+  - "PUT /books/{book_id} replaces the book's fields and returns it; 404 when the id does not exist"
+  - "DELETE /books/{book_id} replies 204 with no body; 404 when the id does not exist"
+  - "Creating a book with the same title and author as an existing one replies 409 with detail 'Already exists'"
+  - "GET /books takes skip and limit (defaults 0 and 10) through a Depends(pagination) dependency, not by repeating them in the route"
+  - "POST, PUT and DELETE require the query value api_key=letmein, checked in one dependency; a missing or wrong key replies 401 and the route does not run"
+stretch:
+  - "Add a GET /books/count route that replies with the number of books"
+  - "Add an optional isbn field that must match a pattern, using Field(pattern=...)"
+  - "Return a clear 422 when limit is above 50 (use Query(le=50) in the pagination dependency)"
+  - "Add a PATCH route that changes only the fields that were sent"
+rubric:
+  - "POST a valid book without api_key replies 401, and with api_key=letmein replies 201 with an id"
+  - "POST {\"title\": \"\", \"author\": \"A\", \"year\": 1} replies 422, and so does a year of -5 or the text 'old'"
+  - "POSTing the same title and author twice gives 201 and then 409"
+  - "GET /books?author=X lists only X's books, and skip and limit page through the list"
+  - "GET, PUT and DELETE of an unknown id all give 404 with a clear detail message"
+  - "DELETE gives 204 with an empty body, and a following GET of that id gives 404"
+  - "The key check and the paging live in dependencies, not copied into each route"
+  - "Every route uses the status code that blames the right side: no 200 with an error inside, no 500 for bad input"
+starter:
+  presets:
+    - { label: "GET /books", method: "GET", path: "/books" }
+    - { label: "POST a book", method: "POST", path: "/books", query: "api_key=letmein", body: "{\"title\": \"Dune\", \"author\": \"Frank Herbert\", \"year\": 1965}" }
+    - { label: "POST invalid book", method: "POST", path: "/books", query: "api_key=letmein", body: "{\"title\": \"\", \"author\": \"A\", \"year\": -5}" }
+    - { label: "POST without a key", method: "POST", path: "/books", body: "{\"title\": \"Emma\", \"author\": \"Jane Austen\", \"year\": 1815}" }
+    - { label: "GET /books/1", method: "GET", path: "/books/1" }
+    - { label: "GET a missing book", method: "GET", path: "/books/99" }
+    - { label: "DELETE /books/1", method: "DELETE", path: "/books/1", query: "api_key=letmein" }
+  py: |
+    from fastapi import FastAPI, Depends, HTTPException
+    from pydantic import BaseModel, Field
+
+    app = FastAPI(title="Library API")
+
+
+    # TODO 1: make title at least 1 character, and year a whole number that is 0 or more.
+    class BookIn(BaseModel):
+        title: str
+        author: str
+        year: int
+
+
+    class Book(BookIn):
+        id: int
+
+
+    BOOKS: dict[int, Book] = {}
+    NEXT_ID = 1
+
+
+    # TODO 2: a dependency that returns skip and limit (defaults 0 and 10).
+    # TODO 3: a dependency that raises HTTPException(401) unless api_key == "letmein".
+
+
+    @app.get("/books")
+    def list_books(author: str | None = None):
+        books = list(BOOKS.values())
+        if author:
+            books = [b for b in books if b.author == author]
+        return books  # TODO 2: apply skip and limit from the dependency
+
+
+    # TODO 4: POST /books  (201, assign an id, 409 on a duplicate, needs the key)
+    # TODO 5: GET /books/{book_id}  (404 when missing)
+    # TODO 6: PUT /books/{book_id}  (404 when missing, needs the key)
+    # TODO 7: DELETE /books/{book_id}  (204, 404 when missing, needs the key)
+---
+import Callout from '../../components/Callout.astro';
+
+## The brief
+A small library wants an API so that other programs (a website, a phone app, a stock-taking script) can manage its books. You are building the server: a handful of routes that create, read, update and delete books, reject bad data clearly, and keep casual visitors from changing the shelves.
+
+<Callout kind="concept" title="How to work">Do one TODO at a time. After each, press <strong>Restart with my code</strong> and use the request panel to try it: the presets cover the basics, and you can type your own method, path, query and JSON body. Your work saves in this browser as you type.</Callout>
+
+## What you are practising
+- Pydantic models and `Field` constraints for request bodies, with an input model and a stored model that adds an `id`.
+- Status codes that blame the right side: 201, 204, 401, 404, 409, 422.
+- `HTTPException` for expected problems.
+- Dependencies for paging and for the key check, so each rule lives in one place.
+
+## Tips
+- The id comes from the module-level `NEXT_ID` counter. Inside a route you must write `global NEXT_ID` before changing it.
+- `BookIn` is what the client sends; `Book` is what you store and return.
+- A route with `status_code=204` should return nothing.
+- Remember what the last lesson showed: a dependency that raises stops the request, so a route using the key dependency never runs without the key.

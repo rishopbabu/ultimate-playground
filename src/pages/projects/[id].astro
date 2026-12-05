@@ -5,6 +5,7 @@ import Callout from '../../components/Callout.astro';
 import Checklist from '../../islands/Checklist.tsx';
 import WebPlayground from '../../islands/WebPlayground.tsx';
 import ReactPlayground from '../../islands/ReactPlayground.tsx';
+import FastApiPlayground from '../../islands/FastApiPlayground.tsx';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ const { project } = Astro.props;
 const p = project.data;
 const starter = p.starter;
 const isReact = 'jsx' in starter;
+const isApi = 'py' in starter;
 const { Content } = await render(project);
 const lessons = await getCollection('lessons');
 const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id)).filter((l) => !!l);
@@ -32,12 +34,16 @@ const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id
     <Checklist client:idle id={`project:${p.id}`} title="Must have" items={p.requirements} />
     {p.stretch.length > 0 && <><h2>Stretch goals</h2><ul>{p.stretch.map((s) => <li>{s}</li>)}</ul></>}
     <h2>Build it</h2>
-    {isReact
+    {isApi
+      ? <p>Start from the starter below. Your work saves in this browser automatically. The app runs real FastAPI inside the page (the first run downloads about 10 MB). Use the request panel to try each requirement, and keep your finished <code>main.py</code> by copying it out of the editor.</p>
+      : isReact
       ? <p>Start from the starter below. Your work saves in this browser automatically. The preview runs real React in a sandbox, so it cannot save to <code>localStorage</code> there; use <strong>Copy code</strong> to take your component into a local Vite or Next.js project when you are ready.</p>
       : <p>Start from the starter below. Your work saves in this browser automatically. Use <strong>Download</strong> to get a single <code>index.html</code> you can open locally, put on GitHub, or deploy to Netlify.</p>}
   </article>
   <div class="mx-auto mt-4 max-w-[1200px]">
-    {'jsx' in starter
+    {'py' in starter
+      ? <FastApiPlayground client:visible id={`project-${p.id}`} initial={starter.py} presets={starter.presets} />
+      : 'jsx' in starter
       ? <ReactPlayground client:visible tall id={`project-${p.id}`} initial={starter.jsx} css={starter.css} />
       : <WebPlayground client:visible id={`project-${p.id}`} initial={starter} filename={`${p.id}.html`} />}
   </div>

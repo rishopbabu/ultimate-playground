@@ -73,7 +73,8 @@ Before public launch ⬜: manual keyboard + screen-reader pass, real-browser che
 Runner ✅ (worker + pinned FastAPI, API Explorer; shim tested with real Python in CI) · Lesson 1 ✅ Your first endpoint (/learn/backend-fastapi/fastapi-first-endpoint) · Lesson 2 ✅ Request bodies and validation (body-validation visual, model checked against 28 real FastAPI responses in validation-fixtures.json)
 Done ✅: errors and status codes (replies captured from real FastAPI 0.136.1 in the browser; fixture src/visuals/status-fixtures.json).
 Done ✅: dependencies (call orders recorded from real FastAPI; fixture src/visuals/dependency-fixtures.json).
-Next ⬜: a CRUD capstone, SQL basics (needs its own spike)
+Done ✅: CRUD capstone /projects/fastapi-library-api (reference solution in content/solutions/ was run against every rubric item on real FastAPI).
+Next ⬜: SQL basics (needs its own spike), then auth/JWT and testing lessons
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

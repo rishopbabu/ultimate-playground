@@ -7,7 +7,7 @@ Where the project stands and what is left before a public launch. Everything her
 |---|---|
 | Lessons | 71: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 2 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
-| Capstone projects | 4 (portfolio page, habit tracker, React task board, React recipe finder) |
+| Capstone projects | 5 (portfolio page, habit tracker, React task board, React recipe finder, FastAPI library API) |
 | Interactive visuals | 55, each with a tested model where it computes something |
 | Level exams | D1 to D5 (`/dsa/exam/D1` … `/dsa/exam/D5`) |
 
@@ -28,7 +28,7 @@ CI (`.github/workflows/ci.yml`) runs the same three on every push and pull reque
    - **Factual claims and numbers** in the System Design lessons (latency, capacity, availability figures), the DSA complexity statements, and anything that names a real product or standard.
    - **The first lessons a new learner sees:** Frontend Web "What is the web?", "Your first page", and DSA "Big-O". They set the tone.
    - **Problem statements:** confirm they are in original wording and unambiguous. The tests were generated from reference solutions and cross-checked, but a human should read each statement once.
-   - **The four capstone briefs:** build each yourself from the brief.
+   - **The five capstone briefs:** build each yourself from the brief.
 2. **Keyboard and screen-reader pass of the site itself.** `pnpm a11y` is a static lint (landmarks, headings, labels, alt text). It does not test focus order, focus visibility on every component, or what a screen reader actually says. Try VoiceOver or NVDA on: the home page, one lesson, a problem page, the quiz, and one visual.
 3. **Connect Netlify.** Push `main`, create a site from the repository, and keep the defaults from `netlify.toml` (`pnpm build`, publish `dist`, Node 24). Then open the deploy preview and run section 3 against it.
 4. **Decide the licence and contact details** in `README.md` and `CONTRIBUTING.md` are what you want public.
@@ -54,4 +54,4 @@ Verified during development in the desktop app's built-in browser (Chromium-base
 - The `status: preview` banner/labels should stay until each item is reviewed.
 
 ## 6. After launch
-- The Backend track has started: a runner, the API Explorer and one lesson exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
+- The Backend track has started: a runner, the API Explorer, four lessons and a CRUD capstone (with a reference solution in `content/solutions/`, run against the rubric on real FastAPI) exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.

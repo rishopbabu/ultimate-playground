@@ -168,5 +168,6 @@
   "fastapi-first-endpoint": "/learn/backend-fastapi/fastapi-first-endpoint",
   "fastapi-request-bodies": "/learn/backend-fastapi/fastapi-request-bodies",
   "fastapi-errors-status-codes": "/learn/backend-fastapi/fastapi-errors-status-codes",
-  "fastapi-dependencies": "/learn/backend-fastapi/fastapi-dependencies"
+  "fastapi-dependencies": "/learn/backend-fastapi/fastapi-dependencies",
+  "fastapi-library-api": "/projects/fastapi-library-api"
 }
