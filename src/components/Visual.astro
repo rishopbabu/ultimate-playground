@@ -65,7 +65,8 @@ import JoinBuilder from '../visuals/JoinBuilder';
 import WriteLab from '../visuals/WriteLab';
 import IndexLab from '../visuals/IndexLab';
 import TransactionLab from '../visuals/TransactionLab';
-interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile' | 'perf' | 'a11y-lab' | 'body-validation' | 'status-codes' | 'dependencies' | 'select-builder' | 'group-builder' | 'join-builder' | 'write-lab' | 'index-lab' | 'transaction-lab'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
+import InjectionLab from '../visuals/InjectionLab';
+interface Props { id: 'box-model' | 'flexbox' | 'big-o' | 'binary-search' | 'capacity' | 'specificity' | 'grid' | 'dom-tree' | 'event-loop' | 'closures' | 'event-propagation' | 'request-journey' | 'availability' | 'scaling' | 'cache' | 'selector-tester' | 'contrast' | 'position' | 'responsive' | 'bezier' | 'references' | 'array-pipeline' | 'css-variables' | 'storage' | 'recursion-tree' | 'memory-layout' | 'ds-toolbox' | 'complexity-lab' | 'graph-traversal' | 'dp-table' | 'backtracking' | 'union-find' | 'greedy' | 'trie' | 'bits' | 'linked-list' | 'tree' | 'sliding-window' | 'fenwick' | 'weighted-graph' | 'kmp' | 'bitmask-dp' | 'number-theory' | 'amortized' | 'hardness' | 'avl' | 'invariant' | 'react-render' | 'effects' | 'keys' | 'forms' | 'hook-slots' | 'reconcile' | 'perf' | 'a11y-lab' | 'body-validation' | 'status-codes' | 'dependencies' | 'select-builder' | 'group-builder' | 'join-builder' | 'write-lab' | 'index-lab' | 'transaction-lab' | 'injection-lab'; preset?: 'timeout-vs-promise' | 'async-await' | 'nested-microtasks' | 'values-vs-references' | 'array-copies' | 'function-call' }
 const { id, preset } = Astro.props;
 ---
 {id === 'box-model' && <BoxModel client:visible />}
@@ -132,3 +133,4 @@ const { id, preset } = Astro.props;
 {id === 'write-lab' && <WriteLab client:visible />}
 {id === 'index-lab' && <IndexLab client:visible />}
 {id === 'transaction-lab' && <TransactionLab client:visible />}
+{id === 'injection-lab' && <InjectionLab client:visible />}

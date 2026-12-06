@@ -1,0 +1,51 @@
+lesson: sql-from-python
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Which line is safe against SQL injection?"
+    options:
+      - { id: a, text: "db.execute(\"SELECT * FROM members WHERE name = ?\", (name,))", correct: true }
+      - { id: b, text: "db.execute(f\"SELECT * FROM members WHERE name = '{name}'\")", why: "The user's text becomes part of the SQL." }
+      - { id: c, text: "db.execute(\"SELECT * FROM members WHERE name = '\" + name + \"'\")", why: "Concatenation has the same problem as an f-string." }
+    explanation: "A placeholder sends the value separately from the SQL."
+  - id: q2
+    type: single
+    prompt: "A glued-in search receives ' OR '1'='1. What does it return from the 4-member table?"
+    options:
+      - { id: a, text: "All four members, because the condition is always true", correct: true }
+      - { id: b, text: "No rows", why: "That is what the parameterised version returns." }
+      - { id: c, text: "An error", why: "It is valid SQL after the quotes are closed." }
+    explanation: "The attacker's text became part of the WHERE condition."
+  - id: q3
+    type: single
+    prompt: "A customer called O'Brien searches with the glued-in query and gets a syntax error. Why?"
+    options:
+      - { id: a, text: "The apostrophe ends the quoted text early and leaves invalid SQL", correct: true }
+      - { id: b, text: "SQLite cannot store names with apostrophes", why: "It can; the placeholder version finds him." }
+      - { id: c, text: "O'Brien is not in the table", why: "He is; the placeholder version returns his row." }
+    explanation: "Not only attackers are hurt by gluing text in."
+  - id: q4
+    type: single
+    prompt: "How do you write a single parameter in Python's sqlite3?"
+    options:
+      - { id: a, text: "(name,), a tuple with a trailing comma", correct: true }
+      - { id: b, text: "(name), with just parentheses", why: "That is the same as name, not a tuple." }
+      - { id: c, text: "[name] inside the SQL text", why: "Parameters are passed as a second argument." }
+    explanation: "The trailing comma makes it a one-item tuple."
+  - id: q5
+    type: single
+    prompt: "Can you use a ? placeholder for a table or column name?"
+    options:
+      - { id: a, text: "No: placeholders are for values only; choose names from a fixed list in your code", correct: true }
+      - { id: b, text: "Yes, it works the same as for values", why: "Identifiers cannot be parameters." }
+      - { id: c, text: "Yes, but only for column names", why: "Neither tables nor columns can be parameters." }
+    explanation: "Values are data; names are part of the query's structure."
+  - id: q6
+    type: single
+    prompt: "The attack '; DROP TABLE members; -- fails in Python's sqlite3 execute. Does that make glued-in queries safe?"
+    options:
+      - { id: a, text: "No: it only refuses two statements, and the other attacks still work", correct: true }
+      - { id: b, text: "Yes, because execute blocks every attack", why: "Always-true and UNION attacks still worked." }
+      - { id: c, text: "Yes, but only in FastAPI", why: "FastAPI does not change this." }
+    explanation: "Other drivers allow multiple statements, and single-statement attacks still leak data."

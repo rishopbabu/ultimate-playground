@@ -75,3 +75,15 @@ export const BANK_SETUP = `CREATE TABLE accounts (
 INSERT INTO accounts (id, name, balance) VALUES
   (1, 'Ana', 100),
   (2, 'Ben', 20);`;
+
+export const MEMBERS_SETUP = `CREATE TABLE members (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  is_admin INTEGER NOT NULL DEFAULT 0
+);
+INSERT INTO members (id, name, email, is_admin) VALUES
+  (1, 'Ana', 'ana@example.com', 0),
+  (2, 'Ben', 'ben@example.com', 0),
+  (3, 'Chloe', 'chloe@example.com', 1),
+  (4, 'O''Brien', 'obrien@example.com', 0);`;

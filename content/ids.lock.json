@@ -175,5 +175,6 @@
   "sql-joins": "/learn/backend-sql/sql-joins",
   "sql-insert-update-delete": "/learn/backend-sql/sql-insert-update-delete",
   "sql-indexes": "/learn/backend-sql/sql-indexes",
-  "sql-transactions": "/learn/backend-sql/sql-transactions"
+  "sql-transactions": "/learn/backend-sql/sql-transactions",
+  "sql-from-python": "/learn/backend-sql/sql-from-python"
 }

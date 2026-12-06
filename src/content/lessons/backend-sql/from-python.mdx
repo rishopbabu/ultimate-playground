@@ -1,0 +1,80 @@
+---
+id: sql-from-python
+title: "SQL from Python: Parameters and Injection"
+track: backend-sql
+level: L2
+module: sql
+order: 7
+estMinutes: 22
+prerequisites: [sql-select-where, fastapi-dependencies]
+tags: [sql, sqlite, python, fastapi, parameters, sql-injection, security]
+runner: fastapi
+status: preview
+visuals: [injection-lab]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+A real backend runs SQL from code. In Python the standard `sqlite3` module does it:
+
+```python
+con = sqlite3.connect("shop.db")
+rows = con.execute("SELECT id, name FROM members WHERE name = ?", ("Ana",)).fetchall()
+```
+
+The `?` is a **placeholder** and the tuple holds the **parameters**. The database receives the SQL text and the values separately, so a value can never be mistaken for SQL. The tempting alternative, building the query with an f-string, is how **SQL injection** happens: the user's text becomes part of the query itself.
+
+<Callout kind="concept">Handing a cashier a form with a blank box that says "name goes here" versus letting the customer rewrite the form. A placeholder is the blank box: whatever is written in it is only ever read as a name.</Callout>
+
+## Why do we need it?
+SQL injection has been one of the most common and most damaging web security flaws for decades. If a search box, login form or URL parameter is glued into a query, an attacker can read data they should not see, log in as anyone or change data. Even without attackers it breaks honest input: a customer called O'Brien crashes the query. Parameters fix both problems with no extra effort.
+
+## How does it work?
+1. **Run SQL:** `con.execute(sql, params)` runs one statement; `.fetchall()` returns all rows, `.fetchone()` one. `con.row_factory = sqlite3.Row` lets you read columns by name.
+2. **Use `?` placeholders for every value** that comes from outside the code: `WHERE name = ?` with `(name,)`. A single parameter still needs a tuple, with a trailing comma.
+3. **Never build SQL by gluing text:** `f"... WHERE name = '{name}'"` puts user text inside the query. This is the bug.
+4. **What gets injected:** the attacker closes your quote and adds their own SQL. The text `' OR '1'='1` makes the condition always true, so every member is returned. With `--` the rest of your query becomes a comment. With `UNION SELECT` another column, such as email addresses, comes back in the name column.
+5. **A normal name works either way,** which is why the bug survives testing. A name with an apostrophe, `O'Brien`, breaks the glued-in query with a syntax error but works with a placeholder.
+6. **Placeholders are for values only,** not for table or column names. If a column name must vary, choose it from a fixed list in your code.
+7. **Python's `execute` refuses a second statement** in the same call, so `'; DROP TABLE members; --` fails here. Do not count on that: other drivers and databases allow it, and the attacks above still work.
+8. **In FastAPI,** the same rule applies to path and query parameters. Validation (types, `Field` constraints) is a useful extra layer, but it does not replace placeholders.
+9. **A shared connection as a dependency:** `get_db` in the example is a dependency, as in the dependencies lesson. A real app opens one connection per request and closes it (using `yield`).
+10. **ORMs and query builders use parameters for you,** but raw SQL strings in them can still be injectable. The rule is the same.
+
+## See it
+<Visual id="injection-lab" />
+
+## Real-world examples
+- **Everyday:** a login form that checks a username and password. If the username is glued into the query, typing a quote and a condition can bypass the password check entirely.
+- **Mini code:** `db.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))`.
+- **Production:** every large breach story involving "SQL injection" comes down to one query somewhere built with string formatting. Security scanners and code reviews look for f-strings that contain SQL.
+
+## Play with it
+Run the app below. It has the same search twice: `/unsafe/members` glues the name in, `/safe/members` uses a placeholder. Send the presets in order and compare the `sql` field in each reply, which shows the text that was actually run. Try the same attack on both.
+
+## Try it
+Add the missing route: `POST /members` takes `name` and `email` as query values, inserts a new member using `?` placeholders (never an f-string) and returns the new id with status `201`. Restart the app, post `O'Brien Jr` (as `O%27Brien%20Jr`) and search for the new member with the safe route.
+
+<FastApiPlayground client:visible id="fastapi-sql-from-python" initial={"import sqlite3\nfrom fastapi import FastAPI, Depends, HTTPException\n\napp = FastAPI()\ncon = sqlite3.connect(\":memory:\", check_same_thread=False)\ncon.row_factory = sqlite3.Row\ncon.executescript(\"\"\"\nCREATE TABLE members (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  email TEXT NOT NULL,\n  is_admin INTEGER NOT NULL DEFAULT 0\n);\nINSERT INTO members (id, name, email, is_admin) VALUES\n  (1, 'Ana', 'ana@example.com', 0),\n  (2, 'Ben', 'ben@example.com', 0),\n  (3, 'Chloe', 'chloe@example.com', 1),\n  (4, 'O''Brien', 'obrien@example.com', 0);\n\"\"\")\n\n\ndef get_db():\n    return con\n\n\n@app.get(\"/unsafe/members\")\ndef unsafe_search(name: str, db=Depends(get_db)):\n    sql = f\"SELECT id, name FROM members WHERE name = '{name}'\"\n    try:\n        rows = db.execute(sql).fetchall()\n    except sqlite3.Error as e:\n        raise HTTPException(status_code=500, detail=f\"{type(e).__name__}: {e}\")\n    return {\"sql\": sql, \"rows\": [dict(r) for r in rows]}\n\n\n@app.get(\"/safe/members\")\ndef safe_search(name: str, db=Depends(get_db)):\n    sql = \"SELECT id, name FROM members WHERE name = ?\"\n    rows = db.execute(sql, (name,)).fetchall()\n    return {\"sql\": sql, \"rows\": [dict(r) for r in rows]}\n\n\n# TODO: add  POST /members?name=...&email=...  that INSERTs a new member using ? placeholders\n# (never an f-string), and returns the new member's id with status 201.\n"} presets={[{"label": "Unsafe: a normal name", "method": "GET", "path": "/unsafe/members", "query": "name=Ana"}, {"label": "Unsafe: O'Brien", "method": "GET", "path": "/unsafe/members", "query": "name=O%27Brien"}, {"label": "Unsafe: always-true attack", "method": "GET", "path": "/unsafe/members", "query": "name=%27%20OR%20%271%27%3D%271"}, {"label": "Unsafe: steal emails", "method": "GET", "path": "/unsafe/members", "query": "name=x%27%20UNION%20SELECT%20id%2C%20email%20FROM%20members%20--%20"}, {"label": "Safe: O'Brien", "method": "GET", "path": "/safe/members", "query": "name=O%27Brien"}, {"label": "Safe: always-true attack", "method": "GET", "path": "/safe/members", "query": "name=%27%20OR%20%271%27%3D%271"}]} />
+
+## Common mistakes
+- Building SQL with an f-string, `+` or `.format()` that includes user input.
+- Forgetting the trailing comma in a one-item tuple: `(name)` is just `name`, and `(name,)` is the tuple.
+- Using a placeholder for a column or table name. It does not work.
+- Thinking input validation alone is enough.
+- Logging or returning the full SQL error to users. It helps attackers; log it privately instead.
+
+## Interview angle
+Explain what SQL injection is with a small example (the always-true condition), and that the fix is parameterised queries, not escaping by hand. Know what a placeholder does (SQL and values travel separately), that it is for values and not identifiers, and the supporting defences: least-privilege database accounts, input validation, and not exposing error details. Follow-ups: ORMs and raw SQL, second-order injection, and how to test for it.
+
+## Recap
+- Run SQL from Python with `con.execute(sql, params)`, where `?` marks each value.
+- Gluing user text into SQL lets it become part of the query: that is SQL injection.
+- Injection can leak data, bypass logins and break honest input such as O'Brien.
+- Placeholders send values separately, so they are only ever data.
+- They cover values, not table or column names, and validation is an extra layer, not a replacement.
+
+## Quiz
