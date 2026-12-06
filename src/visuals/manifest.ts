@@ -65,6 +65,7 @@ export const manifests: VisualManifest[] = [
   { id: 'group-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose how to group a sales table and which summary to compute, and see each group, its rows and its value, plus which groups HAVING removes.' },
   { id: 'join-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose INNER or LEFT JOIN, where to put a filter and what to output for customers and their orders, and see the SQL and the result rows, including the customer with no orders.' },
   { id: 'write-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Pick an INSERT, UPDATE or DELETE statement, including dangerous ones with no WHERE and ones that fail, and see the table before and after and how many rows changed.' },
+  { id: 'index-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Pick a query and which indexes exist and see the query plan SQLite prints, whether it reads every row or jumps using an index, and why.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

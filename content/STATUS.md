@@ -79,7 +79,8 @@ Done ✅: SQL track started (track backend-sql): in-browser SQL runner (src/runn
 Done ✅: sql-aggregates-group-by (COUNT/SUM/AVG, GROUP BY, HAVING, NULL; group visual model matches real SQLite on every combination; the lesson notes the real floating-point noise seen in the browser).
 Done ✅: sql-joins (INNER/LEFT, IS NULL for missing matches, COUNT(*) vs COUNT(col), filter in ON vs WHERE; join visual model matches real SQLite on all 18 combinations; presets checked in the browser).
 Done ✅: sql-insert-update-delete (CRUD writes, no-WHERE danger, constraints; write-lab outcomes for 8 statements match real SQLite; presets checked in the browser).
-Next ⬜: SQL lessons on transactions, indexes (test EXPLAIN QUERY PLAN first); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: sql-indexes (EXPLAIN QUERY PLAN checked in the browser's SQLite 3.39 and locally; index-lab plan text equals real SQLite for all 28 query/index combinations).
+Next ⬜: SQL lessons on transactions, SQL from Python/FastAPI (parameters, injection); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

@@ -1,0 +1,51 @@
+lesson: sql-indexes
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "A plan prints SCAN books. What does that mean?"
+    options:
+      - { id: a, text: "The database reads every row of the table", correct: true }
+      - { id: b, text: "It jumped straight to the matching rows", why: "That is what SEARCH ... USING INDEX means." }
+      - { id: c, text: "The query failed", why: "A plan is not an error; it is the method chosen." }
+    explanation: "A full scan checks each row in turn."
+  - id: q2
+    type: single
+    prompt: "You run CREATE INDEX idx_books_author ON books(author). What changes for WHERE author = 'Jane Austen'?"
+    options:
+      - { id: a, text: "The plan changes from SCAN to SEARCH ... USING INDEX idx_books_author", correct: true }
+      - { id: b, text: "You must rewrite the query to name the index", why: "The database chooses the index by itself." }
+      - { id: c, text: "Nothing: indexes only affect INSERT", why: "Indexes mostly speed up reading." }
+    explanation: "Queries stay the same; the plan improves."
+  - id: q3
+    type: single
+    prompt: "There is an index on author. Which query still scans every row?"
+    options:
+      - { id: a, text: "WHERE lower(author) = 'jane austen'", correct: true }
+      - { id: b, text: "WHERE author = 'Jane Austen'", why: "This one uses the index." }
+      - { id: c, text: "WHERE id = 3", why: "This uses the primary key index." }
+    explanation: "A function on the column hides it from the index."
+  - id: q4
+    type: single
+    prompt: "Why does WHERE author LIKE '%Austen' not use an ordinary index on author?"
+    options:
+      - { id: a, text: "Starting with % means any author could match, so the sorted order does not help", correct: true }
+      - { id: b, text: "LIKE is not allowed with indexes", why: "A pattern like 'Jane%' can use one; the leading % is the problem." }
+      - { id: c, text: "Because the table is too small", why: "The table size is not the reason." }
+    explanation: "A sorted index helps only when you know how the value starts."
+  - id: q5
+    type: single
+    prompt: "What is the main cost of adding many indexes?"
+    options:
+      - { id: a, text: "INSERT, UPDATE and DELETE get slower, and the indexes take space", correct: true }
+      - { id: b, text: "SELECT queries stop working", why: "Reads are what indexes help." }
+      - { id: c, text: "The primary key is lost", why: "Indexes do not affect the primary key." }
+    explanation: "Every write must also update each index."
+  - id: q6
+    type: single
+    prompt: "After CREATE UNIQUE INDEX on books(title), you insert a second book called Dune. What happens?"
+    options:
+      - { id: a, text: "It fails with UNIQUE constraint failed: books.title", correct: true }
+      - { id: b, text: "It succeeds and replaces the first one", why: "A unique index rejects duplicates." }
+      - { id: c, text: "It succeeds with two Dunes", why: "That is what the unique index prevents." }
+    explanation: "A unique index is both a lookup structure and a rule."

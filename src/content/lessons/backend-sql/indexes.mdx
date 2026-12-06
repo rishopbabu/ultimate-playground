@@ -1,0 +1,86 @@
+---
+id: sql-indexes
+title: "SQL: Indexes and Query Plans"
+track: backend-sql
+level: L2
+module: sql
+order: 5
+estMinutes: 20
+prerequisites: [sql-select-where, sql-insert-update-delete]
+tags: [sql, sqlite, index, explain, performance, unique]
+runner: sql
+status: preview
+visuals: [index-lab]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { LIBRARY_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+When you ask `WHERE author = 'Jane Austen'`, how does the database find the matching rows? Without help it has to read **every row** and check each one: a **full scan**. An **index** is a separate, sorted lookup structure on a column, like the index at the back of a book, that lets the database jump straight to the right rows instead.
+
+```sql
+CREATE INDEX idx_books_author ON books(author);
+```
+
+You do not change your queries: the database decides by itself whether an index helps. To see its decision, put `EXPLAIN QUERY PLAN` in front of a query. It prints the **plan** instead of running the query.
+
+<Callout kind="concept">A book without an index: to find every mention of "Austen" you read every page. A book with an index at the back: you look up "Austen", read the page numbers and turn straight to them. The cost is the extra pages of the index itself.</Callout>
+
+## Why do we need it?
+On 10 rows nothing matters. On 10 million rows, a query that scans everything can take seconds, while the same query using an index takes milliseconds. Slow pages in real apps are very often a missing index on a column used in `WHERE`, `JOIN` or `ORDER BY`. Knowing how to read a plan is how you find out.
+
+## How does it work?
+1. **`SCAN books`** in a plan means a full scan: every row is read. **`SEARCH books USING INDEX ...`** means the database jumps to matching rows using an index.
+2. **The primary key is already indexed.** `WHERE id = 3` prints `SEARCH books USING INTEGER PRIMARY KEY (rowid=?)` with no work from you.
+3. **Create an index on columns you filter by often.** After `CREATE INDEX idx_books_author ON books(author)`, the plan for `WHERE author = 'Jane Austen'` changes from `SCAN books` to `SEARCH books USING INDEX idx_books_author (author=?)`.
+4. **Indexes help sorting.** `ORDER BY year` without an index prints `SCAN books` and `USE TEMP B-TREE FOR ORDER BY` (a separate sorting step). With an index on `year` it prints `SCAN books USING INDEX idx_books_year` and the sort step is gone, because the index already keeps rows in year order.
+5. **Range conditions can use an index too:** `year > 1900` with an index on `year` prints `SEARCH books USING INDEX idx_books_year (year>?)`.
+6. **Some conditions cannot use an index.** `WHERE lower(author) = 'jane austen'` stays a `SCAN books` even with the author index, because the index holds `author` as written, not `lower(author)`. `WHERE author LIKE '%Austen'` also stays a `SCAN`: a pattern that starts with `%` cannot use a sorted index.
+7. **The database picks one index for a query.** For `author = 'Jane Austen' AND year > 1816` with both indexes available, the plan uses the author index and then checks the year on the few rows it finds.
+8. **Indexes are not free.** Every `INSERT`, `UPDATE` and `DELETE` must also update each index, so writes get slower, and indexes take space. Index the columns you actually search, sort or join on, not every column.
+9. **A `UNIQUE` index also enforces a rule.** After `CREATE UNIQUE INDEX idx_books_title ON books(title)`, inserting a second book called *Dune* fails with `UNIQUE constraint failed: books.title`.
+10. **The sample table is tiny,** so you will not feel a speed difference here. The plan shows what the database would do on a large table.
+
+## See it
+<Visual id="index-lab" />
+
+## Real-world examples
+- **Everyday:** the contacts list on your phone is sorted by name so searching for "Kim" does not read every contact.
+- **Mini code:** `CREATE INDEX idx_orders_customer ON orders(customer_id);` speeds up "all orders of this customer", the join column from the previous lesson.
+- **Production:** an e-commerce site indexes product category, order date and user id; a log table indexes the timestamp. An unexpected slow page is often fixed by one index, after reading the plan.
+
+## Play with it
+Run the examples in order. Read each plan before you run the next. Then try writing a query of your own and predict `SCAN` or `SEARCH` before you look. Which two queries still scan after the author index exists, and why?
+
+<SqlPlayground client:visible id="sql-index-see" setup={LIBRARY_SETUP} initial={"EXPLAIN QUERY PLAN\nSELECT * FROM books WHERE author = 'Jane Austen';"} presets={[{"label":"No index","sql":"EXPLAIN QUERY PLAN\nSELECT * FROM books WHERE author = 'Jane Austen';"},{"label":"Add an index","sql":"CREATE INDEX idx_books_author ON books(author);\nEXPLAIN QUERY PLAN\nSELECT * FROM books WHERE author = 'Jane Austen';"},{"label":"Function defeats it","sql":"CREATE INDEX idx_books_author ON books(author);\nEXPLAIN QUERY PLAN\nSELECT * FROM books WHERE lower(author) = 'jane austen';"},{"label":"Sorting","sql":"EXPLAIN QUERY PLAN SELECT * FROM books ORDER BY year;\nCREATE INDEX idx_books_year ON books(year);\nEXPLAIN QUERY PLAN SELECT * FROM books ORDER BY year;"},{"label":"Unique index","sql":"CREATE UNIQUE INDEX idx_books_title ON books(title);\nINSERT INTO books (title, author, year, pages)\nVALUES ('Dune', 'Someone', 2000, 100);"}]} />
+
+## Try it
+Use `EXPLAIN QUERY PLAN` to answer these.
+
+1. Does `SELECT * FROM books WHERE pages > 400` scan or search? Create an index on `pages` and look again.
+2. Which plan do you get for `SELECT * FROM books WHERE title = 'Emma'` before and after a unique index on `title`?
+3. Make `SELECT * FROM books ORDER BY author` avoid the temporary sort.
+
+<SqlPlayground client:visible id="sql-index-try" setup={LIBRARY_SETUP} initial={"-- 1. pages > 400: before and after an index on pages\n\n-- 2. title = 'Emma': before and after a unique index on title\n\n-- 3. ORDER BY author without the temporary sort\n"} />
+
+## Common mistakes
+- Indexing every column "just in case". It slows writes and wastes space.
+- Wrapping an indexed column in a function (`lower(author)`) and wondering why the index is ignored.
+- Using a pattern that starts with `%` and expecting an index.
+- Never reading the plan: guessing instead of checking.
+- Judging performance on a tiny table. Check the plan, or test with realistic amounts of data.
+
+## Interview angle
+Explain what an index is and the trade-off (faster reads, slower writes, more space). Be able to read a plan (scan versus search), name queries that cannot use an index (function on the column, leading wildcard) and say which columns deserve an index (filters, join columns, sort columns, foreign keys). Follow-ups: composite indexes and column order, covering indexes, why an index on a low-variety column such as a yes/no flag may not help, and the B-tree structure behind it.
+
+## Recap
+- An index is a sorted lookup structure that lets the database avoid reading every row.
+- `EXPLAIN QUERY PLAN` shows the decision: `SCAN` reads everything, `SEARCH ... USING INDEX` jumps.
+- Primary keys are indexed already; add indexes on columns you filter, join and sort by.
+- Functions on the column and a leading `%` stop an index from being used.
+- Indexes cost write speed and space, and a `UNIQUE` index also enforces a rule.
+
+## Quiz
