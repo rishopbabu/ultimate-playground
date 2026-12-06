@@ -1,0 +1,51 @@
+lesson: sql-insert-update-delete
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does UPDATE books SET rating = 5.0; (no WHERE) do in the 10-book sample table?"
+    options:
+      - { id: a, text: "Sets the rating of all 10 books to 5.0", correct: true }
+      - { id: b, text: "Does nothing until you add a WHERE", why: "Without WHERE the statement applies to every row." }
+      - { id: c, text: "Sets only the first book", why: "UPDATE has no 'first row' default." }
+    explanation: "No WHERE means every row."
+  - id: q2
+    type: single
+    prompt: "What is the safest habit before an UPDATE or DELETE?"
+    options:
+      - { id: a, text: "Run a SELECT with the same WHERE first and check the rows", correct: true }
+      - { id: b, text: "Run it, then check", why: "By then the change is already made." }
+      - { id: c, text: "Always add LIMIT 1", why: "That is not a reliable substitute for a correct WHERE." }
+    explanation: "Seeing which rows match tells you what will change."
+  - id: q3
+    type: single
+    prompt: "INSERT INTO books (author, year, pages) VALUES ('Anon', 2000, 100); fails. Why?"
+    options:
+      - { id: a, text: "title is NOT NULL and no title was given", correct: true }
+      - { id: b, text: "Anon is not a real author", why: "SQL does not check that." }
+      - { id: c, text: "INSERT must list every column", why: "You may omit columns that allow NULL or have a default." }
+    explanation: "SQLite reported: NOT NULL constraint failed: books.title."
+  - id: q4
+    type: single
+    prompt: "A statement fails on a constraint. What state is the table in?"
+    options:
+      - { id: a, text: "Unchanged: the failed statement changed nothing", correct: true }
+      - { id: b, text: "Partly changed", why: "A statement either applies fully or not at all." }
+      - { id: c, text: "Empty", why: "Nothing is removed by a failed insert." }
+    explanation: "The table is exactly as before."
+  - id: q5
+    type: single
+    prompt: "UPDATE books SET pages = pages + 10 WHERE author = 'Jane Austen'; changes how many sample rows?"
+    options:
+      - { id: a, text: "2: Emma and Persuasion", correct: true }
+      - { id: b, text: "1", why: "Two books are by Jane Austen." }
+      - { id: c, text: "10", why: "The WHERE limits it to one author." }
+    explanation: "pages = pages + 10 uses the old value to compute the new one."
+  - id: q6
+    type: single
+    prompt: "You insert a book and leave out the id and the rating. The id column is an INTEGER PRIMARY KEY. What do you get?"
+    options:
+      - { id: a, text: "The next free id (11 here) and a NULL rating", correct: true }
+      - { id: b, text: "An error for the missing id", why: "An integer primary key is filled in automatically." }
+      - { id: c, text: "A rating of 0", why: "A missing value is NULL, not 0." }
+    explanation: "Omitted columns get their default, which is NULL when none is set."

@@ -78,7 +78,8 @@ Spike ✅: SQL runs in the browser via Python's built-in sqlite3 inside Pyodide 
 Done ✅: SQL track started (track backend-sql): in-browser SQL runner (src/runners/sql-*.ts, tested against real sqlite3), lesson sql-select-where, SELECT visual whose model matches real SQLite on every filter/sort/limit combination.
 Done ✅: sql-aggregates-group-by (COUNT/SUM/AVG, GROUP BY, HAVING, NULL; group visual model matches real SQLite on every combination; the lesson notes the real floating-point noise seen in the browser).
 Done ✅: sql-joins (INNER/LEFT, IS NULL for missing matches, COUNT(*) vs COUNT(col), filter in ON vs WHERE; join visual model matches real SQLite on all 18 combinations; presets checked in the browser).
-Next ⬜: SQL lessons on INSERT/UPDATE/DELETE, indexes (test EXPLAIN QUERY PLAN first); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: sql-insert-update-delete (CRUD writes, no-WHERE danger, constraints; write-lab outcomes for 8 statements match real SQLite; presets checked in the browser).
+Next ⬜: SQL lessons on transactions, indexes (test EXPLAIN QUERY PLAN first); then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

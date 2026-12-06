@@ -1,0 +1,91 @@
+---
+id: sql-insert-update-delete
+title: "SQL: Changing Data with INSERT, UPDATE and DELETE"
+track: backend-sql
+level: L2
+module: sql
+order: 4
+estMinutes: 20
+prerequisites: [sql-select-where]
+tags: [sql, sqlite, insert, update, delete, constraints, crud]
+runner: sql
+status: preview
+visuals: [write-lab]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { LIBRARY_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+`SELECT` only reads. Three more statements change data, and together with `SELECT` they are **CRUD**: Create, Read, Update, Delete.
+
+```sql
+INSERT INTO books (title, author, year, pages)
+VALUES ('Piranesi', 'Susanna Clarke', 2020, 272);
+
+UPDATE books SET rating = 5.0 WHERE id = 6;
+
+DELETE FROM books WHERE rating IS NULL;
+```
+
+`INSERT` adds a row, `UPDATE` changes values in existing rows, `DELETE` removes rows. `UPDATE` and `DELETE` use the same `WHERE` you already know to choose which rows to touch.
+
+<Callout kind="concept" title="A very sharp tool">`UPDATE` and `DELETE` without a `WHERE` act on <strong>every row</strong>. There is no undo button in the statement itself. The habit that saves careers: write the <code>SELECT</code> with your <code>WHERE</code> first, check which rows it returns, then change the word <code>SELECT</code> to the change you want.</Callout>
+
+## Why do we need it?
+Every "Save", "Sign up", "Edit profile" and "Delete account" button ends in one of these statements. The FastAPI capstone's POST, PUT and DELETE routes were doing exactly this on a Python dictionary; a real backend does it on a database that survives restarts.
+
+## How does it work?
+1. **`INSERT INTO table (columns) VALUES (values)`** adds one row. List the columns you give values for; the rest get their default, or `NULL`. In the sample data, a new book without a rating has `rating = NULL`.
+2. **The table assigns ids:** an `INTEGER PRIMARY KEY` that you leave out is filled with the next number. The new book above becomes id 11.
+3. **`UPDATE table SET column = value WHERE condition`** changes the chosen rows. You can compute from the old value: `SET pages = pages + 10`. Change several columns with commas.
+4. **`DELETE FROM table WHERE condition`** removes the chosen rows.
+5. **No `WHERE` means every row.** `UPDATE books SET rating = 5.0;` changes all 10 rows, and `DELETE FROM books;` empties the table.
+6. **Rows changed:** the database reports how many rows a statement touched. A count of 0 means your `WHERE` matched nothing, which is worth noticing. `UPDATE ... WHERE id = 6` changes 1 row; `WHERE author = 'Jane Austen'` changes 2.
+7. **Constraints protect the table.** A column declared `NOT NULL` refuses a missing value (`NOT NULL constraint failed: books.title`), and a primary key refuses a duplicate (`UNIQUE constraint failed: books.id`). When a statement fails, nothing is changed.
+8. **Statements end with `;` and can be run together.** In the playground, put a `SELECT` after your change to see the new table.
+9. **In this page each Run starts from fresh sample data,** so you can experiment freely. In a real database the change stays until someone changes it back.
+10. **Use parameters in real code.** Never build SQL by gluing user text into a string: that is how SQL injection happens. A later lesson covers it.
+
+## See it
+<Visual id="write-lab" />
+
+## Real-world examples
+- **Everyday:** a contacts app. Adding a contact is an INSERT, editing a phone number is an UPDATE with a WHERE on that contact, and deleting one is a DELETE.
+- **Mini code:** `UPDATE books SET rating = 5.0 WHERE id = 6;` changes exactly one row; leaving out the `WHERE` changes all ten.
+- **Production:** an order system marks an order shipped with an UPDATE, cleans out expired sessions with a DELETE, and inserts a new row for every payment.
+
+## Play with it
+Run the examples one by one. Each one ends with a `SELECT` so you can see the result. Try the two "no WHERE" examples and count the rows. Then change `WHERE id = 6` to a `WHERE` that matches nothing, like `id = 99`, and read the "rows changed" count.
+
+<SqlPlayground client:visible id="sql-write-see" setup={LIBRARY_SETUP} initial={"INSERT INTO books (title, author, year, pages)\nVALUES ('Piranesi', 'Susanna Clarke', 2020, 272);\nSELECT id, title, rating FROM books WHERE id > 9;"} presets={[{"label":"INSERT","sql":"INSERT INTO books (title, author, year, pages)\nVALUES ('Piranesi', 'Susanna Clarke', 2020, 272);\nSELECT id, title, rating FROM books WHERE id > 9;"},{"label":"UPDATE one","sql":"UPDATE books SET rating = 5.0 WHERE id = 6;\nSELECT id, title, rating FROM books WHERE id = 6;"},{"label":"UPDATE no WHERE","sql":"UPDATE books SET rating = 5.0;\nSELECT COUNT(*) AS rated_5 FROM books WHERE rating = 5.0;"},{"label":"DELETE unrated","sql":"DELETE FROM books WHERE rating IS NULL;\nSELECT COUNT(*) AS books_left FROM books;"},{"label":"Constraint error","sql":"INSERT INTO books (author, year, pages)\nVALUES ('Anon', 2000, 100);"}]} />
+
+## Try it
+Write the statements, each followed by a `SELECT` that shows the result.
+
+1. Add a book of your choice (give it a title, author, year and pages).
+2. Change the rating of *Gilead* to 4.0. Use its `id`, and check the rows changed.
+3. Delete every book published before 1900, then count how many books are left.
+
+<SqlPlayground client:visible id="sql-write-try" setup={LIBRARY_SETUP} initial={"-- 1. Add a book, then SELECT it\n\n-- 2. Set Gilead's rating to 4.0, then SELECT it\n\n-- 3. Delete books published before 1900, then count the rest\n"} />
+
+## Common mistakes
+- Running `UPDATE` or `DELETE` without a `WHERE`.
+- Writing the `WHERE` from memory without first checking it with a `SELECT`.
+- Putting values in a different order from the column list.
+- Forgetting a `NOT NULL` column, and getting a constraint error.
+- Assuming a failed statement changed half the rows: it changes none.
+
+## Interview angle
+Be able to write each statement from a plain description and explain why `WHERE` is critical in `UPDATE` and `DELETE`. Know what constraints are (`NOT NULL`, `PRIMARY KEY`, `UNIQUE`, foreign keys) and that a statement either fully applies or does not at all. Follow-ups: transactions (grouping several changes so they succeed or fail together), the difference between `DELETE` and `TRUNCATE` or `DROP`, soft deletes (a `deleted_at` column instead of removing rows) and SQL injection.
+
+## Recap
+- `INSERT` adds rows, `UPDATE` changes them, `DELETE` removes them; with `SELECT` they make CRUD.
+- `UPDATE` and `DELETE` choose rows with `WHERE`; without it they touch every row.
+- Check the `WHERE` with a `SELECT` first, and look at the number of rows changed.
+- Constraints such as `NOT NULL` and primary keys reject bad data, and a rejected statement changes nothing.
+- Here every Run starts fresh; real databases keep the changes.
+
+## Quiz
