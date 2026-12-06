@@ -66,3 +66,12 @@ INSERT INTO orders (id, customer_id, item, amount) VALUES
   (5, 3, 'Rug', 60),
   (6, 3, 'Shelf', 75),
   (7, 4, 'Desk', 120);`;
+
+export const BANK_SETUP = `CREATE TABLE accounts (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  balance INTEGER NOT NULL CHECK (balance >= 0)
+);
+INSERT INTO accounts (id, name, balance) VALUES
+  (1, 'Ana', 100),
+  (2, 'Ben', 20);`;

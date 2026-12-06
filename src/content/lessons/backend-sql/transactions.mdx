@@ -1,0 +1,90 @@
+---
+id: sql-transactions
+title: "SQL: Transactions, All or Nothing"
+track: backend-sql
+level: L2
+module: sql
+order: 6
+estMinutes: 20
+prerequisites: [sql-insert-update-delete]
+tags: [sql, sqlite, transaction, commit, rollback, atomicity, constraints]
+runner: sql
+status: preview
+visuals: [transaction-lab]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { BANK_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+Some jobs need several statements to succeed **together or not at all**. Moving 50 from Ana's account to Ben's is two updates: take 50 from Ana, give 50 to Ben. If something breaks between them, the money disappears. A **transaction** groups statements so the database treats them as one unit:
+
+```sql
+BEGIN;
+UPDATE accounts SET balance = balance - 50 WHERE name = 'Ana';
+UPDATE accounts SET balance = balance + 50 WHERE name = 'Ben';
+COMMIT;
+```
+
+`BEGIN` starts the unit. `COMMIT` makes every change permanent and visible to others at once. `ROLLBACK` instead undoes everything since the `BEGIN`.
+
+<Callout kind="concept">Writing a cheque and its matching receipt on a draft sheet first. Only when both are right do you file the sheet (COMMIT). If you spot a mistake you tear the whole sheet up (ROLLBACK), and nobody ever saw the half-written version.</Callout>
+
+## Why do we need it?
+Orders, payments, bookings and stock levels all change more than one row. Without transactions a crash, a failed check or two users acting at once can leave the data half-changed, such as an order with no items or money taken but not credited. The guarantee that a group of changes is **all or nothing** is called **atomicity**, the A in the famous ACID properties.
+
+## How does it work?
+1. **`BEGIN`** opens a transaction. Your changes after it are pending: only your connection sees them.
+2. **`COMMIT`** saves all the changes together. From then on everyone sees them.
+3. **`ROLLBACK`** discards all pending changes. The table is exactly as it was at `BEGIN`.
+4. **Inside a transaction you see your own changes first.** After the debit, your `SELECT` shows Ana with 50, but another connection still sees 100 until you commit.
+5. **A crash before `COMMIT` rolls back.** If the program or machine dies mid-transaction, the unfinished transaction is discarded when the database reopens. It is as if it never started.
+6. **No transaction means each statement is its own.** Outside `BEGIN`, SQLite commits every statement immediately. If a crash comes between the debit and the credit, Ana is 50 poorer and Ben unchanged, so 50 has vanished.
+7. **A failing statement undoes only itself.** If the second update breaks a rule (say it would make a balance negative, which the table's `CHECK (balance >= 0)` forbids), that statement is cancelled, but the transaction stays open with the first update still pending. Your code must then decide to `ROLLBACK` (or fix things and `COMMIT`).
+8. **Keep transactions short.** While one is open it can hold locks that make others wait. Do the thinking first, then `BEGIN`, change, `COMMIT`.
+9. **Related changes belong in one transaction;** unrelated ones do not.
+10. **In this page each Run starts from fresh sample data,** and the connection closes at the end, so an unfinished transaction is simply discarded.
+
+## See it
+<Visual id="transaction-lab" />
+
+## Real-world examples
+- **Everyday:** buying a train ticket. The seat must be reserved and the payment recorded together; one without the other is a problem for everyone.
+- **Mini code:** `BEGIN; ... ROLLBACK;` is the safe way to try a risky `UPDATE` and look at the result before deciding.
+- **Production:** a checkout inserts the order, its lines and a payment row, reduces stock, and commits once. A web framework usually wraps each request's database work in a transaction for you.
+
+## Play with it
+Run the examples. In "Look before you commit" notice the total money in the middle of the transaction. Then try removing the `ROLLBACK` line from the last example: the second `SELECT` still shows the zeros, because your transaction is still open. The script ends without a `COMMIT`, so the changes are discarded when the connection closes.
+
+<SqlPlayground client:visible id="sql-txn-see" setup={BANK_SETUP} initial={"BEGIN;\nUPDATE accounts SET balance = balance - 50 WHERE name = 'Ana';\nUPDATE accounts SET balance = balance + 50 WHERE name = 'Ben';\nCOMMIT;\nSELECT name, balance FROM accounts;"} presets={[{"label":"Commit a transfer","sql":"BEGIN;\nUPDATE accounts SET balance = balance - 50 WHERE name = 'Ana';\nUPDATE accounts SET balance = balance + 50 WHERE name = 'Ben';\nCOMMIT;\nSELECT name, balance FROM accounts;"},{"label":"Look before you commit","sql":"BEGIN;\nUPDATE accounts SET balance = balance - 50 WHERE name = 'Ana';\nSELECT SUM(balance) AS total_now FROM accounts;\nROLLBACK;\nSELECT SUM(balance) AS total_after_rollback FROM accounts;"},{"label":"A rule stops the debit","sql":"UPDATE accounts SET balance = balance - 500 WHERE name = 'Ana';"},{"label":"Rollback undoes","sql":"BEGIN;\nUPDATE accounts SET balance = 0;\nSELECT name, balance FROM accounts;\nROLLBACK;\nSELECT name, balance FROM accounts;"}]} />
+
+## Try it
+Write each script, ending with a `SELECT` so you can see the result.
+
+1. Transfer 30 from Ben to Ana inside a transaction and commit it.
+2. Start a transaction, give both accounts a balance of 1000, look at the table, then undo it and look again.
+3. Inside a transaction, try to move 200 from Ana to Ben. Which statement fails, and what does the error say?
+
+<SqlPlayground client:visible id="sql-txn-try" setup={BANK_SETUP} initial={"-- 1. Ben pays Ana 30, in a transaction\n\n-- 2. Set both balances to 1000, look, then roll back and look again\n\n-- 3. Try to move 200 from Ana to Ben\n"} />
+
+## Common mistakes
+- Running related updates without a transaction, so a failure leaves half of them applied.
+- Forgetting `COMMIT`: the changes are never saved and are lost when the connection closes.
+- Assuming a failed statement rolled back the whole transaction. Only that statement is undone.
+- Holding a transaction open while waiting for a user or a slow network call.
+- Putting unrelated work in one big transaction.
+- Running `BEGIN` while a transaction is already open: SQLite answers `cannot start a transaction within a transaction`.
+
+## Interview angle
+Explain atomicity with the bank-transfer example, and what BEGIN, COMMIT and ROLLBACK do. Know the ACID properties (atomicity, consistency, isolation, durability), what a crash mid-transaction does, and why other connections do not see uncommitted changes. Follow-ups: isolation levels and dirty reads, deadlocks, savepoints (partial rollback inside a transaction) and why long transactions hurt concurrency.
+
+## Recap
+- A transaction groups statements so they succeed or fail together (`BEGIN` ... `COMMIT`).
+- `ROLLBACK` undoes everything since `BEGIN`; a crash before `COMMIT` does the same.
+- Without a transaction every statement commits by itself, so a crash can leave a half-done job.
+- Others see your changes only after `COMMIT`; you see your own immediately.
+- A failing statement undoes only itself; the transaction stays open until you commit or roll back.
+
+## Quiz

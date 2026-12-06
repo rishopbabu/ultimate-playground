@@ -174,5 +174,6 @@
   "sql-aggregates-group-by": "/learn/backend-sql/sql-aggregates-group-by",
   "sql-joins": "/learn/backend-sql/sql-joins",
   "sql-insert-update-delete": "/learn/backend-sql/sql-insert-update-delete",
-  "sql-indexes": "/learn/backend-sql/sql-indexes"
+  "sql-indexes": "/learn/backend-sql/sql-indexes",
+  "sql-transactions": "/learn/backend-sql/sql-transactions"
 }

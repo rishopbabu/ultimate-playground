@@ -74,7 +74,7 @@ export default function SqlPlayground({ id, initial, setup, presets = [] }: { id
                 <tbody>{r.rows.map((row, ri) => <tr key={ri}>{row.map((v, ci) => <td key={ci} className="border border-line px-2 py-1 font-mono">{v === null ? <em className="text-muted">NULL</em> : String(v)}</td>)}</tr>)}</tbody>
               </table>
             </div>
-          ) : <p key={i} className="m-0 text-sm text-muted">Done: <code>{r.sql.length > 70 ? r.sql.slice(0, 70) + '…' : r.sql}</code> ({r.rowcount} row{r.rowcount === 1 ? '' : 's'} changed)</p>)}
+          ) : <p key={i} className="m-0 text-sm text-muted">Done: <code>{r.sql.length > 70 ? r.sql.slice(0, 70) + '…' : r.sql}</code> {r.rowcount !== undefined && r.rowcount >= 0 ? ` (${r.rowcount} row${r.rowcount === 1 ? '' : 's'} changed)` : ''}</p>)}
           {out.error && <p role="alert" className="m-0 text-sm text-danger"><strong>{out.error.type}:</strong> {out.error.message}<br /><code className="text-xs">{out.error.sql}</code></p>}
         </div>
       )}

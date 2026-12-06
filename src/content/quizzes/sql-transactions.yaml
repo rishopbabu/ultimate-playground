@@ -1,0 +1,51 @@
+lesson: sql-transactions
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does it mean that a transaction is atomic?"
+    options:
+      - { id: a, text: "All its changes are applied together, or none of them are", correct: true }
+      - { id: b, text: "Each statement runs very fast", why: "Atomic is about all-or-nothing, not speed." }
+      - { id: c, text: "Only one user may use the database", why: "Atomicity does not mean exclusive use." }
+    explanation: "A half-finished transaction is never visible."
+  - id: q2
+    type: single
+    prompt: "Ana pays Ben 50 as two UPDATEs with no transaction, and the program crashes after the first. What is the state?"
+    options:
+      - { id: a, text: "Ana has 50 less and Ben is unchanged: 50 has vanished", correct: true }
+      - { id: b, text: "Both are unchanged", why: "Without BEGIN the first UPDATE already committed by itself." }
+      - { id: c, text: "Ben already has the 50", why: "The credit never ran." }
+    explanation: "Each statement outside a transaction commits immediately."
+  - id: q3
+    type: single
+    prompt: "The same crash happens in the middle of a transaction (after BEGIN and the first UPDATE). What is the state after the database reopens?"
+    options:
+      - { id: a, text: "Both accounts are as they were before BEGIN", correct: true }
+      - { id: b, text: "Ana has 50 less", why: "The uncommitted change is discarded." }
+      - { id: c, text: "The database is corrupted", why: "Rolling back unfinished transactions is exactly what it is designed to do." }
+    explanation: "An uncommitted transaction is as if it never started."
+  - id: q4
+    type: single
+    prompt: "Inside an open transaction you UPDATE a row and SELECT it. Another connection also SELECTs it. Who sees the new value?"
+    options:
+      - { id: a, text: "Only you, until you COMMIT", correct: true }
+      - { id: b, text: "Both of you straight away", why: "Others see only committed data." }
+      - { id: c, text: "Neither of you until the next restart", why: "You always see your own pending changes." }
+    explanation: "Pending changes are private to the connection that made them."
+  - id: q5
+    type: single
+    prompt: "In a transaction the second UPDATE fails a CHECK rule. What is still true?"
+    options:
+      - { id: a, text: "The first UPDATE is still pending; you must ROLLBACK or COMMIT", correct: true }
+      - { id: b, text: "Everything was rolled back automatically", why: "Only the failing statement was undone." }
+      - { id: c, text: "The first UPDATE was committed", why: "Nothing commits until you COMMIT." }
+    explanation: "Your code decides what to do next."
+  - id: q6
+    type: single
+    prompt: "You ran BEGIN and some UPDATEs but forgot COMMIT, then closed the connection. What happens to the changes?"
+    options:
+      - { id: a, text: "They are discarded", correct: true }
+      - { id: b, text: "They are saved because the connection closed", why: "Closing without COMMIT does not save them." }
+      - { id: c, text: "They are saved the next time someone connects", why: "Uncommitted changes are rolled back." }
+    explanation: "Only COMMIT makes changes permanent."
