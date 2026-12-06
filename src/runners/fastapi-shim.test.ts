@@ -12,6 +12,11 @@ async def app(scope, receive, send):
         await send({"type": "http.response.start", "status": 500, "headers": [(b"content-type", b"text/plain")]})
         await send({"type": "http.response.body", "body": b"Internal Server Error"})
         raise ZeroDivisionError("division by zero")
+    if scope["path"] == "/headers":
+        out = json.dumps({k.decode(): v.decode() for k, v in scope["headers"]})
+        await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json")]})
+        await send({"type": "http.response.body", "body": out.encode()})
+        return
     if scope["path"] == "/boom":
         await send({"type": "http.response.start", "status": 418, "headers": [(b"content-type", b"application/json")]})
         await send({"type": "http.response.body", "body": b'{"detail":"teapot"}'})
@@ -64,4 +69,19 @@ test('the threads patch is harmless when anyio is not installed', () => {
 test('versions are pinned in the install command', () => {
   expect(PY_INSTALL).toMatch(/fastapi==\d+\.\d+\.\d+/);
   expect(PY_INSTALL).toMatch(/starlette==\d+\.\d+\.\d+/);
+});
+
+test('extra headers reach the app, lower-cased, next to the default host header', () => {
+  const out = JSON.parse(run(`    print(await _dl_request(app, "GET", "/headers", "", None, [["Authorization", "Bearer abc"], ["X-Token", "t"]]))`));
+  expect(JSON.parse(out.body)).toEqual({ host: 'playground', authorization: 'Bearer abc', 'x-token': 't' });
+});
+test('a custom content-type replaces the default JSON one, and content-length cannot be forged', () => {
+  const out = JSON.parse(run(`    print(await _dl_request(app, "POST", "/headers", "", "a=1", [["Content-Type", "text/plain"], ["Content-Length", "999"]]))`));
+  const h = JSON.parse(out.body);
+  expect(h['content-type']).toBe('text/plain');
+  expect(h['content-length']).toBe('3');
+});
+test('without extra headers a JSON body still gets the JSON content-type', () => {
+  const out = JSON.parse(run(`    print(await _dl_request(app, "POST", "/headers", "", '{"a": 1}'))`));
+  expect(JSON.parse(out.body)['content-type']).toBe('application/json');
 });

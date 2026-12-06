@@ -84,7 +84,8 @@ Done ✅: sql-transactions (atomicity: commit, rollback, crash with and without 
 Done ✅: sql-from-python (placeholders, SQL injection; injection-lab results come from real SQLite and are re-checked by a test; the lesson's app was run in the browser on real FastAPI and 6 presets matched).
 Done ✅: SQL capstone /projects/sql-library-reports (9 questions; reference solution content/solutions/sql-library-reports.sql matches content/solutions/sql-library-reports.expected.json on real SQLite in a test, and was run in the browser's SQLite 3.39 with every answer matching). Project pages now support SQL starters.
 Spike ✅: JWT and password hashing in the browser (docs/decisions/ADR-0003-jwt-and-password-hashing-in-pyodide.md): PyJWT, argon2-cffi and bcrypt work; hashlib.pbkdf2_hmac/scrypt and passlib PBKDF2 do not.
-Next ⬜: add a headers field to the API Explorer (needed for Authorization: Bearer), then auth lessons (JWT + argon2) and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: API Explorer headers field (request headers parsed by src/runners/http-headers.ts, passed through the worker to the ASGI shim; response headers shown; tested with real Python and in the browser with HTTPBearer: no token gives 401 Not authenticated, a Bearer token reaches the app, 401 replies show www-authenticate).
+Next ⬜: auth lessons (password hashing with argon2, then JWT with PyJWT) and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

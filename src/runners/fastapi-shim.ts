@@ -15,11 +15,16 @@ except ImportError:
 export const PY_SHIM = `
 import json, asyncio
 
-async def _dl_request(app, method, path, query, body_text):
+async def _dl_request(app, method, path, query, body_text, extra_headers=None):
     raw = body_text.encode() if body_text else b""
     headers = [(b"host", b"playground")]
+    extra = [(str(k).lower().encode(), str(v).encode()) for k, v in (extra_headers or [])]
+    names = {k for k, _ in extra}
     if raw:
-        headers += [(b"content-type", b"application/json"), (b"content-length", str(len(raw)).encode())]
+        if b"content-type" not in names:
+            headers.append((b"content-type", b"application/json"))
+        headers.append((b"content-length", str(len(raw)).encode()))
+    headers += [(k, v) for k, v in extra if k not in (b"host", b"content-length")]
     scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": method.upper(), "scheme": "http",
              "path": path, "raw_path": path.encode(), "query_string": (query or "").lstrip("?").encode(), "headers": headers,
              "server": ("playground", 80), "client": ("127.0.0.1", 1234), "root_path": ""}

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import CodeEditor from '../components/CodeEditor';
+import { parseHeaders } from '../runners/http-headers';
 
 // Write a real FastAPI app and send it requests, all inside the browser (ADR-0001). The Python runs in a worker; nothing leaves the page.
-interface Preset { label: string; method: string; path: string; query?: string; body?: string }
+interface Preset { label: string; method: string; path: string; query?: string; body?: string; headers?: string }
 interface Route { method: string; path: string; name: string }
 interface Reply { status: number; headers: Record<string, string>; body: string; ms: number; error?: string | null }
 type Phase = 'idle' | 'loading' | 'ready' | 'error';
@@ -20,6 +21,7 @@ export default function FastApiPlayground({ id, initial, presets = [] }: { id: s
   const [path, setPath] = useState(presets[0]?.path ?? '/');
   const [query, setQuery] = useState(presets[0]?.query ?? '');
   const [body, setBody] = useState(presets[0]?.body ?? '');
+  const [headersText, setHeadersText] = useState(presets[0]?.headers ?? '');
   const [reply, setReply] = useState<Reply | null>(null);
   const [reqError, setReqError] = useState('');
   const [sending, setSending] = useState(false);
@@ -58,14 +60,16 @@ export default function FastApiPlayground({ id, initial, presets = [] }: { id: s
     else { setPhase('error'); setError(m.error); setRoutes([]); }
   }
   async function send() {
+    const parsed = parseHeaders(headersText);
+    if (parsed.errors.length) { setReply(null); setReqError(parsed.errors.join('\n')); return; }
     setSending(true);
-    const m = await call({ type: 'request', method, path, query, body }, 15000);
+    const m = await call({ type: 'request', method, path, query, body, headers: parsed.pairs }, 15000);
     setLogs(m.logs ?? []);
     if (m.type === 'response') { setReply({ status: m.status, headers: m.headers, body: m.body, ms: m.ms, error: m.error }); setReqError(''); }
     else { setReply(null); setReqError(m.error); }
     setSending(false);
   }
-  const fill = (p: { method: string; path: string; query?: string; body?: string }) => { setMethod(p.method); setPath(p.path); setQuery(p.query ?? ''); setBody(p.body ?? ''); };
+  const fill = (p: { method: string; path: string; query?: string; body?: string; headers?: string }) => { setMethod(p.method); setPath(p.path); setQuery(p.query ?? ''); setBody(p.body ?? ''); if (p.headers !== undefined) setHeadersText(p.headers); };
   const pretty = (t: string) => { try { return JSON.stringify(JSON.parse(t), null, 2); } catch { return t; } };
   const field = 'rounded-sm border border-line-strong bg-surface px-1 font-mono text-sm';
 
@@ -95,6 +99,7 @@ export default function FastApiPlayground({ id, initial, presets = [] }: { id: s
             </div>
             <label className="text-xs">Query string (after the ?) <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="limit=5&amp;sort=name" className={`${field} w-full`} /></label>
             <label className="text-xs">JSON body (for POST, PUT, PATCH) <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={3} className={`${field} w-full`} /></label>
+            <label className="text-xs">Headers (optional, one per line, like <code>Authorization: Bearer …</code>) <textarea value={headersText} onChange={(e) => setHeadersText(e.target.value)} rows={2} spellCheck={false} className={`${field} w-full`} /></label>
             <button type="submit" disabled={sending} className="self-start rounded-md bg-play px-3 py-1.5 text-sm font-bold text-on-play disabled:opacity-60">{sending ? 'Sending…' : 'Send request'}</button>
           </form>
           {reqError && <p role="alert" className="m-0 whitespace-pre-wrap break-words rounded-md border border-danger p-2 text-sm text-danger">{reqError}</p>}
@@ -102,6 +107,7 @@ export default function FastApiPlayground({ id, initial, presets = [] }: { id: s
             <div aria-live="polite">
               <p className="m-0 text-sm"><span className={`rounded-sm border-2 px-2 py-0.5 font-bold ${reply.status < 300 ? 'border-brand text-brand' : 'border-danger text-danger'}`}>{reply.status}</span> <span className="text-xs text-muted">{reply.ms.toFixed(0)} ms · {reply.headers['content-type'] ?? ''}</span></p>
               {reply.error && <p role="alert" className="m-0 mt-1 whitespace-pre-wrap break-words rounded-md border border-danger p-2 text-sm text-danger">Your endpoint raised: {reply.error}. A real client would only see the plain 500 reply below.</p>}
+              <details className="mt-1 text-xs"><summary className="cursor-pointer">Response headers</summary><pre className="m-0 overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-surface p-2">{Object.entries(reply.headers).map(([k, v]) => `${k}: ${v}`).join('\n') || '(none)'}</pre></details>
               <pre className="m-0 mt-1 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md border border-line bg-surface p-2 text-xs">{pretty(reply.body)}</pre>
             </div>
           )}

@@ -6,7 +6,7 @@ let py: any;
 let ready: Promise<void> | undefined;
 let userNs: any; // the namespace the learner's code ran in
 
-type In = { id: number; type: 'start'; code: string } | { id: number; type: 'request'; method: string; path: string; query: string; body: string };
+type In = { id: number; type: 'start'; code: string } | { id: number; type: 'request'; method: string; path: string; query: string; body: string; headers?: [string, string][] };
 const say = (m: Record<string, unknown>) => self.postMessage(m);
 const tidy = (e: unknown) => String(e).split('\n').filter((l) => l.trim()).slice(-4).join('\n');
 
@@ -41,9 +41,9 @@ self.onmessage = async (e: MessageEvent<In>) => {
       say({ id: m.id, type: 'started', routes, logs });
     } else {
       if (!userNs) throw new Error('Start the app first.');
-      py.globals.set('_dl_args', py.toPy({ method: m.method, path: m.path, query: m.query, body: m.body }));
+      py.globals.set('_dl_args', py.toPy({ method: m.method, path: m.path, query: m.query, body: m.body, headers: m.headers ?? [] }));
       const t0 = performance.now();
-      const raw = await py.runPythonAsync('await _dl_request(_dl_app, _dl_args["method"], _dl_args["path"], _dl_args["query"], _dl_args["body"])');
+      const raw = await py.runPythonAsync('await _dl_request(_dl_app, _dl_args["method"], _dl_args["path"], _dl_args["query"], _dl_args["body"], _dl_args["headers"])');
       say({ id: m.id, type: 'response', ...JSON.parse(raw), ms: performance.now() - t0, logs });
     }
   } catch (err) {
