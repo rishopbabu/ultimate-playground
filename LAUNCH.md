@@ -8,7 +8,7 @@ Where the project stands and what is left before a public launch. Everything her
 | Lessons | 71: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 2 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 5 (portfolio page, habit tracker, React task board, React recipe finder, FastAPI library API) |
-| Interactive visuals | 63, each with a tested model where it computes something |
+| Interactive visuals | 64, each with a tested model where it computes something |
 | Level exams | D1 to D5 (`/dsa/exam/D1` … `/dsa/exam/D5`) |
 
 All of it is `status: preview`. Nothing has been human-reviewed, so nothing is `stable`.
