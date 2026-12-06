@@ -75,7 +75,7 @@ const projects = defineCollection({
   schema: z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     title: z.string(),
-    track: z.enum(['frontend-web', 'dsa', 'system-design', 'backend-fastapi']),
+    track: z.enum(['frontend-web', 'dsa', 'system-design', 'backend-fastapi', 'backend-sql']),
     level: z.enum(['L1', 'L2', 'L3']),
     difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
     estHours: z.number(),
@@ -87,7 +87,7 @@ const projects = defineCollection({
     stretch: z.array(z.string()).default([]),
     rubric: z.array(z.string()).min(5),
     // A web project starts from html/css/js files; a React project starts from one JSX file (additive: old projects stay valid)
-    starter: z.union([z.object({ html: z.string(), css: z.string(), js: z.string() }), z.object({ jsx: z.string(), css: z.string().default('') }), z.object({ py: z.string(), presets: z.array(z.object({ label: z.string(), method: z.string(), path: z.string(), query: z.string().optional(), body: z.string().optional() })).default([]) })]),
+    starter: z.union([z.object({ html: z.string(), css: z.string(), js: z.string() }), z.object({ jsx: z.string(), css: z.string().default('') }), z.object({ sql: z.string(), setup: z.string(), presets: z.array(z.object({ label: z.string(), sql: z.string() })).default([]) }), z.object({ py: z.string(), presets: z.array(z.object({ label: z.string(), method: z.string(), path: z.string(), query: z.string().optional(), body: z.string().optional() })).default([]) })]),
   }),
 });
 

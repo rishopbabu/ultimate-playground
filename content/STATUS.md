@@ -82,7 +82,8 @@ Done ✅: sql-insert-update-delete (CRUD writes, no-WHERE danger, constraints; w
 Done ✅: sql-indexes (EXPLAIN QUERY PLAN checked in the browser's SQLite 3.39 and locally; index-lab plan text equals real SQLite for all 28 query/index combinations).
 Done ✅: sql-transactions (atomicity: commit, rollback, crash with and without a transaction; transaction-lab steps match real SQLite using two connections to one file; presets checked in the browser; playground no longer shows '-1 rows changed' for BEGIN/COMMIT).
 Done ✅: sql-from-python (placeholders, SQL injection; injection-lab results come from real SQLite and are re-checked by a test; the lesson's app was run in the browser on real FastAPI and 6 presets matched).
-Next ⬜: a SQL capstone; then auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: SQL capstone /projects/sql-library-reports (9 questions; reference solution content/solutions/sql-library-reports.sql matches content/solutions/sql-library-reports.expected.json on real SQLite in a test, and was run in the browser's SQLite 3.39 with every answer matching). Project pages now support SQL starters.
+Next ⬜: auth/JWT and testing lessons. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

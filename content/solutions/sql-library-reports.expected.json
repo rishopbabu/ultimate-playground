@@ -1,0 +1,11 @@
+{
+ "Q1": [[["Dawn", "Octavia Butler"], ["Dune", "Frank Herbert"], ["Emma", "Jane Austen"], ["Kindred", "Octavia Butler"], ["Parable of the Sower", "Octavia Butler"], ["Persuasion", "Jane Austen"], ["The Dispossessed", "Ursula Le Guin"], ["The Left Hand of Darkness", "Ursula Le Guin"]]],
+ "Q2": [[["Dawn", 1987, 345], ["Parable of the Sower", 1993, 345]]],
+ "Q3": [[["Frank Herbert", 1], ["Jane Austen", 2], ["Octavia Butler", 3], ["Ursula Le Guin", 2], ["Stanislaw Lem", 0]]],
+ "Q4": [[["Kindred", "Ben", "2026-02-03"], ["Dune", "Chloe", "2026-03-01"], ["Parable of the Sower", "Dev", "2026-03-10"], ["The Left Hand of Darkness", "Ana", "2026-04-01"]]],
+ "Q5": [[["Eli"], ["Fay"]]],
+ "Q6": [[["Dune", 3], ["Kindred", 3], ["Emma", 2]]],
+ "Q7": [[["Ana", 4, 1], ["Chloe", 4, 1], ["Ben", 2, 1], ["Dev", 2, 1]]],
+ "Q8": [[["Gus", 1]], [[0]]],
+ "Q9": [[["SEARCH loans USING INDEX idx_loans_member (member_id=?)"]]]
+}

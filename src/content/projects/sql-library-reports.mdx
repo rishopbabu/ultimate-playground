@@ -1,0 +1,145 @@
+---
+id: sql-library-reports
+title: "Library Reports (a SQL project)"
+track: backend-sql
+level: L2
+difficulty: intermediate
+estHours: 3
+status: preview
+summary: "A small library database with authors, books, members and loans. Answer nine questions with real SQL: joins, grouping, finding what is missing, a transaction and an index."
+prerequisites: [sql-select-where, sql-aggregates-group-by, sql-joins, sql-insert-update-delete, sql-indexes, sql-transactions]
+requirements:
+  - "Q1: a query joins books to authors and returns all 8 books with the author's name, ordered by title (the first row is Dawn / Octavia Butler)"
+  - "Q2: returns exactly 2 rows, Dawn (1987, 345 pages) and Parable of the Sower (1993, 345 pages)"
+  - "Q3: returns all 5 authors, including Stanislaw Lem with 0 books (Frank Herbert 1, Jane Austen 2, Octavia Butler 3, Ursula Le Guin 2)"
+  - "Q4: returns the 4 books that have not been returned, with the borrower and date, oldest loan first (Kindred to Ben, Dune to Chloe, Parable of the Sower to Dev, The Left Hand of Darkness to Ana)"
+  - "Q5: returns exactly Eli and Fay, the members with no loans"
+  - "Q6: returns Dune 3, Kindred 3 and Emma 2, where Emma wins the tie with Parable of the Sower because of the title ordering"
+  - "Q7: returns Ana (4 loans, 1 still out), Chloe (4, 1), Ben (2, 1) and Dev (2, 1) in that order"
+  - "Q8: inside BEGIN ... ROLLBACK, shows Gus with 1 loan, and after the ROLLBACK a count of 0 members called Gus"
+  - "Q9: after CREATE INDEX idx_loans_member, the query plan says SEARCH loans USING INDEX idx_loans_member (member_id=?)"
+stretch:
+  - "List the members whose loans are overdue, if a loan is due 14 days after loaned_on (use date functions such as date(loaned_on, '+14 days'))"
+  - "Show the average number of days each book is kept, for loans that have been returned"
+  - "For each author, the title of their most borrowed book"
+  - "Add a UNIQUE index so the same member cannot borrow the same book on the same day, and show the error when you break it"
+rubric:
+  - "Every join is written as JOIN ... ON with an explicit condition (no comma-separated tables)"
+  - "Q3 uses a LEFT JOIN and COUNT(b.id), so an author with no books shows 0 rather than 1 or disappearing"
+  - "Q5 finds members with no loans using LEFT JOIN ... IS NULL (or NOT EXISTS), not a hard-coded list of names"
+  - "Q6 and Q7 have complete ORDER BY clauses, so ties always come out in the same order"
+  - "Q7 counts unreturned loans with a condition on returned_on (for example SUM(returned_on IS NULL)), not by hand"
+  - "The report queries (Q1 to Q7) select only the columns asked for, never SELECT *"
+  - "No answer is typed in as a literal: change a loan's data and your queries would give a different, correct result"
+  - "Q8 changes nothing permanently: running the whole script twice gives the same output both times"
+starter:
+  presets:
+    - {"label": "List the tables", "sql": "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name;"}
+    - {"label": "Peek at books", "sql": "SELECT * FROM books LIMIT 3;"}
+    - {"label": "Peek at loans", "sql": "SELECT * FROM loans LIMIT 4;"}
+  setup: |
+    CREATE TABLE authors (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      country TEXT NOT NULL
+    );
+    CREATE TABLE books (
+      id INTEGER PRIMARY KEY,
+      title TEXT NOT NULL,
+      author_id INTEGER NOT NULL REFERENCES authors(id),
+      year INTEGER NOT NULL,
+      pages INTEGER NOT NULL
+    );
+    CREATE TABLE members (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      joined TEXT NOT NULL
+    );
+    CREATE TABLE loans (
+      id INTEGER PRIMARY KEY,
+      book_id INTEGER NOT NULL REFERENCES books(id),
+      member_id INTEGER NOT NULL REFERENCES members(id),
+      loaned_on TEXT NOT NULL,
+      returned_on TEXT
+    );
+    INSERT INTO authors (id, name, country) VALUES
+      (1, 'Frank Herbert', 'US'), (2, 'Jane Austen', 'UK'), (3, 'Octavia Butler', 'US'),
+      (4, 'Ursula Le Guin', 'US'), (5, 'Stanislaw Lem', 'PL');
+    INSERT INTO books (id, title, author_id, year, pages) VALUES
+      (1, 'Dune', 1, 1965, 612), (2, 'Emma', 2, 1815, 474), (3, 'Persuasion', 2, 1817, 249),
+      (4, 'Kindred', 3, 1979, 287), (5, 'Parable of the Sower', 3, 1993, 345), (6, 'Dawn', 3, 1987, 345),
+      (7, 'The Dispossessed', 4, 1974, 387), (8, 'The Left Hand of Darkness', 4, 1969, 304);
+    INSERT INTO members (id, name, joined) VALUES
+      (1, 'Ana', '2025-11-02'), (2, 'Ben', '2025-12-14'), (3, 'Chloe', '2026-01-03'),
+      (4, 'Dev', '2026-01-20'), (5, 'Eli', '2026-02-11'), (6, 'Fay', '2026-03-01');
+    INSERT INTO loans (id, book_id, member_id, loaned_on, returned_on) VALUES
+      (1, 1, 1, '2026-01-05', '2026-01-20'),
+      (2, 2, 1, '2026-01-07', '2026-01-25'),
+      (3, 1, 2, '2026-02-01', '2026-02-10'),
+      (4, 4, 2, '2026-02-03', NULL),
+      (5, 5, 3, '2026-02-05', '2026-02-18'),
+      (6, 1, 3, '2026-03-01', NULL),
+      (7, 7, 3, '2026-03-02', '2026-03-15'),
+      (8, 4, 4, '2026-03-04', '2026-03-30'),
+      (9, 5, 4, '2026-03-10', NULL),
+      (10, 4, 1, '2026-03-12', '2026-03-28'),
+      (11, 8, 1, '2026-04-01', NULL),
+      (12, 2, 3, '2026-04-02', '2026-04-20');
+  sql: |
+    -- Library Reports. Write each query under its heading, then press Run SQL.
+    -- Questions 1 to 7 are reports (SELECT). Question 8 uses a transaction. Question 9 uses an index.
+
+    -- Q1. Every book with its author's name, A-Z by title (8 rows)
+
+
+    -- Q2. Books published after 1980 with more than 300 pages: title, year, pages (2 rows)
+
+
+    -- Q3. Each author with the number of books they wrote, including authors with none (5 rows)
+
+
+    -- Q4. Books on loan right now: title, borrower name, loaned_on, oldest loan first (4 rows)
+
+
+    -- Q5. Members who have never borrowed anything (2 rows)
+
+
+    -- Q6. The 3 most borrowed books with how many times, ties broken by title (3 rows)
+
+
+    -- Q7. Members with at least 2 loans: name, loans, still_out; most loans first, then by name (4 rows)
+
+
+    -- Q8. In ONE transaction add member Gus (joined 2026-04-09) and a loan of Emma (book 2) on 2026-04-10,
+    --     show that Gus has 1 loan, then ROLLBACK and show that Gus no longer exists
+
+
+    -- Q9. Create an index on loans(member_id), then show the query plan for: SELECT * FROM loans WHERE member_id = 1
+
+
+---
+import Callout from '../../components/Callout.astro';
+
+## The brief
+A small community library keeps its records in a SQLite database: **authors**, their **books**, the **members**, and the **loans** (who borrowed which book and when, with `returned_on` empty while the book is still out). The librarian has nine questions. Your job is to answer each with one SQL query, in the editor below.
+
+<Callout kind="concept" title="How to work">Read the schema under the editor (the setup script). Take the questions in order and press <strong>Run SQL</strong> after each one. The number of rows to expect is in each question, and the requirements below list the exact answers so you can check yourself. Every Run starts from fresh data, so you cannot break anything.</Callout>
+
+## The data
+- `authors(id, name, country)`
+- `books(id, title, author_id, year, pages)`, where `author_id` points at `authors`
+- `members(id, name, joined)`
+- `loans(id, book_id, member_id, loaned_on, returned_on)`, where `returned_on` is `NULL` until the book comes back
+
+Dates are text in the form `2026-03-04`, which sorts correctly.
+
+## What you are practising
+- `JOIN` and `LEFT JOIN`, and `COUNT(column)` versus `COUNT(*)`.
+- `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY` with tie-breaks, and `LIMIT`.
+- Finding what is missing with `LEFT JOIN ... IS NULL`.
+- A transaction with `ROLLBACK`, and an index checked with `EXPLAIN QUERY PLAN`.
+
+## Tips
+- Build each query in small steps: first the join with `SELECT *`, then the columns, then the filter, then the grouping.
+- A condition such as `returned_on IS NULL` is true (1) or false (0) in SQLite, so adding them up counts them.
+- For Q8, remember that a `SELECT` inside a transaction sees your own pending changes.
