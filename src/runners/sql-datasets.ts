@@ -40,3 +40,29 @@ INSERT INTO sales (id, region, product, units, unit_price, discount) VALUES
   (10, 'East', 'Gizmo', 1, 31.00, 0.10),
   (11, 'West', 'Widget', 8, 2.60, NULL),
   (12, 'West', 'Gadget', 2, 12.50, 0.15);`;
+
+export const SHOP_SETUP = `CREATE TABLE customers (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  city TEXT NOT NULL
+);
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(id),
+  item TEXT NOT NULL,
+  amount INTEGER NOT NULL
+);
+INSERT INTO customers (id, name, city) VALUES
+  (1, 'Ana', 'Lisbon'),
+  (2, 'Ben', 'Oslo'),
+  (3, 'Chloe', 'Lisbon'),
+  (4, 'Dev', 'Pune'),
+  (5, 'Eli', 'Oslo');
+INSERT INTO orders (id, customer_id, item, amount) VALUES
+  (1, 1, 'Lamp', 40),
+  (2, 1, 'Desk', 120),
+  (3, 2, 'Chair', 85),
+  (4, 3, 'Lamp', 40),
+  (5, 3, 'Rug', 60),
+  (6, 3, 'Shelf', 75),
+  (7, 4, 'Desk', 120);`;

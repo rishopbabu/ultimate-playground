@@ -63,6 +63,7 @@ export const manifests: VisualManifest[] = [
   { id: 'dependencies', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick a request to a FastAPI app with dependencies and see which functions ran in what order, and the reply.' },
   { id: 'select-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose columns, a filter, a sort order and a limit for a SELECT on a books table, and see the SQL and the rows it returns.' },
   { id: 'group-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose how to group a sales table and which summary to compute, and see each group, its rows and its value, plus which groups HAVING removes.' },
+  { id: 'join-builder', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Choose INNER or LEFT JOIN, where to put a filter and what to output for customers and their orders, and see the SQL and the result rows, including the customer with no orders.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

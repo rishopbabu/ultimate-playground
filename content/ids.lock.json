@@ -171,5 +171,6 @@
   "fastapi-dependencies": "/learn/backend-fastapi/fastapi-dependencies",
   "fastapi-library-api": "/projects/fastapi-library-api",
   "sql-select-where": "/learn/backend-sql/sql-select-where",
-  "sql-aggregates-group-by": "/learn/backend-sql/sql-aggregates-group-by"
+  "sql-aggregates-group-by": "/learn/backend-sql/sql-aggregates-group-by",
+  "sql-joins": "/learn/backend-sql/sql-joins"
 }

@@ -1,0 +1,51 @@
+lesson: sql-joins
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "customers has 5 rows and one customer has no orders. orders has 7 rows. How many rows does an INNER JOIN on customer_id return?"
+    options:
+      - { id: a, text: "7, one per order", correct: true }
+      - { id: b, text: "5", why: "The result has one row per matching order, not per customer." }
+      - { id: c, text: "8", why: "That is what a LEFT JOIN returns, which keeps the customer without orders." }
+    explanation: "Each order matches exactly one customer; the customer with no orders has no match."
+  - id: q2
+    type: single
+    prompt: "Which join keeps customers who have no orders?"
+    options:
+      - { id: a, text: "customers LEFT JOIN orders", correct: true }
+      - { id: b, text: "customers INNER JOIN orders", why: "INNER keeps only matched rows." }
+      - { id: c, text: "customers JOIN orders", why: "A plain JOIN is an INNER JOIN." }
+    explanation: "LEFT JOIN keeps every row of the left table; unmatched ones get NULLs."
+  - id: q3
+    type: single
+    prompt: "How do you list only the customers who have never ordered?"
+    options:
+      - { id: a, text: "LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL", correct: true }
+      - { id: b, text: "INNER JOIN orders ... WHERE o.id IS NULL", why: "An INNER join has already thrown those customers away." }
+      - { id: c, text: "LEFT JOIN ... WHERE o.id = NULL", why: "= NULL never matches; use IS NULL." }
+    explanation: "Unmatched rows have NULL in the order columns."
+  - id: q4
+    type: single
+    prompt: "After customers LEFT JOIN orders, what do COUNT(*) and COUNT(o.id) give for a customer with no orders?"
+    options:
+      - { id: a, text: "COUNT(*) is 1 and COUNT(o.id) is 0", correct: true }
+      - { id: b, text: "Both are 0", why: "COUNT(*) counts the one blank row the LEFT JOIN produced." }
+      - { id: c, text: "Both are 1", why: "COUNT(o.id) skips NULL." }
+    explanation: "Count a column from the right table to count real matches."
+  - id: q5
+    type: single
+    prompt: "You write FROM customers, orders with no join condition. 5 customers, 7 orders. What happens?"
+    options:
+      - { id: a, text: "You get 35 rows: every customer paired with every order", correct: true }
+      - { id: b, text: "An error, because ON is missing", why: "It is allowed; it is just almost never what you want." }
+      - { id: c, text: "7 rows", why: "Without a condition nothing links the rows." }
+    explanation: "5 times 7 is 35."
+  - id: q6
+    type: single
+    prompt: "With a LEFT JOIN, why can WHERE o.amount > 50 drop customers who have no orders?"
+    options:
+      - { id: a, text: "Their amount is NULL, and NULL > 50 is not true, so WHERE removes the row", correct: true }
+      - { id: b, text: "LEFT JOIN does not allow WHERE", why: "WHERE is allowed; it just runs after the join." }
+      - { id: c, text: "They are filtered out by ON", why: "The filter is in WHERE here, which runs after the join." }
+    explanation: "Put the filter in ON to keep unmatched customers."

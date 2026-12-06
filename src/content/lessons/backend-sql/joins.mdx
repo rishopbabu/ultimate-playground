@@ -1,0 +1,89 @@
+---
+id: sql-joins
+title: "SQL: Combining Tables with JOIN"
+track: backend-sql
+level: L2
+module: sql
+order: 3
+estMinutes: 22
+prerequisites: [sql-aggregates-group-by]
+tags: [sql, sqlite, join, inner-join, left-join, foreign-key, "null"]
+runner: sql
+status: preview
+visuals: [join-builder]
+playables: [sql-playground]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import SqlPlayground from '../../../islands/SqlPlayground';
+import { SHOP_SETUP } from '../../../runners/sql-datasets';
+
+## What is it?
+Real databases split data into several tables so each fact is stored once. A shop keeps **customers** in one table and **orders** in another; each order stores only the `customer_id` of who placed it. That column is a **foreign key**: it points at a row in another table. A **JOIN** puts the two tables back together for a query:
+
+```sql
+SELECT c.name, o.item, o.amount
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+ORDER BY c.id, o.id;
+```
+
+`c` and `o` are short **aliases** for the tables. The `ON` condition says which rows belong together: an order matches the customer whose `id` equals its `customer_id`.
+
+<Callout kind="concept">Two stacks of index cards: one card per customer, one per order. A join takes each customer card and clips it to every order card that names that customer. An INNER join discards customers with no orders; a LEFT join keeps them, clipped to a blank card.</Callout>
+
+## Why do we need it?
+Storing the customer's name and city on every order would repeat it hundreds of times, and changing a city would mean editing hundreds of rows. Splitting the data keeps it consistent, and joins let you ask questions across the pieces: "which customer bought a Desk?", "how much has each city spent?". Every real backend, including the FastAPI apps in this track, depends on this.
+
+## How does it work?
+1. **`FROM a JOIN b ON condition`** pairs each row of `a` with the rows of `b` that satisfy the condition. `JOIN` on its own means `INNER JOIN`.
+2. **An INNER JOIN keeps only matches.** In the sample data there are 5 customers and 7 orders. The inner join returns 7 rows, one per order, and **Eli, who has no orders, is missing**.
+3. **A LEFT JOIN keeps every row from the left table.** Customers with no matching order appear once, with `NULL` in the order columns. The left join returns 8 rows: the 7 orders plus one row for Eli.
+4. **Find the missing ones:** `LEFT JOIN ... WHERE o.id IS NULL` lists customers without orders. In the sample data that is just Eli.
+5. **Use aliases and qualify columns:** write `c.name` and `o.amount`. If both tables have an `id` column, an unqualified `id` is ambiguous and SQLite stops with an error.
+6. **A join multiplies:** a customer with 3 orders appears 3 times. That is why aggregates over joins need care.
+7. **`COUNT(*)` versus `COUNT(o.id)` after a LEFT JOIN:** for Eli, `COUNT(*)` is 1 (the one blank row) but `COUNT(o.id)` is 0 (it skips the NULL). To count orders per customer, count a column of the right table.
+8. **Where you put a filter matters with LEFT JOIN.** A condition in `WHERE o.amount > 50` is evaluated after the join, and `NULL > 50` is not true, so Eli is dropped and the LEFT JOIN behaves like an INNER one. The same condition inside `ON` filters which orders match, so Eli stays.
+9. **Never forget the `ON`.** Without a join condition every customer pairs with every order: 5 × 7 = 35 rows, almost all meaningless.
+10. **Joins combine with everything you know:** `WHERE`, `GROUP BY`, aggregates and `ORDER BY` all work on the joined rows.
+
+## See it
+<Visual id="join-builder" />
+
+## Real-world examples
+- **Everyday:** a school: students in one list, class enrolments in another. Joining them gives each student's classes, and a LEFT join also lists students who have not enrolled anywhere.
+- **Mini code:** `SELECT c.city, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city;` gives Lisbon 335, Oslo 85, Pune 120.
+- **Production:** an order page joins orders, customers, products and addresses; "users who never logged in" is a LEFT JOIN with `IS NULL`.
+
+## Play with it
+Run the examples. Compare the INNER and LEFT results. Then run the "Forgot the ON" example and count the rows. In the "Per customer" example, change `COUNT(o.id)` to `COUNT(*)` and watch Eli's number.
+
+<SqlPlayground client:visible id="sql-join-see" setup={SHOP_SETUP} initial={"SELECT c.name, o.item, o.amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nORDER BY c.id, o.id;"} presets={[{"label":"INNER JOIN","sql":"SELECT c.name, o.item, o.amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nORDER BY c.id, o.id;"},{"label":"LEFT JOIN","sql":"SELECT c.name, o.item, o.amount\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nORDER BY c.id, o.id;"},{"label":"No orders","sql":"SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;"},{"label":"Per customer","sql":"SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.amount), 0) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id\nORDER BY c.id;"},{"label":"Forgot the ON","sql":"SELECT COUNT(*) AS rows_returned\nFROM customers, orders;"}]} />
+
+## Try it
+Write a query for each question.
+
+1. The name and item for every order placed by a customer in Lisbon.
+2. The total amount spent in each city (only cities with orders).
+3. Every customer's name with how many orders they placed, including customers with none.
+
+<SqlPlayground client:visible id="sql-join-try" setup={SHOP_SETUP} initial={"-- 1. Name and item for orders by Lisbon customers\n\n-- 2. Total amount per city\n\n-- 3. Every customer with their number of orders\n"} />
+
+## Common mistakes
+- Forgetting the `ON` condition and getting every combination (a "cross join").
+- Using an INNER JOIN when you also need the rows with no match.
+- Counting with `COUNT(*)` after a LEFT JOIN and getting 1 for customers with no orders.
+- Putting a right-table filter in `WHERE` of a LEFT JOIN and silently losing the unmatched rows.
+- Selecting an unqualified `id` that exists in both tables.
+
+## Interview angle
+Be able to explain INNER versus LEFT JOIN with a small example, say what happens to unmatched rows, and write "customers with no orders" using a LEFT JOIN and `IS NULL`. Know why a filter in `WHERE` can undo a LEFT JOIN, and why a join can multiply rows and distort sums or counts. Follow-ups: RIGHT and FULL joins, self-joins, `EXISTS` versus `JOIN`, and why foreign keys and indexes on join columns matter.
+
+## Recap
+- A foreign key links a row to a row in another table; a JOIN follows that link.
+- `INNER JOIN` keeps only matching rows; `LEFT JOIN` also keeps unmatched left rows, with NULLs.
+- Always write the `ON` condition and qualify column names with aliases.
+- After a LEFT JOIN, count a right-table column, not `COUNT(*)`.
+- A right-table filter belongs in `ON` if you want to keep unmatched rows.
+
+## Quiz
