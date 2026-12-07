@@ -1,0 +1,80 @@
+---
+id: fastapi-jwt-auth
+title: "FastAPI: Login Tokens (JWT) and Protected Routes"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 6
+estMinutes: 25
+prerequisites: [fastapi-password-hashing, fastapi-dependencies]
+tags: [fastapi, security, jwt, authentication, authorization, bearer, tokens]
+runner: fastapi
+status: preview
+visuals: [jwt-lab]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+After a user proves who they are with a password, you do not want them to send the password with every request. Instead the server hands back a **token**, and the client shows that token on each later request. A **JSON Web Token (JWT)** is a popular kind: three parts joined by dots, `header.payload.signature`.
+
+- The **payload** holds **claims**: facts such as who the user is (`sub`), their `role` and when the token expires (`exp`).
+- The **signature** is computed from the header and payload with a **secret** that only the server knows.
+
+The client sends it in a header: `Authorization: Bearer <token>`. The server checks the signature and expiry, and then trusts the claims without looking anything up.
+
+<Callout kind="concept">A concert wristband. The gate checks your ticket once (the password) and hands you a wristband (the token). Staff only look at the wristband from then on: the colour tells them where you may go, and a tamper-proof seal (the signature) shows it has not been altered. Wristbands expire at the end of the night.</Callout>
+
+## Why do we need it?
+Sending a password with every request would expose it again and again, and checking it (a slow, deliberate hash) on every request would be expensive. A signed token lets the server check a request in microseconds, with no database lookup, and lets several servers share the same login. Almost every modern API login uses tokens like this.
+
+## How does it work?
+1. **Login:** the client sends username and password. The server checks the password hash (as in the last lesson) and, if it matches, creates a token with `jwt.encode(claims, SECRET, algorithm="HS256")`.
+2. **Claims:** `sub` (subject, the user), `role`, `iat` (issued at) and `exp` (expires at) are numbers of seconds since 1970. An expiry is essential: a stolen token must not work forever.
+3. **Send it:** the client puts `Authorization: Bearer <token>` on every request. In the explorer you type that line into the Headers box.
+4. **Check it:** a dependency uses `HTTPBearer` to read the header, then `jwt.decode(token, SECRET, algorithms=["HS256"])`. It verifies the signature, then the expiry, and returns the claims.
+5. **Always pass `algorithms=[...]`** to `decode`, so an attacker cannot choose a weaker algorithm in the header.
+6. **No token or a bad one is 401** (in this FastAPI version `HTTPBearer` answers a missing header with `401 {"detail": "Not authenticated"}`). Add `WWW-Authenticate: Bearer` so clients know how to authenticate.
+7. **Catch the expiry first.** `ExpiredSignatureError` is a kind of `InvalidTokenError`, so catch it before the general one if you want a different message.
+8. **Authentication is not authorization.** A valid token proves who you are (401 otherwise). Whether you may do something is a separate check, such as `role == "admin"`, answered with **403** (logged in, not allowed).
+9. **The payload is not secret.** It is only base64-encoded: anyone holding the token can read it. Never put passwords or private data in it.
+10. **Cheating fails.** If you edit the payload (change `role` to `admin`) without the secret, the signature no longer matches and the server answers `Signature verification failed`. Try it in the visual. Only someone who knows the secret can mint tokens, so the secret must be long, random and kept out of the code.
+11. **Tokens are hard to revoke.** A signed token is valid until it expires, which is why access tokens are short-lived (minutes). Longer-lived "refresh tokens", logout lists and similar ideas are for a later lesson.
+
+## See it
+<Visual id="jwt-lab" />
+
+## Real-world examples
+- **Everyday:** a hotel key card. The door does not call reception; it checks the card is genuine and has not expired.
+- **Mini code:** `jwt.decode(token, SECRET, algorithms=["HS256"])` returns the claims, or raises `ExpiredSignatureError` or `InvalidSignatureError`.
+- **Production:** mobile apps and single-page apps log in once, keep the token and send it with every call. Gateways and many services verify the same token without contacting a login service.
+
+## Play with it
+Take the three tokens apart in the visual. Edit the payload and watch the verdict. Then tick "Re-sign it": why does it work, and why can only the server do that? Try "a different secret". Which of the two routes accepts the admin token and which accepts only a plain user token?
+
+## Try it
+Run the app and send the presets in order: log in as `ana` and as `ben`, call `/me` with no token, with a valid, expired, tampered and garbage token, and `/admin` as a user and as an admin. To use a token you got from `/login`, copy it into the Headers box as `Authorization: Bearer <token>`. Then add `POST /refresh`: it needs a valid token and returns a new one for the same user and role with a fresh 15 minutes. It should answer 401 for an expired token.
+
+<FastApiPlayground client:visible id="fastapi-jwt-auth" initial={"import micropip\nawait micropip.install([\"pyjwt\", \"argon2-cffi\"])\n\nimport jwt, time\nfrom argon2 import PasswordHasher\nfrom argon2.exceptions import VerifyMismatchError\nfrom fastapi import FastAPI, Depends, HTTPException\nfrom fastapi.security import HTTPBearer, HTTPAuthorizationCredentials\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# In a real app this is a long random value read from an environment variable, never written in code.\n# (PyJWT warns about HS256 keys shorter than 32 bytes. This one has 42.)\nSECRET = \"dev-only-secret-change-me-0123456789abcdef\"\nALGORITHM = \"HS256\"\nTOKEN_MINUTES = 15\n\nph = PasswordHasher(time_cost=1, memory_cost=8192, parallelism=1)  # weak demo settings, see the passwords lesson\nUSERS = {\n    \"ana\": {\"hash\": ph.hash(\"sunshine1\"), \"role\": \"user\"},\n    \"ben\": {\"hash\": ph.hash(\"correct-horse-staple\"), \"role\": \"admin\"},\n}\nbearer = HTTPBearer()\n\n\nclass Login(BaseModel):\n    username: str\n    password: str\n\n\ndef create_token(username: str, role: str) -> str:\n    now = int(time.time())\n    claims = {\"sub\": username, \"role\": role, \"iat\": now, \"exp\": now + TOKEN_MINUTES * 60}\n    return jwt.encode(claims, SECRET, algorithm=ALGORITHM)\n\n\n@app.post(\"/login\")\ndef login(body: Login):\n    user = USERS.get(body.username)\n    try:\n        if user is None:\n            raise VerifyMismatchError()\n        ph.verify(user[\"hash\"], body.password)\n    except VerifyMismatchError:\n        raise HTTPException(status_code=401, detail=\"Wrong username or password\")\n    return {\"access_token\": create_token(body.username, user[\"role\"]), \"token_type\": \"bearer\"}\n\n\ndef current_user(creds: HTTPAuthorizationCredentials = Depends(bearer)):\n    try:\n        return jwt.decode(creds.credentials, SECRET, algorithms=[ALGORITHM])\n    except jwt.ExpiredSignatureError:  # must come first: it is a kind of InvalidTokenError\n        raise HTTPException(status_code=401, detail=\"Token expired\", headers={\"WWW-Authenticate\": \"Bearer\"})\n    except jwt.InvalidTokenError:\n        raise HTTPException(status_code=401, detail=\"Invalid token\", headers={\"WWW-Authenticate\": \"Bearer\"})\n\n\ndef require_admin(claims: dict = Depends(current_user)):\n    if claims.get(\"role\") != \"admin\":\n        raise HTTPException(status_code=403, detail=\"Admins only\")\n    return claims\n\n\n@app.get(\"/me\")\ndef me(claims: dict = Depends(current_user)):\n    return {\"user\": claims[\"sub\"], \"role\": claims[\"role\"]}\n\n\n@app.get(\"/admin\")\ndef admin_area(claims: dict = Depends(require_admin)):\n    return {\"hello\": claims[\"sub\"]}\n\n\n# TODO: add  POST /refresh  that needs a valid token (use Depends(current_user)) and returns a NEW token\n# for the same user and role, with a fresh 15 minutes: {\"access_token\": ..., \"token_type\": \"bearer\"}.\n"} presets={[{"label": "Login as ana", "method": "POST", "path": "/login", "body": "{\"username\": \"ana\", \"password\": \"sunshine1\"}", "headers": ""}, {"label": "Login as ben (admin)", "method": "POST", "path": "/login", "body": "{\"username\": \"ben\", \"password\": \"correct-horse-staple\"}", "headers": ""}, {"label": "Login with a wrong password", "method": "POST", "path": "/login", "body": "{\"username\": \"ana\", \"password\": \"nope-nope\"}", "headers": ""}, {"label": "/me with no token", "method": "GET", "path": "/me", "body": "", "headers": ""}, {"label": "/me with a valid token (ana)", "method": "GET", "path": "/me", "body": "", "headers": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1MDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.gYG6g_gLNdONqUPbupfCpailuLF_c9cXULbKRUDZrzk"}, {"label": "/me with an expired token", "method": "GET", "path": "/me", "body": "", "headers": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoidXNlciIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMTAwfQ.GQ5cjpM_2EC4ynBalLanER3ReKsLTc2AjucCcbwQg5o"}, {"label": "/me with a tampered token", "method": "GET", "path": "/me", "body": "", "headers": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTAwMDAwMDAsImV4cCI6NDEwMjQ0NDgwMH0.gYG6g_gLNdONqUPbupfCpailuLF_c9cXULbKRUDZrzk"}, {"label": "/me with garbage", "method": "GET", "path": "/me", "body": "", "headers": "Authorization: Bearer not-a-token"}, {"label": "/admin as ana (user)", "method": "GET", "path": "/admin", "body": "", "headers": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1MDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.gYG6g_gLNdONqUPbupfCpailuLF_c9cXULbKRUDZrzk"}, {"label": "/admin as ben (admin)", "method": "GET", "path": "/admin", "body": "", "headers": "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiZW4iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTAwMDAwMDAsImV4cCI6NDEwMjQ0NDgwMH0.pIXkNMdcMXkP8Kc7frd11HRZKzc5i0_GXIJW_FEfIjQ"}]} />
+
+## Common mistakes
+- Forgetting `algorithms=[...]` when decoding.
+- Putting secrets or personal data in the payload (it is readable by anyone).
+- A short or guessable secret, or one committed to the code repository.
+- Tokens with no expiry, or very long ones.
+- Answering 403 for a missing or invalid token (it should be 401) or 401 for "not allowed" (it should be 403).
+- Trusting a role from the client instead of from a verified token.
+
+## Interview angle
+Explain the three parts of a JWT and what the signature guarantees (integrity, not secrecy). Describe the login flow: verify password, issue a short-lived signed token, verify it on each request. Know 401 versus 403, why `exp` matters, why the payload is readable, symmetric (HS256) versus asymmetric (RS256) signing, and why you must fix the allowed algorithms. Follow-ups: refresh tokens, revocation, where to store a token in a browser (and the trade-offs of cookies against local storage), and sessions versus tokens.
+
+## Recap
+- A JWT is `header.payload.signature`; the signature uses a server-only secret, so edits are detected.
+- Login verifies the password and returns a short-lived token; later requests send `Authorization: Bearer <token>`.
+- A dependency decodes the token with fixed `algorithms`, turning bad tokens into 401.
+- Role checks give 403: valid identity, not allowed.
+- The payload is readable by anyone, so keep it free of secrets, and keep the signing secret long and private.
+
+## Quiz

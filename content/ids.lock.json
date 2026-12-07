@@ -178,5 +178,6 @@
   "sql-transactions": "/learn/backend-sql/sql-transactions",
   "sql-from-python": "/learn/backend-sql/sql-from-python",
   "sql-library-reports": "/projects/sql-library-reports",
-  "fastapi-password-hashing": "/learn/backend-fastapi/fastapi-password-hashing"
+  "fastapi-password-hashing": "/learn/backend-fastapi/fastapi-password-hashing",
+  "fastapi-jwt-auth": "/learn/backend-fastapi/fastapi-jwt-auth"
 }

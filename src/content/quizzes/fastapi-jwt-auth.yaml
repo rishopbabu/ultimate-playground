@@ -1,0 +1,51 @@
+lesson: fastapi-jwt-auth
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does the signature of a JWT protect?"
+    options:
+      - { id: a, text: "Integrity: any change to the header or payload is detected", correct: true }
+      - { id: b, text: "Secrecy: nobody can read the payload", why: "The payload is only base64-encoded; anyone can read it." }
+      - { id: c, text: "Nothing, it is decoration", why: "It is what stops forged tokens." }
+    explanation: "Signed is not encrypted."
+  - id: q2
+    type: single
+    prompt: "A client changes role from user to admin in the payload but cannot re-sign it. What happens?"
+    options:
+      - { id: a, text: "The signature no longer matches and the server rejects the token with 401", correct: true }
+      - { id: b, text: "The server accepts it, because the payload is what counts", why: "The signature is checked first." }
+      - { id: c, text: "The server returns 403", why: "The token is invalid, so it is a 401 before roles are even checked." }
+    explanation: "Only someone who knows the secret can produce a matching signature."
+  - id: q3
+    type: single
+    prompt: "A valid user token calls the admin-only route. Which reply is right?"
+    options:
+      - { id: a, text: "403: the identity is fine but the role is not allowed", correct: true }
+      - { id: b, text: "401: the token is invalid", why: "The token is perfectly valid." }
+      - { id: c, text: "200, because logged-in users may see everything", why: "That would make the role check pointless." }
+    explanation: "401 means who are you; 403 means you may not."
+  - id: q4
+    type: single
+    prompt: "Why must jwt.decode be given algorithms=[\"HS256\"]?"
+    options:
+      - { id: a, text: "So the token's own header cannot pick a weaker or different algorithm", correct: true }
+      - { id: b, text: "Because decode is faster that way", why: "It is about safety, not speed." }
+      - { id: c, text: "Because FastAPI requires it", why: "FastAPI is not involved." }
+    explanation: "The server decides what it accepts."
+  - id: q5
+    type: single
+    prompt: "Why do access tokens carry an exp (expiry) claim?"
+    options:
+      - { id: a, text: "A stolen token should stop working after a while, since a signed token cannot simply be recalled", correct: true }
+      - { id: b, text: "To make the token shorter", why: "It makes it longer." }
+      - { id: c, text: "Because the signature would be invalid without it", why: "The signature does not require any claim." }
+    explanation: "Short lives limit the damage of a leak."
+  - id: q6
+    type: single
+    prompt: "Which should NOT go in a JWT payload?"
+    options:
+      - { id: a, text: "The user's password", correct: true }
+      - { id: b, text: "The user id", why: "That is the standard sub claim." }
+      - { id: c, text: "The expiry time", why: "That is the exp claim." }
+    explanation: "Anyone who holds the token can read the payload."

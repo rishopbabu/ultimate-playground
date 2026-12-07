@@ -1,0 +1,17 @@
+{
+  "source": "Tokens produced by PyJWT 2.15.1 (HS256) running in the browser; the secret has 42 bytes so PyJWT gives no key-length warning",
+  "secret": "dev-only-secret-change-me-0123456789abcdef",
+  "wrongSecret": "another-secret-another-secret-another-secret",
+  "now": 1760000000,
+  "tokens": {
+    "ok": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoidXNlciIsImlhdCI6MTc1MDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.gYG6g_gLNdONqUPbupfCpailuLF_c9cXULbKRUDZrzk",
+    "expired": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoidXNlciIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwMTAwfQ.GQ5cjpM_2EC4ynBalLanER3ReKsLTc2AjucCcbwQg5o",
+    "admin": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiZW4iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTAwMDAwMDAsImV4cCI6NDEwMjQ0NDgwMH0.pIXkNMdcMXkP8Kc7frd11HRZKzc5i0_GXIJW_FEfIjQ"
+  },
+  "pyjwt": {
+    "ok": { "ok": { "sub": "ana", "role": "user", "iat": 1750000000, "exp": 4102444800 } },
+    "expired": { "error": "ExpiredSignatureError: Signature has expired" },
+    "admin": { "ok": { "sub": "ben", "role": "admin", "iat": 1750000000, "exp": 4102444800 } },
+    "wrongSecret": { "error": "InvalidSignatureError: Signature verification failed" }
+  }
+}
