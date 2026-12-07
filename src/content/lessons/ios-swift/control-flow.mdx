@@ -1,0 +1,123 @@
+---
+id: swift-control-flow
+title: "Swift: Making Decisions and Repeating Things"
+track: ios-swift
+level: L1
+module: swift-foundations
+order: 7
+estMinutes: 22
+prerequisites: [swift-collections]
+tags: [swift, if, switch, for, while, guard, break, continue, loops, control-flow]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Up to now every program ran its lines once, from top to bottom. **Control flow** lets a program do two much more powerful things:
+
+- **Decide**: run some lines only *if* something is true (`if`, `switch`, `guard`).
+- **Repeat**: run some lines again and again (`for`, `while`, `repeat`).
+
+<SwiftRun id="flow/if-else" caption="One decision, three sample temperatures" />
+
+(The program above tries three temperatures so you can watch every branch run. If we had written one fixed number, Swift would notice that only one branch could ever run, and warn you about it.)
+
+<Callout kind="concept">A road network. A decision is a junction with signs: "if the road ahead is closed, turn left, otherwise carry on". A loop is a roundabout: you go around as many times as you need, and leave at the exit when you are done.</Callout>
+
+## Why do we need it?
+Real programs respond to things: a password is right or wrong, a basket is empty or full, there are 3 messages or 3,000. Without decisions a program could only ever do one fixed thing. Without loops you would have to write the same line 3,000 times. Control flow is what turns a list of instructions into something that behaves.
+
+## How does it work?
+**Deciding**
+1. **`if`, `else if`, `else`.** The condition must be a yes/no (`Bool`) and the lines belong in curly braces `{ }`, which Swift always requires. Swift checks from the top and runs the **first** branch whose condition is true, then skips the rest.
+2. **Order matters.** If you test `score >= 50` before `score >= 80`, a score of 85 is caught by the first test and prints *Pass*; the *Distinction* branch can never run. Put the most specific test first.
+3. **`switch`** compares one value against several **cases**. It is neater than a long chain of `if`s. Only the matching case runs: Swift does not "fall through" into the next one as some languages do. Put several values in one case with commas (`case "Saturday", "Sunday":`).
+4. **A `switch` must cover every possibility.** Either list all the cases or add a `default` that catches the rest. If you forget, the compiler refuses: *switch must be exhaustive*, with the note *add a default clause*. This stops you from forgetting a case.
+5. **Cases can be clever.** They can match **ranges** (`case 80..<90:`), **tuples** with `_` as a "don't care" wildcard (`case (_, 0):` means "anything, then 0"), and add a condition with `where`, binding values to names as they match (`case let (x, y) where x == y:`).
+6. **`guard`: check early, leave early.** `guard let number = Int(text) else { ... }` says "this must be true to carry on; if not, do this and leave". The `else` block has to leave the current scope (with `continue`, `break`, `return` or `throw`); the compiler checks this: *'guard' body must not fall through*. It keeps the main path of your code short and flat.
+
+**Repeating**
+7. **`for item in collection`** runs the lines once for every item. It works on arrays, ranges (`1...3`, `0..<3`), strings and dictionaries (sort the keys for a steady order). Use `_` when you do not need the value (`for _ in 1...2`).
+8. **Position and item together.** `for (position, name) in queue.enumerated()` gives the number (starting at 0) as well as the item.
+9. **Steps and filters.** `stride(from: 0, to: 10, by: 3)` counts 0, 3, 6, 9 (it stops before 10), and `through:` includes the end value. `(1...4).reversed()` counts down. Add `where n % 3 == 0` to the `for` line to run only for the items that pass a test.
+10. **`while`** repeats **as long as** a condition is true, checking *before* each round: `while countdown > 0 { ... }`. **`repeat { ... } while condition`** checks *after*, so it always runs at least once.
+11. **`break` and `continue`.** `continue` skips the rest of this round and moves on to the next; `break` leaves the loop completely. In nested loops you can **label** the outer loop (`outer: for ...`) and write `break outer` to leave both at once.
+12. **Beware endless loops.** If the condition can never become false (you forgot `countdown -= 1`), the program never ends. A deliberate `while true` is fine when something inside uses `break` to leave.
+13. **Loops inside loops.** The inner loop runs completely for every round of the outer one: a 3-by-3 multiplication table is nine lines of output from a few lines of code.
+
+## See it
+Choose a variation. Two of them are rejected by the compiler (a non-exhaustive `switch` and a `guard` that does not leave); read what it says.
+
+<SwiftCases title="Decisions and loops" items={[
+  { id: 'flow/if-chain-order', label: 'Order of tests' },
+  { id: 'flow/switch-basic', label: 'switch' },
+  { id: 'flow/switch-no-fallthrough', label: 'No fall-through' },
+  { id: 'flow/switch-not-exhaustive', label: 'A switch that misses cases' },
+  { id: 'flow/switch-ranges', label: 'switch with ranges' },
+  { id: 'flow/switch-tuple', label: 'switch with tuples' },
+  { id: 'flow/switch-where', label: 'switch with where' },
+  { id: 'flow/for-array', label: 'for over an array' },
+  { id: 'flow/for-range', label: 'for over ranges' },
+  { id: 'flow/for-enumerated', label: 'for with positions' },
+  { id: 'flow/for-stride', label: 'Steps and counting down' },
+  { id: 'flow/for-where', label: 'for with where' },
+  { id: 'flow/while-loop', label: 'while' },
+  { id: 'flow/repeat-while', label: 'repeat-while' },
+  { id: 'flow/break-continue', label: 'break and continue' },
+  { id: 'flow/labeled', label: 'Leaving two loops' },
+  { id: 'flow/guard-in-loop', label: 'guard in a loop' },
+  { id: 'flow/guard-must-exit', label: 'A guard that does not leave' },
+  { id: 'flow/infinite-guard', label: 'A deliberate endless loop' },
+  { id: 'flow/nested-loops', label: 'A multiplication table' },
+]} />
+
+## Real-world examples
+- **Everyday:** a recipe step "stir until the sauce thickens" is a `while`; "for each guest, set a place" is a `for`; "if it rains take an umbrella, otherwise sunglasses" is an `if`.
+- **Mini code:** `for item in basket { total += item.price }` adds up a basket, and `guard let age = Int(text) else { return }` rejects text that is not a number.
+- **Production:** a photo app loops over thousands of images to build thumbnails, skips ones that failed to load (`continue`), and uses `switch` on the type of each file to decide how to handle it.
+
+## Play with it
+Which branch handles each of the three scores? (Look at the order of the tests.)
+
+<SwiftRun id="flow/if-chain-order" caption="Predict three lines" />
+
+And how does this loop decide what to print? Which numbers appear, and why does it stop at 7?
+
+<SwiftRun id="flow/break-continue" caption="Skip and stop" />
+
+## Try it
+Write the classic **FizzBuzz**: for every number from 1 to 15, print `Fizz` if it divides by 3, `Buzz` if it divides by 5, `FizzBuzz` if it divides by both, and the number itself otherwise. A `for` loop and a `switch` on the two remainders makes a tidy answer.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="flow/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Testing a general condition before a specific one, so the specific branch never runs.
+- Forgetting a `default` in a `switch` (the compiler stops you, which is a good thing).
+- An endless loop because the counter is never changed.
+- Off-by-one errors: `1...3` includes 3, `0..<3` does not.
+- Using `continue` or `break` and forgetting which one leaves the loop completely.
+- A `guard` whose `else` block does not leave the scope.
+
+## Interview angle
+FizzBuzz is a famous warm-up: be able to write it with `if` and with `switch` on a tuple. Know the difference between `while` and `repeat-while` (check before versus after), `break` versus `continue`, why Swift's `switch` must be exhaustive and does not fall through, and what `guard` is for (early exit, flatter code). A common follow-up is to flatten nested `if`s with `guard`, and to explain labelled `break` for leaving nested loops.
+
+## Recap
+- `if`/`else if`/`else` runs the first branch whose condition is true; put specific tests first.
+- `switch` matches values, ranges, tuples and `where` conditions, must be exhaustive and never falls through.
+- `guard` checks a requirement early and must leave the scope when it fails.
+- `for` loops go through arrays, ranges and dictionaries; `while` checks first, `repeat-while` last.
+- `continue` skips to the next round, `break` leaves the loop, and a label lets you leave nested loops.
+
+Official reference: the chapter "Control Flow" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/).
+
+## Quiz

@@ -1,0 +1,6 @@
+main.swift:2:7: error: cannot use mutating member on immutable value: 'fixed' is a 'let' constant
+1 | let fixed = [1, 2, 3]
+  | `- note: change 'let' to 'var' to make it mutable
+2 | fixed.append(4)
+  |       `- error: cannot use mutating member on immutable value: 'fixed' is a 'let' constant
+3 | print(fixed)

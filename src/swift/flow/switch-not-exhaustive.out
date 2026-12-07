@@ -1,0 +1,8 @@
+main.swift:3:1: error: switch must be exhaustive
+1 | let number = 3
+2 | 
+3 | switch number {
+  | |- error: switch must be exhaustive
+  | `- note: add a default clause
+4 | case 1:
+5 |     print("one")

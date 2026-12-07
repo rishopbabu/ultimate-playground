@@ -1,0 +1,67 @@
+lesson: swift-strings
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does \"café\".count return, given that the word is stored using 5 bytes?"
+    options:
+      - { id: a, text: "4: count counts characters as a person sees them", correct: true }
+      - { id: b, text: "5: it counts bytes", why: "count is about characters, not storage bytes." }
+      - { id: c, text: "3", why: "The word has four letters, including the é." }
+    explanation: "The recorded run printed 4 for count and 5 for utf8.count."
+  - id: q2
+    type: single
+    prompt: "Why does print(word[2]) not compile for a String called word?"
+    options:
+      - { id: a, text: "Strings cannot be indexed with a plain number; use a String.Index such as word.index(word.startIndex, offsetBy: 2)", correct: true }
+      - { id: b, text: "word is too short", why: "The length is not the problem; the kind of index is." }
+      - { id: c, text: "Strings are always empty", why: "A string can hold any text." }
+    explanation: "Characters vary in size, so Swift asks you to say how to walk to the position."
+  - id: q3
+    type: single
+    prompt: "What does \"Swift is Fun\".hasSuffix(\"fun\") return?"
+    options:
+      - { id: a, text: "false, because the capital F makes it different", correct: true }
+      - { id: b, text: "true, because it ends with the word fun", why: "Searching is case-sensitive." }
+      - { id: c, text: "An error", why: "hasSuffix works on any string." }
+    explanation: "Use lowercased() first if you want to ignore capitals."
+  - id: q4
+    type: single
+    prompt: "What is the type of sentence.prefix(5)?"
+    options:
+      - { id: a, text: "Substring: a view of part of the original string", correct: true }
+      - { id: b, text: "String", why: "It is a Substring until you wrap it in String(...)." }
+      - { id: c, text: "Character", why: "A Character is a single symbol." }
+    explanation: "The recorded run printed Substring, and String after converting."
+  - id: q5
+    type: single
+    prompt: "How many characters does the single flag emoji 🇨🇦 count as?"
+    options:
+      - { id: a, text: "1", correct: true }
+      - { id: b, text: "2, because a flag is made of two letters", why: "Swift counts what a person sees as one symbol." }
+      - { id: c, text: "4", why: "That would be bytes, not characters." }
+    explanation: "A flag or a family emoji is one Character even though it is stored as several pieces."
+  - id: q6
+    type: single
+    prompt: "What does print(\"Zebra\" < \"apple\") show?"
+    options:
+      - { id: a, text: "true, because capital letters come before lowercase ones in Unicode order", correct: true }
+      - { id: b, text: "false, because Z is after a in the alphabet", why: "Comparison follows Unicode order, not dictionary order." }
+      - { id: c, text: "An error", why: "Strings can be compared with <." }
+    explanation: "Lowercase both strings first for a dictionary-style comparison."
+  - id: q7
+    type: single
+    prompt: "Which is the correct way to write a Windows path without doubling every backslash?"
+    options:
+      - { id: a, text: "A raw string: #\"C:\\Users\\Ada\\notes\"#", correct: true }
+      - { id: b, text: "A multi-line string with triple quotes", why: "Triple quotes are for several lines; backslashes still need escaping." }
+      - { id: c, text: "Single quotes", why: "Swift uses double quotes for strings." }
+    explanation: "The recorded run printed the path exactly as typed."
+  - id: q8
+    type: single
+    prompt: "var word = \"Swift\" then word.removeLast(). What is word?"
+    options:
+      - { id: a, text: "Swif", correct: true }
+      - { id: b, text: "wift", why: "removeLast takes the last character off the end." }
+      - { id: c, text: "Swift", why: "The string is changed by the call." }
+    explanation: "In the recorded example, \"Swift rocks!\" became \"Swift rocks\"."

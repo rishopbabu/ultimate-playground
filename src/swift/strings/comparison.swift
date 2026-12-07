@@ -1,0 +1,5 @@
+print("swift" == "swift")
+print("swift" == "Swift")
+print("apple" < "banana")
+print("Zebra" < "apple")
+print("é" == "e\u{301}")

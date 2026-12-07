@@ -1,0 +1,4 @@
+main.swift:1:13: error: heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional
+1 | let mixed = [1, "two", 3.0]
+  |             `- error: heterogeneous collection literal could only be inferred to '[Any]'; add explicit type annotation if this is intentional
+2 | print(mixed.count)

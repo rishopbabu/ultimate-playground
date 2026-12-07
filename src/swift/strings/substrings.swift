@@ -1,0 +1,10 @@
+let sentence = "Hello, world"
+let start = sentence.prefix(5)
+print(start)
+print(type(of: start))
+let owned = String(start)
+print(type(of: owned))
+let tail = sentence.suffix(5)
+print(tail)
+let parts = sentence.split(separator: ",")
+print(parts.count)

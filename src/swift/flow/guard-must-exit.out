@@ -1,0 +1,7 @@
+main.swift:4:5: error: 'guard' body must not fall through, consider using a 'return' or 'throw' to exit the scope
+2 |     guard let number = Int(text) else {
+3 |         print("not a number:", text)
+4 |     }
+  |     `- error: 'guard' body must not fall through, consider using a 'return' or 'throw' to exit the scope
+5 |     print(number * 2)
+6 | }

@@ -1,0 +1,112 @@
+---
+id: swift-basic-operators
+title: "Swift: Operators"
+track: ios-swift
+level: L1
+module: swift-foundations
+order: 4
+estMinutes: 18
+prerequisites: [swift-basic-types]
+tags: [swift, operators, arithmetic, comparison, ternary, logical, ranges, precedence]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+An **operator** is a small symbol that does a job with one, two or three values (called **operands**). You already know several from school: `+`, `-`, `*`, `/`. Swift has the same ones, plus a few more for comparing values, combining yes/no answers and describing ranges of numbers.
+
+- **Unary** operators work on one value: the minus in `-3`.
+- **Binary** operators sit between two values: `10 + 3`.
+- The **ternary** operator takes three: `condition ? this : that`.
+
+<SwiftRun id="operators/arithmetic" caption="The basic arithmetic operators" />
+
+<Callout kind="concept">Operators are the verbs of a program: they make values do something. A sentence like "price times quantity, then compare with my budget" turns straight into code: <code>price * quantity &lt;= budget</code>.</Callout>
+
+## Why do we need it?
+Almost every useful program calculates something (a total, an average), decides something (is this person old enough?) or checks a range (is this score a pass?). Operators are how you write those calculations and decisions in a single readable line. Knowing exactly what each one does, including the awkward cases, saves you from bugs such as a discount that is never applied or an average that comes out as a whole number.
+
+## How does it work?
+1. **`=` means "store", `==` means "are these equal?"** Mixing them up is a classic mistake. Swift protects you: writing `if a = b` is rejected with *use of '=' in a boolean context, did you mean '=='?*.
+2. **Arithmetic:** `+`, `-`, `*`, `/`. As you saw in the types lesson, dividing two `Int`s drops the remainder (`10 / 3` is `3`), while `10.0 / 3` gives `3.3333333333333335`. `+` also joins two strings: `"Hello, " + "world"`.
+3. **Remainder `%`:** what is left after dividing. `10 % 3` is `1`. With negative numbers the answer takes the sign of the left-hand number: `-9 % 4` is `-1`, but `9 % -4` is `1`.
+4. **Unary minus** flips the sign: `-three` is `-3`, and `-(-3)` is `3`.
+5. **Compound assignment** combines a calculation with a store: `score += 5` means `score = score + 5`. There is one for each operator: `-=`, `*=`, `/=`, `%=`, and `+=` works on strings too.
+6. **Precedence:** like in maths, `*`, `/` and `%` happen before `+` and `-`. So `2 + 3 * 4` is `14`, not `20`. Operators at the same level work left to right: `10 - 4 - 3` is `3`, and `20 / 4 * 2` is `10`. **Brackets** always win: `(2 + 3) * 4` is `20`. When in doubt, add brackets: they also help the next person read your code.
+7. **Comparison operators** give a `Bool`: `==`, `!=`, `<`, `>`, `<=`, `>=`. They work on numbers and on strings. Strings compare character by character and capitals count as different: `"apple" == "Apple"` is `false`, and `3 == 3.0` is `true`.
+8. **Tuples compare left to right.** `(1, "zebra") < (2, "apple")` is `true` because `1 < 2` settles it; only if the first parts are equal does Swift look at the next ones.
+9. **The ternary operator** picks between two values: `hasHeader ? 50 : 20` gives `50` when `hasHeader` is `true` and `20` otherwise. It is a compact `if`/`else` for simple choices. If you find yourself nesting them, use a normal `if` instead.
+10. **Logical operators** combine yes/no values: `!` (not), `&&` (and: both must be true) and `||` (or: at least one). Use brackets to make mixed conditions clear: `hasTicket && (hasPassport || isVIP)`.
+11. **Range operators** describe a run of numbers. `1...5` is a **closed range**: it includes both ends (1, 2, 3, 4, 5). `1..<5` is a **half-open range**: it stops *before* the last number (1, 2, 3, 4). Ranges are ideal for "is this value between…" checks and for loops, which are the topic of a later lesson.
+12. **Dividing by zero.** For whole numbers, Swift stops the program with *Division by zero*. For `Double`s there is no crash: `1.0 / 0.0` is `inf` (infinity), `-1.0 / 0.0` is `-inf`, and `0.0 / 0.0` is `nan` ("not a number").
+
+## See it
+Pick a variation and compare it with your prediction. The last three are about what Swift refuses to do for you.
+
+<SwiftCases title="What does each operator do?" items={[
+  { id: 'operators/arithmetic', label: 'Arithmetic' },
+  { id: 'operators/remainder-negative', label: 'Remainder and negatives' },
+  { id: 'operators/compound', label: 'Compound assignment' },
+  { id: 'operators/precedence', label: 'Precedence' },
+  { id: 'operators/comparison', label: 'Comparison' },
+  { id: 'operators/tuple-comparison', label: 'Comparing tuples' },
+  { id: 'operators/ternary', label: 'The ternary operator' },
+  { id: 'operators/logical', label: 'And, or, not' },
+  { id: 'operators/ranges', label: 'Ranges' },
+  { id: 'operators/float-division-zero', label: 'Decimals divided by zero' },
+  { id: 'operators/division-by-zero', label: 'Whole numbers divided by zero' },
+  { id: 'operators/assignment-no-value', label: '= instead of ==' },
+]} />
+
+## Real-world examples
+- **Everyday:** a restaurant bill. Price times quantity, add them up, compare with your budget, divide by the number of friends, and the leftover pennies are the remainder.
+- **Mini code:** `let isAdult = age >= 18` and `let total = price * quantity`: one line each, and both read like the sentences they replace.
+- **Production:** shops apply rules such as "free delivery if the basket is over 50 *or* the customer is a member". That is a comparison and `||`. Age bands in a form (13 to 19, 20 to 29) are ranges.
+
+## Play with it
+Predict the five results, remembering the precedence rules, then reveal them:
+
+<SwiftRun id="operators/precedence" caption="Which operator goes first?" />
+
+And one with the ternary operator. What is `rowHeight`?
+
+<SwiftRun id="operators/ternary" caption="Pick one of two" />
+
+## Try it
+A cinema charges 6 for children under 13, seniors aged 65 or more, and students, and 10 for everyone else. Write a program that decides the price for `age = 70` and `isStudent = false` using comparison, `||` and the ternary operator, then prints whether the age is in the range `13...19`.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="operators/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Writing `=` when you mean `==` in a condition. Swift catches it, but read the message.
+- Expecting `1 / 2` to be `0.5`. With whole numbers it is `0`; write `1.0 / 2`.
+- Forgetting precedence: `2 + 3 * 4` is not `20`.
+- Comparing strings with different capitals and expecting them to match.
+- Nesting ternary operators until nobody can read them.
+- Dividing a whole number by zero. Check the divisor first.
+
+<SwiftRun id="operators/integer-literal-division" caption="The classic: half is zero" />
+
+## Interview angle
+Typical questions: "what does `%` give for negative numbers?" (the sign follows the left side), "what is the difference between `1...5` and `1..<5`?" (closed includes 5; half-open stops before it), "what is `10 - 4 - 3`?" (left to right, so `3`), and "when would you use a ternary instead of an `if`?" (a simple choice between two values, never nested). Interviewers also like the divide-by-zero contrast: whole numbers stop the program; decimals give `inf` or `nan`.
+
+## Recap
+- Operators are symbols that act on values: unary, binary and the one ternary `? :`.
+- `=` stores; `==` compares. `/` on whole numbers drops the remainder; `%` gives it.
+- `*`, `/`, `%` go before `+`, `-`; same level is left to right; brackets override.
+- Comparisons give `Bool`; `&&`, `||` and `!` combine them. Ranges: `a...b` includes `b`, `a..<b` does not.
+- Whole-number division by zero stops the program; decimal division gives `inf` or `nan`.
+
+Official reference: the chapter "Basic Operators" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/).
+
+## Quiz

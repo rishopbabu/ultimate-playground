@@ -1,0 +1,7 @@
+main.swift:3:6: error: use of '=' in a boolean context, did you mean '=='?
+1 | var a = 1
+2 | var b = 2
+3 | if a = b {
+  |      `- error: use of '=' in a boolean context, did you mean '=='?
+4 |     print("equal")
+5 | }

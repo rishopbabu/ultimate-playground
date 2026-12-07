@@ -1,0 +1,113 @@
+---
+id: swift-strings
+title: "Swift: Strings and Characters"
+track: ios-swift
+level: L1
+module: swift-foundations
+order: 5
+estMinutes: 20
+prerequisites: [swift-basic-operators]
+tags: [swift, String, Character, unicode, substring, multiline, index]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+A **string** is a piece of text: a name, a message, a whole poem. In Swift the type is `String`, and each visible symbol in it (a letter, a digit, an accented letter, an emoji) is a **`Character`**.
+
+<SwiftRun id="strings/literals" caption="Text, quotes, tabs and new lines" />
+
+<Callout kind="concept">A string is a necklace of beads. Each bead is one character as a person sees it. Because beads come in different sizes (a plain <code>e</code>, an <code>é</code> made of two pieces, a family emoji made of several), you cannot ask for "bead number 3" by simply counting bytes. Swift gives you proper tools for walking along the necklace instead.</Callout>
+
+## Why do we need it?
+Nearly everything an app shows is text: names, messages, search queries, error messages. People write in many languages and use emoji, so a text type has to cope with all of them correctly. Swift's `String` was designed for that: it counts characters the way a human does, compares text the way a human expects, and refuses shortcuts (such as `word[2]`) that would break for some languages.
+
+## How does it work?
+1. **Literals.** Text in double quotes: `"A short line"`. The empty string is `""` and `isEmpty` tells you if a string has nothing in it. A string of spaces is *not* empty.
+2. **Special characters** use a backslash: `\n` (new line), `\t` (tab), `\"` (a quote mark), `\\` (a backslash), and `\u{1F600}` for any character by its Unicode number (a 😀 here).
+3. **Multi-line text** goes between triple quotes `"""`. The closing `"""` decides how much indentation to ignore, so your code can be tidy while the text is not shifted.
+4. **Joining.** `+` joins two strings, `+=` adds to a variable string, and `\( )` puts any value inside a string. The first example joined "Ada" and "Lovelace" with a space.
+5. **Counting.** `count` is the number of characters a person would count. `"café".count` is `4`, but its UTF-8 storage is 5 bytes. A flag emoji (🇨🇦) and a family emoji (👨‍👩‍👧) each count as **one** character.
+6. **Changing case and searching.** `uppercased()`, `lowercased()`, `hasPrefix("…")`, `hasSuffix("…")` and `contains("…")` all return a new answer without changing the original. They are case-sensitive: `"Swift is Fun".hasSuffix("fun")` is `false`.
+7. **No number indexes.** `word[2]` does not compile: *cannot subscript String with an Int, use a String.Index instead*. Swift makes you say what you mean: `word[word.startIndex]` is the first character, `word.index(word.startIndex, offsetBy: 2)` is a position two steps along, and `word.index(before: word.endIndex)` is the last one.
+8. **Inserting and removing** work with those positions: `insert("!", at: word.endIndex)`, `removeLast()`, `removeAll()`. The string must be a `var`.
+9. **Substrings.** `prefix(5)` and `suffix(5)` give a **`Substring`**: a view of part of the original. Wrap it in `String(...)` when you want to keep or store it. `split(separator: ",")` breaks a string into pieces, and `joined(separator: " ")` glues an array of strings back together.
+10. **Looping over characters.** A `for letter in "Hey"` loop visits each character in order (loops are covered in a coming lesson).
+11. **Comparing.** `==` is exact: `"swift" == "Swift"` is `false`. `<` compares by Unicode order, so a capital letter comes before a lowercase one: `"Zebra" < "apple"` is `true`. Characters that *look* the same compare equal even if built differently: `"é"` equals `"e"` followed by an accent (`"e\u{301}"`).
+12. **Raw strings.** Put `#` before and after the quotes (`#"C:\Users\Ada"#`) and backslashes are treated as ordinary characters, which is handy for file paths.
+
+## See it
+Choose a variation. The "refused" one is the most important: it shows Swift protecting you from a mistake.
+
+<SwiftCases title="What can I do with a string?" items={[
+  { id: 'strings/combine', label: 'Joining text' },
+  { id: 'strings/count-and-empty', label: 'Counting and empty' },
+  { id: 'strings/case-and-search', label: 'Case and searching' },
+  { id: 'strings/no-int-index', label: 'word[2] is refused' },
+  { id: 'strings/string-index', label: 'Positions that work' },
+  { id: 'strings/insert-remove', label: 'Insert and remove' },
+  { id: 'strings/substrings', label: 'Substrings' },
+  { id: 'strings/join-and-split', label: 'Split and join' },
+  { id: 'strings/characters', label: 'Characters and emoji' },
+  { id: 'strings/comparison', label: 'Comparing' },
+  { id: 'strings/multiline', label: 'Several lines' },
+  { id: 'strings/raw-string', label: 'Raw strings' },
+  { id: 'strings/unicode-escape', label: 'Characters by number' },
+]} />
+
+## Real-world examples
+- **Everyday:** a name badge at a conference. The text can be long or short, in any alphabet; the badge printer must treat "José" or "李" as the right number of letters.
+- **Mini code:** `print(name.uppercased())` to shout a heading, or `email.hasSuffix("@school.edu")` to check where an address belongs.
+- **Production:** a search box lowercases what you type before comparing it, and a form that says "at most 100 characters" should count characters the way a person would, not bytes, so an accent or an emoji is not counted several times.
+
+## Play with it
+Predict the output, especially the counts:
+
+<SwiftRun id="strings/characters" caption="How many characters?" />
+
+Then guess: which of these comparisons are `true`?
+
+<SwiftRun id="strings/comparison" caption="Predict five answers" />
+
+## Try it
+Given `let name = "grace hopper"`, write a program that prints:
+
+1. The name in capital letters.
+2. How many characters it has (the space counts).
+3. Its first character.
+4. How many words it has.
+5. The first word with a capital first letter (`Grace`).
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="strings/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Trying to read a character with a number (`word[2]`). Use a `String.Index`.
+- Forgetting that comparison and searching are case-sensitive.
+- Using a `let` string and then trying to insert into it. It must be a `var`.
+- Keeping a `Substring` for a long time instead of converting it with `String(...)`.
+- Assuming one character is one byte, which is false for accents and emoji.
+- Building text with many `+` signs where `\( )` is clearer.
+
+## Interview angle
+Be ready to explain why Swift strings cannot be indexed with integers (characters vary in size, so finding the n-th one needs a walk, and Swift makes that cost visible), what a `Character` is (what a person sees as one symbol), and the difference between `String` and `Substring`. A classic exercise is reversing a string or counting vowels, which is a one-liner with `String(word.reversed())` and a loop. Also know that comparing is case-sensitive and that `count` is not constant-time for strings.
+
+## Recap
+- A `String` is text; each element is a `Character` as a person sees it, so emoji and accents count as one.
+- Use `\( )` to insert values, `+` to join, `"""` for several lines and `#"…"#` for raw text.
+- Strings are indexed with `String.Index`, never with a plain number.
+- `prefix`, `suffix` and `split` give pieces (`Substring`); wrap them in `String(...)` to keep them.
+- Comparison and searching are exact and case-sensitive.
+
+Official reference: the chapter "Strings and Characters" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/stringsandcharacters/).
+
+## Quiz

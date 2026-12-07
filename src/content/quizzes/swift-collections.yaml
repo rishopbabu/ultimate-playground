@@ -1,0 +1,67 @@
+lesson: swift-collections
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "In let primes = [2, 3, 5, 7, 11], what is primes[0]?"
+    options:
+      - { id: a, text: "2, because counting starts at zero", correct: true }
+      - { id: b, text: "3", why: "Positions start at 0, so the first item is at position 0." }
+      - { id: c, text: "11", why: "That is the last item, at position 4." }
+    explanation: "The recorded run printed 2 for primes[0] and 11 for primes[4]."
+  - id: q2
+    type: single
+    prompt: "What happens with let numbers = [10, 20, 30] and print(numbers[5])?"
+    options:
+      - { id: a, text: "The program stops with Index out of range", correct: true }
+      - { id: b, text: "It prints nil", why: "Array positions do not return nil; a bad position stops the program." }
+      - { id: c, text: "It prints 0", why: "Swift does not invent a value." }
+    explanation: "Compare with a dictionary lookup, which safely returns an optional."
+  - id: q3
+    type: single
+    prompt: "A set is built from [\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"]. How many items does it hold?"
+    options:
+      - { id: a, text: "3, because a set keeps only different values", correct: true }
+      - { id: b, text: "6", why: "That is the array's count; a set removes duplicates." }
+      - { id: c, text: "1", why: "There are three different values." }
+    explanation: "The recorded run printed 6 for the array and 3 for the set."
+  - id: q3b
+    type: single
+    prompt: "Why should you not rely on the order in which a Set or Dictionary prints its items?"
+    options:
+      - { id: a, text: "They have no defined order, and it can differ from one run of the program to the next", correct: true }
+      - { id: b, text: "They always print in alphabetical order", why: "They do not; sort them yourself with sorted()." }
+      - { id: c, text: "They always print in the order you added the items", why: "That is true for arrays, not for sets or dictionaries." }
+    explanation: "Four runs of one test program printed four different orders."
+  - id: q4
+    type: single
+    prompt: "ages is [\"Ada\": 36]. What does print(String(describing: ages[\"Linus\"])) show?"
+    options:
+      - { id: a, text: "nil, because the key does not exist", correct: true }
+      - { id: b, text: "0", why: "A missing key gives nothing (nil), not zero." }
+      - { id: c, text: "An error that stops the program", why: "A normal lookup is safe; only forcing it with ! would stop the program." }
+    explanation: "The recorded run printed nil. Use ?? 0 if you want a fallback number."
+  - id: q5
+    type: single
+    prompt: "Which way of opening an optional is risky if the box might be empty?"
+    options:
+      - { id: a, text: "Force-unwrapping with !, which stops the program if the optional is nil", correct: true }
+      - { id: b, text: "if let", why: "if let runs only when there is a value." }
+      - { id: c, text: "The ?? operator", why: "?? gives a fallback value when the optional is empty." }
+    explanation: "The recorded run stopped with: Unexpectedly found nil while unwrapping an Optional value."
+  - id: q6
+    type: single
+    prompt: "What does var copy = original, then copy.append(4) do to original (an array of 1, 2, 3)?"
+    options:
+      - { id: a, text: "Nothing: arrays are copied, so original is still [1, 2, 3]", correct: true }
+      - { id: b, text: "It becomes [1, 2, 3, 4] too", why: "That would be shared; Swift arrays are copied when assigned." }
+      - { id: c, text: "It is an error", why: "The code is valid." }
+    explanation: "The recorded run printed [1, 2, 3] and [1, 2, 3, 4]."
+  - id: q7
+    type: single
+    prompt: "counts[word, default: 0] += 1 is used when counting words. What does default: 0 do?"
+    options:
+      - { id: a, text: "Starts a word that has not been seen yet at 0, so the += 1 can work", correct: true }
+      - { id: b, text: "Sets every count to zero at the end", why: "It only applies to keys that are missing." }
+      - { id: c, text: "Makes the dictionary ignore repeated words", why: "It does the opposite: it makes counting repeats easy." }
+    explanation: "In the recorded run, the appeared 3 times and and twice."

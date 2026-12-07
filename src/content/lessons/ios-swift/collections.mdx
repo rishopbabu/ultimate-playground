@@ -1,0 +1,123 @@
+---
+id: swift-collections
+title: "Swift: Arrays, Sets and Dictionaries"
+track: ios-swift
+level: L1
+module: swift-foundations
+order: 6
+estMinutes: 25
+prerequisites: [swift-strings]
+tags: [swift, array, set, dictionary, collections, optionals, subscripts]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+So far each name held one value. A **collection** holds many values under one name. Swift has three main kinds, and picking the right one is half the job:
+
+- **Array**: an ordered list. The same value may appear many times. `[2, 3, 5, 7, 11]`
+- **Set**: a bag of *different* values with no order. Adding something already inside changes nothing.
+- **Dictionary**: a lookup table. You give a **key** and get back the **value** stored under it. `["Ireland": "Dublin"]`
+
+<SwiftRun id="collections/array-basics" caption="An array, its size and two of its items" />
+
+<Callout kind="concept">An array is a shopping list: the order matters and you can write "milk" twice. A set is a stamp collection where you only keep one of each stamp, and nobody cares in which order. A dictionary is a phone book: you look up a name and get a number.</Callout>
+
+## Why do we need it?
+Real programs deal with lists of things: messages in a chat, products in a basket, contacts in a phone. You need a single name for the whole group, a way to add and remove items, and a way to find one quickly. Each collection is fast at a different job: an array keeps order, a set answers "is this in the group?" instantly and removes duplicates, and a dictionary finds a value by name without searching through everything.
+
+## How does it work?
+**Arrays**
+1. **Create one** with square brackets: `let primes = [2, 3, 5, 7, 11]`. Swift works out it is an array of `Int` (`[Int]`). An empty one needs its type: `let nothing: [Int] = []`.
+2. **Count from zero.** The first item is at position `0`: `primes[0]` is `2` and `primes[4]` is `11`. `count` is how many items, `isEmpty` tells you if there are none.
+3. **Change it (it must be a `var`).** `append` adds to the end, `insert(_, at:)` puts one in a chosen place, `remove(at:)` takes one out *and gives it back*, `removeLast()` drops the last one, `+=` adds several, and `list[0] = "cheese"` replaces one.
+4. **Positions must exist.** Asking for an item that is not there, such as `numbers[5]` in a three-item array, stops the program with *Index out of range*.
+5. **A `let` array cannot change**, just like any constant (the compiler says so and suggests `var`). And an array holds **one kind** of thing: `[1, "two", 3.0]` is refused unless you say it is a list of "anything".
+6. **Handy tools:** `sorted()` (smallest first), `sorted(by: >)` (largest first), `contains(88)`, and for the biggest and smallest `max()` and `min()` (these give optionals, because an empty array has no biggest item; the example uses `!` to open them). A slice like `scores[1...2]` takes part of an array.
+7. **Arrays are copied, not shared.** After `var copy = original`, adding to `copy` leaves `original` alone.
+
+**Maybe there is no answer: optionals**
+8. Some questions might have *no* answer: the first item of an empty array, a key that is not in a dictionary, or turning the text `"forty-two"` into a number. Swift does not invent a value: it returns an **optional**, a box that either holds a value or holds `nil` ("nothing"). Its type is written with a question mark: `Int?`. Printed, it looks like `Optional(42)` or `nil`. (`String(describing:)` is the tidy way to print one.)
+9. **Opening the box** safely: `if let number = phoneBook[name] { ... }` runs only when there is something inside, and `??` supplies a fallback: `ages["Linus"] ?? 0`. The exclamation mark `!` forces it open, which is fine only when you are certain: if it is empty, the program stops with *Unexpectedly found nil while unwrapping an Optional value*. A later lesson is entirely about optionals.
+
+**Sets**
+10. **Unique and unordered.** `Set` throws away duplicates: six votes from three people leave 3 different names. `insert`, `remove` and `contains` work as you would guess, and inserting something already there changes nothing. Because a set has no order, *do not rely on the order it prints in*: in a test, four runs of the same program printed four different orders. Sort it (`sorted()`) when you need a stable list.
+11. **Set maths.** `union` (everything in either), `intersection` (in both), `subtracting` (in the first but not the second), `symmetricDifference` (in exactly one), plus `isSubset(of:)` and `isDisjoint(with:)`.
+
+**Dictionaries**
+12. **Look up by key.** `capitals["France"]` gives the value, as an optional (`Optional("Paris")` or `nil`), because the key may not exist. Assign to add or change: `capitals["Spain"] = "Madrid"`. Assign `nil` to remove: `capitals["France"] = nil`. `updateValue` changes a value and returns the old one, and `removeValue(forKey:)` removes and returns it.
+13. **Counting trick.** `counts[word, default: 0] += 1` starts missing keys at zero, which makes counting how often things appear a four-line job. Dictionaries have no order either: sort the keys before listing them.
+14. **Collections can nest:** an array of arrays is a grid, `grid[1][2]` is row 1, column 2.
+
+## See it
+Pick a variation. Watch the three "refused or stopped" ones, and notice how `Optional(...)` and `nil` appear when a value might be missing.
+
+<SwiftCases title="Working with collections" items={[
+  { id: 'collections/array-modify', label: 'Changing an array' },
+  { id: 'collections/array-useful', label: 'Sorting and searching' },
+  { id: 'collections/array-out-of-range', label: 'Position out of range' },
+  { id: 'collections/array-let', label: 'A let array' },
+  { id: 'collections/array-mixed', label: 'Mixed kinds' },
+  { id: 'collections/array-copy', label: 'Arrays are copied' },
+  { id: 'collections/array-first-last', label: 'Might be empty' },
+  { id: 'collections/set-basics', label: 'A set' },
+  { id: 'collections/set-duplicates', label: 'Removing duplicates' },
+  { id: 'collections/set-operations', label: 'Set maths' },
+  { id: 'collections/dict-basics', label: 'A dictionary' },
+  { id: 'collections/dict-missing', label: 'A key that is missing' },
+  { id: 'collections/dict-if-let', label: 'Opening an optional safely' },
+  { id: 'collections/dict-count-words', label: 'Counting words' },
+  { id: 'collections/dict-loop', label: 'Going through a dictionary' },
+  { id: 'collections/optional-force-crash', label: 'Forcing an empty optional' },
+]} />
+
+## Real-world examples
+- **Everyday:** a to-do list is an array (order matters), the set of tags on a photo is a set (no repeats), and your phone's contacts are like a dictionary from name to number.
+- **Mini code:** `let uniqueVisitors = Set(allVisits)` removes repeats in one line, and `prices["coffee"] ?? 0` looks up a price with a safe fallback.
+- **Production:** a music app keeps a playlist as an array (order matters), the genres of a song as a set, and a dictionary from song ID to song for instant lookup. Searching an array of a million songs for one ID is slow; a dictionary finds it at once.
+
+## Play with it
+Predict, then reveal. First: how many items does each set contain at each step?
+
+<SwiftRun id="collections/set-basics" caption="Counting a set" />
+
+And what does this print for each lookup? (Remember: a lookup might find nothing.)
+
+<SwiftRun id="collections/dict-missing" caption="Maybe a value, maybe nothing" />
+
+## Try it
+Six people voted for their favourite dish: `["pizza", "tacos", "pizza", "sushi", "tacos", "pizza"]`. Write a program that builds a dictionary of how many votes each dish got, then prints the sorted list of dishes, the votes for pizza, the votes for salad (nobody voted: print 0), and how many different dishes were chosen.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="collections/collection-try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Using an index that does not exist (off by one: the last position is `count - 1`).
+- Trying to change a `let` collection.
+- Forgetting that a dictionary lookup (and `first`, `last`, `Int("...")`) gives an optional and using the result as if it were a plain value.
+- Using `!` on an optional that might be empty: it stops the program.
+- Printing a set or dictionary and expecting a stable order.
+- Choosing an array when you really need unique items (a set) or lookup by name (a dictionary).
+
+## Interview angle
+Expect "array vs set vs dictionary: when would you use each?" (order and duplicates; uniqueness and fast "contains"; lookup by key). Know that arrays and dictionaries are **value types**: assigning copies them. Typical exercises: remove duplicates (`Set`), count word frequencies (dictionary with `default: 0`), find the intersection of two lists (`Set.intersection`) and two-sum with a dictionary. Be ready to explain optionals briefly: why `dict[key]` returns an optional, and the three ways to open it (`if let`, `??`, `!`) and why `!` is risky.
+
+## Recap
+- Array: ordered, repeats allowed, counted from 0. Set: unique, unordered. Dictionary: key-to-value lookup.
+- Collections must be `var` to change, hold one kind of thing, and are copied when assigned.
+- A bad position stops the program; sets and dictionaries have no stable order, so sort before printing.
+- Things that might be missing come back as optionals: open them with `if let`, `??` or (carefully) `!`.
+- `counts[key, default: 0] += 1` is the standard counting trick.
+
+Official reference: the chapter "Collection Types" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/), and the optionals section of "The Basics".
+
+## Quiz

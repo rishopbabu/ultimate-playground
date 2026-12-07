@@ -186,5 +186,9 @@
   "fastapi-testing-database": "/learn/backend-fastapi/fastapi-testing-database",
   "swift-first-program": "/learn/ios-swift/swift-first-program",
   "swift-constants-variables": "/learn/ios-swift/swift-constants-variables",
-  "swift-basic-types": "/learn/ios-swift/swift-basic-types"
+  "swift-basic-types": "/learn/ios-swift/swift-basic-types",
+  "swift-basic-operators": "/learn/ios-swift/swift-basic-operators",
+  "swift-strings": "/learn/ios-swift/swift-strings",
+  "swift-collections": "/learn/ios-swift/swift-collections",
+  "swift-control-flow": "/learn/ios-swift/swift-control-flow"
 }

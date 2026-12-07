@@ -1,0 +1,67 @@
+lesson: swift-control-flow
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "A program tests if score >= 50 first, then else if score >= 80. What does it print for a score of 85?"
+    options:
+      - { id: a, text: "Pass: the first test already matched, so the second is skipped", correct: true }
+      - { id: b, text: "Distinction", why: "Only the first matching branch runs, and 85 matches the first test." }
+      - { id: c, text: "Both Pass and Distinction", why: "Only one branch of an if chain runs." }
+    explanation: "Put the most specific test (>= 80) first."
+  - id: q2
+    type: single
+    prompt: "What does Swift do when a switch on an Int does not have a default and does not list every possible number?"
+    options:
+      - { id: a, text: "The compiler refuses: switch must be exhaustive", correct: true }
+      - { id: b, text: "It runs and ignores unmatched values", why: "Swift insists every possibility is handled." }
+      - { id: c, text: "It picks the closest case", why: "It does not guess." }
+    explanation: "The message suggested: add a default clause."
+  - id: q3
+    type: single
+    prompt: "In a switch, case \"b\" matches. Does Swift also run the next case?"
+    options:
+      - { id: a, text: "No: only the matching case runs (no fall-through)", correct: true }
+      - { id: b, text: "Yes, until it reaches a break", why: "That is how some other languages work, not Swift." }
+      - { id: c, text: "Yes, but only if the next case also matches", why: "Each switch runs just one case." }
+    explanation: "The recorded run printed just: second."
+  - id: q4
+    type: single
+    prompt: "Which numbers does for n in 1...10 where n % 3 == 0 print?"
+    options:
+      - { id: a, text: "3, 6 and 9", correct: true }
+      - { id: b, text: "1, 2 and 3", why: "The where clause only lets through multiples of 3." }
+      - { id: c, text: "3, 6, 9 and 12", why: "The range stops at 10." }
+    explanation: "The recorded run printed 3, 6, 9."
+  - id: q5
+    type: single
+    prompt: "What is the difference between while and repeat-while?"
+    options:
+      - { id: a, text: "while checks its condition before each round; repeat-while checks after, so it runs at least once", correct: true }
+      - { id: b, text: "repeat-while can never end", why: "Both end when their condition fails." }
+      - { id: c, text: "There is no difference", why: "A false condition makes while run zero times and repeat-while run once." }
+    explanation: "In the recorded run, the repeat loop ran three times and the plain while loop never ran."
+  - id: q6
+    type: single
+    prompt: "In a loop, what does continue do?"
+    options:
+      - { id: a, text: "Skips the rest of this round and goes on to the next one", correct: true }
+      - { id: b, text: "Leaves the loop completely", why: "That is break." }
+      - { id: c, text: "Restarts the whole program", why: "It only affects the current loop." }
+    explanation: "With continue for even numbers and break after 7, the loop printed 1, 3, 5, 7."
+  - id: q7
+    type: single
+    prompt: "What must the else block of a guard statement do?"
+    options:
+      - { id: a, text: "Leave the current scope, for example with continue, break, return or throw", correct: true }
+      - { id: b, text: "Print a message", why: "Printing is optional; leaving is required." }
+      - { id: c, text: "Nothing: it can fall through", why: "The compiler says: 'guard' body must not fall through." }
+    explanation: "That rule is what makes guard safe: after it, you know the condition held."
+  - id: q8
+    type: single
+    prompt: "What does stride(from: 0, to: 10, by: 3) produce?"
+    options:
+      - { id: a, text: "0, 3, 6, 9", correct: true }
+      - { id: b, text: "0, 3, 6, 9, 12", why: "It stops before reaching 10." }
+      - { id: c, text: "3, 6, 9", why: "It starts at the from value, 0." }
+    explanation: "Use through: instead of to: to include the end value."
