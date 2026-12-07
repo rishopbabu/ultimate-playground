@@ -26,7 +26,8 @@ CI (`.github/workflows/ci.yml`) runs the same three on every push and pull reque
 ## 2. Needs a person
 1. **Review the content.** `pnpm review` writes `content/REVIEW.md`, a checklist of every `preview` item with a link and what to check. Tick `[x]` the ones you have read, then run `pnpm promote` to flip them to `stable`. Suggested order, highest risk first:
    - **Factual claims and numbers** in the System Design lessons (latency, capacity, availability figures), the DSA complexity statements, and anything that names a real product or standard.
-   - **The first lessons a new learner sees:** Frontend Web "What is the web?", "Your first page", and DSA "Big-O". They set the tone.
+   - **Start with the short list:** `docs/LAUNCH-REVIEW.md` (12 lessons and 2 problems, about 4 to 5 hours) with a ready-made `pnpm promote` command.
+- **The first lessons a new learner sees:** Frontend Web "What is the web?", "Your first page", and DSA "Big-O". They set the tone.
    - **Problem statements:** confirm they are in original wording and unambiguous. The tests were generated from reference solutions and cross-checked, but a human should read each statement once.
    - **The seven capstone briefs:** build each yourself from the brief.
 2. **Keyboard and screen-reader pass of the site itself.** `pnpm a11y` is a static lint (landmarks, headings, labels, alt text). It does not test focus order, focus visibility on every component, or what a screen reader actually says. Try VoiceOver or NVDA on: the home page, one lesson, a problem page, the quiz, and one visual.
