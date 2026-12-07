@@ -7,6 +7,7 @@ import WebPlayground from '../../islands/WebPlayground.tsx';
 import ReactPlayground from '../../islands/ReactPlayground.tsx';
 import FastApiPlayground from '../../islands/FastApiPlayground.tsx';
 import SqlPlayground from '../../islands/SqlPlayground.tsx';
+import FastApiTestLab from '../../islands/FastApiTestLab.tsx';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,6 +20,7 @@ const starter = p.starter;
 const isReact = 'jsx' in starter;
 const isApi = 'py' in starter;
 const isSql = 'sql' in starter;
+const isLab = 'acceptance' in starter;
 const { Content } = await render(project);
 const lessons = await getCollection('lessons');
 const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id)).filter((l) => !!l);
@@ -36,7 +38,9 @@ const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id
     <Checklist client:idle id={`project:${p.id}`} title="Must have" items={p.requirements} />
     {p.stretch.length > 0 && <><h2>Stretch goals</h2><ul>{p.stretch.map((s) => <li>{s}</li>)}</ul></>}
     <h2>Build it</h2>
-    {isSql
+    {isLab
+      ? <p>Start from the starter below. Your work saves in this browser automatically. Write the app in <code>main.py</code> and your own tests in <code>test_main.py</code>, and press <strong>Run my tests</strong>. Press <strong>Check the requirements</strong> to run the project's own tests against your app: each result is named after the requirement it checks. The first run downloads Python and the libraries (about 10 MB).</p>
+      : isSql
       ? <p>Start from the starter below. Your work saves in this browser automatically. The SQL runs on real SQLite inside the page (the first run downloads about 10 MB). Every Run starts from fresh data built by the setup script, which you can read under the editor, so you cannot break it. Write the queries one at a time and keep your finished script by copying it out.</p>
       : isApi
       ? <p>Start from the starter below. Your work saves in this browser automatically. The app runs real FastAPI inside the page (the first run downloads about 10 MB). Use the request panel to try each requirement, and keep your finished <code>main.py</code> by copying it out of the editor.</p>
@@ -45,7 +49,9 @@ const prereqs = p.prerequisites.map((id) => lessons.find((l) => l.data.id === id
       : <p>Start from the starter below. Your work saves in this browser automatically. Use <strong>Download</strong> to get a single <code>index.html</code> you can open locally, put on GitHub, or deploy to Netlify.</p>}
   </article>
   <div class="mx-auto mt-4 max-w-[1200px]">
-    {'sql' in starter
+    {'acceptance' in starter
+      ? <FastApiTestLab client:visible id={`project-${p.id}`} app={starter.app} tests={starter.tests} acceptance={starter.acceptance} />
+      : 'sql' in starter
       ? <SqlPlayground client:visible id={`project-${p.id}`} initial={starter.sql} setup={starter.setup} presets={starter.presets} />
       : 'py' in starter
       ? <FastApiPlayground client:visible id={`project-${p.id}`} initial={starter.py} presets={starter.presets} />

@@ -1,0 +1,309 @@
+---
+id: fastapi-secure-notes
+title: "Secure Notes API (auth, tests and settings)"
+track: backend-fastapi
+level: L2
+difficulty: advanced
+estHours: 5
+status: preview
+summary: "Build a small notes API where every user has private notes: argon2 password hashing, JWT login, settings from the environment, and your own tests. A built-in requirements check runs the project's tests against your app."
+prerequisites: [fastapi-password-hashing, fastapi-jwt-auth, fastapi-settings, fastapi-testing, fastapi-dependencies]
+requirements:
+  - "R1: POST /register takes {username (3+ characters), password (8+ characters)} and replies 201 with the username only (never the password or a hash); a taken username is 409; too-short values are 422"
+  - "R2: Passwords are stored only as argon2 hashes, never in plain text"
+  - "R3: POST /login replies 200 with {access_token, token_type: \"bearer\"}; a wrong password and an unknown username both get the identical 401"
+  - "R4: The token is a JWT (HS256) signed with the secret key from the settings, with sub set to the username and iat and exp claims; exp minus iat equals token_minutes times 60"
+  - "R5: GET /me needs Authorization: Bearer <token>: no token, a tampered token and an expired token are all 401, and a good token returns {username}"
+  - "R6: Notes belong to their owner: POST /notes (201, owner is the caller), GET /notes (only the caller's notes), GET and DELETE /notes/{id} (404 for someone else's note, 204 when you delete your own)"
+  - "R7: Settings come from a Settings class (env prefix NOTES_) built by a cached get_settings(); secret_key is a SecretStr and token_minutes defaults to 15"
+stretch:
+  - "Add PUT /notes/{id} to change a note's title or body (404 for someone else's note) and test it"
+  - "Add a max_notes setting (NOTES_MAX_NOTES, at least 1) and answer 409 when a user already has that many notes; test it by overriding get_settings"
+  - "Add a /refresh route that returns a new token for a still-valid one"
+  - "Write a parametrized-style test by looping over several invalid registrations and checking each is 422"
+rubric:
+  - "Press Check the requirements: all 19 checks are green"
+  - "Your own tests cover a happy path, a 401 and a 404 for the routes you wrote, and each test uses its own usernames so the order does not matter"
+  - "No secret is written in your source except the clearly marked development default that is read through the settings"
+  - "No response ever contains a password or a hash, and the login error does not say whether the username or the password was wrong"
+  - "Routes get their settings through Depends(get_settings), so a test could replace them with app.dependency_overrides"
+  - "You can explain, in your own words, why someone else's note answers 404 rather than 403"
+  - "Running your own tests twice in a row gives the same result both times"
+starter:
+  app: |
+    import micropip, os
+    await micropip.install(["pyjwt", "argon2-cffi", "pydantic-settings"])
+
+    from functools import lru_cache
+    import time
+
+    import jwt
+    from argon2 import PasswordHasher
+    from argon2.exceptions import VerifyMismatchError
+    from fastapi import FastAPI, Depends, HTTPException
+    from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+    from pydantic import BaseModel, Field, SecretStr
+    from pydantic_settings import BaseSettings, SettingsConfigDict
+
+    # On a real server this value comes from outside the code. It is set here only so the page has something to read.
+    os.environ.setdefault("NOTES_SECRET_KEY", "dev-only-secret-change-me-0123456789abcdef")
+
+    app = FastAPI(title="Secure Notes")
+
+    # The browser demo uses weak, fast argon2 settings on purpose. Real servers use the defaults.
+    ph = PasswordHasher(time_cost=1, memory_cost=8192, parallelism=1)
+    bearer = HTTPBearer()
+
+    USERS = {}   # username -> argon2 hash
+    NOTES = {}   # id -> {"id", "title", "body", "owner"}
+    NEXT_ID = 1
+
+
+    # TODO R7: a Settings class (BaseSettings, env_prefix "NOTES_") with  secret_key: SecretStr  and
+    #          token_minutes: int = 15 (limits 1 to 1440), and a cached  get_settings()  function.
+
+    # TODO R1: POST /register   TODO R3: POST /login   TODO R4: sign the token with the secret from settings
+    # TODO R5: a current_user dependency using HTTPBearer, and GET /me
+    # TODO R6: POST /notes, GET /notes, GET /notes/{id}, DELETE /notes/{id}   (notes belong to their owner)
+  tests: |
+    import main  # your app, so a test can look inside it (for example main.NOTES)
+
+    # Your own tests. Press "Run my tests" to run them. Write them first or last, but write them.
+
+
+    async def test_the_app_starts(client):
+        r = await client.get("/docs")
+        assert r.status_code == 200
+
+
+    # TODO: write at least one test for each of: registering, logging in, a 401 without a token,
+    # creating a note, and someone else's note being a 404. Use a new username in each test
+    # (for example "user" + str(len(main.USERS))) so tests do not depend on each other.
+  acceptance: |
+    import base64, json, time, uuid
+
+    import jwt
+    import main
+
+    PW = "correct-horse-battery"
+
+
+    def new_name():
+        return "u" + uuid.uuid4().hex[:8]
+
+
+    async def signup(client, username=None, password=PW):
+        username = username or new_name()
+        r = await client.post("/register", json={"username": username, "password": password})
+        return username, r
+
+
+    async def token_for(client, username, password=PW):
+        r = await client.post("/login", json={"username": username, "password": password})
+        assert r.status_code == 200, "login should answer 200, got " + str(r.status_code)
+        return r.json()["access_token"]
+
+
+    def auth(token):
+        return {"authorization": "Bearer " + token}
+
+
+    def contains(obj, needle, depth=0):
+        """Look for a piece of text anywhere inside the app's dictionaries and lists."""
+        if depth > 5:
+            return False
+        if isinstance(obj, str):
+            return needle in obj
+        if isinstance(obj, dict):
+            return any(contains(k, needle, depth + 1) or contains(v, needle, depth + 1) for k, v in obj.items())
+        if isinstance(obj, (list, tuple, set)):
+            return any(contains(x, needle, depth + 1) for x in obj)
+        return False
+
+
+    def stores():
+        return [v for k, v in vars(main).items() if not k.startswith("__") and isinstance(v, (dict, list, tuple, set))]
+
+
+    # ---- R1: registration -------------------------------------------------------------------------
+
+    async def test_r1_register_returns_201_and_the_username_but_no_secrets(client):
+        u, r = await signup(client)
+        assert r.status_code == 201
+        assert r.json()["username"] == u
+        text = r.text.lower()
+        assert "password" not in text and "hash" not in text and "argon2" not in text
+
+
+    async def test_r1_registering_a_taken_username_is_409(client):
+        u, _ = await signup(client)
+        _, again = await signup(client, u)
+        assert again.status_code == 409
+
+
+    async def test_r1_a_short_password_or_username_is_422(client):
+        _, short_pw = await signup(client, password="short")
+        _, short_name = await signup(client, username="ab")
+        assert short_pw.status_code == 422
+        assert short_name.status_code == 422
+
+
+    # ---- R2: passwords are hashed -----------------------------------------------------------------
+
+    async def test_r2_the_password_is_never_stored_in_plain_text(client):
+        secret = "Zq9-unique-" + uuid.uuid4().hex
+        _, r = await signup(client, password=secret)
+        assert r.status_code == 201, "register first: the check needs a registered user"
+        assert not any(contains(s, secret) for s in stores()), "the plain password was found in the app's data"
+
+
+    async def test_r2_the_stored_value_is_an_argon2_hash(client):
+        _, r = await signup(client)
+        assert r.status_code == 201, "register first: the check needs a registered user"
+        assert any(contains(s, "$argon2") for s in stores()), "no argon2 hash was found in the app's data"
+
+
+    # ---- R3: login --------------------------------------------------------------------------------
+
+    async def test_r3_login_returns_a_bearer_token(client):
+        u, _ = await signup(client)
+        r = await client.post("/login", json={"username": u, "password": PW})
+        assert r.status_code == 200
+        body = r.json()
+        assert body["token_type"] == "bearer"
+        assert len(body["access_token"].split(".")) == 3
+
+
+    async def test_r3_wrong_password_and_unknown_user_get_the_same_401(client):
+        u, _ = await signup(client)
+        wrong = await client.post("/login", json={"username": u, "password": "not-the-password"})
+        unknown = await client.post("/login", json={"username": new_name(), "password": PW})
+        assert wrong.status_code == 401
+        assert unknown.status_code == 401
+        assert wrong.json() == unknown.json()
+
+
+    # ---- R4: the token ----------------------------------------------------------------------------
+
+    async def test_r4_the_token_is_a_signed_jwt_whose_lifetime_comes_from_the_settings(client):
+        u, _ = await signup(client)
+        tok = await token_for(client, u)
+        settings = main.get_settings()
+        claims = jwt.decode(tok, settings.secret_key.get_secret_value(), algorithms=["HS256"])
+        assert claims["sub"] == u
+        assert claims["exp"] - claims["iat"] == settings.token_minutes * 60
+
+
+    # ---- R5: protected routes ---------------------------------------------------------------------
+
+    async def test_r5_me_without_a_token_is_401(client):
+        r = await client.get("/me")
+        assert r.status_code == 401
+
+
+    async def test_r5_me_with_a_token_returns_the_username(client):
+        u, _ = await signup(client)
+        r = await client.get("/me", headers=auth(await token_for(client, u)))
+        assert r.status_code == 200
+        assert r.json() == {"username": u}
+
+
+    async def test_r5_a_tampered_token_is_rejected(client):
+        u, _ = await signup(client)
+        head, payload, sig = (await token_for(client, u)).split(".")
+        data = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        data["sub"] = "someone-else"
+        forged = base64.urlsafe_b64encode(json.dumps(data).encode()).decode().rstrip("=")
+        r = await client.get("/me", headers=auth(head + "." + forged + "." + sig))
+        assert r.status_code == 401
+
+
+    async def test_r5_an_expired_token_is_rejected(client):
+        u, _ = await signup(client)
+        key = main.get_settings().secret_key.get_secret_value()
+        old = jwt.encode({"sub": u, "iat": int(time.time()) - 7200, "exp": int(time.time()) - 3600}, key, algorithm="HS256")
+        r = await client.get("/me", headers=auth(old))
+        assert r.status_code == 401
+
+
+    # ---- R6: notes belong to their owner ----------------------------------------------------------
+
+    async def test_r6_creating_a_note_returns_201_with_its_owner(client):
+        u, _ = await signup(client)
+        r = await client.post("/notes", json={"title": "Shopping", "body": "milk"}, headers=auth(await token_for(client, u)))
+        assert r.status_code == 201
+        note = r.json()
+        assert note["title"] == "Shopping"
+        assert note["owner"] == u
+
+
+    async def test_r6_notes_need_a_token(client):
+        r = await client.post("/notes", json={"title": "x"})
+        assert r.status_code == 401
+
+
+    async def test_r6_the_list_shows_only_my_notes(client):
+        a, _ = await signup(client)
+        b, _ = await signup(client)
+        ta, tb = await token_for(client, a), await token_for(client, b)
+        await client.post("/notes", json={"title": "A's note"}, headers=auth(ta))
+        await client.post("/notes", json={"title": "B's note"}, headers=auth(tb))
+        titles = [n["title"] for n in (await client.get("/notes", headers=auth(ta))).json()]
+        assert titles == ["A's note"]
+
+
+    async def test_r6_someone_elses_note_looks_like_a_missing_one_for_read_and_delete(client):
+        a, _ = await signup(client)
+        b, _ = await signup(client)
+        ta, tb = await token_for(client, a), await token_for(client, b)
+        note_id = (await client.post("/notes", json={"title": "private"}, headers=auth(ta))).json()["id"]
+        assert (await client.get("/notes/" + str(note_id), headers=auth(tb))).status_code == 404
+        assert (await client.delete("/notes/" + str(note_id), headers=auth(tb))).status_code == 404
+        assert (await client.get("/notes/" + str(note_id), headers=auth(ta))).status_code == 200
+
+
+    async def test_r6_deleting_my_own_note_is_204_and_then_it_is_gone(client):
+        u, _ = await signup(client)
+        tok = await token_for(client, u)
+        note_id = (await client.post("/notes", json={"title": "temp"}, headers=auth(tok))).json()["id"]
+        assert (await client.delete("/notes/" + str(note_id), headers=auth(tok))).status_code == 204
+        assert (await client.get("/notes/" + str(note_id), headers=auth(tok))).status_code == 404
+
+
+    # ---- R7: settings -----------------------------------------------------------------------------
+
+    def test_r7_the_secret_key_comes_from_settings_and_is_a_secretstr():
+        from pydantic import SecretStr
+        assert isinstance(main.get_settings().secret_key, SecretStr)
+
+
+    def test_r7_settings_are_created_once_and_reused():
+        assert main.get_settings() is main.get_settings()
+---
+import Callout from '../../components/Callout.astro';
+
+## The brief
+A small app wants a place where people keep private notes. You build the API: people **register**, **log in** to get a token, and then create, list, read and delete **their own** notes. Nobody can read or change anyone else's notes.
+
+<Callout kind="concept" title="How to work">Build it in <code>main.py</code> one requirement at a time. Press <strong>Check the requirements</strong> as often as you like: it runs the project's own tests against your app, so you always see which requirements your code meets. Then write your own tests in <code>test_main.py</code> and press <strong>Run my tests</strong>. Your work is saved in this browser as you type.</Callout>
+
+## The contract (what the checks expect)
+- **Names:** the module is `main`, the app is `app`, the settings come from `get_settings()`, and the token's `sub` claim is the username. The checks look at those.
+- `POST /register` body `{"username", "password"}` → `201 {"username": ...}`
+- `POST /login` body `{"username", "password"}` → `200 {"access_token": ..., "token_type": "bearer"}`
+- `GET /me` with `Authorization: Bearer <token>` → `{"username": ...}`
+- `POST /notes` body `{"title", "body"?}` → `201 {"id", "title", "body", "owner"}`
+- `GET /notes` → a list of the caller's notes. `GET /notes/{id}` → one note. `DELETE /notes/{id}` → `204`.
+- The checks use a fresh username every time, so you do not need a reset route.
+
+## What you are practising
+- Password hashing with argon2, JWT login and a `HTTPBearer` dependency.
+- Authorization: a note's owner, and answering 404 so you do not reveal that someone else's note exists.
+- A settings class with a secret, cached and injected with `Depends`.
+- Tests that are independent, cover the unhappy paths and give you confidence to change the code.
+
+## Tips
+- Use the previous lessons as a menu: the passwords lesson for `register` and `login`, the JWT lesson for `current_user`, the settings lesson for `Settings`.
+- Build in the order R7 (settings), R1, R2, R3, R4, R5, R6, and press Check after each.
+- When a check fails, read its message: the `left` value is what your app produced and `right` is what was expected.
+- `os.environ.setdefault(...)` at the top sets a development secret for this page only. On a real server the value comes from the environment.

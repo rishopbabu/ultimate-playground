@@ -181,5 +181,6 @@
   "fastapi-password-hashing": "/learn/backend-fastapi/fastapi-password-hashing",
   "fastapi-jwt-auth": "/learn/backend-fastapi/fastapi-jwt-auth",
   "fastapi-testing": "/learn/backend-fastapi/fastapi-testing",
-  "fastapi-settings": "/learn/backend-fastapi/fastapi-settings"
+  "fastapi-settings": "/learn/backend-fastapi/fastapi-settings",
+  "fastapi-secure-notes": "/projects/fastapi-secure-notes"
 }
