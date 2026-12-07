@@ -87,7 +87,8 @@ Spike ✅: JWT and password hashing in the browser (docs/decisions/ADR-0003-jwt-
 Done ✅: API Explorer headers field (request headers parsed by src/runners/http-headers.ts, passed through the worker to the ASGI shim; response headers shown; tested with real Python and in the browser with HTTPBearer: no token gives 401 Not authenticated, a Bearer token reaches the app, 401 replies show www-authenticate).
 Done ✅: fastapi-password-hashing (argon2id, salts, same-error login; password-storage visual: SHA-256 values equal real hashlib, argon2 strings captured from and verified with the real library in the browser; all 8 presets and the change-password exercise run in the browser).
 Done ✅: fastapi-jwt-auth (JWT with PyJWT, Bearer tokens, 401 vs 403, protected routes; jwt-lab computes HS256 in TypeScript and matches real PyJWT tokens captured in the browser and Python's hmac; all 10 presets, the login-then-use-token flow and the /refresh exercise were run in the browser).
-Next ⬜: FastAPI testing lessons (TestClient-style tests of an app), then a deploy/config lesson. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Spike ✅ + Done ✅: testing in the browser (ADR-0004: TestClient needs threads, so a small pytest-style runner with httpx; fastapi-testing lesson; the runner is tested with real Python and the lesson's tests, the nine broken app versions and the exercise were run in the browser).
+Next ⬜: a second testing lesson (parametrized tests, testing a database layer) and a deploy/config lesson. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.

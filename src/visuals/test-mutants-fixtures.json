@@ -1,0 +1,108 @@
+{
+ "source": "Captured by running the lesson's test runner (src/runners/fastapi-tests-shim.ts) in the browser against each version of the app, with real FastAPI and httpx; messages are the runner's real output",
+ "base": "from fastapi import FastAPI, Depends, Header, HTTPException\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\nTODOS = {}\nNEXT_ID = 1\n\n\nclass TodoIn(BaseModel):\n    title: str = Field(min_length=1)\n\n\ndef current_user(x_user: str | None = Header(default=None)):\n    if not x_user:\n        raise HTTPException(status_code=401, detail=\"Not logged in\")\n    return x_user\n\n\n@app.post(\"/todos\", status_code=201)\ndef create_todo(todo: TodoIn, user: str = Depends(current_user)):\n    global NEXT_ID\n    item = {\"id\": NEXT_ID, \"title\": todo.title, \"owner\": user, \"done\": False}\n    TODOS[NEXT_ID] = item\n    NEXT_ID += 1\n    return item\n\n\n@app.get(\"/todos/{todo_id}\")\ndef get_todo(todo_id: int):\n    if todo_id not in TODOS:\n        raise HTTPException(status_code=404, detail=\"Todo not found\")\n    return TODOS[todo_id]\n",
+ "suites": {
+  "starter": [
+   "test_create_todo",
+   "test_missing_todo_is_404",
+   "test_empty_title_is_rejected",
+   "test_login_is_required"
+  ],
+  "complete": [
+   "test_create_todo",
+   "test_missing_todo_is_404",
+   "test_empty_title_is_rejected",
+   "test_login_is_required",
+   "test_created_todo_can_be_read",
+   "test_override_user"
+  ]
+ },
+ "mutants": [
+  {
+   "id": "correct",
+   "label": "The app as it should be",
+   "old": null,
+   "new": null
+  },
+  {
+   "id": "done-true",
+   "label": "New to-dos start as done instead of not done",
+   "old": "\"done\": False}",
+   "new": "\"done\": True}"
+  },
+  {
+   "id": "wrong-status",
+   "label": "Creating answers 200 instead of 201",
+   "old": "status_code=201",
+   "new": "status_code=200"
+  },
+  {
+   "id": "no-validation",
+   "label": "An empty title is accepted",
+   "old": "title: str = Field(min_length=1)",
+   "new": "title: str"
+  },
+  {
+   "id": "no-404",
+   "label": "A missing to-do answers 200 with an error text instead of 404",
+   "old": "        raise HTTPException(status_code=404, detail=\"Todo not found\")",
+   "new": "        return {\"detail\": \"Todo not found\"}"
+  },
+  {
+   "id": "wrong-owner",
+   "label": "Every to-do is owned by admin",
+   "old": "\"owner\": user",
+   "new": "\"owner\": \"admin\""
+  },
+  {
+   "id": "no-login",
+   "label": "Anyone can create without logging in",
+   "old": "    if not x_user:\n        raise HTTPException(status_code=401, detail=\"Not logged in\")\n    return x_user",
+   "new": "    return x_user or \"anonymous\""
+  },
+  {
+   "id": "message-changed",
+   "label": "The 404 message says No such todo",
+   "old": "detail=\"Todo not found\"",
+   "new": "detail=\"No such todo\""
+  },
+  {
+   "id": "shouting",
+   "label": "Reading a to-do returns its title in capitals",
+   "old": "    return TODOS[todo_id]",
+   "new": "    return {**TODOS[todo_id], \"title\": TODOS[todo_id][\"title\"].upper()}"
+  }
+ ],
+ "failures": {
+  "done-true": {
+   "test_create_todo": "line 17\nassert r.json() == {'id': 1, 'title': 'Buy milk', 'owner': 'ana', 'done': False}\n  left:  {'id': 1, 'title': 'Buy milk', 'owner': 'ana', 'done': True}\n  right: {'id': 1, 'title': 'Buy milk', 'owner': 'ana', 'done': False}"
+  },
+  "wrong-status": {
+   "test_create_todo": "line 16\nassert r.status_code == 201\n  left:  200\n  right: 201",
+   "test_override_user": "line 46\nassert r.status_code == 201\n  left:  200\n  right: 201"
+  },
+  "no-validation": {
+   "test_empty_title_is_rejected": "line 28\nassert r.status_code == 422\n  left:  201\n  right: 422"
+  },
+  "no-404": {
+   "test_missing_todo_is_404": "line 22\nassert r.status_code == 404\n  left:  200\n  right: 404"
+  },
+  "wrong-owner": {
+   "test_create_todo": "line 17\nassert r.json() == {'id': 1, 'title': 'Buy milk', 'owner': 'ana', 'done': False}\n  left:  {'id': 1, 'title': 'Buy milk', 'owner': 'admin', 'done': False}\n  right: {'id': 1, 'title': 'Buy milk', 'owner': 'ana', 'done': False}",
+   "test_override_user": "line 47\nassert r.json()['owner'] == 'zed'\n  left:  'admin'\n  right: 'zed'"
+  },
+  "no-login": {
+   "test_login_is_required": "line 33\nassert r.status_code == 401\n  left:  201\n  right: 401"
+  },
+  "message-changed": {
+   "test_missing_todo_is_404": "line 23\nassert r.json() == {'detail': 'Todo not found'}\n  left:  {'detail': 'No such todo'}\n  right: {'detail': 'Todo not found'}"
+  },
+  "shouting": {
+   "test_created_todo_can_be_read": "line 40\nassert r.json()['title'] == 'Buy milk'\n  left:  'BUY MILK'\n  right: 'Buy milk'"
+  }
+ },
+ "testSource": {
+  "starter": "import main\nfrom main import app  # the app from main.py, like in a real project\n\nAUTH = {\"x-user\": \"ana\"}\n\n\n@fixture\ndef fresh():\n    \"\"\"Every test starts with an empty to-do list.\"\"\"\n    main.TODOS.clear()\n    main.NEXT_ID = 1\n\n\nasync def test_create_todo(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"Buy milk\"}, headers=AUTH)\n    assert r.status_code == 201\n    assert r.json() == {\"id\": 1, \"title\": \"Buy milk\", \"owner\": \"ana\", \"done\": False}\n\n\nasync def test_missing_todo_is_404(client, fresh):\n    r = await client.get(\"/todos/99\")\n    assert r.status_code == 404\n    assert r.json() == {\"detail\": \"Todo not found\"}\n\n\nasync def test_empty_title_is_rejected(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"\"}, headers=AUTH)\n    assert r.status_code == 422\n\n\nasync def test_login_is_required(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"x\"})\n    assert r.status_code == 401\n",
+  "complete": "import main\nfrom main import app  # the app from main.py, like in a real project\n\nAUTH = {\"x-user\": \"ana\"}\n\n\n@fixture\ndef fresh():\n    \"\"\"Every test starts with an empty to-do list.\"\"\"\n    main.TODOS.clear()\n    main.NEXT_ID = 1\n\n\nasync def test_create_todo(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"Buy milk\"}, headers=AUTH)\n    assert r.status_code == 201\n    assert r.json() == {\"id\": 1, \"title\": \"Buy milk\", \"owner\": \"ana\", \"done\": False}\n\n\nasync def test_missing_todo_is_404(client, fresh):\n    r = await client.get(\"/todos/99\")\n    assert r.status_code == 404\n    assert r.json() == {\"detail\": \"Todo not found\"}\n\n\nasync def test_empty_title_is_rejected(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"\"}, headers=AUTH)\n    assert r.status_code == 422\n\n\nasync def test_login_is_required(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"x\"})\n    assert r.status_code == 401\n\n\nasync def test_created_todo_can_be_read(client, fresh):\n    await client.post(\"/todos\", json={\"title\": \"Buy milk\"}, headers=AUTH)\n    r = await client.get(\"/todos/1\")\n    assert r.status_code == 200\n    assert r.json()[\"title\"] == \"Buy milk\"\n\n\nasync def test_override_user(client, app, fresh):\n    app.dependency_overrides[main.current_user] = lambda: \"zed\"\n    r = await client.post(\"/todos\", json={\"title\": \"x\"})\n    assert r.status_code == 201\n    assert r.json()[\"owner\"] == \"zed\"\n"
+ }
+}

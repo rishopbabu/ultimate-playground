@@ -70,6 +70,8 @@ export const manifests: VisualManifest[] = [
   { id: 'injection-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Pick what a user types into a search box and compare the result of a query that glues the text into SQL with one that passes it as a parameter.' },
   { id: 'password-storage', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick how three users passwords are stored (plain text, SHA-256, salted SHA-256 or argon2id) and see what an attacker who steals the table can learn.' },
   { id: 'jwt-lab', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Take apart a JSON Web Token, edit its payload, optionally re-sign it, and see whether the server accepts it for the me and admin routes.' },
+  { id: 'fastapi-test-lab', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Write a FastAPI app and its tests, run the tests in the browser and read which passed and which failed, with the values that differed.' },
+  { id: 'test-mutants', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Break a small API in different ways and see which of its tests fail, with the real failure messages, and which breaks no test notices.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

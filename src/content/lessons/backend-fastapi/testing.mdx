@@ -1,0 +1,85 @@
+---
+id: fastapi-testing
+title: "FastAPI: Testing Your API"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 7
+estMinutes: 25
+prerequisites: [fastapi-errors-status-codes, fastapi-dependencies]
+tags: [fastapi, testing, pytest, httpx, fixtures, dependency-overrides]
+runner: fastapi
+status: preview
+visuals: [test-mutants]
+playables: [fastapi-test-lab]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiTestLab from '../../../islands/FastApiTestLab';
+
+## What is it?
+A **test** is a small program that uses your code and checks the result, so that a computer, not you, notices when something breaks. For a web API, a test sends a request to the app and checks the reply:
+
+```python
+async def test_missing_todo_is_404(client):
+    r = await client.get("/todos/99")      # act: send a request
+    assert r.status_code == 404            # assert: check the status
+    assert r.json() == {"detail": "Todo not found"}
+```
+
+Every test has the same shape: **arrange** (get things ready), **act** (do one thing) and **assert** (check the outcome). The `assert` keyword is plain Python: if the condition is false the test **fails** and tells you what differed.
+
+<Callout kind="concept">A smoke detector. You hope it never goes off, but you press its test button on purpose to be sure it would. Tests are buttons you press on your code, all at once, every time you change something.</Callout>
+
+## Why do we need it?
+Every change risks breaking something that worked. Without tests you find out from users. With tests you find out in seconds, can change code with confidence, and can show exactly how an endpoint is supposed to behave (the tests are living documentation). In a team, tests run automatically before code is merged.
+
+## How does it work?
+1. **Test functions** have names that start with `test_`. A runner finds and runs each one, and reports passed or failed.
+2. **Talk to the app like a client does.** In the browser here, and in modern projects, tests use `httpx.AsyncClient` with `ASGITransport(app=app)`: requests go straight into the app, with no network. The built-in `client` fixture below gives you one.
+3. **Assert on what matters:** the status code first, then the JSON body (`r.json()`).
+4. **Test the unhappy paths too:** a missing item (404), bad input (422) and no login (401) are behaviours your users rely on.
+5. **Fixtures** are setup helpers a test asks for by naming them as an argument. `client` and `app` are built in. You make your own with `@fixture`: here `fresh` empties the to-do list before every test.
+6. **Tests must not depend on each other.** The app keeps its list in memory, so without `fresh` one test's todo would leak into the next. Each test starts clean and works in any order.
+7. **Fake what you do not want to run: `app.dependency_overrides`.** It replaces a dependency (such as `current_user`) for the test, so you can test as any user without logging in. The built-in `app` fixture clears the overrides after each test.
+8. **Read failures.** The failure message shows the line, and for comparisons both sides: `left` is what your code produced and `right` is what you expected. Fix the code or the test, whichever is wrong.
+9. **A good test fails for the right reason.** Break the app on purpose and check that a test notices, as in the visual below.
+10. **Keep tests small and named like sentences,** such as `test_login_is_required`, so a failing name tells you what broke.
+
+On your own computer you would use **pytest** and the **TestClient**. This page uses a small pytest-style runner because the browser cannot run threads: the ideas, the `assert`s and the fixtures work the same way, and the async client is the one the FastAPI documentation recommends for async tests.
+
+## See it
+<Visual id="test-mutants" />
+
+## Real-world examples
+- **Everyday:** a restaurant checking every dish against the recipe card before opening: right ingredients (body), right size (status), nothing missing.
+- **Mini code:** `assert r.status_code == 404`: one line that protects a behaviour forever.
+- **Production:** a company's API has thousands of such tests. A pull request cannot be merged until they all pass, so a bug is stopped before it ships.
+
+## Play with it
+Look at the visual: it breaks the app in five different ways. Which tests notice each break? Is there a break that no test catches? What does that tell you about the tests?
+
+## Try it
+Press **Run tests**. One test fails: read its message (which side is `left`, and which `right`?), find the bug in `main.py` and fix it. Then write the two missing tests marked TODO in the test file, and run again until everything passes.
+
+<FastApiTestLab client:visible id="fastapi-testing" app={"from fastapi import FastAPI, Depends, Header, HTTPException\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\nTODOS = {}\nNEXT_ID = 1\n\n\nclass TodoIn(BaseModel):\n    title: str = Field(min_length=1)\n\n\ndef current_user(x_user: str | None = Header(default=None)):\n    if not x_user:\n        raise HTTPException(status_code=401, detail=\"Not logged in\")\n    return x_user\n\n\n@app.post(\"/todos\", status_code=201)\ndef create_todo(todo: TodoIn, user: str = Depends(current_user)):\n    global NEXT_ID\n    item = {\"id\": NEXT_ID, \"title\": todo.title, \"owner\": user, \"done\": True}  # <- is something wrong here?\n    TODOS[NEXT_ID] = item\n    NEXT_ID += 1\n    return item\n\n\n@app.get(\"/todos/{todo_id}\")\ndef get_todo(todo_id: int):\n    if todo_id not in TODOS:\n        raise HTTPException(status_code=404, detail=\"Todo not found\")\n    return TODOS[todo_id]\n"} tests={"import main\nfrom main import app  # the app from main.py, like in a real project\n\nAUTH = {\"x-user\": \"ana\"}\n\n\n@fixture\ndef fresh():\n    \"\"\"Every test starts with an empty to-do list.\"\"\"\n    main.TODOS.clear()\n    main.NEXT_ID = 1\n\n\nasync def test_create_todo(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"Buy milk\"}, headers=AUTH)\n    assert r.status_code == 201\n    assert r.json() == {\"id\": 1, \"title\": \"Buy milk\", \"owner\": \"ana\", \"done\": False}\n\n\nasync def test_missing_todo_is_404(client, fresh):\n    r = await client.get(\"/todos/99\")\n    assert r.status_code == 404\n    assert r.json() == {\"detail\": \"Todo not found\"}\n\n\nasync def test_empty_title_is_rejected(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"\"}, headers=AUTH)\n    assert r.status_code == 422\n\n\nasync def test_login_is_required(client, fresh):\n    r = await client.post(\"/todos\", json={\"title\": \"x\"})\n    assert r.status_code == 401\n\n\n# TODO 1: write test_created_todo_can_be_read: create a todo, then GET /todos/1 and check the title.\n# TODO 2: write test_override_user: use app.dependency_overrides[main.current_user] = lambda: \"zed\"\n#         then create a todo WITHOUT the x-user header and check the owner is \"zed\".\n"} />
+
+## Common mistakes
+- Testing only the happy path.
+- Tests that depend on each other or on leftover data from an earlier test.
+- Asserting too little (only the status code) or too much (the exact text of a message that may change).
+- Fixing a failing test by weakening it instead of finding the bug.
+- Forgetting to reset shared state between tests (the `fresh` fixture).
+- Calling real external services in tests: fake them with dependency overrides.
+
+## Interview angle
+Explain arrange-act-assert, why tests must be independent, and what a fixture is. Describe how you test a FastAPI endpoint (a test client, assert on status and JSON), how you test authenticated routes without real logins (`dependency_overrides`), and which cases you cover: success, validation errors, not found, unauthorised. Follow-ups: unit versus integration tests, mocking, test coverage and why 100% does not mean no bugs, and running tests in CI.
+
+## Recap
+- A test arranges, acts and asserts; a failed assert reports what differed.
+- Use a client to send requests straight into the app and check status and JSON.
+- Cover the unhappy paths: 404, 422 and 401 are behaviours too.
+- Fixtures give each test a clean start; `dependency_overrides` replaces dependencies such as the current user.
+- A good test suite fails when the code is wrong: break the code on purpose to check.
+
+## Quiz

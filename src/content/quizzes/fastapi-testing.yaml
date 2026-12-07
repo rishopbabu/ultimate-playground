@@ -1,0 +1,51 @@
+lesson: fastapi-testing
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What are the three steps of a typical test?"
+    options:
+      - { id: a, text: "Arrange, act, assert", correct: true }
+      - { id: b, text: "Plan, build, ship", why: "That is a project cycle, not the shape of a test." }
+      - { id: c, text: "Read, write, delete", why: "Those are data operations." }
+    explanation: "Get ready, do one thing, check the outcome."
+  - id: q2
+    type: single
+    prompt: "A failure says:  assert r.status_code == 201,  left: 200,  right: 201.  What does it mean?"
+    options:
+      - { id: a, text: "The app answered 200, but the test expected 201", correct: true }
+      - { id: b, text: "The app answered 201, but the test expected 200", why: "Left is what the app produced; right is what was expected." }
+      - { id: c, text: "The test itself has a syntax error", why: "A syntax error would be reported differently, before any test runs." }
+    explanation: "Left is the actual value, right is the expected one."
+  - id: q3
+    type: single
+    prompt: "Why must tests not depend on each other?"
+    options:
+      - { id: a, text: "They may run alone or in any order, and a leftover from one would make another pass or fail by accident", correct: true }
+      - { id: b, text: "Because only one test can run at a time", why: "That is not the reason." }
+      - { id: c, text: "Because the runner forbids shared code", why: "Shared helpers such as fixtures are fine." }
+    explanation: "Each test should start from a known, clean state."
+  - id: q4
+    type: single
+    prompt: "What does app.dependency_overrides[current_user] = lambda: \"zed\" do in a test?"
+    options:
+      - { id: a, text: "Replaces the current_user dependency, so requests act as zed without a real login", correct: true }
+      - { id: b, text: "Changes the code in main.py permanently", why: "It only affects that app object, and the built-in app fixture clears it after each test." }
+      - { id: c, text: "Creates a user named zed in the database", why: "It replaces the dependency; it creates nothing." }
+    explanation: "It is a way to fake things you do not want to run."
+  - id: q5
+    type: single
+    prompt: "In the visual, the capital-letters bug passes all 4 starter tests. What does that show?"
+    options:
+      - { id: a, text: "No starter test checks that behaviour, so a bug there goes unnoticed; a test that reads a to-do back catches it", correct: true }
+      - { id: b, text: "The bug is not a real bug", why: "The app returns the wrong title." }
+      - { id: c, text: "Tests cannot find that kind of bug", why: "The sixth test does find it." }
+    explanation: "Passing tests prove only what they check."
+  - id: q6
+    type: single
+    prompt: "Which cases should a test suite for POST /todos include?"
+    options:
+      - { id: a, text: "Success, bad input (422), and not logged in (401)", correct: true }
+      - { id: b, text: "Only success, because failures are the user's problem", why: "Error behaviour is part of the contract." }
+      - { id: c, text: "Only the status code, never the body", why: "The body is what clients read." }
+    explanation: "Test the unhappy paths as well as the happy one."
