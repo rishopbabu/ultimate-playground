@@ -68,6 +68,7 @@ export const manifests: VisualManifest[] = [
   { id: 'index-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Pick a query and which indexes exist and see the query plan SQLite prints, whether it reads every row or jumps using an index, and why.' },
   { id: 'transaction-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Step through a money transfer that is committed, rolled back or interrupted by a crash, and see what your connection and other connections see after each step.' },
   { id: 'injection-lab', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Pick what a user types into a search box and compare the result of a query that glues the text into SQL with one that passes it as a parameter.' },
+  { id: 'password-storage', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick how three users passwords are stored (plain text, SHA-256, salted SHA-256 or argon2id) and see what an attacker who steals the table can learn.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

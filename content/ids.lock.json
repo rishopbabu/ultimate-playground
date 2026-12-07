@@ -177,5 +177,6 @@
   "sql-indexes": "/learn/backend-sql/sql-indexes",
   "sql-transactions": "/learn/backend-sql/sql-transactions",
   "sql-from-python": "/learn/backend-sql/sql-from-python",
-  "sql-library-reports": "/projects/sql-library-reports"
+  "sql-library-reports": "/projects/sql-library-reports",
+  "fastapi-password-hashing": "/learn/backend-fastapi/fastapi-password-hashing"
 }
