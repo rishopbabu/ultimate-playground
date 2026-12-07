@@ -1,0 +1,3 @@
+main.swift:1:1: error: cannot find 'prnt' in scope
+1 | prnt("Hello")
+  | `- error: cannot find 'prnt' in scope

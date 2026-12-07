@@ -1,0 +1,7 @@
+main.swift:3:20: error: binary operator '+' cannot be applied to operands of type 'Int' and 'Double'
+1 | let apples = 3
+2 | let weight = 0.25
+3 | let total = apples + weight
+  |                    |- error: binary operator '+' cannot be applied to operands of type 'Int' and 'Double'
+  |                    `- note: overloads for '+' exist with these partially matching parameter lists: (Double, Double), (Int, Int)
+4 | print(total)

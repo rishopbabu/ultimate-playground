@@ -1,0 +1,27 @@
+---
+// A verified Swift example (ADR-0005): the code is a real file in src/swift/, and the output was recorded by compiling and running it
+// with the real Swift toolchain. `pnpm swift:verify` re-checks every snippet, so what this component shows is true.
+import { Code } from 'astro:components';
+import meta from '../swift/_swift-version.json';
+
+interface Props { id: string; caption?: string }
+const { id, caption } = Astro.props;
+const srcs = import.meta.glob('/src/swift/**/*.swift', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const outs = import.meta.glob('/src/swift/**/*.out', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const expects = import.meta.glob('/src/swift/**/*.expect', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const code = srcs[`/src/swift/${id}.swift`];
+const out = outs[`/src/swift/${id}.out`];
+if (code === undefined || out === undefined) throw new Error(`SwiftRun: snippet "${id}" is missing its .swift or .out file (run: pnpm swift:record)`);
+const expect = (expects[`/src/swift/${id}.expect`] ?? '').includes('compile-error') ? 'compile-error' : (expects[`/src/swift/${id}.expect`] ?? '').includes('trap') ? 'trap' : 'output';
+const label = { output: 'Show what it prints', 'compile-error': 'Show what the compiler says', trap: 'Show what happens when it runs' }[expect];
+const note = { output: 'Predict first, then check.', 'compile-error': 'This code is rejected before it can run.', trap: 'This code compiles, but the program stops when it runs.' }[expect];
+---
+<figure class="swift-run my-4 rounded-md border border-line" aria-label={`Swift example ${id}`}>
+  {caption && <figcaption class="m-0 border-b border-line px-3 py-1 text-xs font-bold text-muted">{caption}</figcaption>}
+  <Code code={code.replace(/\s+$/, '')} lang="swift" />
+  <details class="border-t border-line px-3 py-2">
+    <summary class="cursor-pointer text-sm font-bold">{label} <span class="font-normal text-muted">· {note}</span></summary>
+    <pre class="m-0 mt-2 overflow-auto rounded-md border border-line bg-surface p-2 text-xs" aria-label="Recorded output">{out.replace(/\s+$/, '')}</pre>
+    <p class="m-0 mt-1 text-xs text-muted">Recorded from a real run with Swift {meta.swift}. To run it yourself: paste it into the Swift Playgrounds app or an Xcode playground, or save it as <code>main.swift</code> and run <code>swift main.swift</code> in a terminal.</p>
+  </details>
+</figure>

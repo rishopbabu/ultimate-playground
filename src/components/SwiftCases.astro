@@ -1,0 +1,42 @@
+---
+// "Try the variations": several verified Swift snippets (ADR-0005) behind a row of buttons, each showing its code and the recorded result.
+// No JavaScript: the buttons are radio inputs and the panels are switched with CSS.
+import { Code } from 'astro:components';
+import meta from '../swift/_swift-version.json';
+
+interface Props { title: string; items: { id: string; label: string }[]; }
+const { title, items } = Astro.props;
+const srcs = import.meta.glob('/src/swift/**/*.swift', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const outs = import.meta.glob('/src/swift/**/*.out', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const expects = import.meta.glob('/src/swift/**/*.expect', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const gid = 'sc' + Math.random().toString(36).slice(2, 8);
+const cases = items.map((it) => {
+  const code = srcs[`/src/swift/${it.id}.swift`]; const out = outs[`/src/swift/${it.id}.out`];
+  if (code === undefined || out === undefined) throw new Error(`SwiftCases: snippet "${it.id}" is missing its .swift or .out file (run: pnpm swift:record)`);
+  const ex = expects[`/src/swift/${it.id}.expect`] ?? '';
+  const kind = (ex.includes('compile-error') ? 'compile-error' : ex.includes('trap') ? 'trap' : 'output') as 'output' | 'compile-error' | 'trap';
+  return { ...it, code: code.replace(/\s+$/, ''), out: out.replace(/\s+$/, ''), kind };
+});
+const heading = { output: 'It prints', 'compile-error': 'The compiler refuses it', trap: 'It compiles, then the program stops' };
+const css = cases.map((_, i) => `.${gid}:has(input[value="${i}"]:checked) .${gid}-p${i}{display:block}`).join('\n');
+---
+<fieldset class={`${gid} swift-cases my-4 rounded-md border border-line p-3`}>
+  <legend class="px-1 text-sm font-bold">{title}</legend>
+  <div class="mb-3 flex flex-wrap gap-2" role="radiogroup" aria-label={title}>
+    {cases.map((c, i) => (
+      <span class="inline-flex">
+        <input type="radio" class="peer sr-only" name={gid} id={`${gid}-${i}`} value={String(i)} checked={i === 0} />
+        <label for={`${gid}-${i}`} class="cursor-pointer rounded-md border border-line-strong px-2 py-1 text-sm peer-checked:border-ink peer-checked:bg-play peer-checked:font-bold peer-checked:text-on-play peer-focus-visible:outline peer-focus-visible:outline-2">{c.label}</label>
+      </span>
+    ))}
+  </div>
+  {cases.map((c, i) => (
+    <div class={`${gid}-p${i} hidden`} role="group" aria-label={c.label}>
+      <Code code={c.code} lang="swift" />
+      <p class={`m-0 mt-2 text-xs font-bold ${c.kind === 'output' ? 'text-muted' : 'text-danger'}`}>{heading[c.kind]}:</p>
+      <pre class={`m-0 overflow-auto rounded-md border-2 bg-surface p-2 text-xs ${c.kind === 'output' ? 'border-brand' : 'border-danger'}`}>{c.out}</pre>
+    </div>
+  ))}
+  <p class="m-0 mt-2 text-xs text-muted">Every result was recorded from a real run with Swift {meta.swift}.</p>
+  <style set:html={css}></style>
+</fieldset>

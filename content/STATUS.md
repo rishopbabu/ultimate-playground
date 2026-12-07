@@ -95,3 +95,15 @@ Next ⬜: the backend track review (read every Backend lesson once for clarity a
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.
+
+## Swift language track (`ios-swift`) — started
+Decision: `docs/decisions/ADR-0005-swift-recorded-and-verified.md`. A browser cannot compile Swift, so every example is a real file in `src/swift/<group>/<name>.swift` whose output is recorded (`<name>.out`) by running it with the real toolchain (Swift 6.4.2 here). `pnpm swift:record` writes the outputs; `pnpm swift:verify` (part of `pnpm check`) re-runs every snippet and fails if a recorded output, a compile error or a trap no longer matches. Options live in an optional `<name>.expect` file (`compile-error`, `trap`, `allow-warnings`). Lessons may not contain ```swift fences (lint): use `<SwiftRun id="group/name" />` or `<SwiftCases items=[...] />`.
+Structure follows the official book *The Swift Programming Language* (6.4), chapter order from its public source (`swiftlang/swift-book`, `TSPL.docc`); every explanation is original wording. The docs site itself is JavaScript-only, so the "Official reference" links at the end of each lesson follow its URL pattern and were not opened.
+
+Done ✅: 1 Your First Program (Guided Tour) · 2 Constants and Variables (The Basics) · 3 Numbers, Text and True/False (The Basics).
+Roadmap ⬜ (order = the book's order, grouped by level):
+- L1 Foundations: 4 Basic Operators · 5 Strings and Characters · 6 Collection Types (Array, Set, Dictionary) · 7 Control Flow · 8 Functions · 9 Optionals (The Basics + Optional Chaining) · 10 Closures · 11 Enumerations · 12 Structures and Classes · 13 Properties · 14 Methods and Subscripts · 15 Initialization and Deinitialization · 16 Inheritance · 17 Error Handling
+- L2 Builder: 18 Protocols · 19 Extensions and Nested Types · 20 Generics · 21 Type Casting · 22 Automatic Reference Counting · 23 map/filter/reduce · 24 Codable and JSON · 25 Property wrappers and result builders (intro)
+- L3 Professional: 26 Concurrency (async/await, Task, actors, Sendable) · 27 Opaque and Boxed Types (some/any) · 28 Memory Safety · 29 Access Control · 30 Macros (intro) · 31 Testing (Swift Testing) · 32 Swift Package Manager
+- L4 Expert: 33 Advanced Operators · 34 Performance and copy-on-write · 35 API design guidelines · 36 Swift interview questions
+Limits: no in-browser Swift (a future remote or WebAssembly runner can reuse the snippet files); only macOS command-line Swift 6.4.2 was used; UIKit/SwiftUI examples belong to the later SwiftUI track.

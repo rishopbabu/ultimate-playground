@@ -1,0 +1,59 @@
+lesson: swift-constants-variables
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What is the difference between let and var?"
+    options:
+      - { id: a, text: "let makes a constant that cannot change; var makes a variable that can", correct: true }
+      - { id: b, text: "let is for numbers and var is for text", why: "Both work with any type." }
+      - { id: c, text: "var values are checked by the compiler, let values are not", why: "The compiler checks both." }
+    explanation: "Prefer let, and use var only when the value must change."
+  - id: q2
+    type: single
+    prompt: "What happens with: let favouriteColour = \"blue\" followed by favouriteColour = \"green\"?"
+    options:
+      - { id: a, text: "The compiler refuses it: you cannot assign to a let constant", correct: true }
+      - { id: b, text: "It prints blue", why: "The program never runs, because the compiler rejects it first." }
+      - { id: c, text: "It prints green", why: "A constant cannot be changed." }
+    explanation: "The real message was: cannot assign to value: 'favouriteColour' is a 'let' constant."
+  - id: q3
+    type: single
+    prompt: "A program has: var score = 0, then score = score + 10, then score += 5, then score -= 3. What is score at the end?"
+    options:
+      - { id: a, text: "12", correct: true }
+      - { id: b, text: "15", why: "That is the value before the last line takes 3 away." }
+      - { id: c, text: "10", why: "The later lines also change it." }
+    explanation: "0, then 10, then 15, then 12. The recorded run printed 10, 15 and 12."
+  - id: q4
+    type: single
+    prompt: "var age = 30 and then age = \"thirty\". What does Swift do?"
+    options:
+      - { id: a, text: "Rejects it: a box keeps its type, and age is an Int", correct: true }
+      - { id: b, text: "Converts the text to the number 30", why: "Swift never converts between types silently." }
+      - { id: c, text: "Changes age to a String from then on", why: "The type is fixed once it has been decided." }
+    explanation: "The compiler said: cannot assign value of type 'String' to type 'Int'."
+  - id: q5
+    type: single
+    prompt: "What does type(of: 3.14) report?"
+    options:
+      - { id: a, text: "Double", correct: true }
+      - { id: b, text: "Int", why: "A number with a decimal point is a Double." }
+      - { id: c, text: "Float", why: "Swift picks Double by default, which is more precise." }
+    explanation: "Whole numbers become Int and decimals become Double."
+  - id: q6
+    type: single
+    prompt: "Which of these is the usual Swift style for a name made of several words?"
+    options:
+      - { id: a, text: "maximumAttempts", correct: true }
+      - { id: b, text: "maximum attempts", why: "Spaces are not allowed in names." }
+      - { id: c, text: "Maximum-Attempts", why: "Hyphens are not allowed either." }
+    explanation: "lowerCamelCase: start lowercase and capitalise each later word."
+  - id: q7
+    type: single
+    prompt: "What does print(\"\\(name) is \\(age) years old.\") do, when name is \"Ada\" and age is 36?"
+    options:
+      - { id: a, text: "Shows: Ada is 36 years old.", correct: true }
+      - { id: b, text: "Shows the characters \\(name) and \\(age) as they are", why: "Inside \\( ) Swift puts in the value." }
+      - { id: c, text: "Fails, because text and numbers cannot be mixed", why: "String interpolation is exactly for this." }
+    explanation: "The recorded run printed: Ada is 36 years old."

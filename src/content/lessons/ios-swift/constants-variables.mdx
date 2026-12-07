@@ -1,0 +1,111 @@
+---
+id: swift-constants-variables
+title: "Swift: Constants and Variables"
+track: ios-swift
+level: L0
+module: swift-basics
+order: 2
+estMinutes: 18
+prerequisites: [swift-first-program]
+tags: [swift, let, var, constants, variables, type-inference, string-interpolation]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Programs need to remember things: a score, a name, the time. To remember something, you give it a **name** and put a **value** behind that name. Swift has two ways to do this:
+
+- `let` makes a **constant**: you set it once and it never changes.
+- `var` makes a **variable**: you can change what it holds as often as you like.
+
+<SwiftRun id="vars/let-and-var" caption="One constant, one variable" />
+
+Here `maximumAttempts` is fixed at 3 for the whole program, while `currentAttempt` starts at 0 and is updated as the program goes on.
+
+<Callout kind="concept">Think of a storage box with a name label. With <code>let</code>, you fill the box, glue the lid shut and write the label in permanent marker. With <code>var</code>, the lid opens: you can swap what is inside whenever you want. In both cases the label (the name) is how you ask for the contents.</Callout>
+
+## Why do we need it?
+Without names, you would have to repeat the same numbers and words everywhere in your program, and change every one of them if something changed. A name lets you write the value once and use it many times, and a good name (`maximumAttempts`) explains what the number means.
+
+Why two kinds? Because "this will never change" is useful information. When you write `let`, Swift guarantees nobody (including you, by accident, ten lines later) changes it. That prevents a whole family of bugs, which is why Swift programmers use `let` whenever they can and `var` only when the value really has to change.
+
+## How does it work?
+1. **Declare with `let` or `var`, then a name, then `=` and a value.** The `=` sign here means "put this into the box", not "is equal to".
+2. **A variable can be changed.** Assign a new value with `=`, or use shortcuts like `+=` (add to it) and `-=` (take away from it).
+3. **A constant cannot be changed.** Trying to is a compile-time error, and the compiler tells you the fix: *change `let` to `var` to make it mutable*.
+4. **Swift works out the type for you.** When you write `let age = 36`, Swift sees a whole number and decides `age` is an `Int`. This is called **type inference**. `3.14` becomes a `Double`, `"Ada"` a `String` and `true` a `Bool`. (`type(of:)` asks Swift what it decided.)
+5. **You can state the type yourself** with a colon: `let greeting: String = "Hello"`. This is useful when you want to be explicit, or when the value you give would otherwise be guessed differently. Note `var price: Double = 9` holds `9.0`: a `Double` always has a decimal point.
+6. **A box keeps its type for ever.** Once `age` is an `Int`, you cannot put text in it. Swift stops you before the program runs.
+7. **Set it later, but only once.** You can declare `let message: String` without a value and fill it in afterwards, as long as every possible path fills it exactly once before it is used. Using it before it has a value is an error.
+8. **Choosing names.** A name can use letters, digits (but not as the first character), and underscores. It cannot contain spaces, and Swift even accepts letters from other languages and symbols such as `π`. By convention, Swift names start with a lowercase letter and join words with capital letters: `maximumAttempts`. This style is called **lowerCamelCase**.
+9. **Put values inside text with `\( )`.** This is called **string interpolation**: `"\(name) is \(age) years old."` replaces each `\( )` with the value, and you can even do a sum inside it.
+10. **Several at once.** You can declare more than one on a line with commas: `var x = 0.0, y = 0.0, z = 0.0`.
+
+## See it
+Try each variation. Pay attention to which ones the compiler refuses, and what it says: the message often contains the fix.
+
+<SwiftCases title="Constants, variables and types" items={[
+  { id: 'vars/change-var', label: 'A variable changes' },
+  { id: 'vars/reassign-let', label: 'A constant cannot change' },
+  { id: 'vars/type-inference', label: 'Swift guesses the type' },
+  { id: 'vars/wrong-type', label: 'Wrong kind of value' },
+  { id: 'vars/declare-later', label: 'Set it later' },
+  { id: 'vars/use-before-set', label: 'Used before it has a value' },
+  { id: 'vars/bad-name', label: 'A name with a space' },
+  { id: 'vars/interpolation', label: 'Values inside text' },
+]} />
+
+## Real-world examples
+- **Everyday:** a fridge. The printed label "Milk" on a shelf never changes (a constant), but what is on the shelf, and how much, does (a variable).
+- **Mini code:** `let taxRate = 0.2` and `var basketTotal = 0.0`. The tax rate is a fixed rule; the basket total grows as items are added.
+- **Production:** an app uses constants for things like the maximum file size it accepts or the address of its server, and variables for things that change while it runs, such as how many unread messages you have.
+
+## Play with it
+Predict the three numbers this program prints, then reveal them:
+
+<SwiftRun id="vars/change-var" caption="Predict three lines" />
+
+And this one: the constant `message` is set inside an `if`. Which message appears?
+
+<SwiftRun id="vars/declare-later" caption="Which branch runs?" />
+
+## Try it
+Write a tiny receipt program in a playground or a `main.swift` file:
+
+1. Make constants for the price of a coffee (`3.5`) and a muffin (`2.25`).
+2. Make a variable `total` that starts at `0.0`, then add both prices to it and print `Total: ` followed by the amount.
+3. Add a `1.0` tip to the same variable and print `With tip: ` followed by the new amount.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="vars/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Using `var` for everything. If a value never changes, `let` documents that and protects it.
+- Trying to change a `let`, then being surprised. Read the compiler's note: it tells you to use `var` if you really need to change it.
+- Putting the wrong kind of value in a box (text into a number). Swift will not convert for you.
+- Using a name before it has been given a value.
+- Names with spaces (`my name`), or starting with a digit (`1stPlace`). Join words with capitals instead.
+- Reading `=` as "equals". In Swift it means "store", and comparing two things uses `==`.
+
+## Interview angle
+Expect "what is the difference between `let` and `var`?" A good answer says: `let` is a constant, `var` is a variable; Swift prefers `let` for safety and clarity, and the compiler checks it. Follow-up questions are usually about **type inference** (Swift deduces the type from the value but the type is fixed afterwards: Swift is **type-safe** and **statically typed**) and **string interpolation**. A deeper version: for a *class* instance, `let` fixes which object the name points to, but the object's own properties may still change. You will see this when you reach classes.
+
+## Recap
+- `let` makes a constant that cannot change; `var` makes a variable that can.
+- Swift infers the type from the value (`Int`, `Double`, `String`, `Bool`) and then holds you to it. Add `: Type` when you want to say it yourself.
+- A constant can be declared first and set later, exactly once, before it is used.
+- Names use lowerCamelCase and cannot contain spaces; `\( )` puts values inside text.
+- Prefer `let`; reach for `var` only when the value has to change.
+
+Official reference: the chapter "The Basics" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/), section "Constants and Variables".
+
+## Quiz

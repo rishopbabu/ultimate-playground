@@ -74,6 +74,8 @@ export const manifests: VisualManifest[] = [
   { id: 'test-mutants', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Break a small API in different ways and see which of its tests fail, with the real failure messages, and which breaks no test notices.' },
   { id: 'settings-resolver', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Choose a value for an environment variable and a line in a .env file and see which one the app uses, how the text is converted to a number or true or false, and the error when it cannot be.' },
   { id: 'param-ids', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Pick a parametrize example and see the separate tests it creates, the name each one gets and the rule that made that name.' },
+  { id: 'swift-run', version: '1.0.0', tracks: ['ios-swift'], a11yDescription: 'A real Swift example with its code, a prompt to predict the result, and the output recorded from compiling and running it with the real Swift toolchain.' },
+  { id: 'swift-cases', version: '1.0.0', tracks: ['ios-swift'], a11yDescription: 'A row of buttons, each showing a small Swift variation and the result recorded from really compiling and running it, or the compiler message when it is rejected.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

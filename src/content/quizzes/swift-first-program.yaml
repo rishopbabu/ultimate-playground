@@ -1,0 +1,51 @@
+lesson: swift-first-program
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does print(\"Hello, world!\") do?"
+    options:
+      - { id: a, text: "Shows the text Hello, world! as output", correct: true }
+      - { id: b, text: "Sends the text to a printer", why: "In programming, print means show on the screen or console, not use a paper printer." }
+      - { id: c, text: "Stores the text for later without showing it", why: "Storing is a different job. print shows." }
+    explanation: "The text between the quotes is displayed when the program runs."
+  - id: q2
+    type: single
+    prompt: "A program has the lines print(2 + 3) and then print(\"2 + 3\"). What do they print?"
+    options:
+      - { id: a, text: "5, and then the characters 2 + 3", correct: true }
+      - { id: b, text: "5 both times", why: "Anything in quotes is plain text, so it is not calculated." }
+      - { id: c, text: "2 + 3 both times", why: "Without quotes Swift calculates the sum." }
+    explanation: "The recorded run printed exactly 5 and then 2 + 3."
+  - id: q3
+    type: single
+    prompt: "Why does the line Print(\"Hello\") fail?"
+    options:
+      - { id: a, text: "Swift is case-sensitive: the name is print, not Print, so the compiler cannot find it", correct: true }
+      - { id: b, text: "Hello is too short", why: "The length of the text does not matter." }
+      - { id: c, text: "Print needs a semicolon", why: "Swift does not need semicolons at the end of lines." }
+    explanation: "The compiler reported: cannot find 'Print' in scope."
+  - id: q4
+    type: single
+    prompt: "Which line is a comment that Swift ignores?"
+    options:
+      - { id: a, text: "// remember to say hello", correct: true }
+      - { id: b, text: "# remember to say hello", why: "Swift comments start with // (or are wrapped in /* ... */)." }
+      - { id: c, text: "print(remember to say hello)", why: "That is an instruction, and it is not even valid text." }
+    explanation: "Everything after // on a line is a note for humans."
+  - id: q5
+    type: single
+    prompt: "What is the job of the compiler?"
+    options:
+      - { id: a, text: "To check the whole program and translate it before it runs, reporting mistakes such as a missing quote", correct: true }
+      - { id: b, text: "To run the program one line at a time and wait for you", why: "That is more like stepping through with a debugger." }
+      - { id: c, text: "To make the program faster by deleting comments only", why: "It does much more than that, and it checks for errors." }
+    explanation: "Compile-time errors stop the program from ever starting."
+  - id: q6
+    type: single
+    prompt: "print(\"one\", \"two\", separator: \"-\") shows:"
+    options:
+      - { id: a, text: "one-two", correct: true }
+      - { id: b, text: "one two", why: "A space is only the default separator." }
+      - { id: c, text: "one-two- (with a dash at the end)", why: "The separator goes between items only." }
+    explanation: "The separator: option replaces the default space between items."

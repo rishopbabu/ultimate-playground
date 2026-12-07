@@ -5,7 +5,7 @@ Where the project stands and what is left before a public launch. Everything her
 ## Contents today
 | Area | Count |
 |---|---|
-| Lessons | 85: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 9, Backend SQL 7 |
+| Lessons | 88: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 9, Backend SQL 7, Swift 3 (started) |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 7 (portfolio page, habit tracker, React task board, React recipe finder, FastAPI library API, SQL library reports, FastAPI secure notes) |
 | Interactive visuals | 69, each with a tested model where it computes something |

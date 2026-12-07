@@ -1,0 +1,59 @@
+lesson: swift-basic-types
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "What does print(7 / 2) show?"
+    options:
+      - { id: a, text: "3", correct: true }
+      - { id: b, text: "3.5", why: "With two whole numbers, Swift does whole-number division and drops the remainder." }
+      - { id: c, text: "4", why: "The result is cut off, not rounded up." }
+    explanation: "The recorded run printed 3. Use 7.0 / 2 (or convert with Double) to get 3.5."
+  - id: q2
+    type: single
+    prompt: "What does print(7 % 2) show?"
+    options:
+      - { id: a, text: "1, the remainder after dividing", correct: true }
+      - { id: b, text: "3.5", why: "% is the remainder operator, not division." }
+      - { id: c, text: "14", why: "% is not multiplication." }
+    explanation: "7 divided by 2 is 3 with 1 left over."
+  - id: q3
+    type: single
+    prompt: "let apples = 3 and let weight = 0.25. Why does let total = apples + weight fail?"
+    options:
+      - { id: a, text: "apples is an Int and weight is a Double, and Swift will not mix them: write Double(apples) + weight", correct: true }
+      - { id: b, text: "A constant cannot be used in a sum", why: "Constants can be used in sums." }
+      - { id: c, text: "0.25 is too small a number", why: "The size of the number is not the problem; the types are." }
+    explanation: "The compiler said: binary operator '+' cannot be applied to operands of type 'Int' and 'Double'."
+  - id: q4
+    type: single
+    prompt: "What does Int(9.99) give?"
+    options:
+      - { id: a, text: "9: the decimals are cut off", correct: true }
+      - { id: b, text: "10: it rounds to the nearest whole number", why: "Int(...) cuts off the decimals, it does not round." }
+      - { id: c, text: "An error", why: "This conversion is allowed." }
+    explanation: "And Int(-9.99) gives -9."
+  - id: q5
+    type: single
+    prompt: "Why does print(0.1 + 0.2) show 0.30000000000000004?"
+    options:
+      - { id: a, text: "Doubles are stored in binary and some decimals cannot be stored exactly", correct: true }
+      - { id: b, text: "It is a bug in Swift", why: "Every language that uses these numbers behaves the same way." }
+      - { id: c, text: "print rounds badly", why: "print shows the stored value faithfully." }
+    explanation: "Avoid comparing calculated Doubles with == and expecting an exact match."
+  - id: q6
+    type: single
+    prompt: "What happens if you add 1 to the largest possible Int?"
+    options:
+      - { id: a, text: "The program stops immediately instead of giving a wrong answer", correct: true }
+      - { id: b, text: "It wraps around quietly to a very small number", why: "Swift does not do that unless you ask with special operators." }
+      - { id: c, text: "It becomes a Double", why: "A type never changes by itself." }
+    explanation: "In the recorded run the program stopped and printed no message."
+  - id: q7
+    type: single
+    prompt: "Given let status = (code: 200, reason: \"OK\"), how do you read the code?"
+    options:
+      - { id: a, text: "status.code", correct: true }
+      - { id: b, text: "status[code]", why: "Tuples are read with a dot, by name or position." }
+      - { id: c, text: "status(code)", why: "Round brackets are for calling functions." }
+    explanation: "The recorded run printed: 200 OK."

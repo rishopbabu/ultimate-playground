@@ -24,6 +24,10 @@ for (const { f, fm, body } of lessons) {
   if (!fm.visualExemption && (!fm.visuals?.length || !fm.playables?.length)) err('needs ≥1 visual and ≥1 playable (or visualExemption)');
   for (const v of [...(fm.visuals ?? []), ...(fm.playables ?? [])]) if (!visualIds.has(v)) err(`unknown visual "${v}"`);
   for (const p of fm.prerequisites ?? []) if (!ids.has(p)) err(`unknown prerequisite "${p}"`);
+  if (fm.track === 'ios-swift') { // ADR-0005: every Swift example must be a verified snippet
+    if (/^```swift/m.test(body)) err('contains a ```swift code fence: use <SwiftRun id="..." /> so the code is compiled and verified');
+    for (const m of body.matchAll(/<SwiftRun\s+id="([^"]+)"/g)) if (!existsSync(`src/swift/${m[1]}.swift`) || !existsSync(`src/swift/${m[1]}.out`)) err(`SwiftRun id "${m[1]}" has no .swift/.out file in src/swift`);
+  }
   const quiz = `src/content/quizzes/${fm.id}.yaml`;
   if (!existsSync(quiz)) err(`missing quiz ${quiz}`);
   else if ((parse(readFileSync(quiz, 'utf8')).questions?.length ?? 0) < 5) err('quiz needs ≥5 questions');

@@ -1,0 +1,3 @@
+main.swift:1:1: error: cannot find 'Print' in scope
+1 | Print("Hello")
+  | `- error: cannot find 'Print' in scope

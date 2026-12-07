@@ -183,5 +183,8 @@
   "fastapi-testing": "/learn/backend-fastapi/fastapi-testing",
   "fastapi-settings": "/learn/backend-fastapi/fastapi-settings",
   "fastapi-secure-notes": "/projects/fastapi-secure-notes",
-  "fastapi-testing-database": "/learn/backend-fastapi/fastapi-testing-database"
+  "fastapi-testing-database": "/learn/backend-fastapi/fastapi-testing-database",
+  "swift-first-program": "/learn/ios-swift/swift-first-program",
+  "swift-constants-variables": "/learn/ios-swift/swift-constants-variables",
+  "swift-basic-types": "/learn/ios-swift/swift-basic-types"
 }

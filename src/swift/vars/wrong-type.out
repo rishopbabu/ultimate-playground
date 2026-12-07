@@ -1,0 +1,5 @@
+main.swift:2:7: error: cannot assign value of type 'String' to type 'Int'
+1 | var age = 30
+2 | age = "thirty"
+  |       `- error: cannot assign value of type 'String' to type 'Int'
+3 | print(age)

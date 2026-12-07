@@ -1,0 +1,14 @@
+main.swift:1:8: error: found an unexpected second identifier in constant declaration; is there an accidental break?
+1 | let my name = "Ada"
+  |        |- error: found an unexpected second identifier in constant declaration; is there an accidental break?
+  |        |- note: join the identifiers together
+  |        `- note: join the identifiers together with camel-case
+2 | print(my name)
+main.swift:2:10: error: expected ',' separator
+1 | let my name = "Ada"
+2 | print(my name)
+  |          `- error: expected ',' separator
+main.swift:2:10: error: cannot find 'name' in scope
+1 | let my name = "Ada"
+2 | print(my name)
+  |          `- error: cannot find 'name' in scope

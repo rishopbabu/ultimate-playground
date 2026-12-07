@@ -14,6 +14,10 @@ export const TRACK_INFO: Record<string, { title: string; blurb: string; levels: 
     title: 'Backend: FastAPI', blurb: 'Build real Python web APIs that run in your browser: routes, validation, errors, dependencies, password hashing, JWT login, settings and tests.',
     levels: { L2: 'Builder' },
   },
+  'ios-swift': {
+    title: 'Swift', blurb: 'Learn the Swift programming language from zero to advanced, in plain words: every example is real Swift that was compiled and run, with its output shown.',
+    levels: { L0: 'Absolute Zero', L1: 'Foundations', L2: 'Builder', L3: 'Professional', L4: 'Expert' },
+  },
   'backend-sql': {
     title: 'Backend: SQL', blurb: 'Ask real questions of real data with SQL, running SQLite in your browser: SELECT, grouping, joins, changing data, indexes, transactions and using SQL safely from Python.',
     levels: { L2: 'Builder' },

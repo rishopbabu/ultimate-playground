@@ -1,0 +1,118 @@
+---
+id: swift-basic-types
+title: "Swift: Numbers, Text and True/False"
+track: ios-swift
+level: L0
+module: swift-basics
+order: 3
+estMinutes: 20
+prerequisites: [swift-constants-variables]
+tags: [swift, Int, Double, Bool, String, Character, tuples, type-safety, conversion]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+Every value in Swift has a **type**: a kind of thing it is. The type decides what you can do with it. The five you will use most:
+
+| Type | What it holds | Examples |
+|---|---|---|
+| `Int` | whole numbers | `42`, `-7`, `1_000_000` |
+| `Double` | numbers with a decimal point | `3.14`, `0.25`, `-1.5` |
+| `Bool` | yes or no | `true`, `false` |
+| `String` | text | `"Hello"`, `"🍎"` |
+| `Character` | a single letter, digit or symbol | `"A"` |
+
+There is also a handy way to bundle a few values together without making a new type: a **tuple**, like `(404, "Not Found")`.
+
+<Callout kind="concept">Swift is strict about kinds, like a careful shopkeeper. It will not add "3 apples" to "0.25 kilograms" for you: you must first say how you want the apples counted. That strictness feels fussy at first, but it catches real mistakes before your program ever runs.</Callout>
+
+## Why do we need it?
+Computers store numbers, text and yes/no answers in different ways, and doing sums on text or putting a decimal in a counter makes no sense. Types stop you from mixing them up by accident. A cash register that treated the digits of a price as words would be a disaster. Because Swift checks types *before* your program runs, a whole class of bugs never reaches your users.
+
+Types also explain odd-looking results, like why `7 / 2` is `3` or why `0.1 + 0.2` is not exactly `0.3`. Knowing the rules saves a lot of confusion.
+
+## How does it work?
+1. **`Int` is for counting.** It holds whole numbers, positive or negative. On a modern Mac or iPhone it is 64 bits wide, which means the largest `Int` is `Int.max`, 9,223,372,036,854,775,807 (about 9.2 quintillion). Underscores can make big numbers readable (`1_000_000`), and you can write numbers in other bases: `0xFF` (hexadecimal) is 255 and `0b101` (binary) is 5.
+2. **Dividing two `Int`s gives an `Int`.** `7 / 2` is `3`: the leftover is dropped. The `%` operator gives that leftover (the **remainder**): `7 % 2` is `1`. To get `3.5`, at least one side must be a `Double`.
+3. **`Double` is for measuring.** It handles fractions, but it stores them in binary, so some decimals cannot be stored exactly. `0.1 + 0.2` gives `0.30000000000000004`. This is not a Swift bug: every language that uses these numbers does the same. Never rely on two `Double`s being *exactly* equal after a calculation.
+4. **You cannot mix an `Int` *value* and a `Double` directly.** Writing the numbers out, `3 + 0.25`, works, because a bare number can be read as whichever type fits. But a constant that is already an `Int` cannot be added to a `Double`. Convert it first: `Double(apples) + weight`.
+5. **Converting between types is explicit.** `Double(3)` makes `3.0`. `Int(9.99)` makes `9`: it cuts off the decimals, it does **not** round, and `Int(-9.99)` is `-9`. `String(42)` turns a number into text.
+6. **`Bool` is a light switch.** It is only `true` or `false`. `!` flips it, `&&` means "and" (both must be true) and `||` means "or" (at least one is true). Comparisons such as `3 > 2` or `3 == 4` give a `Bool`.
+7. **`String` and `Character`.** A `String` is text of any length. A `Character` is exactly one visible character (an emoji counts as one). The same quotes are used for both, so Swift needs to be told when you mean a `Character`: `let letter: Character = "A"`. `word.count` tells you how many characters a string has.
+8. **Tuples bundle values.** `let notFound = (404, "Not Found")` holds two values at once. Read them by position (`notFound.0`), by taking the tuple apart (`let (code, reason) = notFound`), or by giving the parts names (`status.code`).
+9. **Numbers have limits.** If a calculation goes past `Int.max` the program does **not** quietly wrap around: it stops on the spot. Swift prefers a loud failure to a wrong answer.
+
+## See it
+Run each variation in your head first, then check what really happened. The "rejected" and "stops" ones are the lessons here: Swift protects you from wrong numbers.
+
+<SwiftCases title="What do the types do?" items={[
+  { id: 'types/division', label: 'Division' },
+  { id: 'types/literal-mixing', label: 'Numbers written out' },
+  { id: 'types/mixing-types', label: 'Mixing Int and Double' },
+  { id: 'types/converting', label: 'Converting' },
+  { id: 'types/precision', label: 'Decimals are not exact' },
+  { id: 'types/int-limits', label: 'Limits and bases' },
+  { id: 'types/overflow-trap', label: 'Going past the limit' },
+  { id: 'types/overflow-operator', label: 'Wrapping on purpose' },
+  { id: 'types/bool-basics', label: 'True and false' },
+  { id: 'types/text-types', label: 'Characters and strings' },
+  { id: 'types/tuples', label: 'Tuples' },
+]} />
+
+## Real-world examples
+- **Everyday:** a shop till. The number of items is a whole number (`Int`), the prices are decimals (`Double`), "is the card accepted?" is a yes/no (`Bool`), and the receipt text is a `String`. You cannot "multiply a receipt" or "pay 2.5 customers".
+- **Mini code:** `let slicesEach = 20 / 7` gives `2` whole slices, and `20 % 7` gives the `6` left over. Pizza-sharing maths in two operators.
+- **Production:** an app converts a price typed by the user (text) into a number, checks it is positive (a `Bool` question) and only then calculates. Many serious bugs in real apps come from forgetting one of those steps.
+
+## Play with it
+Predict what this program prints, particularly the two lines with `7`:
+
+<SwiftRun id="types/division" caption="Predict four lines" />
+
+And these three decimals: which one surprises you, and why?
+
+<SwiftRun id="types/precision" caption="Predict three numbers" />
+
+## Try it
+Seven friends share 20 slices of pizza. Write a program that prints:
+
+1. How many whole slices each friend gets.
+2. How many slices are left over.
+3. The exact share as a decimal, e.g. `2.857...`
+
+You will need both kinds of division, and a conversion with `Double(...)`.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="types/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Expecting `7 / 2` to be `3.5`. With two whole numbers you get `3`.
+- Adding an `Int` and a `Double` without converting one of them.
+- Expecting `Int(9.99)` to round to `10`. It cuts off to `9`.
+- Comparing two calculated `Double`s with `==` and expecting an exact match.
+- Using a `Character` where you wrote a `String`, or the other way round, because both use quotes.
+- Letting a number grow past `Int.max` in a loop or a multiplication, and being surprised when the program stops.
+
+## Interview angle
+Be ready to explain **type safety** (Swift will not silently convert, so many bugs are caught by the compiler) and **type inference** (it deduces the type from the value). Classic questions: "why is `0.1 + 0.2` not `0.3`?" (binary floating-point), "what does `7 / 2` give and how would you get `3.5`?" (integer division; convert with `Double`), and "what happens when an `Int` overflows?" (Swift stops the program; there are special operators such as `&+` for deliberate wrap-around: they give `Int.min` after `Int.max &+ 1`). Money is often stored as a whole number of cents (`Int`) to avoid decimal surprises.
+
+## Recap
+- The core types: `Int` (whole), `Double` (decimal), `Bool` (true/false), `String` (text), `Character` (one symbol); tuples bundle values.
+- Integer division drops the remainder (`7 / 2` is `3`); `%` gives the remainder.
+- Swift never mixes `Int` and `Double` for you: convert explicitly (`Double(x)`, `Int(y)`); `Int(9.99)` is `9`.
+- `Double`s are approximate: `0.1 + 0.2` is `0.30000000000000004`.
+- Going past `Int.max` stops the program instead of giving a wrong answer.
+
+Official reference: the chapter "The Basics" in [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/), sections "Integers", "Floating-Point Numbers", "Type Safety and Type Inference", "Numeric Type Conversion", "Booleans" and "Tuples".
+
+## Quiz

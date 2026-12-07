@@ -1,0 +1,5 @@
+main.swift:2:7: error: constant 'total' used before being initialized
+1 | let total: Int
+  |     `- note: constant defined here
+2 | print(total)
+  |       `- error: constant 'total' used before being initialized

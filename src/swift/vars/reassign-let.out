@@ -1,0 +1,6 @@
+main.swift:2:1: error: cannot assign to value: 'favouriteColour' is a 'let' constant
+1 | let favouriteColour = "blue"
+  | `- note: change 'let' to 'var' to make it mutable
+2 | favouriteColour = "green"
+  | `- error: cannot assign to value: 'favouriteColour' is a 'let' constant
+3 | print(favouriteColour)

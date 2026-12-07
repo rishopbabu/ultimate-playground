@@ -1,0 +1,105 @@
+---
+id: swift-first-program
+title: "Swift: Your First Program"
+track: ios-swift
+level: L0
+module: swift-basics
+order: 1
+estMinutes: 15
+prerequisites: []
+tags: [swift, print, comments, compiler, errors, beginner]
+runner: none
+status: preview
+visuals: [swift-cases]
+playables: [swift-run]
+---
+import SwiftRun from '../../../components/SwiftRun.astro';
+import SwiftCases from '../../../components/SwiftCases.astro';
+import Callout from '../../../components/Callout.astro';
+
+## What is it?
+A **program** is a list of instructions for a computer, written so precisely that the computer can follow them without guessing. **Swift** is a language for writing those instructions. Apple created it (it was announced in 2014) and it is what most apps for iPhone, iPad, Mac and Apple Watch are written in. It also runs on Linux and Windows, so people use it for command-line tools and servers too.
+
+The smallest useful Swift program has one instruction:
+
+<SwiftRun id="hello/first-print" caption="Your first program" />
+
+`print` is a built-in instruction that shows something on the screen. The text between the double quotes is what gets shown. When you run the program, the computer reads it from the top, does what each line says, and stops.
+
+<Callout kind="concept">A program is a recipe. The computer is a very literal cook: it does exactly what each step says, in order, and it cannot guess what you "obviously" meant. A missing quote mark or a mistyped word is like a recipe that says "add flurr": a person would work it out, but the cook stops and complains.</Callout>
+
+## Why do we need it?
+Computers are fast but not clever: they can do millions of simple steps a second, but only if somebody lists the steps. Learning to write instructions in a language like Swift is how you tell a computer to do something new, such as showing a list of friends, adding up a bill or playing a sound when a button is pressed.
+
+`print` is where almost everyone starts, because it gives you something you can see straight away. When your program does something unexpected, printing a value is also the quickest way to find out what is going on inside it.
+
+## How does it work?
+1. **One instruction per line.** Swift runs a program from the top line to the bottom line, one after another. You do not need a semicolon at the end of a line.
+2. **`print(...)` shows things.** Put what you want to show inside the brackets. Text goes in **double quotes**; numbers do not need quotes. You can even do sums: `print(2 + 3)` shows `5`, but `print("2 + 3")` shows the characters `2 + 3`, because anything in quotes is just text.
+3. **Several things at once.** Separate them with commas. Swift puts a space between them by default. You can change that with `separator:`, and you can stop `print` from starting a new line with `terminator: ""`.
+4. **Comments are notes for humans.** Anything after `//` on a line is ignored by Swift. A comment that starts with `/*` and ends with `*/` can cover many lines. Good comments say *why*, not just *what*.
+5. **Swift is picky about spelling and capitals.** `print` works; `Print` and `prnt` do not. Swift treats `Print` and `print` as two different names.
+6. **The compiler reads your code first.** Before anything runs, a tool called the **compiler** checks the whole program and translates it into instructions the computer's chip understands. If it finds a mistake, such as a missing quote or an unknown name, it refuses to build the program and tells you the line and the problem. These are **compile-time errors**, and they are friendly: the program never starts, so nothing can go wrong.
+7. **Run-time errors are different.** A program can compile perfectly and still stop later because of something it could not know in advance. You will meet those in later lessons.
+8. **How to run Swift yourself.** On a Mac or iPad, the free **Swift Playgrounds** app lets you type code and see the result. On a Mac, Xcode's playgrounds do the same. In a terminal you can save your code as `main.swift` and type `swift main.swift`. On this page the examples were run for real and their results are shown, so you can read first and try later.
+
+## See it
+Pick a variation to see the code and what really happened when it was run. Notice that the three broken ones never run at all: the compiler stops them and explains.
+
+<SwiftCases title="What happens when I change the code?" items={[
+  { id: 'hello/several-lines', label: 'Three lines' },
+  { id: 'hello/math-in-print', label: 'Sums and text' },
+  { id: 'hello/separator', label: 'Separator and terminator' },
+  { id: 'hello/comments', label: 'Comments' },
+  { id: 'hello/typo', label: 'A typo' },
+  { id: 'hello/case-matters', label: 'Capital letters' },
+  { id: 'hello/missing-quote', label: 'A missing quote' },
+]} />
+
+## Real-world examples
+- **Everyday:** following a recipe or flat-pack furniture instructions. Steps run in order, and one wrong step (or a misread word) spoils the result.
+- **Mini code:** `print("Total:", 3 * 4)` on a receipt-like line: text, then a calculated number, with a space between them.
+- **Production:** apps print messages to a log while they run ("user signed in", "download finished"). When something breaks on someone's phone, those lines help developers find out which step went wrong.
+
+## Play with it
+Predict before you look. Here is another program: what will it print, and in what order?
+
+<SwiftRun id="hello/order" caption="Predict the output" />
+
+Then look at the double-quote example below. Which of the three lines would break if the quote marks were removed, and why?
+
+<SwiftRun id="hello/double-quotes" />
+
+## Try it
+Write a program of your own, in the Swift Playgrounds app or a `main.swift` file:
+
+1. Print your name, your favourite food and a lucky number, each on its own line.
+2. Change it so the same three things print on **one** line, separated by ` | `.
+
+<details>
+<summary>Show a solution</summary>
+
+<SwiftRun id="hello/try-solution" caption="One possible answer" />
+
+</details>
+
+## Common mistakes
+- Forgetting the closing quote or bracket. The compiler says `unterminated string literal` or points at the line with the problem.
+- Writing `Print` or `PRINT`. Swift cares about capital letters.
+- Putting a calculation in quotes (`"2 + 3"`) and expecting `5`.
+- Using curly "smart quotes" copied from a document instead of plain straight quotes.
+- Ignoring the compiler's message. It names the line and the column: read it first, it is usually right.
+
+## Interview angle
+Be able to explain, in one or two sentences, what a compiler does (checks the program and translates it before it runs) and the difference between a compile-time error and a run-time error. Interviewers also like to hear that you read error messages before changing code. A common warm-up is "what does this print?" with a few `print` lines, a comment and a sum.
+
+## Recap
+- A program is a list of precise instructions; Swift is a language for writing them.
+- `print(...)` shows values. Text needs double quotes; `separator:` and `terminator:` change how it is laid out.
+- Lines run from top to bottom. `//` starts a comment that Swift ignores.
+- Swift is case-sensitive and strict about spelling: the compiler catches mistakes before the program runs.
+- Everything on this page was compiled and run with the real Swift compiler.
+
+Want the official version of this material? See the chapter "A Swift Tour" in the Swift documentation: [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/).
+
+## Quiz

@@ -1,0 +1,3 @@
+main.swift:1:7: error: unterminated string literal
+1 | print("Hello)
+  |       `- error: unterminated string literal
