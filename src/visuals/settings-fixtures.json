@@ -1,0 +1,28 @@
+{
+  "source": "Captured from pydantic-settings running in the browser (Pyodide, Python 3.14) with env_prefix 'T_', env_file '.env', fields minutes:int=15 and debug:bool=False",
+  "precedence": [
+    { "env": null, "dotenv": null, "value": 15, "source": "default" },
+    { "env": "5", "dotenv": null, "value": 5, "source": "env" },
+    { "env": null, "dotenv": "30", "value": 30, "source": "dotenv" },
+    { "env": "5", "dotenv": "30", "value": 5, "source": "env" }
+  ],
+  "int": [
+    { "text": "5", "ok": 5 }, { "text": "30", "ok": 30 }, { "text": "-3", "ok": -3 }, { "text": " 8 ", "ok": 8 },
+    { "text": "abc", "error": { "type": "int_parsing", "msg": "Input should be a valid integer, unable to parse string as an integer" } },
+    { "text": "", "error": { "type": "int_parsing", "msg": "Input should be a valid integer, unable to parse string as an integer" } },
+    { "text": "1.5", "error": { "type": "int_parsing", "msg": "Input should be a valid integer, unable to parse string as an integer" } }
+  ],
+  "bool": [
+    { "text": "true", "ok": true }, { "text": "True", "ok": true }, { "text": "1", "ok": true }, { "text": "yes", "ok": true }, { "text": "on", "ok": true },
+    { "text": "false", "ok": false }, { "text": "0", "ok": false }, { "text": "no", "ok": false }, { "text": "off", "ok": false },
+    { "text": "maybe", "error": { "type": "bool_parsing", "msg": "Input should be a valid boolean, unable to interpret input" } },
+    { "text": "", "error": { "type": "bool_parsing", "msg": "Input should be a valid boolean, unable to interpret input" } }
+  ],
+  "other": {
+    "lowerCaseNameWorks": { "set": "t_minutes=7", "value": 7 },
+    "unprefixedIgnored": { "set": "MINUTES=9", "value": 15 },
+    "strayDotenvKey": { "dotenv": "T_MINUTES=30 and OTHER_THING=1", "default": { "error": { "loc": "other_thing", "type": "extra_forbidden", "msg": "Extra inputs are not permitted" } }, "extraIgnore": { "value": 30 } },
+    "requiredMissing": { "error": { "loc": "secret", "type": "missing", "msg": "Field required" } },
+    "secretRepr": "SecretStr('**********')"
+  }
+}

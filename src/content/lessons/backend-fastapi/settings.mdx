@@ -1,0 +1,96 @@
+---
+id: fastapi-settings
+title: "FastAPI: Settings and Environment Variables"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 8
+estMinutes: 22
+prerequisites: [fastapi-dependencies, fastapi-jwt-auth]
+tags: [fastapi, configuration, settings, environment-variables, pydantic-settings, secrets, twelve-factor]
+runner: fastapi
+status: preview
+visuals: [settings-resolver]
+playables: [api-explorer]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiPlayground from '../../../islands/FastApiPlayground';
+
+## What is it?
+The same app runs in different places: on your laptop, in a test, on a staging server, in production. Things that differ between those places (the database address, a secret key, whether debugging is on, how long a login lasts) are **configuration**. Configuration does **not** belong inside your code, because then you would have to edit and re-deploy the code to change it, and every secret would be committed to the repository.
+
+The standard answer is **environment variables**: named text values the operating system hands to a program when it starts. In Python you read them with `os.environ`, and in FastAPI the neat way is a **settings class** that reads, converts and checks them all in one place:
+
+```python
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_prefix="TODO_")
+    debug: bool = False
+    token_minutes: int = 15
+    secret_key: SecretStr          # no default: required
+```
+
+<Callout kind="concept">A TV remote and its settings menu. The television (your code) stays the same in every living room. Brightness, volume and the Wi-Fi password (the settings) are stored outside it, so each room can set its own without opening the TV.</Callout>
+
+## Why do we need it?
+- **Security:** a secret key, a database password or an API key committed to Git is exposed to everyone who can read the repository, forever. Environment variables keep them out.
+- **One build, many places:** the same code runs unchanged in testing and production. Only the environment differs.
+- **Fail early:** a settings class checks every value when the app starts. A missing secret or a typo in a number stops the app immediately with a clear message, instead of failing at 3 a.m. in the middle of a request.
+
+## How does it work?
+1. **Environment variables are always text.** `TODO_TOKEN_MINUTES=30` arrives as the string `"30"`. The settings class converts each value to the type you declared (`int`, `bool`, ...).
+2. **Use a settings class** (`BaseSettings` from the `pydantic-settings` package). Each attribute is one setting, with its type and an optional default.
+3. **A prefix keeps your variables apart:** with `env_prefix="TODO_"`, the field `debug` is read from `TODO_DEBUG`. A variable with the same name but no prefix is ignored (in the real run, `MINUTES=9` changed nothing). Names are not case-sensitive: `todo_debug` works too.
+4. **Where a value comes from, in order:** the real environment variable first, then a line in the `.env` file, then the default in the code. In the real run, with `T_MINUTES=5` in the environment and `T_MINUTES=30` in `.env`, the app used 5.
+5. **A `.env` file** is a plain text file of `NAME=value` lines for local development. **Never commit it** (add it to `.gitignore`); commit an example file with fake values instead.
+6. **A field with no default is required.** Leave it out and the app fails at start-up with `Field required`.
+7. **Types are checked.** `abc` for an integer gives `Input should be a valid integer, unable to parse string as an integer`, and so does the empty text and `1.5`. A boolean accepts `true`, `True`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`; anything else, such as `maybe` or empty text, is an error.
+8. **Valid is not the same as sensible.** `-3` is a valid integer, so `token_minutes=-3` would be accepted. Add limits: `Field(default=15, ge=1, le=1440)`.
+9. **Unknown keys can break start-up.** In the real run a `.env` file that contained an unrelated line (`OTHER_THING=1`) failed with `Extra inputs are not permitted`. Setting `extra="ignore"` in the config avoids this, and is usual because other tools put their own lines in `.env` files.
+10. **Secrets use `SecretStr`.** It prints as `SecretStr('**********')`, so a secret does not leak into logs or responses by accident. You get the real value only by calling `.get_secret_value()`.
+11. **Create the settings once.** `@lru_cache` on a `get_settings()` function builds the object on first use and reuses it. Use it as a dependency (`Depends(get_settings)`), and tests can replace it with `app.dependency_overrides`. If you change the environment while the app runs, call `get_settings.cache_clear()`.
+
+### Running it for real (not run on this page)
+Everything above runs on this page. Deploying an app to a server cannot run here, so treat this section as a guide, not something you have just tested.
+
+- You start the app with a server program such as **uvicorn**, for example `uvicorn main:app --host 0.0.0.0 --port 8000`, and the hosting platform provides your environment variables.
+- Many teams package the app in a **container image** so it runs the same everywhere. The settings are passed to the container as environment variables when it starts, never baked into the image.
+- A **health check** route (a tiny `GET /health` that answers `{"status": "ok"}`) lets the platform know the app is alive.
+- Put the app behind **HTTPS**, usually handled by the platform or a reverse proxy in front of it.
+- Keep separate settings and separate databases for testing and production.
+
+## See it
+<Visual id="settings-resolver" />
+
+## Real-world examples
+- **Everyday:** the thermostat and alarm code in a rented flat. The flat (the code) is the same for every tenant; each tenant sets their own.
+- **Mini code:** `secret = settings.secret_key.get_secret_value()` when you sign a login token: the key from the JWT lesson no longer lives in your source file.
+- **Production:** hosting platforms let you set environment variables per environment in their dashboard. The same container image is started with a test database address in staging and the real one in production.
+
+## Play with it
+In the visual, set an environment variable and a `.env` line to different values and see which one wins. Then pick values that cannot be converted: which spellings does a boolean accept? Why does `-3` work for the integer?
+
+## Try it
+Run the app and read `/settings`: notice that the secret key is not shown, only its length. Send the presets to change settings, including the invalid ones: which are rejected, and what does the error say? Then add the `max_todos` setting from the TODO comment and check that both `zero` and `0` are rejected.
+
+<FastApiPlayground client:visible id="fastapi-settings" initial={"import micropip, os\nawait micropip.install(\"pydantic-settings\")\n\nfrom functools import lru_cache\nfrom fastapi import FastAPI, Depends, HTTPException\nfrom pydantic import BaseModel, Field, SecretStr, ValidationError\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\n\n# On a real server these come from OUTSIDE your code (the hosting platform, a .env file, the shell).\n# They are set here only so this page has something to read.\nos.environ.setdefault(\"TODO_SECRET_KEY\", \"change-me-please-change-me-please-1234\")\n\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_prefix=\"TODO_\", env_file=\".env\", extra=\"ignore\")\n\n    app_name: str = \"Todo API\"\n    debug: bool = False\n    token_minutes: int = Field(default=15, ge=1, le=1440)\n    secret_key: SecretStr  # no default: the app refuses to start without it\n\n\n@lru_cache\ndef get_settings() -> Settings:\n    return Settings()\n\n\napp = FastAPI()\n\n\n@app.get(\"/settings\")\ndef show_settings(settings: Settings = Depends(get_settings)):\n    return {\n        \"app_name\": settings.app_name,\n        \"debug\": settings.debug,\n        \"token_minutes\": settings.token_minutes,\n        \"secret_key\": settings.secret_key,  # a SecretStr: never printed in full\n        \"secret_key_length\": len(settings.secret_key.get_secret_value()),\n    }\n\n\nclass EnvChange(BaseModel):\n    name: str\n    value: str\n\n\n@app.post(\"/debug/env\")  # for learning only: a real API must never let clients change its environment\ndef change_env(change: EnvChange):\n    old = os.environ.get(change.name)\n    os.environ[change.name] = change.value\n    get_settings.cache_clear()  # settings are cached: forget them so they are read again\n    try:\n        get_settings()\n    except ValidationError as e:\n        if old is None:\n            del os.environ[change.name]\n        else:\n            os.environ[change.name] = old\n        get_settings.cache_clear()\n        raise HTTPException(status_code=422, detail=[{\"field\": \".\".join(str(p) for p in x[\"loc\"]), \"problem\": x[\"msg\"]} for x in e.errors()])\n    return {\"changed\": change.name}\n\n\n# TODO: add a setting  max_todos: int = Field(default=100, ge=1)  (read from TODO_MAX_TODOS),\n# then a route  GET /limits  that returns {\"max_todos\": ...}. Change it with POST /debug/env,\n# and check that TODO_MAX_TODOS = \"zero\" and \"0\" are both rejected.\n"} presets={[{"label": "Read the settings", "method": "GET", "path": "/settings", "body": ""}, {"label": "Set TODO_TOKEN_MINUTES to 30", "method": "POST", "path": "/debug/env", "body": "{\"name\": \"TODO_TOKEN_MINUTES\", \"value\": \"30\"}"}, {"label": "Set TODO_TOKEN_MINUTES to abc", "method": "POST", "path": "/debug/env", "body": "{\"name\": \"TODO_TOKEN_MINUTES\", \"value\": \"abc\"}"}, {"label": "Set TODO_TOKEN_MINUTES to 0", "method": "POST", "path": "/debug/env", "body": "{\"name\": \"TODO_TOKEN_MINUTES\", \"value\": \"0\"}"}, {"label": "Set TODO_DEBUG to yes", "method": "POST", "path": "/debug/env", "body": "{\"name\": \"TODO_DEBUG\", \"value\": \"yes\"}"}, {"label": "Set TODO_DEBUG to maybe", "method": "POST", "path": "/debug/env", "body": "{\"name\": \"TODO_DEBUG\", \"value\": \"maybe\"}"}]} />
+
+## Common mistakes
+- Committing a `.env` file or a secret to the repository.
+- Hard-coding a secret in the source "just for now".
+- Forgetting that values are text (`"false"` is a non-empty string, which is truthy if you read `os.environ` yourself).
+- No default and no check, so a missing setting fails deep inside a request instead of at start-up.
+- Accepting nonsense that is technically valid (a login lasting -3 minutes).
+- Printing the whole settings object into logs, secrets included.
+
+## Interview angle
+Explain why configuration lives outside the code (secrets, one build for many environments) and how environment variables work (text, set by the platform). Describe a settings class that converts, validates and fails early, the order of precedence (environment, then `.env`, then defaults), and why `.env` files stay out of Git. Know `SecretStr`, why settings are built once and cached, and how a test replaces them. Follow-ups: the twelve-factor app, secret managers, rotating a leaked key, and per-environment config files versus variables.
+
+## Recap
+- Configuration (secrets, addresses, switches) lives outside the code, in environment variables.
+- A `BaseSettings` class reads them as text, converts them to your types, and fails at start-up when one is missing or invalid.
+- Real environment variable beats `.env` beats the default in the code.
+- Never commit secrets or `.env`; use `SecretStr` so they do not leak into logs.
+- Create settings once with `@lru_cache`, inject them with `Depends`, and replace them in tests.
+
+## Quiz

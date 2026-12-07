@@ -1,0 +1,51 @@
+lesson: fastapi-settings
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "Why should a secret key not be written in the source code?"
+    options:
+      - { id: a, text: "Anyone who can read the repository can read it, and it stays in the history", correct: true }
+      - { id: b, text: "Python cannot store long strings", why: "Length is not the issue." }
+      - { id: c, text: "Source files cannot contain text", why: "They can; the problem is who can read them." }
+    explanation: "Keep secrets outside the code, for example in environment variables."
+  - id: q2
+    type: single
+    prompt: "TODO_TOKEN_MINUTES=30 is set in the environment, and the .env file says TODO_TOKEN_MINUTES=10. Which value does the app use?"
+    options:
+      - { id: a, text: "30, because the real environment variable wins over .env", correct: true }
+      - { id: b, text: "10, because the file is read last", why: "The environment comes first." }
+      - { id: c, text: "The default in the code", why: "The default is used only when neither is set." }
+    explanation: "Order: environment, then .env, then the default."
+  - id: q3
+    type: single
+    prompt: "What happens if a required setting (no default) is missing at start-up?"
+    options:
+      - { id: a, text: "The app fails immediately with Field required", correct: true }
+      - { id: b, text: "The app starts and uses None", why: "A required field has no fallback." }
+      - { id: c, text: "The app starts and fails on the first request that needs it", why: "Failing at start-up is the point of a settings class." }
+    explanation: "Fail early, with a clear message."
+  - id: q4
+    type: single
+    prompt: "TODO_DEBUG is set to maybe. What does the settings class do?"
+    options:
+      - { id: a, text: "Raises a validation error: it is not a valid boolean", correct: true }
+      - { id: b, text: "Treats it as True because the text is not empty", why: "Only specific spellings count as booleans." }
+      - { id: c, text: "Treats it as False", why: "Unrecognised text is an error, not a default." }
+    explanation: "The accepted spellings are true, 1, yes, on and false, 0, no, off."
+  - id: q5
+    type: single
+    prompt: "token_minutes: int accepts -3 from the environment. How do you reject it?"
+    options:
+      - { id: a, text: "Add limits: Field(default=15, ge=1, le=1440)", correct: true }
+      - { id: b, text: "Change the type to str", why: "That makes validation weaker, not stronger." }
+      - { id: c, text: "Nothing: -3 is not a valid int", why: "-3 is a valid integer." }
+    explanation: "Valid for the type is not always sensible for your app."
+  - id: q6
+    type: single
+    prompt: "What does SecretStr protect against?"
+    options:
+      - { id: a, text: "Accidentally printing or returning the secret in full: it shows as ********** unless you ask for the value", correct: true }
+      - { id: b, text: "Someone with access to the server reading memory", why: "It does not encrypt anything." }
+      - { id: c, text: "Wrong passwords", why: "It is unrelated to checking passwords." }
+    explanation: "It is a safety net against leaks in logs and responses."

@@ -8,7 +8,7 @@ Where the project stands and what is left before a public launch. Everything her
 | Lessons | 71: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 2 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 6 (portfolio page, habit tracker, React task board, React recipe finder, FastAPI library API, SQL library reports) |
-| Interactive visuals | 67, each with a tested model where it computes something |
+| Interactive visuals | 68, each with a tested model where it computes something |
 | Level exams | D1 to D5 (`/dsa/exam/D1` … `/dsa/exam/D5`) |
 
 All of it is `status: preview`. Nothing has been human-reviewed, so nothing is `stable`.
@@ -54,4 +54,4 @@ Verified during development in the desktop app's built-in browser (Chromium-base
 - The `status: preview` banner/labels should stay until each item is reviewed.
 
 ## 6. After launch
-- The Backend track has started (and a SQL track: an in-browser SQLite runner and the first lesson, `docs/decisions/ADR-0002-sql-in-pyodide.md`): a runner, the API Explorer, seven lessons (including password hashing, JWT login and testing with an in-browser pytest-style runner, `docs/decisions/ADR-0004-testing-in-the-browser.md`) and a CRUD capstone (with a reference solution in `content/solutions/`, run against the rubric on real FastAPI) exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
+- The Backend track has started (and a SQL track: an in-browser SQLite runner and the first lesson, `docs/decisions/ADR-0002-sql-in-pyodide.md`): a runner, the API Explorer, eight lessons (including password hashing, JWT login, settings and testing with an in-browser pytest-style runner, `docs/decisions/ADR-0004-testing-in-the-browser.md`) and a CRUD capstone (with a reference solution in `content/solutions/`, run against the rubric on real FastAPI) exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.

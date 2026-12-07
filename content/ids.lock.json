@@ -180,5 +180,6 @@
   "sql-library-reports": "/projects/sql-library-reports",
   "fastapi-password-hashing": "/learn/backend-fastapi/fastapi-password-hashing",
   "fastapi-jwt-auth": "/learn/backend-fastapi/fastapi-jwt-auth",
-  "fastapi-testing": "/learn/backend-fastapi/fastapi-testing"
+  "fastapi-testing": "/learn/backend-fastapi/fastapi-testing",
+  "fastapi-settings": "/learn/backend-fastapi/fastapi-settings"
 }

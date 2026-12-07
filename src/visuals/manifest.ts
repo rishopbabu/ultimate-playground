@@ -72,6 +72,7 @@ export const manifests: VisualManifest[] = [
   { id: 'jwt-lab', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Take apart a JSON Web Token, edit its payload, optionally re-sign it, and see whether the server accepts it for the me and admin routes.' },
   { id: 'fastapi-test-lab', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Write a FastAPI app and its tests, run the tests in the browser and read which passed and which failed, with the values that differed.' },
   { id: 'test-mutants', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Break a small API in different ways and see which of its tests fail, with the real failure messages, and which breaks no test notices.' },
+  { id: 'settings-resolver', version: '1.0.0', tracks: ['backend-fastapi'], a11yDescription: 'Choose a value for an environment variable and a line in a .env file and see which one the app uses, how the text is converted to a number or true or false, and the error when it cannot be.' },
   { id: 'sql-playground', version: '1.0.0', tracks: ['backend-sql'], a11yDescription: 'Write SQL, run it on real SQLite in the browser against sample data and read the result table or the error.' },
 ];
 manifests.forEach(registerVisual);

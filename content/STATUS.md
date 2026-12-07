@@ -88,7 +88,8 @@ Done ✅: API Explorer headers field (request headers parsed by src/runners/http
 Done ✅: fastapi-password-hashing (argon2id, salts, same-error login; password-storage visual: SHA-256 values equal real hashlib, argon2 strings captured from and verified with the real library in the browser; all 8 presets and the change-password exercise run in the browser).
 Done ✅: fastapi-jwt-auth (JWT with PyJWT, Bearer tokens, 401 vs 403, protected routes; jwt-lab computes HS256 in TypeScript and matches real PyJWT tokens captured in the browser and Python's hmac; all 10 presets, the login-then-use-token flow and the /refresh exercise were run in the browser).
 Spike ✅ + Done ✅: testing in the browser (ADR-0004: TestClient needs threads, so a small pytest-style runner with httpx; fastapi-testing lesson; the runner is tested with real Python and the lesson's tests, the nine broken app versions and the exercise were run in the browser).
-Next ⬜: a second testing lesson (parametrized tests, testing a database layer) and a deploy/config lesson. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
+Done ✅: fastapi-settings (pydantic-settings: env vars, .env, precedence, type errors, extra=ignore, SecretStr; settings-resolver rules match real pydantic-settings on every offered value; app, 9 requests and the max_todos exercise run in the browser; the 'Running it for real' part is explanation only and says so).
+Next ⬜: a second testing lesson (parametrized tests, testing a database layer); a FastAPI capstone 2 (auth + tests + settings); then the backend track review. SQL editor has no syntax highlighting (a SQL language package would be a new dependency: ask first).
 
 ## Spikes
 Pyodide + FastAPI ✅ (see docs/decisions/ADR-0001-fastapi-in-pyodide.md): go with conditions. Sync `def` endpoints need the anyio thread-pool workaround. No product code yet.
