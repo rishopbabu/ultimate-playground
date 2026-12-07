@@ -3,7 +3,7 @@
 // This runner follows pytest's basic rules (test_ functions, plain assert, fixtures by argument name) and awaits async tests inside the running event loop.
 // It is plain Python in a string so CI can test it with real python3 (fastapi-tests-shim.test.ts).
 export const PY_TESTS = `
-import ast, asyncio, inspect, linecache, operator, time, traceback, json
+import ast, asyncio, inspect, itertools, linecache, operator, re, sys, time, traceback, types, json
 
 _DL_OPS = {ast.Eq: ("==", operator.eq), ast.NotEq: ("!=", operator.ne), ast.Lt: ("<", operator.lt), ast.LtE: ("<=", operator.le),
            ast.Gt: (">", operator.gt), ast.GtE: (">=", operator.ge), ast.In: ("in", lambda a, b: a in b), ast.NotIn: ("not in", lambda a, b: a not in b),
@@ -41,8 +41,98 @@ def fixture(fn=None, **_kwargs):
         return f
     return mark(fn) if callable(fn) else mark
 
+def _dl_idval(value, argname, idx):
+    """How pytest names a parameter in a test id: strings, numbers, booleans and None as they are; classes and functions by name; anything else argname + position."""
+    if isinstance(value, str):
+        return value.encode("unicode_escape").decode("ascii")  # pytest escapes non-ASCII and control characters
+    if isinstance(value, (int, float, complex, bool)) or value is None:
+        return str(value)
+    if isinstance(value, bytes):
+        return value.decode("ascii", "backslashreplace")
+    if (inspect.isclass(value) or inspect.isfunction(value)) and getattr(value, "__name__", None):
+        return value.__name__
+    return argname + str(idx)
+
+class _DLParam:
+    def __init__(self, values, id=None):
+        self.values = tuple(values)
+        self.id = id
+
+def param(*values, id=None):
+    """pytest.param(1, 2, id="small"): one set of arguments with its own name."""
+    return _DLParam(values, id)
+
+def parametrize(argnames, argvalues, ids=None):
+    """Run one test function once for every set of values: @pytest.mark.parametrize("a, b", [(1, 2), (3, 4)])."""
+    names = [n.strip() for n in argnames.split(",")] if isinstance(argnames, str) else list(argnames)
+    names = [n for n in names if n]
+    rows = []
+    for i, v in enumerate(argvalues):
+        if isinstance(v, _DLParam):
+            vals, forced = list(v.values), v.id
+        else:
+            vals, forced = ([v] if len(names) == 1 else list(v)), None
+        if len(vals) != len(names):
+            raise ValueError("parametrize: " + str(len(names)) + " name(s) but " + str(len(vals)) + " value(s) in case " + str(i))
+        if forced is None and ids is not None and not callable(ids):
+            forced = ids[i]
+        if forced is not None:
+            label = forced
+        elif callable(ids):  # an ids function is asked about every value; None means "use the default name"
+            label = "-".join((ids(x) if ids(x) is not None else _dl_idval(x, n, i)) for n, x in zip(names, vals))
+        else:
+            label = "-".join(_dl_idval(x, n, i) for n, x in zip(names, vals))
+        rows.append((dict(zip(names, vals)), label))
+    def mark(fn):
+        fn._dl_params = getattr(fn, "_dl_params", []) + [rows]  # decorators apply bottom-up: the one nearest the function comes first
+        return fn
+    return mark
+
+def _dl_expand(name, fn):
+    """One test function becomes one test per parameter combination, named like pytest names them: test_name[id1-id2]."""
+    groups = getattr(fn, "_dl_params", None)
+    if not groups:
+        return [(name, fn, {})]
+    out = []
+    for combo in itertools.product(*groups):
+        args, labels = {}, []
+        for values, label in combo:
+            args.update(values); labels.append(label)
+        out.append((name + "[" + "-".join(labels) + "]", fn, args))
+    return out
+
+class _DLExcInfo:
+    value = None
+    type = None
+
+class _DLRaises:
+    def __init__(self, exc, match=None):
+        self.exc, self.match, self.info = exc, match, _DLExcInfo()
+    def __enter__(self):
+        return self.info
+    def __exit__(self, et, ev, tb):
+        if et is None:
+            raise AssertionError("DID NOT RAISE " + repr(self.exc))
+        if not issubclass(et, self.exc):
+            return False  # a different exception: let it show as the test's error
+        if self.match is not None and not re.search(self.match, str(ev)):
+            raise AssertionError("Regex pattern did not match.\\n  Regex: " + repr(self.match) + "\\n  Input: " + repr(str(ev)))
+        self.info.value, self.info.type = ev, et
+        return True
+
+def raises(exc, match=None):
+    """with pytest.raises(ValueError): ...  passes only if that exception is raised inside the block."""
+    return _DLRaises(exc, match)
+
+_dl_pytest = types.ModuleType("pytest")
+_dl_pytest.fixture = fixture
+_dl_pytest.raises = raises
+_dl_pytest.param = param
+_dl_pytest.mark = types.SimpleNamespace(parametrize=parametrize)
+
 def dl_namespace():
     """The globals a learner's test module starts with: the rewritten asserts call back into these helpers, and fixture is available like pytest.fixture."""
+    sys.modules["pytest"] = _dl_pytest  # 'import pytest' gives this lookalike (fixture, mark.parametrize, raises, param)
     return {"fixture": fixture, "_dl_cmp": _dl_cmp, "_dl_truth": _dl_truth}
 
 def dl_compile_tests(source, filename="test_app.py"):
@@ -92,13 +182,13 @@ async def dl_run_tests(ns, builtin_fixtures, filename="test_app.py", per_test_ti
     """Run every test_ function in ns. Returns a JSON string: {tests: [{name, outcome, message, ms}], passed, failed, errors, seconds}."""
     fixtures = dict(builtin_fixtures)
     fixtures.update({k: v for k, v in ns.items() if callable(v) and getattr(v, "_dl_fixture", False)})  # a learner fixture may replace a built-in
-    tests = [(k, v) for k, v in ns.items() if k.startswith("test_") and callable(v) and not getattr(v, "_dl_fixture", False)]
+    tests = [case for k, v in ns.items() if k.startswith("test_") and callable(v) and not getattr(v, "_dl_fixture", False) for case in _dl_expand(k, v)]
     out = []; t_all = time.perf_counter()
-    for name, fn in tests:
+    for name, fn, params in tests:
         cache, teardowns = {}, []
         t0 = time.perf_counter(); outcome = "passed"; message = ""
         try:
-            args = {p: await _dl_resolve(p, fixtures, cache, teardowns) for p in inspect.signature(fn).parameters}
+            args = {p: params[p] if p in params else await _dl_resolve(p, fixtures, cache, teardowns) for p in inspect.signature(fn).parameters}
             if inspect.iscoroutinefunction(fn):
                 await asyncio.wait_for(fn(**args), timeout=per_test_timeout)
             else:

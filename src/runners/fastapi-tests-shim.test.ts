@@ -208,3 +208,99 @@ def test_replaced(client):
 `);
   expect(by(r, 'test_replaced').outcome).toBe('passed');
 });
+
+// ---- parametrize, pytest.raises and `import pytest` ------------------------------------------------------------------
+import ids from './pytest-ids-fixtures.json';
+
+const names = (src: string) => run(src).tests.map((t) => t.name);
+test('test names equal the ids printed by REAL pytest 9.0.2 for every kind of parameter value', () => {
+  expect(names(ids.source_code)).toEqual(ids.ids);
+});
+test('parametrized cases run one by one and a failure names the case that failed', () => {
+  const r = run(`
+import pytest
+
+@pytest.mark.parametrize("a, b", [(1, 2), (2, 5), (3, 4)])
+def test_next(a, b):
+    assert b == a + 1
+`);
+  expect(r.tests.map((t) => `${t.name}:${t.outcome}`)).toEqual(['test_next[1-2]:passed', 'test_next[2-5]:failed', 'test_next[3-4]:passed']);
+  expect(r.tests[1].message).toContain('left:  5');
+});
+test('a parameter overrides a fixture of the same name, and fixtures still resolve next to parameters', () => {
+  const r = run(`
+@fixture
+def tag():
+    return "fixture"
+
+import pytest
+
+@pytest.mark.parametrize("n", [1, 2])
+def test_mix(n, tag):
+    assert tag == "fixture"
+    assert n in (1, 2)
+
+@pytest.mark.parametrize("tag", ["param"])
+def test_override(tag):
+    assert tag == "param"
+`);
+  expect([r.passed, r.failed, r.errors]).toEqual([3, 0, 0]);
+});
+test('async parametrized tests work', () => {
+  const r = run(`
+import pytest
+
+@pytest.mark.parametrize("path, status", [("/ping", 200), ("/nope", 404)])
+async def test_status(client, path, status):
+    r = await client.get(path)
+    assert r.status_code == status
+`);
+  expect([r.passed, r.failed, r.errors]).toEqual([2, 0, 0]);
+});
+test('pytest.raises: passes on the right exception, reports DID NOT RAISE, checks match, and lets other exceptions through as errors', () => {
+  const r = run(`
+import pytest
+
+def test_ok():
+    with pytest.raises(ValueError):
+        raise ValueError("bad")
+
+def test_info():
+    with pytest.raises(KeyError) as info:
+        {}["x"]
+    assert info.value.args == ("x",)
+
+def test_not_raised():
+    with pytest.raises(ValueError):
+        pass
+
+def test_wrong_type():
+    with pytest.raises(ValueError):
+        raise KeyError("k")
+
+def test_match_ok():
+    with pytest.raises(ValueError, match="bad .* value"):
+        raise ValueError("a bad big value")
+
+def test_match_fails():
+    with pytest.raises(ValueError, match="good"):
+        raise ValueError("bad")
+`);
+  const o = (n: string) => r.tests.find((t) => t.name === n)!;
+  expect(['test_ok', 'test_info', 'test_match_ok'].map((n) => o(n).outcome)).toEqual(['passed', 'passed', 'passed']);
+  expect(o('test_not_raised').outcome).toBe('failed');
+  expect(o('test_not_raised').message).toContain('DID NOT RAISE');
+  expect(o('test_wrong_type').outcome).toBe('error');
+  expect(o('test_wrong_type').message).toContain('KeyError');
+  expect(o('test_match_fails').outcome).toBe('failed');
+  expect(o('test_match_fails').message).toContain("Regex: 'good'");
+});
+test('a parametrize call with the wrong number of values stops the module with a message that says so', () => {
+  expect(() => run(`
+import pytest
+
+@pytest.mark.parametrize("a, b", [(1, 2, 3)])
+def test_bad(a, b):
+    pass
+`)).toThrow(/parametrize: 2 name\(s\) but 3 value\(s\) in case 0/);
+});

@@ -1,0 +1,92 @@
+---
+id: fastapi-testing-database
+title: "FastAPI: Better Tests: Parametrize and a Database"
+track: backend-fastapi
+level: L2
+module: fastapi
+order: 9
+estMinutes: 25
+prerequisites: [fastapi-testing, sql-from-python]
+tags: [fastapi, testing, pytest, parametrize, fixtures, sqlite, repository, dependency-overrides]
+runner: fastapi
+status: preview
+visuals: [param-ids]
+playables: [fastapi-test-lab]
+---
+import Visual from '../../../components/Visual.astro';
+import Callout from '../../../components/Callout.astro';
+import FastApiTestLab from '../../../islands/FastApiTestLab';
+
+## What is it?
+Two things make a growing test suite easier to live with.
+
+**1. Parametrized tests.** Often you want the same check for many inputs: five page counts, three bad values, ten usernames. Copy-pasting a test ten times is noisy. `@pytest.mark.parametrize` writes the test once and runs it once per set of values, and each run is its own test with its own name:
+
+```python
+@pytest.mark.parametrize("pages", [0, -5, "many"])
+async def test_bad_page_counts_are_422(client, pages):
+    r = await client.post("/books", json={"title": "X", "pages": pages})
+    assert r.status_code == 422
+```
+
+That is three tests: `test_bad_page_counts_are_422[0]`, `[-5]` and `[many]`. If one fails you see exactly which value broke it.
+
+**2. A real (but private) database in every test.** Code that talks to a database is best tested against a real one, not a fake. SQLite can live **in memory**: `sqlite3.connect(":memory:")` makes a new, empty database in a moment and throws it away afterwards. A fixture gives each test its own fresh one, so tests cannot affect each other.
+
+<Callout kind="concept">A test kitchen. Instead of testing a recipe in the restaurant's busy real kitchen (the real database), each test gets a clean, identical mini-kitchen (an in-memory database) that is built before the test and thrown away after. Many dishes (parameters) can be tried in the same clean kitchen setup.</Callout>
+
+## Why do we need it?
+- **Fewer, clearer tests:** one parametrized test replaces many near-identical ones, and adding a case is one more value in a list.
+- **Boundaries are where bugs live:** "at least 249 pages" versus "more than 249" is a classic off-by-one. A table of boundary values catches it at once.
+- **Isolation without mocks:** a mock database only proves that your code calls the mock. A real in-memory database proves the SQL actually works, including constraints like `UNIQUE`.
+- **Fast:** an in-memory database is created in microseconds, so thousands of tests stay quick.
+
+## How does it work?
+1. **`parametrize("name1, name2", [(a1, b1), (a2, b2)])`** runs the test once per tuple, passing the values as arguments with those names. With one name the list holds the values themselves.
+2. **Each case becomes its own test,** named `test_name[id]`. pytest builds the id from the values: strings, numbers, `True` and `None` as they are, classes and functions by name, and anything it cannot name (a list, a dict, a tuple) as the argument name plus the case number, like `x5`. See the visual.
+3. **Give cases clearer names** with `ids=[...]`, or `pytest.param(..., id="special")` for one case.
+4. **Stacked decorators multiply:** two `parametrize` lines with 2 values each give 4 tests (every combination).
+5. **Parameters and fixtures mix.** A test can take parameters and fixtures together (`client`, `api` and `pages` above). A parameter wins over a fixture with the same name.
+6. **`pytest.raises`** checks that code fails in the right way: `with pytest.raises(sqlite3.IntegrityError, match="UNIQUE"): ...` passes only if that exception is raised, and its message matches. Without the exception the test fails with `DID NOT RAISE`.
+7. **Put database code behind plain functions** (a *repository*: `add_book`, `get_book`, ...). They take a connection as an argument, so a test can pass an in-memory one and call them directly, with no HTTP involved.
+8. **A fixture builds the database:** `connect()` creates an in-memory database and the schema, `yield` hands it to the test, and the code after `yield` closes it. Another fixture can stock it with sample rows.
+9. **Point the API at the test database** with `app.dependency_overrides[main.get_db] = lambda: db` (the `api` fixture). The built-in `app` fixture clears overrides after each test.
+10. **Test at the right level:** many small tests of the repository (fast, precise) and a few tests through the API (to check the wiring: status codes, validation).
+
+On a real computer this is exactly what you would write with pytest. On this page the tests run on a small pytest-style runner: `import pytest` gives you `pytest.fixture`, `pytest.mark.parametrize`, `pytest.raises` and `pytest.param`, and they behave as in pytest for the cases shown here.
+
+## See it
+<Visual id="param-ids" />
+
+## Real-world examples
+- **Everyday:** a calculator tested with a table of sums, `(2, 3, 5)`, `(0, 0, 0)`, `(-1, 1, 0)`, rather than one test per sum.
+- **Mini code:** `@pytest.mark.parametrize("min_pages, expected", [(0, 3), (249, 3), (250, 2)])` tests below, at and above a boundary.
+- **Production:** teams test every API route against a throw-away database created for the test run, and parametrize validation rules (empty, too long, wrong type) so a new rule is one new line.
+
+## Play with it
+Pick each example in the visual and compare the generated names with the values. Which value kinds are used as they are, and which become `x5`-style names? What does stacking two decorators do to the number of tests?
+
+## Try it
+Press **Run tests**. Some parametrized cases fail: their names tell you which. Read the message, find the bug in the repository (`main.py`), fix it, and run again. Then write the two TODO tests in the test file.
+
+<FastApiTestLab client:visible id="fastapi-testing-database" app={"import sqlite3\nfrom fastapi import FastAPI, Depends, HTTPException\nfrom pydantic import BaseModel, Field\n\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS books (\n    id INTEGER PRIMARY KEY,\n    title TEXT NOT NULL UNIQUE,\n    pages INTEGER NOT NULL CHECK (pages > 0)\n);\n\"\"\"\n\n\ndef connect(path=\":memory:\"):\n    con = sqlite3.connect(path, check_same_thread=False)\n    con.row_factory = sqlite3.Row\n    con.executescript(SCHEMA)\n    return con\n\n\n# ---- the repository: plain functions that talk to the database (no FastAPI in here) ----\n\ndef add_book(con, title, pages):\n    cur = con.execute(\"INSERT INTO books (title, pages) VALUES (?, ?)\", (title, pages))\n    con.commit()\n    return cur.lastrowid\n\n\ndef get_book(con, book_id):\n    row = con.execute(\"SELECT id, title, pages FROM books WHERE id = ?\", (book_id,)).fetchone()\n    return dict(row) if row else None\n\n\ndef list_books(con, min_pages=0):\n    rows = con.execute(\"SELECT id, title, pages FROM books WHERE pages > ? ORDER BY id\", (min_pages,)).fetchall()\n    return [dict(r) for r in rows]\n\n\ndef delete_book(con, book_id):\n    cur = con.execute(\"DELETE FROM books WHERE id = ?\", (book_id,))\n    con.commit()\n    return cur.rowcount == 1\n\n\n# ---- the API ----\n\napp = FastAPI()\n\n\ndef get_db():\n    con = connect(\"shelf.db\")  # in a real app: a real database file or server\n    try:\n        yield con\n    finally:\n        con.close()\n\n\nclass BookIn(BaseModel):\n    title: str = Field(min_length=1)\n    pages: int = Field(gt=0)\n\n\n@app.post(\"/books\", status_code=201)\ndef create_book(book: BookIn, db=Depends(get_db)):\n    try:\n        new_id = add_book(db, book.title, book.pages)\n    except sqlite3.IntegrityError:\n        raise HTTPException(status_code=409, detail=\"Title already exists\")\n    return get_book(db, new_id)\n\n\n@app.get(\"/books/{book_id}\")\ndef read_book(book_id: int, db=Depends(get_db)):\n    book = get_book(db, book_id)\n    if book is None:\n        raise HTTPException(status_code=404, detail=\"Book not found\")\n    return book\n\n\n@app.get(\"/books\")\ndef read_books(min_pages: int = 0, db=Depends(get_db)):\n    return list_books(db, min_pages)\n"} tests={"import sqlite3\n\nimport pytest\n\nimport main\n\n\n@pytest.fixture\ndef db():\n    \"\"\"A brand-new, empty, in-memory database for every test.\"\"\"\n    con = main.connect()\n    yield con\n    con.close()\n\n\n@pytest.fixture\ndef stocked(db):\n    \"\"\"The same database with three books already on the shelf.\"\"\"\n    main.add_book(db, \"Dune\", 612)\n    main.add_book(db, \"Emma\", 474)\n    main.add_book(db, \"Persuasion\", 249)\n    return db\n\n\n@pytest.fixture\ndef api(app, db):\n    \"\"\"Make the API use the test database instead of the real one.\"\"\"\n    app.dependency_overrides[main.get_db] = lambda: db\n    return db\n\n\n# ---- testing the repository directly (no HTTP) ----\n\ndef test_add_and_get(db):\n    new_id = main.add_book(db, \"Dune\", 612)\n    assert main.get_book(db, new_id) == {\"id\": new_id, \"title\": \"Dune\", \"pages\": 612}\n\n\ndef test_a_duplicate_title_is_rejected_by_the_database(db):\n    main.add_book(db, \"Dune\", 612)\n    with pytest.raises(sqlite3.IntegrityError, match=\"UNIQUE\"):\n        main.add_book(db, \"Dune\", 300)\n\n\n@pytest.mark.parametrize(\"min_pages, expected\", [(0, 3), (249, 3), (250, 2), (612, 1), (613, 0)])\ndef test_min_pages_means_at_least(stocked, min_pages, expected):\n    assert len(main.list_books(stocked, min_pages)) == expected\n\n\n# ---- testing the API with the test database ----\n\n@pytest.mark.parametrize(\"pages\", [0, -5, \"many\"])\nasync def test_bad_page_counts_are_422(client, api, pages):\n    r = await client.post(\"/books\", json={\"title\": \"X\", \"pages\": pages})\n    assert r.status_code == 422\n\n\nasync def test_create_then_read(client, api):\n    created = await client.post(\"/books\", json={\"title\": \"Dune\", \"pages\": 612})\n    assert created.status_code == 201\n    r = await client.get(\"/books/\" + str(created.json()[\"id\"]))\n    assert r.json()[\"title\"] == \"Dune\"\n\n\n# TODO 1: write test_deleting_a_missing_book_returns_false (main.delete_book on an empty db).\n# TODO 2: write a parametrized test that posts each of these to POST /books and expects 409 the second time:\n#         the titles \"Dune\", \"Emma\", \"Persuasion\".\n"} />
+
+## Common mistakes
+- Parametrizing with values that hide the boundary (test 0 and 1000 but not the edges).
+- Sharing one database between tests, so one test's rows change another's result.
+- Mocking the database and never running the real SQL.
+- Cases with no names that become `x5`, `a2-5`... when a failing one needs to be recognised: add `ids`.
+- One huge test with a loop inside instead of parametrize: the first failure hides the rest.
+- Forgetting `yield` in a database fixture, so the connection is never closed.
+
+## Interview angle
+Explain parametrization (one test body, many inputs, each reported separately), why boundary values matter, and how you test code that uses a database: a real throw-away database per test (in-memory SQLite or a container) instead of mocks, built by a fixture, with the application's database dependency overridden. Know `pytest.raises`, fixture scopes (this page only shows per-test setup) and when a slower end-to-end test is worth it. Follow-ups: factories and test data builders, transactions rolled back after each test, and parallel test runs.
+
+## Recap
+- `parametrize` runs one test per set of values; each is named `test_name[id]` so failures say which case broke.
+- Test boundaries: just below, at and just above each limit.
+- Use a fresh in-memory database per test (a fixture with `yield`), and test repository functions directly.
+- Override the API's database dependency to run through the real routes against the test database.
+- `pytest.raises` checks for the right exception (and message); tests should fail for the right reason.
+
+## Quiz

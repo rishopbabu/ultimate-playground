@@ -29,6 +29,7 @@ Build a **small pytest-style runner** (`src/runners/fastapi-tests-shim.ts`, plai
 The lessons say plainly that this is a teaching runner and that on a real computer learners use pytest and `TestClient`. The async `httpx` client is what the FastAPI documentation recommends for async tests, so the test code transfers.
 
 ## Limits
-- Not implemented (compared with pytest): `parametrize`, `monkeypatch`, `tmp_path`, markers, `pytest.raises`, assertion rewriting beyond one comparison per assert, test selection, and a real plugin system. `import pytest` works (it installs) but its fixtures and markers are not understood by this runner.
+- Added later (2026-12-09): `parametrize` (including stacked decorators, `ids=`, an ids function and `pytest.param`), `pytest.raises` (with `match` and the exception info) and a lookalike `pytest` module, so `import pytest` / `@pytest.mark.parametrize` / `@pytest.fixture` work as in pytest. The test ids are checked against the ids printed by real pytest 9.0.2 (src/runners/pytest-ids-fixtures.json).
+- Still not implemented (compared with pytest): `monkeypatch`, `tmp_path`, other markers (`skip`, `xfail`), fixture scopes, assertion rewriting beyond one comparison per assert, test selection, and a real plugin system.
 - The assertion rewriter shows `left` and `right` for a single comparison; compound conditions (`a and b`) show only the value of the whole expression.
 - The first test run downloads `httpx` in addition to FastAPI (not timed).

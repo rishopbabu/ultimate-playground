@@ -1,0 +1,51 @@
+lesson: fastapi-testing-database
+schemaVersion: 2
+questions:
+  - id: q1
+    type: single
+    prompt: "@pytest.mark.parametrize(\"n\", [1, 2, 3]) is placed on one test function. How many tests are run?"
+    options:
+      - { id: a, text: "Three, one per value, each reported separately", correct: true }
+      - { id: b, text: "One, which loops over the values", why: "Each value becomes its own test with its own result." }
+      - { id: c, text: "Four", why: "There is one test per value, no extra one." }
+    explanation: "The failures then tell you which value broke the test."
+  - id: q2
+    type: single
+    prompt: "Two stacked parametrize decorators, with 2 values each, create how many tests?"
+    options:
+      - { id: a, text: "4: every combination", correct: true }
+      - { id: b, text: "2", why: "They multiply; they do not pair up." }
+      - { id: c, text: "3", why: "That is not how the cases combine." }
+    explanation: "2 times 2 combinations."
+  - id: q3
+    type: single
+    prompt: "A case value is the list [1]. What does pytest put in the test name for it (first case, argument x)?"
+    options:
+      - { id: a, text: "x0: the argument name plus the case number, because it cannot name a list", correct: true }
+      - { id: b, text: "[1]", why: "Lists are not used as names." }
+      - { id: c, text: "list", why: "The type is not used either." }
+    explanation: "Use ids=[...] if you want readable names."
+  - id: q4
+    type: single
+    prompt: "Why use a real in-memory SQLite database in tests instead of a mock database?"
+    options:
+      - { id: a, text: "It runs your real SQL, including constraints, so it proves the queries work", correct: true }
+      - { id: b, text: "It is slower, which finds slow queries", why: "In-memory databases are very fast." }
+      - { id: c, text: "Mocks are not allowed in Python", why: "They are allowed; they just prove less here." }
+    explanation: "A mock only proves that your code called the mock."
+  - id: q5
+    type: single
+    prompt: "with pytest.raises(sqlite3.IntegrityError, match=\"UNIQUE\"): add_book(db, \"Dune\", 1) passes when:"
+    options:
+      - { id: a, text: "An IntegrityError whose message matches UNIQUE is raised inside the block", correct: true }
+      - { id: b, text: "No error is raised", why: "Then the test fails with DID NOT RAISE." }
+      - { id: c, text: "Any exception is raised", why: "It must be that type, with a matching message." }
+    explanation: "It checks that code fails in the right way."
+  - id: q6
+    type: single
+    prompt: "A test of list_books(min_pages=249) fails when the book with exactly 249 pages is missing. Which kind of bug is this?"
+    options:
+      - { id: a, text: "A boundary bug: the query uses > where it should use >=", correct: true }
+      - { id: b, text: "A fixture bug", why: "The fixture builds the data; the result is wrong for the boundary value." }
+      - { id: c, text: "A network error", why: "The test uses an in-memory database." }
+    explanation: "Test just below, at and just above every limit."
