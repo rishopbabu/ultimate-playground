@@ -5,7 +5,7 @@ Where the project stands and what is left before a public launch. Everything her
 ## Contents today
 | Area | Count |
 |---|---|
-| Lessons | 71: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 2 |
+| Lessons | 85: Frontend Web 38 (HTML, CSS, JavaScript, 8 React), DSA 23 (D0 to D5), System Design 8, Backend FastAPI 9, Backend SQL 7 |
 | DSA problems | 93, each with Python and JavaScript reference solutions checked against shared tests |
 | Capstone projects | 7 (portfolio page, habit tracker, React task board, React recipe finder, FastAPI library API, SQL library reports, FastAPI secure notes) |
 | Interactive visuals | 69, each with a tested model where it computes something |
@@ -54,4 +54,7 @@ Verified during development in the desktop app's built-in browser (Chromium-base
 - The `status: preview` banner/labels should stay until each item is reviewed.
 
 ## 6. After launch
-- The Backend track has started (and a SQL track: an in-browser SQLite runner and the first lesson, `docs/decisions/ADR-0002-sql-in-pyodide.md`): a runner, the API Explorer, nine lessons (including password hashing, JWT login, settings and two on testing with an in-browser pytest-style runner, `docs/decisions/ADR-0004-testing-in-the-browser.md`) and a CRUD capstone (with a reference solution in `content/solutions/`, run against the rubric on real FastAPI) exist (`docs/decisions/ADR-0001-fastapi-in-pyodide.md`). The first run downloads about 10 MB of Python plus the FastAPI wheels from PyPI, so it needs internet; cold-start time and other browsers are untested. Phase 4 in the plan is Swift and iOS; Phase 5 is the backend track. The React track is complete through lessons, one capstone and the labs; more capstones (a data-fetching app, a form-heavy app) would be the natural next additions.
+- **The Backend tracks (FastAPI 9 lessons + 2 capstones, SQL 7 lessons + 1 capstone) are complete for v0.1 and ship as `preview`.** Architecture decisions: `docs/decisions/ADR-0001` (FastAPI in Pyodide), `ADR-0002` (SQL via sqlite3), `ADR-0003` (JWT and argon2/bcrypt, not hashlib's missing PBKDF2/scrypt), `ADR-0004` (a pytest-style runner, because `TestClient` needs threads).
+- **How the Backend content was verified:** every runnable example, preset and exercise was run in Chrome against the real libraries (FastAPI 0.136.1, PyJWT, argon2-cffi, pydantic-settings, httpx, SQLite 3.39). Models behind visuals are checked against real output by tests (SQLite, hashlib/hmac, pytest 9.0.2 test ids, captured FastAPI/PyJWT/argon2 results). The two FastAPI and SQL capstones with a built-in check were run with a reference solution (all green), the untouched starter (almost all red) and deliberately broken versions (each caught).
+- **Limits you should know:** only Chrome was used; Safari, Firefox and phones are untested. Packages are downloaded at run time from PyPI and jsDelivr, so the Backend labs need internet and their first run is slow (not timed). The test runner is a teaching runner, not pytest (no `monkeypatch`, `tmp_path`, `skip`/`xfail`, scopes). The "Running it for real" part of the settings lesson (uvicorn, containers) is explanation only and was not run. The SQL editor has no syntax highlighting. Browser-demo hashing settings are deliberately weak and labelled as such.
+- Backend review pass (2026-12-09): lesson order and prerequisites are consistent, 3,682 internal links in the built site resolve, and three promises to "a later lesson" that no lesson kept were corrected.

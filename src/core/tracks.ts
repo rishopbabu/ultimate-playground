@@ -11,11 +11,11 @@ export const TRACK_INFO: Record<string, { title: string; blurb: string; levels: 
     levels: { D0: 'Prerequisites', D1: 'Basics', D2: 'Core', D3: 'Intermediate', D4: 'Advanced', D5: 'Expert' },
   },
   'backend-fastapi': {
-    title: 'Backend: FastAPI', blurb: 'Build real Python web APIs that run in your browser: routes, validation, errors and the request lifecycle.',
+    title: 'Backend: FastAPI', blurb: 'Build real Python web APIs that run in your browser: routes, validation, errors, dependencies, password hashing, JWT login, settings and tests.',
     levels: { L2: 'Builder' },
   },
   'backend-sql': {
-    title: 'Backend: SQL', blurb: 'Ask real questions of real data with SQL, running SQLite in your browser: SELECT, filtering, sorting, joins and more.',
+    title: 'Backend: SQL', blurb: 'Ask real questions of real data with SQL, running SQLite in your browser: SELECT, grouping, joins, changing data, indexes, transactions and using SQL safely from Python.',
     levels: { L2: 'Builder' },
   },
   'system-design': {

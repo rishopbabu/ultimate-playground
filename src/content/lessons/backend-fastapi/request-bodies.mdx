@@ -50,7 +50,7 @@ Never trust data from outside. Without validation, a missing field becomes a con
 7. **Extra fields are ignored** by default: sending an unknown key does not cause an error, it is simply dropped.
 8. **Status codes:** use `status_code=201` on a route that creates something. Return the model (or a dict) and FastAPI converts it to JSON.
 9. **Optional fields** can be `None`: `note: str | None = None`. A required field has no default.
-10. **A second model for the response** (hiding things like passwords) is done with `response_model=...`, which you will meet when building a full CRUD API.
+10. **Control what you send back.** Return only the fields you mean to expose (never a password or a hash): the registration route in the passwords lesson returns just the username. FastAPI also has `response_model=...` to declare a separate response model; this track does not use it, but it is worth reading about.
 
 ## See it
 <Visual id="body-validation" />

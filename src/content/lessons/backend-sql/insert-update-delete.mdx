@@ -47,7 +47,7 @@ Every "Save", "Sign up", "Edit profile" and "Delete account" button ends in one 
 7. **Constraints protect the table.** A column declared `NOT NULL` refuses a missing value (`NOT NULL constraint failed: books.title`), and a primary key refuses a duplicate (`UNIQUE constraint failed: books.id`). When a statement fails, nothing is changed.
 8. **Statements end with `;` and can be run together.** In the playground, put a `SELECT` after your change to see the new table.
 9. **In this page each Run starts from fresh sample data,** so you can experiment freely. In a real database the change stays until someone changes it back.
-10. **Use parameters in real code.** Never build SQL by gluing user text into a string: that is how SQL injection happens. A later lesson covers it.
+10. **Use parameters in real code.** Never build SQL by gluing user text into a string: that is how SQL injection happens. The lesson "SQL from Python: Parameters and Injection" shows it happening and how to prevent it.
 
 ## See it
 <Visual id="write-lab" />

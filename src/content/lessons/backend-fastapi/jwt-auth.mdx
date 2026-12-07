@@ -41,7 +41,7 @@ Sending a password with every request would expose it again and again, and check
 8. **Authentication is not authorization.** A valid token proves who you are (401 otherwise). Whether you may do something is a separate check, such as `role == "admin"`, answered with **403** (logged in, not allowed).
 9. **The payload is not secret.** It is only base64-encoded: anyone holding the token can read it. Never put passwords or private data in it.
 10. **Cheating fails.** If you edit the payload (change `role` to `admin`) without the secret, the signature no longer matches and the server answers `Signature verification failed`. Try it in the visual. Only someone who knows the secret can mint tokens, so the secret must be long, random and kept out of the code.
-11. **Tokens are hard to revoke.** A signed token is valid until it expires, which is why access tokens are short-lived (minutes). Longer-lived "refresh tokens", logout lists and similar ideas are for a later lesson.
+11. **Tokens are hard to revoke.** A signed token is valid until it expires, which is why access tokens are short-lived (minutes). Longer-lived "refresh tokens" (the stretch goal of the Secure Notes project touches on one), logout lists and similar ideas are beyond this track: read about them before you build a real login system.
 
 ## See it
 <Visual id="jwt-lab" />
